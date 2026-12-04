@@ -1,0 +1,14 @@
+{
+  "enabledPlugins": {
+    "pcx@pcx-agency": true
+  },
+  "extraKnownMarketplaces": {
+    "pcx-agency": {
+      "source": {
+        "source": "github",
+        "repo": "pcx-agency/dev-kit"
+      }
+    }
+  },
+  "autoMemoryEnabled": false
+}

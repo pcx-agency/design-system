@@ -1,0 +1,44 @@
+name: Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Enable pnpm
+        if: hashFiles('package.json') != ''
+        run: corepack enable
+      - name: Install the packages
+        if: hashFiles('package.json') != ''
+        run: pnpm install --frozen-lockfile
+      - name: Run the project checks
+        if: hashFiles('package.json') != ''
+        run: pnpm check
+      - name: Run the PCX checks
+        uses: pcx-agency/dev-kit/actions/checks@main
+        with:
+          pull-request-title: ${{ github.event.pull_request.title }}
+          pull-request-body: ${{ github.event.pull_request.body }}
+          commit-range: ${{ github.event.pull_request.base.sha && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || '' }}
