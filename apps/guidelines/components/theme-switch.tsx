@@ -18,7 +18,7 @@ const subscribe = function subscribe(onChange: () => void) {
 };
 
 const currentTheme = function currentTheme(): Theme {
-  const theme = document.documentElement.dataset.theme;
+  const { theme } = document.documentElement.dataset;
   return isTheme(theme) ? theme : defaultTheme;
 };
 

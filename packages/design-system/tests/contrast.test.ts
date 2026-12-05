@@ -41,9 +41,10 @@ test("every refused pair stays below AA", () => {
 });
 
 test("the published levels are computed from the codes", () => {
+  const data = colorData();
   for (const measure of [
-    ...colorData().pairs.allowed,
-    ...colorData().pairs.refused,
+    ...data.pairs.groups.flatMap((group) => group.pairs),
+    ...data.pairs.refused,
   ]) {
     const ratio = contrastRatio(measure.text.hex, measure.ground.hex);
     assert.equal(measure.level, wcagLevel(ratio));
@@ -69,6 +70,52 @@ test("the text roles reach AA on the ground in each theme", () => {
       assert.equal(color.alpha, 1, `${theme} ${role} is opaque`);
       const ratio = contrastRatio(color.hex, behind.hex);
       assert.ok(ratio >= floor, `${theme} ${role}: ${ratio.toFixed(2)}`);
+    }
+  }
+});
+
+test("the ink on each shade is the one with the higher contrast", () => {
+  const document = themeDocument("dark");
+  const inks = ["slate.950", "slate.50"].map((path) => ({
+    variable: `var(--color-${path.replace(".", "-")})`,
+    hex: resolveColor(document, path).hex,
+  }));
+  const data = colorData();
+  for (const scale of [...data.brands, data.neutral]) {
+    for (const shade of scale.shades) {
+      const [best] = [...inks].sort(
+        (left, right) =>
+          contrastRatio(right.hex, shade.hex) -
+          contrastRatio(left.hex, shade.hex),
+      );
+      assert.equal(shade.ink, best?.variable, shade.token);
+    }
+  }
+});
+
+test("every pair of brand codes is either allowed both ways or refused", () => {
+  const codes = colorData().brands.map(
+    (brand) => `{${brand.key}.${brand.anchor}}`,
+  );
+  const isListed = function isListed(
+    pairs: readonly { text: string; ground: string }[],
+    text: string,
+    ground: string,
+  ): boolean {
+    return pairs.some((pair) => pair.text === text && pair.ground === ground);
+  };
+  for (const first of codes) {
+    for (const second of codes) {
+      if (first === second) {
+        continue;
+      }
+      const isAllowed =
+        isListed(pairsAllowed, first, second) &&
+        isListed(pairsAllowed, second, first);
+      const isRefused =
+        isListed(pairsRefused, first, second) ||
+        isListed(pairsRefused, second, first);
+      assert.ok(isAllowed !== isRefused, `${first} with ${second}`);
     }
   }
 });
