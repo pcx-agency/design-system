@@ -15,7 +15,7 @@ type FactProps = { term: string; children: ReactNode };
 
 const Fact = function Fact({ term, children }: FactProps) {
   return (
-    <div className="flex min-h-[38px] items-center justify-between gap-3 dash-top max-wide:grid max-wide:gap-0.5 max-wide:py-[9px]">
+    <div className="flex min-h-[38px] items-center justify-between gap-3 max-wide:grid max-wide:gap-0.5 max-wide:py-[9px]">
       <dt className="label">{term}</dt>
       {children}
     </div>
@@ -23,7 +23,7 @@ const Fact = function Fact({ term, children }: FactProps) {
 };
 
 const valueText =
-  "text-right text-sm/5 font-medium text-soft-ink max-wide:text-left";
+  "text-right text-small font-medium text-soft-ink max-wide:text-left";
 
 export const Chips = function Chips() {
   return (
@@ -46,17 +46,17 @@ export const Chips = function Chips() {
               className="h-80 rounded-2xl inner-ring max-tablet:h-52 max-phone:h-34 max-phone:rounded-xl"
               style={{ backgroundColor: brand.css }}
             />
-            <h3 className="mt-6 text-[22px] leading-7 font-bold tracking-[-0.02em] text-ink max-tablet:mt-[18px] max-tablet:text-lg max-tablet:leading-6">
+            <h3 className="mt-6 text-heading text-ink max-tablet:mt-[18px] max-tablet:text-sub-heading max-tablet:font-bold">
               {brand.name}
             </h3>
-            <dl className="mt-3.5">
+            <dl className="mt-2 dash-between">
               <Fact term="Hex">
                 <dd className={valueText}>
                   <CopyButton code={brand.code} />
                 </dd>
               </Fact>
               <Fact term="Token">
-                <dd className="text-right font-mono text-[13px]/5 font-medium tracking-[0.02em] text-soft-ink max-wide:text-left max-wide:text-[12px] max-wide:tracking-normal max-wide:whitespace-nowrap max-phone:text-[11px] max-tiny:wrap-anywhere max-tiny:whitespace-normal">
+                <dd className="text-right text-code text-soft-ink max-wide:text-left max-wide:text-label/5 max-wide:font-medium max-wide:tracking-normal max-wide:whitespace-nowrap max-phone:tracking-[-0.02em] max-tiny:wrap-anywhere max-tiny:whitespace-normal">
                   {brand.token}
                 </dd>
               </Fact>

@@ -19,6 +19,7 @@ const writtenByHand = [
   path.join(packageDirectory, "tests"),
   path.join(packageDirectory, "tokens/theme-dark.tokens.json"),
   path.join(packageDirectory, "tokens/theme-light.tokens.json"),
+  path.join(packageDirectory, "tokens/typography.tokens.json"),
   path.join(websiteDirectory, "app"),
   path.join(websiteDirectory, "components"),
 ];

@@ -75,7 +75,13 @@ test("token names keep to the format: no braces, no periods, no leading dollar",
       }
     }
   };
-  for (const file of ["color", "slate", "theme-dark", "theme-light"]) {
+  for (const file of [
+    "color",
+    "slate",
+    "theme-dark",
+    "theme-light",
+    "typography",
+  ]) {
     visit(
       parseTokenFile(new URL(`tokens/${file}.tokens.json`, packageRoot)),
       `${file}: `,

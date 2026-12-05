@@ -2,12 +2,26 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 
-type CopyButtonProps = { code: string };
+type CopyButtonProps = {
+  code: string;
+  // The side the button lines up with. Its padding hangs out on that side, so the code aligns.
+  // The end side moves to the start where a chip stacks its facts. The right side never moves.
+  align?: "start" | "end" | "right";
+};
+
+const alignment = {
+  start: "-ml-2",
+  end: "-mr-2 max-wide:mr-0 max-wide:-ml-2",
+  right: "-mr-2",
+} as const;
 
 type Outcome = "idle" | "copied" | "failed";
 
-// A color code that copies itself. It says how the copy went for a moment, then reads the code again.
-export const CopyButton = function CopyButton({ code }: CopyButtonProps) {
+// A code that copies itself. It says how the copy went for a moment, then reads the code again.
+export const CopyButton = function CopyButton({
+  code,
+  align = "end",
+}: CopyButtonProps) {
   const [outcome, setOutcome] = useState<Outcome>("idle");
   const timer = useRef<number | undefined>(undefined);
 
@@ -45,7 +59,7 @@ export const CopyButton = function CopyButton({ code }: CopyButtonProps) {
         type="button"
         onClick={copy}
         aria-label={`Copy ${code}`}
-        className="-mr-2 rounded-md px-2 py-1 code transition-colors duration-140 hover:bg-muted-ink/14 max-wide:mr-0 max-wide:-ml-2">
+        className={`rounded-md px-2 py-1 code transition-colors duration-140 hover:bg-muted-ink/14 ${alignment[align]}`}>
         {words[outcome]}
       </button>
       <span role="status" className="sr-only">

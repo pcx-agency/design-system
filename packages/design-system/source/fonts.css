@@ -1,0 +1,5 @@
+/* The font files the package carries. Import this file once, beside theme.css.
+   JetBrains Mono, the code family, is free under the SIL Open Font License, so it comes with the package,
+   in the one weight the code style uses.
+   Gilroy is a commercial typeface, so it is not here: each website adds its own @font-face rules for it. */
+@import "@fontsource/jetbrains-mono/500.css";

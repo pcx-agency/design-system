@@ -27,19 +27,19 @@ export const UsageRatio = function UsageRatio() {
           />
         ))}
       </div>
-      <ul className="mt-7">
+      <ul className="mt-4 dash-between">
         {usageRatio.map((entry) => (
           <li
             key={entry.name}
-            className="grid min-h-[46px] grid-cols-[12px_minmax(0,1fr)_72px] items-center gap-x-3.5 dash-top">
+            className="grid min-h-[46px] grid-cols-[12px_minmax(0,1fr)_72px] items-center gap-x-3.5">
             <i
               className="size-3 rounded-[3px] inner-ring"
               style={{ backgroundColor: entry.css }}
             />
-            <strong className="text-[15px] leading-[22px] font-medium text-ink">
+            <strong className="text-small font-medium text-ink">
               {entry.name}
             </strong>
-            <span className="text-right text-[22px] leading-7 font-bold tracking-[-0.03em] text-ink">
+            <span className="text-right text-heading text-ink tabular-nums">
               {entry.share}%
             </span>
           </li>
