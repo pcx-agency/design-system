@@ -94,7 +94,9 @@ test("the ink on each shade is the one with the higher contrast", () => {
 });
 
 test("every pair of brand codes is either allowed both ways or refused", () => {
-  const codes = colorData().brands.map((brand) => `{${brand.key}.${brand.anchor}}`);
+  const codes = colorData().brands.map(
+    (brand) => `{${brand.key}.${brand.anchor}}`,
+  );
   const isListed = function isListed(
     pairs: readonly { text: string; ground: string }[],
     text: string,

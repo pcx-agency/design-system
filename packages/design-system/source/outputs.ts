@@ -301,14 +301,14 @@ export const measurePair = function measurePair(
 
 const scaleData = function scaleData(family: string, document: Group): Shade[] {
   const anchor = anchors.get(family) ?? null;
-  const darkInk = resolveColor(document, "slate.950").hex;
-  const lightInk = resolveColor(document, "slate.50").hex;
+  const deepInk = resolveColor(document, "slate.950").hex;
+  const paleInk = resolveColor(document, "slate.50").hex;
   return steps.map((step): Shade => {
     const path = `${family}.${step}`;
     const { hex } = resolveColor(document, path);
     // The ink with the higher contrast on this shade.
     const readableInk =
-      contrastRatio(darkInk, hex) >= contrastRatio(lightInk, hex)
+      contrastRatio(deepInk, hex) >= contrastRatio(paleInk, hex)
         ? "slate.950"
         : "slate.50";
     return {
