@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 type CopyButtonProps = { code: string };
 
@@ -32,13 +32,25 @@ export const CopyButton = function CopyButton({ code }: CopyButtonProps) {
     failed: "Not copied",
   };
 
+  // The button keeps its name, so the result is announced from a status region beside it.
+  const announcement: Record<Outcome, string> = {
+    idle: "",
+    copied: `${code} copied`,
+    failed: `${code} not copied`,
+  };
+
   return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={`Copy ${code}`}
-      className="-mr-2 rounded-md px-2 py-1 code transition-colors duration-140 hover:bg-muted-ink/14 max-wide:mr-0 max-wide:-ml-2">
-      {words[outcome]}
-    </button>
+    <Fragment>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={`Copy ${code}`}
+        className="-mr-2 rounded-md px-2 py-1 code transition-colors duration-140 hover:bg-muted-ink/14 max-wide:mr-0 max-wide:-ml-2">
+        {words[outcome]}
+      </button>
+      <span role="status" className="sr-only">
+        {announcement[outcome]}
+      </span>
+    </Fragment>
   );
 };
