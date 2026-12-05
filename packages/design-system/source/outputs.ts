@@ -10,11 +10,10 @@ import {
   contrastRatio,
   hexFromOklch,
   wcagLevel,
-  luminance,
   toOklch,
 } from "./color-math.ts";
 import type { Channels, ContrastLevel } from "./color-math.ts";
-import { pairsAllowed, pairsRefused, usageRatio } from "./pairs.ts";
+import { pairGroups, pairsRefused, usageRatio } from "./pairs.ts";
 import type { Pair } from "./pairs.ts";
 import { recipes, steps } from "./recipes.ts";
 import type { Recipe, Step } from "./recipes.ts";
@@ -302,11 +301,16 @@ export const measurePair = function measurePair(
 
 const scaleData = function scaleData(family: string, document: Group): Shade[] {
   const anchor = anchors.get(family) ?? null;
+  const darkInk = resolveColor(document, "slate.950").hex;
+  const lightInk = resolveColor(document, "slate.50").hex;
   return steps.map((step): Shade => {
     const path = `${family}.${step}`;
     const { hex } = resolveColor(document, path);
-    // Above this luminance, dark ink reads better than light ink.
-    const readableInk = luminance(hex) > 0.3 ? "slate.950" : "slate.50";
+    // The ink with the higher contrast on this shade.
+    const readableInk =
+      contrastRatio(darkInk, hex) >= contrastRatio(lightInk, hex)
+        ? "slate.950"
+        : "slate.50";
     return {
       step,
       token: `${family}-${step}`,
@@ -343,7 +347,11 @@ export const colorData = function colorData() {
     brands,
     neutral,
     pairs: {
-      allowed: pairsAllowed.map((pair) => measurePair(pair, document)),
+      groups: pairGroups.map((group) => ({
+        key: group.key,
+        name: group.name,
+        pairs: group.pairs.map((pair) => measurePair(pair, document)),
+      })),
       refused: pairsRefused.map((pair) => measurePair(pair, document)),
     },
     usageRatio: usageRatio.map((entry) => {

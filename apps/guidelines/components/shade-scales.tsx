@@ -31,7 +31,16 @@ const scales: readonly Scale[] = [
   },
 ];
 
-type Readout = { shade: Shade; isCopied: boolean } | null;
+type Outcome = "none" | "copied" | "failed";
+
+type Readout = { shade: Shade; outcome: Outcome } | null;
+
+// What the read-out adds after the code, by how the copy went.
+const outcomeWords: Record<Outcome, string> = {
+  none: "",
+  copied: " copied",
+  failed: " not copied",
+};
 
 const rowGrid =
   "grid grid-cols-[176px_minmax(0,1fr)] items-center gap-x-6 max-tablet:grid-cols-[136px_minmax(0,1fr)] max-tablet:gap-x-4";
@@ -45,20 +54,22 @@ export const ShadeScales = function ShadeScales() {
     setReadout((current) =>
       current?.shade.token === shade.token
         ? current
-        : { shade, isCopied: false },
+        : { shade, outcome: "none" },
     );
   };
 
   const copy = async function copy(shade: Shade) {
+    let outcome: Outcome = "copied";
     try {
       await navigator.clipboard.writeText(shade.hex);
     } catch {
-      return;
+      // The browser refused the clipboard. The code stays in the read-out to copy by hand.
+      outcome = "failed";
     }
     // A copy that finishes late never pulls the read-out back from a shade pointed at since.
     setReadout((current) =>
       current === null || current.shade.token === shade.token
-        ? { shade, isCopied: true }
+        ? { shade, outcome }
         : current,
     );
   };
@@ -82,7 +93,7 @@ export const ShadeScales = function ShadeScales() {
             </span>
             <span className="label">
               {readout
-                ? `${readout.shade.hex}${readout.isCopied ? " copied" : ""}`
+                ? `${readout.shade.hex}${outcomeWords[readout.outcome]}`
                 : "Click to copy"}
             </span>
           </p>

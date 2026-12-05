@@ -95,7 +95,7 @@ export const color = {
           "hex": "#7865FF",
           "css": "var(--color-deep-tech-purple-500)",
           "isAnchor": false,
-          "ink": "var(--color-slate-50)"
+          "ink": "var(--color-slate-950)"
         },
         {
           "step": 600,
@@ -195,7 +195,7 @@ export const color = {
           "hex": "#1F8BFF",
           "css": "var(--color-electric-blue-500)",
           "isAnchor": true,
-          "ink": "var(--color-slate-50)"
+          "ink": "var(--color-slate-950)"
         },
         {
           "step": 600,
@@ -287,7 +287,7 @@ export const color = {
           "hex": "#FF4FA3",
           "css": "var(--color-digital-pink-400)",
           "isAnchor": true,
-          "ink": "var(--color-slate-50)"
+          "ink": "var(--color-slate-950)"
         },
         {
           "step": 500,
@@ -295,7 +295,7 @@ export const color = {
           "hex": "#F80085",
           "css": "var(--color-digital-pink-500)",
           "isAnchor": false,
-          "ink": "var(--color-slate-50)"
+          "ink": "var(--color-slate-950)"
         },
         {
           "step": 600,
@@ -535,134 +535,286 @@ export const color = {
     ]
   },
   "pairs": {
-    "allowed": [
+    "groups": [
       {
-        "text": {
-          "token": "slate-50",
-          "name": "Slate 50",
-          "hex": "#F8FAFC",
-          "css": "var(--color-slate-50)"
-        },
-        "ground": {
-          "token": "deep-tech-purple-900",
-          "name": "Deep Tech Purple",
-          "hex": "#2E1A72",
-          "css": "var(--color-deep-tech-purple-900)"
-        },
-        "ratio": 13.32,
-        "level": "AAA"
+        "key": "on-brand-colors",
+        "name": "On brand colors",
+        "pairs": [
+          {
+            "text": {
+              "token": "slate-50",
+              "name": "Slate 50",
+              "hex": "#F8FAFC",
+              "css": "var(--color-slate-50)"
+            },
+            "ground": {
+              "token": "deep-tech-purple-900",
+              "name": "Deep Tech Purple",
+              "hex": "#2E1A72",
+              "css": "var(--color-deep-tech-purple-900)"
+            },
+            "ratio": 13.32,
+            "level": "AAA"
+          },
+          {
+            "text": {
+              "token": "slate-950",
+              "name": "Slate 950",
+              "hex": "#020618",
+              "css": "var(--color-slate-950)"
+            },
+            "ground": {
+              "token": "electric-blue-500",
+              "name": "Electric Blue",
+              "hex": "#1F8BFF",
+              "css": "var(--color-electric-blue-500)"
+            },
+            "ratio": 5.95,
+            "level": "AA"
+          },
+          {
+            "text": {
+              "token": "slate-950",
+              "name": "Slate 950",
+              "hex": "#020618",
+              "css": "var(--color-slate-950)"
+            },
+            "ground": {
+              "token": "digital-pink-400",
+              "name": "Digital Pink",
+              "hex": "#FF4FA3",
+              "css": "var(--color-digital-pink-400)"
+            },
+            "ratio": 6.62,
+            "level": "AA"
+          },
+          {
+            "text": {
+              "token": "slate-950",
+              "name": "Slate 950",
+              "hex": "#020618",
+              "css": "var(--color-slate-950)"
+            },
+            "ground": {
+              "token": "innovation-yellow-300",
+              "name": "Innovation Yellow",
+              "hex": "#FFD84D",
+              "css": "var(--color-innovation-yellow-300)"
+            },
+            "ratio": 14.57,
+            "level": "AAA"
+          }
+        ]
       },
       {
-        "text": {
-          "token": "slate-950",
-          "name": "Slate 950",
-          "hex": "#020618",
-          "css": "var(--color-slate-950)"
-        },
-        "ground": {
-          "token": "electric-blue-500",
-          "name": "Electric Blue",
-          "hex": "#1F8BFF",
-          "css": "var(--color-electric-blue-500)"
-        },
-        "ratio": 5.95,
-        "level": "AA"
+        "key": "on-slate-950",
+        "name": "On Slate 950",
+        "pairs": [
+          {
+            "text": {
+              "token": "deep-tech-purple-300",
+              "name": "Deep Tech Purple 300",
+              "hex": "#B4B8FF",
+              "css": "var(--color-deep-tech-purple-300)"
+            },
+            "ground": {
+              "token": "slate-950",
+              "name": "Slate 950",
+              "hex": "#020618",
+              "css": "var(--color-slate-950)"
+            },
+            "ratio": 10.79,
+            "level": "AAA"
+          },
+          {
+            "text": {
+              "token": "electric-blue-500",
+              "name": "Electric Blue",
+              "hex": "#1F8BFF",
+              "css": "var(--color-electric-blue-500)"
+            },
+            "ground": {
+              "token": "slate-950",
+              "name": "Slate 950",
+              "hex": "#020618",
+              "css": "var(--color-slate-950)"
+            },
+            "ratio": 5.95,
+            "level": "AA"
+          },
+          {
+            "text": {
+              "token": "digital-pink-400",
+              "name": "Digital Pink",
+              "hex": "#FF4FA3",
+              "css": "var(--color-digital-pink-400)"
+            },
+            "ground": {
+              "token": "slate-950",
+              "name": "Slate 950",
+              "hex": "#020618",
+              "css": "var(--color-slate-950)"
+            },
+            "ratio": 6.62,
+            "level": "AA"
+          },
+          {
+            "text": {
+              "token": "innovation-yellow-300",
+              "name": "Innovation Yellow",
+              "hex": "#FFD84D",
+              "css": "var(--color-innovation-yellow-300)"
+            },
+            "ground": {
+              "token": "slate-950",
+              "name": "Slate 950",
+              "hex": "#020618",
+              "css": "var(--color-slate-950)"
+            },
+            "ratio": 14.57,
+            "level": "AAA"
+          }
+        ]
       },
       {
-        "text": {
-          "token": "slate-950",
-          "name": "Slate 950",
-          "hex": "#020618",
-          "css": "var(--color-slate-950)"
-        },
-        "ground": {
-          "token": "digital-pink-400",
-          "name": "Digital Pink",
-          "hex": "#FF4FA3",
-          "css": "var(--color-digital-pink-400)"
-        },
-        "ratio": 6.62,
-        "level": "AA"
+        "key": "on-slate-50",
+        "name": "On Slate 50",
+        "pairs": [
+          {
+            "text": {
+              "token": "deep-tech-purple-900",
+              "name": "Deep Tech Purple",
+              "hex": "#2E1A72",
+              "css": "var(--color-deep-tech-purple-900)"
+            },
+            "ground": {
+              "token": "slate-50",
+              "name": "Slate 50",
+              "hex": "#F8FAFC",
+              "css": "var(--color-slate-50)"
+            },
+            "ratio": 13.32,
+            "level": "AAA"
+          },
+          {
+            "text": {
+              "token": "electric-blue-600",
+              "name": "Electric Blue 600",
+              "hex": "#006DEA",
+              "css": "var(--color-electric-blue-600)"
+            },
+            "ground": {
+              "token": "slate-50",
+              "name": "Slate 50",
+              "hex": "#F8FAFC",
+              "css": "var(--color-slate-50)"
+            },
+            "ratio": 4.59,
+            "level": "AA"
+          },
+          {
+            "text": {
+              "token": "digital-pink-600",
+              "name": "Digital Pink 600",
+              "hex": "#DC0063",
+              "css": "var(--color-digital-pink-600)"
+            },
+            "ground": {
+              "token": "slate-50",
+              "name": "Slate 50",
+              "hex": "#F8FAFC",
+              "css": "var(--color-slate-50)"
+            },
+            "ratio": 4.75,
+            "level": "AA"
+          },
+          {
+            "text": {
+              "token": "innovation-yellow-700",
+              "name": "Innovation Yellow 700",
+              "hex": "#A3611C",
+              "css": "var(--color-innovation-yellow-700)"
+            },
+            "ground": {
+              "token": "slate-50",
+              "name": "Slate 50",
+              "hex": "#F8FAFC",
+              "css": "var(--color-slate-50)"
+            },
+            "ratio": 4.69,
+            "level": "AA"
+          }
+        ]
       },
       {
-        "text": {
-          "token": "slate-950",
-          "name": "Slate 950",
-          "hex": "#020618",
-          "css": "var(--color-slate-950)"
-        },
-        "ground": {
-          "token": "innovation-yellow-300",
-          "name": "Innovation Yellow",
-          "hex": "#FFD84D",
-          "css": "var(--color-innovation-yellow-300)"
-        },
-        "ratio": 14.57,
-        "level": "AAA"
-      },
-      {
-        "text": {
-          "token": "deep-tech-purple-300",
-          "name": "Deep Tech Purple 300",
-          "hex": "#B4B8FF",
-          "css": "var(--color-deep-tech-purple-300)"
-        },
-        "ground": {
-          "token": "slate-950",
-          "name": "Slate 950",
-          "hex": "#020618",
-          "css": "var(--color-slate-950)"
-        },
-        "ratio": 10.79,
-        "level": "AAA"
-      },
-      {
-        "text": {
-          "token": "electric-blue-500",
-          "name": "Electric Blue",
-          "hex": "#1F8BFF",
-          "css": "var(--color-electric-blue-500)"
-        },
-        "ground": {
-          "token": "slate-950",
-          "name": "Slate 950",
-          "hex": "#020618",
-          "css": "var(--color-slate-950)"
-        },
-        "ratio": 5.95,
-        "level": "AA"
-      },
-      {
-        "text": {
-          "token": "digital-pink-400",
-          "name": "Digital Pink",
-          "hex": "#FF4FA3",
-          "css": "var(--color-digital-pink-400)"
-        },
-        "ground": {
-          "token": "slate-950",
-          "name": "Slate 950",
-          "hex": "#020618",
-          "css": "var(--color-slate-950)"
-        },
-        "ratio": 6.62,
-        "level": "AA"
-      },
-      {
-        "text": {
-          "token": "innovation-yellow-300",
-          "name": "Innovation Yellow",
-          "hex": "#FFD84D",
-          "css": "var(--color-innovation-yellow-300)"
-        },
-        "ground": {
-          "token": "slate-950",
-          "name": "Slate 950",
-          "hex": "#020618",
-          "css": "var(--color-slate-950)"
-        },
-        "ratio": 14.57,
-        "level": "AAA"
+        "key": "brand-on-brand",
+        "name": "Brand on brand",
+        "pairs": [
+          {
+            "text": {
+              "token": "innovation-yellow-300",
+              "name": "Innovation Yellow",
+              "hex": "#FFD84D",
+              "css": "var(--color-innovation-yellow-300)"
+            },
+            "ground": {
+              "token": "deep-tech-purple-900",
+              "name": "Deep Tech Purple",
+              "hex": "#2E1A72",
+              "css": "var(--color-deep-tech-purple-900)"
+            },
+            "ratio": 10.07,
+            "level": "AAA"
+          },
+          {
+            "text": {
+              "token": "deep-tech-purple-900",
+              "name": "Deep Tech Purple",
+              "hex": "#2E1A72",
+              "css": "var(--color-deep-tech-purple-900)"
+            },
+            "ground": {
+              "token": "innovation-yellow-300",
+              "name": "Innovation Yellow",
+              "hex": "#FFD84D",
+              "css": "var(--color-innovation-yellow-300)"
+            },
+            "ratio": 10.07,
+            "level": "AAA"
+          },
+          {
+            "text": {
+              "token": "digital-pink-400",
+              "name": "Digital Pink",
+              "hex": "#FF4FA3",
+              "css": "var(--color-digital-pink-400)"
+            },
+            "ground": {
+              "token": "deep-tech-purple-900",
+              "name": "Deep Tech Purple",
+              "hex": "#2E1A72",
+              "css": "var(--color-deep-tech-purple-900)"
+            },
+            "ratio": 4.58,
+            "level": "AA"
+          },
+          {
+            "text": {
+              "token": "deep-tech-purple-900",
+              "name": "Deep Tech Purple",
+              "hex": "#2E1A72",
+              "css": "var(--color-deep-tech-purple-900)"
+            },
+            "ground": {
+              "token": "digital-pink-400",
+              "name": "Digital Pink",
+              "hex": "#FF4FA3",
+              "css": "var(--color-digital-pink-400)"
+            },
+            "ratio": 4.58,
+            "level": "AA"
+          }
+        ]
       }
     ],
     "refused": [
@@ -680,6 +832,118 @@ export const color = {
           "css": "var(--color-slate-950)"
         },
         "ratio": 1.45,
+        "level": "Fail"
+      },
+      {
+        "text": {
+          "token": "electric-blue-500",
+          "name": "Electric Blue",
+          "hex": "#1F8BFF",
+          "css": "var(--color-electric-blue-500)"
+        },
+        "ground": {
+          "token": "slate-50",
+          "name": "Slate 50",
+          "hex": "#F8FAFC",
+          "css": "var(--color-slate-50)"
+        },
+        "ratio": 3.24,
+        "level": "Fail"
+      },
+      {
+        "text": {
+          "token": "digital-pink-400",
+          "name": "Digital Pink",
+          "hex": "#FF4FA3",
+          "css": "var(--color-digital-pink-400)"
+        },
+        "ground": {
+          "token": "slate-50",
+          "name": "Slate 50",
+          "hex": "#F8FAFC",
+          "css": "var(--color-slate-50)"
+        },
+        "ratio": 2.91,
+        "level": "Fail"
+      },
+      {
+        "text": {
+          "token": "innovation-yellow-300",
+          "name": "Innovation Yellow",
+          "hex": "#FFD84D",
+          "css": "var(--color-innovation-yellow-300)"
+        },
+        "ground": {
+          "token": "slate-50",
+          "name": "Slate 50",
+          "hex": "#F8FAFC",
+          "css": "var(--color-slate-50)"
+        },
+        "ratio": 1.32,
+        "level": "Fail"
+      },
+      {
+        "text": {
+          "token": "electric-blue-500",
+          "name": "Electric Blue",
+          "hex": "#1F8BFF",
+          "css": "var(--color-electric-blue-500)"
+        },
+        "ground": {
+          "token": "deep-tech-purple-900",
+          "name": "Deep Tech Purple",
+          "hex": "#2E1A72",
+          "css": "var(--color-deep-tech-purple-900)"
+        },
+        "ratio": 4.11,
+        "level": "Fail"
+      },
+      {
+        "text": {
+          "token": "innovation-yellow-300",
+          "name": "Innovation Yellow",
+          "hex": "#FFD84D",
+          "css": "var(--color-innovation-yellow-300)"
+        },
+        "ground": {
+          "token": "electric-blue-500",
+          "name": "Electric Blue",
+          "hex": "#1F8BFF",
+          "css": "var(--color-electric-blue-500)"
+        },
+        "ratio": 2.45,
+        "level": "Fail"
+      },
+      {
+        "text": {
+          "token": "innovation-yellow-300",
+          "name": "Innovation Yellow",
+          "hex": "#FFD84D",
+          "css": "var(--color-innovation-yellow-300)"
+        },
+        "ground": {
+          "token": "digital-pink-400",
+          "name": "Digital Pink",
+          "hex": "#FF4FA3",
+          "css": "var(--color-digital-pink-400)"
+        },
+        "ratio": 2.2,
+        "level": "Fail"
+      },
+      {
+        "text": {
+          "token": "digital-pink-400",
+          "name": "Digital Pink",
+          "hex": "#FF4FA3",
+          "css": "var(--color-digital-pink-400)"
+        },
+        "ground": {
+          "token": "electric-blue-500",
+          "name": "Electric Blue",
+          "hex": "#1F8BFF",
+          "css": "var(--color-electric-blue-500)"
+        },
+        "ratio": 1.11,
         "level": "Fail"
       }
     ]
