@@ -1,0 +1,108 @@
+{
+  "$description": "The light theme. Accepted with the Color page on 2026-12-05. Resolve it together with color.tokens.json and slate.tokens.json: aliases and JSON Pointer references point into that merged document.",
+  "role": {
+    "$type": "color",
+    "ground": {
+      "$description": "The page behind everything.",
+      "$value": "{slate.50}"
+    },
+    "ink": {
+      "$description": "Headings and the strongest text.",
+      "$value": "{slate.950}"
+    },
+    "soft-ink": {
+      "$description": "Running text.",
+      "$value": "{slate.700}"
+    },
+    "muted-ink": {
+      "$description": "Labels, captions and quiet text.",
+      "$value": "{slate.600}"
+    },
+    "line": {
+      "$description": "Solid hairlines that divide blocks.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": {
+          "$ref": "#/deep-tech-purple/900/$value/components"
+        },
+        "alpha": 0.2
+      }
+    },
+    "strong-line": {
+      "$description": "Dashed lines, guides and outlines.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": {
+          "$ref": "#/deep-tech-purple/900/$value/components"
+        },
+        "alpha": 0.4
+      }
+    },
+    "margin-fill": {
+      "$description": "The fill behind the hatch in the frame margins and bands.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": {
+          "$ref": "#/deep-tech-purple/900/$value/components"
+        },
+        "alpha": 0.05
+      }
+    },
+    "hatch": {
+      "$description": "The strokes of the hatch.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": {
+          "$ref": "#/deep-tech-purple/900/$value/components"
+        },
+        "alpha": 0.42
+      }
+    },
+    "frame-ink": {
+      "$description": "The outline of a point where guides meet.",
+      "$value": "{deep-tech-purple.700}"
+    },
+    "ring": {
+      "$description": "The inner edge of a color field, so it holds its shape on the ground.",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/slate/950/$value/components"
+        },
+        "alpha": 0.1
+      }
+    },
+    "focus": {
+      "$description": "The focus outline.",
+      "$value": "{electric-blue.600}"
+    },
+    "selection": {
+      "$description": "Selected text, its fill.",
+      "$value": "{digital-pink.400}"
+    },
+    "selection-ink": {
+      "$description": "Selected text, its letters.",
+      "$value": "{slate.950}"
+    },
+    "well": {
+      "$description": "An empty or neutral field.",
+      "$value": "{slate.200}"
+    },
+    "brand-field": {
+      "$description": "Large fields in the brand color.",
+      "$value": "{deep-tech-purple.900}"
+    },
+    "action": {
+      "$description": "Actions and links.",
+      "$value": "{electric-blue.600}"
+    },
+    "highlight": {
+      "$description": "Highlights, such as the dashed underline.",
+      "$value": "{digital-pink.600}"
+    },
+    "accent": {
+      "$description": "The one accent in a view.",
+      "$value": "{innovation-yellow.400}"
+    }
+  }
+}

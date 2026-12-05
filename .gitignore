@@ -7,3 +7,8 @@ node_modules/
 .next/
 dist/
 coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Gilroy is a commercial typeface. Its files stay on each Mac and never enter the repository.
+apps/guidelines/public/fonts/
