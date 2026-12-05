@@ -22,13 +22,13 @@ export const ContrastPairs = function ContrastPairs() {
                     backgroundColor: pair.ground.css,
                     color: pair.text.css,
                   }}>
-                  <span className="absolute top-3 right-3 rounded-[5px] border border-current/40 px-[7px] py-0.5 text-[11px]/4 font-semibold tracking-[0.1em]">
+                  <span className="absolute top-3 right-3 rounded-[5px] border border-current/40 px-[7px] py-0.5 text-label">
                     {pair.level}
                   </span>
                   <span aria-hidden="true">Aa</span>
                 </div>
-                <p className="mt-3.5 text-sm/5 text-muted-ink">
-                  <strong className="block font-semibold text-ink">
+                <p className="mt-3.5 text-small text-muted-ink">
+                  <strong className="block font-semi-bold text-ink">
                     {pair.text.name}
                   </strong>
                   on {pair.ground.name}
@@ -38,8 +38,8 @@ export const ContrastPairs = function ContrastPairs() {
           </ul>
         </div>
       ))}
-      <p className="mt-10 dash-top pt-4 text-[15px] leading-6 text-muted-ink">
-        <strong className="font-semibold text-ink">
+      <p className="mt-10 dash-top pt-4 text-small text-muted-ink">
+        <strong className="font-semi-bold text-ink">
           Deep Tech Purple never carries text on Slate 950.
         </strong>{" "}
         The pair fails the contrast floor, so purple text on dark uses Deep Tech

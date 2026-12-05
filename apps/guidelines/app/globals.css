@@ -1,9 +1,11 @@
 @import "tailwindcss";
 @import "@pcx-agency/design-system/theme.css";
+@import "@pcx-agency/design-system/fonts.css";
 @import "@pcx-agency/design-system/devices.css";
 
 /* Gilroy is a commercial typeface, so its files are not in the repository.
-   Place them in public/fonts/gilroy on each Mac. Without them, the system font stands in. */
+   Place them in public/fonts/gilroy on each Mac. Without them, the system font stands in.
+   JetBrains Mono comes with the design system, in fonts.css. */
 
 @font-face {
   font-family: "Gilroy";
@@ -37,11 +39,16 @@
   font-display: swap;
 }
 
-@theme {
-  --font-sans: "Gilroy", ui-sans-serif, system-ui, sans-serif;
-  --font-mono:
-    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/gilroy/gilroy-extra-bold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 
+/* The families, the weights and the text styles come from the design system's theme. */
+@theme {
   /* The widths where the layout changes. Each max variant applies below its width,
      so max-tablet covers every window up to 960 pixels wide. */
   --breakpoint-*: initial;
@@ -92,7 +99,10 @@
   body {
     background: var(--role-ground);
     color: var(--role-soft-ink);
-    font: 400 16px/1.6 var(--font-sans);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: var(--text-body--font-weight);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -113,18 +123,24 @@
   }
 }
 
-/* A small label in capitals. Codes stay in code type. */
+/* A small label in capitals, in the label style. Codes stay in code type. */
 @utility label {
-  font: 600 11px/16px var(--font-sans);
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: var(--text-label--font-weight);
   text-transform: uppercase;
   color: var(--role-muted-ink);
 }
 
-/* A color code or a token name. */
+/* A color code or a token name, in the code style. */
 @utility code {
-  font: 500 13px/20px var(--font-mono);
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--text-code--line-height);
+  letter-spacing: var(--text-code--letter-spacing);
+  font-weight: var(--text-code--font-weight);
   color: var(--role-ink);
 }
 

@@ -38,6 +38,14 @@
   background-position: left top;
 }
 
+/* Dash between: the same hairline between the rows of a list. It goes on the list,
+   so no line stands above the first row or below the last. */
+@utility dash-between {
+  & > :where(:not(:first-child)) {
+    @apply dash-top;
+  }
+}
+
 /* Guides: dashed lines along the four edges of a figure, out to the edges of its panel.
    The figure sets --guide-block and --guide-inline: how far in from its edges the lines sit.
    The panel around it clips the lines with overflow hidden. */
@@ -127,4 +135,16 @@
 /* Inner ring: a hairline inside the edge of a color field, so it holds its shape on any ground. */
 @utility inner-ring {
   box-shadow: inset 0 0 0 1px var(--role-ring);
+}
+
+/* Dash, upright: a dashed hairline along the left edge, the vertical twin of dash-top. */
+@utility dash-left {
+  background-image: linear-gradient(
+    to bottom,
+    var(--role-strong-line) 50%,
+    transparent 0
+  );
+  background-size: 1px 6px;
+  background-repeat: repeat-y;
+  background-position: left top;
 }

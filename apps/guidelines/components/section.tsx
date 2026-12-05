@@ -6,8 +6,15 @@ type SectionProps = {
   text: string;
   // More of the head, below its text, such as a tag or a read-out.
   head?: ReactNode;
+  // A flush body has no padding of its own, so what stands in it reaches the lines around the block.
+  isFlush?: boolean;
   children: ReactNode;
 };
+
+const bodyPadding = "px-(--pad) py-14 max-tablet:pt-9";
+
+// Where the block stacks, a flush body starts under a line of its own.
+const bodyFlush = "max-tablet:mt-9 max-tablet:border-t max-tablet:border-line";
 
 // A block with a label column: the title and its text stay in view beside the body.
 export const Section = function Section({
@@ -15,6 +22,7 @@ export const Section = function Section({
   title,
   text,
   head,
+  isFlush = false,
   children,
 }: SectionProps) {
   return (
@@ -24,18 +32,18 @@ export const Section = function Section({
       aria-labelledby={`${id}-title`}>
       <div className="border-r border-line px-(--pad) py-14 max-tablet:border-r-0 max-tablet:pb-0">
         <div className="sticky top-[calc(var(--bar)+40px)] max-tablet:static">
-          <h2
-            id={`${id}-title`}
-            className="text-[34px] leading-[38px] font-bold tracking-[-0.03em] text-ink max-tablet:text-[30px] max-tablet:leading-[34px]">
+          <h2 id={`${id}-title`} className="text-title text-ink">
             {title}
           </h2>
-          <p className="mt-3.5 text-[15px] leading-6 text-muted-ink max-tablet:max-w-[34em]">
+          <p className="mt-3.5 text-small text-muted-ink max-tablet:max-w-[34em]">
             {text}
           </p>
           {head}
         </div>
       </div>
-      <div className="min-w-0 px-(--pad) py-14 max-tablet:pt-9">{children}</div>
+      <div className={`min-w-0 ${isFlush ? bodyFlush : bodyPadding}`}>
+        {children}
+      </div>
     </section>
   );
 };

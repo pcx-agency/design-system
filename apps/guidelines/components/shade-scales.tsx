@@ -88,7 +88,7 @@ export const ShadeScales = function ShadeScales() {
             style={readout ? { backgroundColor: readout.shade.css } : undefined}
           />
           <p className="grid min-w-0 gap-0.5">
-            <span className="text-xs/5 code tracking-normal">
+            <span className="font-mono text-label/5 font-medium tracking-normal text-ink">
               {readout ? readout.shade.token : "Point at a shade"}
             </span>
             <span className="label">
@@ -103,45 +103,47 @@ export const ShadeScales = function ShadeScales() {
         <span className="label">Step</span>
         <ol className={stepGrid}>
           {color.steps.map((step) => (
-            <li key={step} className="text-center label tracking-[0.02em]">
+            <li
+              key={step}
+              className="text-center label tracking-[0.02em] tabular-nums">
               {step}
             </li>
           ))}
         </ol>
       </div>
-      {scales.map((scale) => (
-        <div
-          key={scale.key}
-          className={`${rowGrid} dash-top py-3.5 max-phone:block`}>
-          <p className="grid gap-0.5">
-            <strong className="text-[15px] leading-[22px] font-semibold text-ink">
-              {scale.name}
-            </strong>
-            <span className="label">{scale.detail}</span>
-          </p>
-          <ol className={`${stepGrid} max-phone:mt-2.5 max-phone:gap-0.5`}>
-            {scale.shades.map((shade) => (
-              <li key={shade.token}>
-                <button
-                  type="button"
-                  aria-label={`${scale.name} ${shade.step}, ${shade.hex}${shade.isAnchor ? ", the brand code" : ""}`}
-                  onPointerEnter={() => show(shade)}
-                  onFocus={() => show(shade)}
-                  onClick={() => copy(shade)}
-                  className="relative block h-14 w-full rounded-[9px] p-0 inner-ring transition-transform duration-140 hover:z-1 hover:scale-108 focus-visible:z-1 focus-visible:scale-108 max-tablet:h-12 max-phone:h-10 max-phone:rounded-md"
-                  style={{ backgroundColor: shade.css, color: shade.ink }}>
-                  {shade.isAnchor && (
-                    <span
-                      className="absolute top-1/2 left-1/2 -mt-1.5 -ml-1.5 point"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
+      <div className="dash-between">
+        {scales.map((scale) => (
+          <div key={scale.key} className={`${rowGrid} py-3.5 max-phone:block`}>
+            <p className="grid gap-0.5">
+              <strong className="text-small font-semi-bold text-ink">
+                {scale.name}
+              </strong>
+              <span className="label tabular-nums">{scale.detail}</span>
+            </p>
+            <ol className={`${stepGrid} max-phone:mt-2.5 max-phone:gap-0.5`}>
+              {scale.shades.map((shade) => (
+                <li key={shade.token}>
+                  <button
+                    type="button"
+                    aria-label={`${scale.name} ${shade.step}, ${shade.hex}${shade.isAnchor ? ", the brand code" : ""}`}
+                    onPointerEnter={() => show(shade)}
+                    onFocus={() => show(shade)}
+                    onClick={() => copy(shade)}
+                    className="relative block h-14 w-full rounded-[9px] p-0 inner-ring transition-transform duration-140 hover:z-1 hover:scale-108 focus-visible:z-1 focus-visible:scale-108 max-tablet:h-12 max-phone:h-10 max-phone:rounded-md"
+                    style={{ backgroundColor: shade.css, color: shade.ink }}>
+                    {shade.isAnchor && (
+                      <span
+                        className="absolute top-1/2 left-1/2 -mt-1.5 -ml-1.5 point"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
       <p className="mt-5 flex items-center gap-2.5 label">
         <i className="point" aria-hidden="true" />
         The exact brand code

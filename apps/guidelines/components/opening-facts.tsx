@@ -1,0 +1,52 @@
+export type OpeningFact = { term: string; detail: string };
+
+type OpeningFactsProps = { facts: readonly OpeningFact[] };
+
+const numberWords: Record<number, string> = {
+  2: "Two",
+  4: "Four",
+  5: "Five",
+  6: "Six",
+  10: "Ten",
+};
+
+// A count in words, so the strip reads as text and keeps to the writing rules.
+export const inWords = function inWords(count: number): string {
+  return numberWords[count] ?? String(count);
+};
+
+// Lines between the facts: six columns, then three on a tablet, then two on a phone.
+const factBorders = [
+  "max-tablet:border-l-0 max-phone:border-l-0",
+  "border-l max-tablet:border-l max-phone:border-l",
+  "border-l max-tablet:border-l max-phone:border-l-0 max-phone:border-t",
+  "border-l max-tablet:border-l-0 max-tablet:border-t max-phone:border-l",
+  "border-l max-tablet:border-l max-tablet:border-t max-phone:border-l-0",
+  "border-l max-tablet:border-l max-tablet:border-t max-phone:border-l",
+];
+
+// On the smallest phones the right padding gives way, so a fact keeps to one line.
+const factPadding = [
+  "px-(--pad) max-roomy:pl-(--pad) max-roomy:pr-3 max-tablet:px-(--pad) max-tiny:pr-2",
+  "px-(--pad) max-roomy:px-3 max-tablet:px-(--pad) max-tiny:pr-2",
+];
+
+// The strip of six facts under an opening.
+export const OpeningFacts = function OpeningFacts({
+  facts,
+}: OpeningFactsProps) {
+  return (
+    <dl className="col-span-full grid grid-cols-6 border-t border-line max-tablet:grid-cols-3 max-phone:grid-cols-2">
+      {facts.map((fact, index) => (
+        <div
+          key={fact.term}
+          className={`grid justify-start gap-1.5 border-line pt-[18px] pb-5 ${factBorders[index] ?? ""} ${factPadding[index === 0 ? 0 : 1]}`}>
+          <dt className="label">{fact.term}</dt>
+          <dd className="text-sub-heading text-ink tabular-nums max-roomy:text-small max-roomy:font-semi-bold max-tablet:text-sub-heading">
+            {fact.detail}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+};

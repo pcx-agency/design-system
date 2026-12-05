@@ -17,8 +17,8 @@ Every pull request runs the `checks` workflow: the project checks when there is 
 
 ## What is here
 
-- `packages/design-system`: the color tokens in the Design Tokens Community Group format, the script that builds the brand scales, and the outputs it writes: a Tailwind CSS theme and the data the website reads.
-- `apps/guidelines`: the brand guidelines website, built with Next.js. For now it has one page, Color.
+- `packages/design-system`: the color and typography tokens in the Design Tokens Community Group format, the script that builds the brand scales, and the outputs it writes: a Tailwind CSS theme, with one utility per text style such as `text-title`, and the data the website reads.
+- `apps/guidelines`: the brand guidelines website, built with Next.js. It has two pages, Color and Typography.
 
 ## Run it
 
@@ -34,4 +34,6 @@ pnpm dev
 
 ## Fonts
 
-Gilroy is a commercial typeface, so its files never enter the repository. Place `gilroy-regular.woff2`, `gilroy-medium.woff2`, `gilroy-semi-bold.woff2` and `gilroy-bold.woff2` in `apps/guidelines/public/fonts/gilroy/` on each Mac. Git ignores that folder. Without the files, the website falls back to the system font.
+Gilroy is a commercial typeface, so its files never enter the repository. Place `gilroy-regular.woff2`, `gilroy-medium.woff2`, `gilroy-semi-bold.woff2`, `gilroy-bold.woff2` and `gilroy-extra-bold.woff2` in `apps/guidelines/public/fonts/gilroy/` on each Mac. Git ignores that folder. Without the files, the website falls back to the system font.
+
+JetBrains Mono, the code font, is free under the SIL Open Font License. It comes with the design system through the `@fontsource/jetbrains-mono` package, so there is nothing to place by hand.
