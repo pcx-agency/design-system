@@ -1,0 +1,107 @@
+{
+  "$description": "The dark theme, the default. Accepted with the fingerprint look. Resolve it together with color.tokens.json and slate.tokens.json: aliases and JSON Pointer references point into that merged document.",
+  "role": {
+    "$type": "color",
+    "ground": {
+      "$description": "The page behind everything.",
+      "$value": "{slate.950}"
+    },
+    "ink": {
+      "$description": "Headings and the strongest text.",
+      "$value": "{slate.50}"
+    },
+    "soft-ink": {
+      "$description": "Running text.",
+      "$value": "{slate.300}"
+    },
+    "muted-ink": {
+      "$description": "Labels, captions and quiet text.",
+      "$value": "{slate.400}"
+    },
+    "line": {
+      "$description": "Solid hairlines that divide blocks.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": {
+          "$ref": "#/deep-tech-purple/500/$value/components"
+        },
+        "alpha": 0.24
+      }
+    },
+    "strong-line": {
+      "$description": "Dashed lines, guides and outlines.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": {
+          "$ref": "#/deep-tech-purple/500/$value/components"
+        },
+        "alpha": 0.42
+      }
+    },
+    "margin-fill": {
+      "$description": "The fill behind the hatch in the frame margins and bands.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": {
+          "$ref": "#/deep-tech-purple/900/$value/components"
+        },
+        "alpha": 0.38
+      }
+    },
+    "hatch": {
+      "$description": "The strokes of the hatch.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": {
+          "$ref": "#/deep-tech-purple/500/$value/components"
+        },
+        "alpha": 0.46
+      }
+    },
+    "frame-ink": {
+      "$description": "The outline of a point where guides meet.",
+      "$value": "{deep-tech-purple.400}"
+    },
+    "ring": {
+      "$description": "The inner edge of a color field, so it holds its shape on the ground.",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "alpha": 0.1,
+        "hex": "#ffffff"
+      }
+    },
+    "focus": {
+      "$description": "The focus outline.",
+      "$value": "{electric-blue.500}"
+    },
+    "selection": {
+      "$description": "Selected text, its fill.",
+      "$value": "{digital-pink.400}"
+    },
+    "selection-ink": {
+      "$description": "Selected text, its letters.",
+      "$value": "{slate.950}"
+    },
+    "well": {
+      "$description": "An empty or neutral field.",
+      "$value": "{slate.900}"
+    },
+    "brand-field": {
+      "$description": "Large fields in the brand color.",
+      "$value": "{deep-tech-purple.900}"
+    },
+    "action": {
+      "$description": "Actions and links.",
+      "$value": "{electric-blue.500}"
+    },
+    "highlight": {
+      "$description": "Highlights, such as the dashed underline.",
+      "$value": "{digital-pink.400}"
+    },
+    "accent": {
+      "$description": "The one accent in a view.",
+      "$value": "{innovation-yellow.300}"
+    }
+  }
+}

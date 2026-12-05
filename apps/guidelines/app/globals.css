@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "@pcx-agency/design-system/theme.css";
+@import "@pcx-agency/design-system/devices.css";
+
+/* Gilroy is a commercial typeface, so its files are not in the repository.
+   Place them in public/fonts/gilroy on each Mac. Without them, the system font stands in. */
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/gilroy/gilroy-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/gilroy/gilroy-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/gilroy/gilroy-semi-bold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/gilroy/gilroy-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Gilroy", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* The widths where the layout changes. Each max variant applies below its width,
+     so max-tablet covers every window up to 960 pixels wide. */
+  --breakpoint-*: initial;
+  --breakpoint-tiny: 360px;
+  --breakpoint-phone: 641px;
+  --breakpoint-narrow: 761px;
+  --breakpoint-tablet: 961px;
+  --breakpoint-laptop: 1101px;
+  --breakpoint-roomy: 1181px;
+  --breakpoint-wide: 1241px;
+}
+
+/* The frame: the width of a hatched margin, the padding inside the column, and the top bar. */
+:root {
+  --gutter: 40px;
+  --pad: 32px;
+  --bar: 64px;
+}
+
+@media (width < 1101px) {
+  :root {
+    --pad: 24px;
+  }
+}
+
+@media (width < 961px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (width < 641px) {
+  :root {
+    --gutter: 12px;
+    --pad: 16px;
+    --bar: 56px;
+  }
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--bar) + 8px);
+    background: var(--role-ground);
+  }
+
+  body {
+    background: var(--role-ground);
+    color: var(--role-soft-ink);
+    font: 400 16px/1.6 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--role-selection);
+    color: var(--role-selection-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--role-focus);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* A small label in capitals. Codes stay in code type. */
+@utility label {
+  font: 600 11px/16px var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--role-muted-ink);
+}
+
+/* A color code or a token name. */
+@utility code {
+  font: 500 13px/20px var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--role-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

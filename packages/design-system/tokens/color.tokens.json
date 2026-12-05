@@ -1,0 +1,535 @@
+{
+  "$description": "The raw tier: a scale of shades for each brand color. Generated from source/recipes.ts by scripts/generate.ts. Edit the recipe, never this file.",
+  "deep-tech-purple": {
+    "50": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9529,
+          0.9608,
+          1
+        ],
+        "hex": "#f3f5ff"
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9059,
+          0.9176,
+          1
+        ],
+        "hex": "#e7eaff"
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196,
+          0.8392,
+          1
+        ],
+        "hex": "#d1d6ff"
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.7216,
+          1
+        ],
+        "hex": "#b4b8ff"
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5804,
+          0.5647,
+          1
+        ],
+        "hex": "#9490ff"
+      }
+    },
+    "500": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4706,
+          0.3961,
+          1
+        ],
+        "hex": "#7865ff"
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3961,
+          0.2353,
+          0.9647
+        ],
+        "hex": "#653cf6"
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3216,
+          0.1529,
+          0.8196
+        ],
+        "hex": "#5227d1"
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.251,
+          0.1294,
+          0.6392
+        ],
+        "hex": "#4021a3"
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1804,
+          0.102,
+          0.4471
+        ],
+        "hex": "#2e1a72"
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.098,
+          0.0549,
+          0.2471
+        ],
+        "hex": "#190e3f"
+      }
+    },
+    "$type": "color",
+    "$description": "Deep Tech Purple. The brand code sits at 900.",
+    "$extensions": {
+      "pcx-agency.design-system": {
+        "name": "Deep Tech Purple",
+        "anchor": 900,
+        "rank": "Primary",
+        "role": "Brand fields"
+      }
+    }
+  },
+  "electric-blue": {
+    "50": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9373,
+          0.9647,
+          0.9961
+        ],
+        "hex": "#eff6fe"
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8627,
+          0.9255,
+          0.9922
+        ],
+        "hex": "#dcecfd"
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7451,
+          0.8667,
+          0.9882
+        ],
+        "hex": "#beddfc"
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5608,
+          0.7882,
+          0.9961
+        ],
+        "hex": "#8fc9fe"
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3255,
+          0.6706,
+          1
+        ],
+        "hex": "#53abff"
+      }
+    },
+    "500": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.5451,
+          1
+        ],
+        "hex": "#1f8bff"
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0.4275,
+          0.9176
+        ],
+        "hex": "#006dea"
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0.3412,
+          0.8
+        ],
+        "hex": "#0057cc"
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0.2667,
+          0.6863
+        ],
+        "hex": "#0044af"
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0627,
+          0.2353,
+          0.5255
+        ],
+        "hex": "#103c86"
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0706,
+          0.149,
+          0.3176
+        ],
+        "hex": "#122651"
+      }
+    },
+    "$type": "color",
+    "$description": "Electric Blue. The brand code sits at 500.",
+    "$extensions": {
+      "pcx-agency.design-system": {
+        "name": "Electric Blue",
+        "anchor": 500,
+        "rank": "Primary",
+        "role": "Actions and links"
+      }
+    }
+  },
+  "digital-pink": {
+    "50": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.949,
+          0.9686
+        ],
+        "hex": "#fef2f7"
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.902,
+          0.9451
+        ],
+        "hex": "#ffe6f1"
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8078,
+          0.898
+        ],
+        "hex": "#ffcee5"
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.651,
+          0.8078
+        ],
+        "hex": "#ffa6ce"
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.3098,
+          0.6392
+        ],
+        "hex": "#ff4fa3"
+      }
+    },
+    "500": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0,
+          0.5216
+        ],
+        "hex": "#f80085"
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8627,
+          0,
+          0.3882
+        ],
+        "hex": "#dc0063"
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7412,
+          0,
+          0.298
+        ],
+        "hex": "#bd004c"
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6275,
+          0,
+          0.2471
+        ],
+        "hex": "#a0003f"
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5333,
+          0,
+          0.2157
+        ],
+        "hex": "#880037"
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3216,
+          0,
+          0.1098
+        ],
+        "hex": "#52001c"
+      }
+    },
+    "$type": "color",
+    "$description": "Digital Pink. The brand code sits at 400.",
+    "$extensions": {
+      "pcx-agency.design-system": {
+        "name": "Digital Pink",
+        "anchor": 400,
+        "rank": "Secondary",
+        "role": "Highlights"
+      }
+    }
+  },
+  "innovation-yellow": {
+    "50": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9843,
+          0.9176
+        ],
+        "hex": "#fffbea"
+      }
+    },
+    "100": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9686,
+          0.8118
+        ],
+        "hex": "#fff7cf"
+      }
+    },
+    "200": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9294,
+          0.6431
+        ],
+        "hex": "#ffeda4"
+      }
+    },
+    "300": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8471,
+          0.302
+        ],
+        "hex": "#ffd84d"
+      }
+    },
+    "400": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9882,
+          0.7647,
+          0.0392
+        ],
+        "hex": "#fcc30a"
+      }
+    },
+    "500": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9333,
+          0.6824,
+          0.098
+        ],
+        "hex": "#eeae19"
+      }
+    },
+    "600": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8078,
+          0.5294,
+          0.1059
+        ],
+        "hex": "#ce871b"
+      }
+    },
+    "700": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6392,
+          0.3804,
+          0.1098
+        ],
+        "hex": "#a3611c"
+      }
+    },
+    "800": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5216,
+          0.298,
+          0.1098
+        ],
+        "hex": "#854c1c"
+      }
+    },
+    "900": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4353,
+          0.2471,
+          0.1176
+        ],
+        "hex": "#6f3f1e"
+      }
+    },
+    "950": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.251,
+          0.1294,
+          0.0549
+        ],
+        "hex": "#40210e"
+      }
+    },
+    "$type": "color",
+    "$description": "Innovation Yellow. The brand code sits at 300.",
+    "$extensions": {
+      "pcx-agency.design-system": {
+        "name": "Innovation Yellow",
+        "anchor": 300,
+        "rank": "Accent",
+        "role": "One accent per view"
+      }
+    }
+  }
+}

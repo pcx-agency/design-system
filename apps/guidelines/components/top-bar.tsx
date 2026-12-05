@@ -1,0 +1,48 @@
+import { Logo } from "./logo";
+import { ThemeSwitch } from "./theme-switch";
+
+export type PageLink = { id: string; name: string };
+
+type TopBarProps = {
+  // The sections of this page, linked in the middle of the bar.
+  links: readonly PageLink[];
+};
+
+export const TopBar = function TopBar({ links }: TopBarProps) {
+  return (
+    <header className="sticky top-0 z-20 border-b border-line bg-ground/82 backdrop-blur-[14px]">
+      <div className="mx-auto flex h-(--bar) max-w-[1280px] items-center gap-5 px-[calc(var(--gutter)+var(--pad))] max-phone:gap-3 max-tiny:gap-2">
+        <a className="inline-flex text-ink" href="#top">
+          <Logo label="PCX" className="h-[22px]" />
+        </a>
+        <p className="flex items-center gap-2.5 border-l border-line pl-5 text-sm/5 font-medium whitespace-nowrap text-muted-ink max-phone:gap-2 max-phone:pl-3 max-tiny:border-l-0 max-tiny:pl-0">
+          <span className="max-phone:hidden">Brand guidelines</span>
+          <i
+            className="text-muted-ink/60 not-italic max-phone:hidden"
+            aria-hidden="true">
+            /
+          </i>
+          <a
+            href="/color"
+            aria-current="page"
+            className="font-semibold text-ink transition-colors duration-140 hover:text-ink">
+            Color
+          </a>
+        </p>
+        <nav
+          className="ml-auto flex gap-1 max-laptop:hidden"
+          aria-label="On this page">
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className="rounded-full px-3 py-1.5 text-sm/5 font-medium text-muted-ink transition-colors duration-140 hover:bg-muted-ink/10 hover:text-ink">
+              {link.name}
+            </a>
+          ))}
+        </nav>
+        <ThemeSwitch />
+      </div>
+    </header>
+  );
+};

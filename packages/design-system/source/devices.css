@@ -1,0 +1,130 @@
+/* The devices of the fingerprint look, defined once as Tailwind CSS utilities.
+   Each one reads the role variables from theme.css, so it follows the theme.
+   Import this file after tailwindcss and theme.css.
+   No gradient is used for color: the only gradients here have hard stops and draw a dash or a hatch. */
+
+/* Hatch: thin diagonal strokes over the margin fill. Fixed to the window, so
+   the margins and the bands share one pattern as the page scrolls. */
+@utility hatch {
+  background-color: var(--hatch-fill, var(--role-margin-fill));
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--hatch-stroke, var(--role-hatch)) 0,
+    var(--hatch-stroke, var(--role-hatch)) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+  background-attachment: fixed;
+}
+
+/* The neutral hatch: muted strokes on the well, for a neutral share of a figure. */
+@utility hatch-neutral {
+  @apply hatch;
+  --hatch-fill: var(--role-well);
+  --hatch-stroke: color-mix(in srgb, var(--role-muted-ink) 20%, transparent);
+  background-attachment: scroll;
+}
+
+/* Dash: a dashed hairline along the top edge, to divide rows inside a block. */
+@utility dash-top {
+  background-image: linear-gradient(
+    to right,
+    var(--role-strong-line) 50%,
+    transparent 0
+  );
+  background-size: 6px 1px;
+  background-repeat: repeat-x;
+  background-position: left top;
+}
+
+/* Guides: dashed lines along the four edges of a figure, out to the edges of its panel.
+   The figure sets --guide-block and --guide-inline: how far in from its edges the lines sit.
+   The panel around it clips the lines with overflow hidden. */
+@utility guides {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: var(--guide-block, 0) -100vw;
+    background:
+      linear-gradient(to right, var(--role-strong-line) 50%, transparent 0) left
+        top / 6px 1px repeat-x,
+      linear-gradient(to right, var(--role-strong-line) 50%, transparent 0) left
+        bottom / 6px 1px repeat-x;
+  }
+
+  &::after {
+    inset: -100vh var(--guide-inline, 0);
+    background:
+      linear-gradient(to bottom, var(--role-strong-line) 50%, transparent 0)
+        left top / 1px 6px repeat-y,
+      linear-gradient(to bottom, var(--role-strong-line) 50%, transparent 0)
+        right top / 1px 6px repeat-y;
+  }
+}
+
+/* Rule: a solid hairline across the whole window, above the block. */
+@utility rule {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 1px;
+    margin-left: -50vw;
+    background: var(--role-line);
+    pointer-events: none;
+  }
+}
+
+/* Frame margins: the two hatched margins of the content column, each between two lines.
+   The column sets --gutter, the width of a margin, and its own inline padding to match. */
+@utility frame-margins {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--gutter);
+    border-inline: 1px solid var(--role-line);
+    @apply hatch;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+}
+
+/* Point: a small ring that marks an exact value. It takes the current text color. */
+@utility point {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+/* Inner ring: a hairline inside the edge of a color field, so it holds its shape on any ground. */
+@utility inner-ring {
+  box-shadow: inset 0 0 0 1px var(--role-ring);
+}
