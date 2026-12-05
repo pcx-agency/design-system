@@ -54,7 +54,12 @@ export const TypeWeights = function TypeWeights() {
           </p>
           <div className="grid justify-items-start gap-1">
             <h3 className="text-heading text-ink">{current.name}</h3>
-            <CopyButton code={current.utility} align="start" />
+            {/* The key gives each utility its own button, so a copy result never moves to the next one. */}
+            <CopyButton
+              key={current.utility}
+              code={current.utility}
+              align="start"
+            />
           </div>
           <p className="text-small text-muted-ink">
             {current.description}

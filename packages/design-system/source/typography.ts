@@ -164,7 +164,6 @@ export const textStyles = function textStyles(document: Group): TextStyle[] {
     if (!isGroup(value)) {
       throw new Error(`${where} must be a typography value.`);
     }
-    const raw = token.$value as Group;
     const weightValue = resolveField(document, value.fontWeight);
     const lineHeight = resolveField(document, value.lineHeight);
     if (typeof weightValue !== "number" || typeof lineHeight !== "number") {
@@ -177,8 +176,9 @@ export const textStyles = function textStyles(document: Group): TextStyle[] {
       key,
       name: String(extension.name ?? key),
       description: String(token.$description ?? ""),
-      family: keyOf(raw.fontFamily, `${where} fontFamily`),
-      weight: keyOf(raw.fontWeight, `${where} fontWeight`),
+      // Read from the resolved value, so a style may point at another whole style.
+      family: keyOf(value.fontFamily, `${where} fontFamily`),
+      weight: keyOf(value.fontWeight, `${where} fontWeight`),
       weightValue,
       size,
       smallest: isFluid

@@ -79,6 +79,9 @@ const lines: readonly Line[] = [
   { key: "descender", name: "Descender" },
 ];
 
+// The drawing is hidden from assistive technology, so these words say what it shows.
+const summary = `The word ${word} in the display weight, on its lines. The capital F reaches the cap height. The l reaches the ascender. The y reaches the x-height and drops to the descender. All the letters stand on the baseline.`;
+
 const topOf = function topOf(y: number): string {
   return `${(y / height) * 100}%`;
 };
@@ -135,6 +138,7 @@ export const TypeFigure = function TypeFigure() {
     <div
       className="relative isolate w-[min(100%,400px)] max-tablet:w-[min(100%,440px)]"
       style={{ paddingLeft: gutter } as CSSProperties}>
+      <p className="sr-only">{summary}</p>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox={`0 0 ${width} ${height}`}

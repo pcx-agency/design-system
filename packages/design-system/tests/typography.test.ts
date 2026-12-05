@@ -69,6 +69,21 @@ test("every text style resolves to a family, a weight and whole numbers", () => 
   }
 });
 
+test("a style that points at another whole style takes its family and weight", () => {
+  const document = structuredClone(typographyDocument());
+  const styleGroup = document.text as Record<string, unknown>;
+  styleGroup.copy = { $value: "{text.title}" };
+  const styles = textStyles(document);
+  const title = styles.find((style) => style.key === "title");
+  const copy = styles.find((style) => style.key === "copy");
+  assert.ok(title && copy);
+  assert.equal(copy.family, title.family);
+  assert.equal(copy.weight, title.weight);
+  assert.equal(copy.weightValue, title.weightValue);
+  assert.equal(copy.size, title.size);
+  assert.equal(copy.lineHeight, title.lineHeight);
+});
+
 test("sizes and the line heights the website sets are even pixels", () => {
   for (const style of textStyles(typographyDocument())) {
     for (const size of [style.size, style.smallest ?? style.size]) {

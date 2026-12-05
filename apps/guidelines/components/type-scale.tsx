@@ -84,7 +84,12 @@ export const TypeScale = function TypeScale() {
         <div className="mt-7 grid gap-4 dash-top pt-6">
           <div className="grid justify-items-start gap-1">
             <h3 className="text-heading text-ink">{current.name}</h3>
-            <CopyButton code={current.utility} align="start" />
+            {/* The key gives each utility its own button, so a copy result never moves to the next one. */}
+            <CopyButton
+              key={current.utility}
+              code={current.utility}
+              align="start"
+            />
           </div>
           <dl className="dash-between">
             {factsOf(current).map((fact) => (
