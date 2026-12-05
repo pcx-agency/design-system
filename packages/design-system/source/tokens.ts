@@ -89,23 +89,10 @@ export const mergeDocuments = function mergeDocuments(
   return merged;
 };
 
-// A JSON Pointer such as "#/deep-tech-purple/500/$value/components".
-const followPointer = function followPointer(
-  document: Group,
-  pointer: string,
-): unknown {
-  if (!pointer.startsWith("#/")) {
-    throw new Error(`Only pointers inside the document are read: ${pointer}`);
-  }
-  let current: unknown = document;
-  for (const part of pointer.slice(2).split("/")) {
-    const key = part.replaceAll("~1", "/").replaceAll("~0", "~");
-    if (!isPlainObject(current) || !(key in current)) {
-      throw new Error(`The pointer leads nowhere: ${pointer}`);
-    }
-    current = current[key];
-  }
-  return current;
+// One part of a JSON Pointer such as "#/deep-tech-purple/500/$value/components",
+// with its two escapes decoded: "~1" is a slash and "~0" is a tilde.
+const decodePointerPart = function decodePointerPart(part: string): string {
+  return part.replaceAll("~1", "/").replaceAll("~0", "~");
 };
 
 // The token at a dotted path such as "slate.950", with the type its groups give it.
@@ -190,16 +177,18 @@ export const resolveColor = function resolveColor(
       `${path}: only a whole components array may be referenced.`,
     );
   }
-  const referenced = resolveColor(document, match[1].split("/").join("."), [
-    ...visited,
-    path,
-  ]);
+  const referenced = resolveColor(
+    document,
+    match[1].split("/").map(decodePointerPart).join("."),
+    [...visited, path],
+  );
   if (referenced.colorSpace !== value.colorSpace) {
     throw new Error(
       `${path}: its color space differs from the one it points at.`,
     );
   }
-  const components = followPointer(document, pointer) as readonly number[];
+  // The resolved numbers, so a reference to another reference still ends at a real color.
+  const { components } = referenced;
   return {
     colorSpace: value.colorSpace,
     components,

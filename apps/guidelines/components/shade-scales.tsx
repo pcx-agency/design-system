@@ -55,7 +55,12 @@ export const ShadeScales = function ShadeScales() {
     } catch {
       return;
     }
-    setReadout({ shade, isCopied: true });
+    // A copy that finishes late never pulls the read-out back from a shade pointed at since.
+    setReadout((current) =>
+      current === null || current.shade.token === shade.token
+        ? { shade, isCopied: true }
+        : current,
+    );
   };
 
   return (
