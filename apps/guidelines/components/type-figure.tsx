@@ -195,7 +195,7 @@ export const TypeFigure = function TypeFigure() {
                 style={{ top }}
               />
               <span
-                className="absolute left-0 label pt-1.5 whitespace-nowrap"
+                className="absolute left-0 pt-1.5 label whitespace-nowrap"
                 style={{ top }}>
                 {line.name}
               </span>
