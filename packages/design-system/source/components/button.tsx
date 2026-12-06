@@ -17,7 +17,7 @@ import { classNames } from "../class-names.ts";
 // On a touch screen the button takes a press within 44 pixels each way, whatever its height:
 // an unseen box, centered on it, is never smaller than that.
 export const buttonVariants = cva(
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-control border border-transparent font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 focus-visible:outline-focus active:not-aria-[haspopup]:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-control border font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 focus-visible:outline-focus active:not-aria-[haspopup]:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       color: {
@@ -39,16 +39,19 @@ export const buttonVariants = cva(
           "[--button-fill:var(--role-light-ink)] [--button-fill-ink:var(--role-dark-ink)] [--button-fill-strong:var(--role-light-ink-strong)] [--button-ink:var(--role-light-ink)]",
       },
       variant: {
+        // Every look names the color of its own line, and the base names none. So the classes
+        // are right as they stand, also on a link that takes them without a merge.
+        //
         // The line around a fill is the ring, so the fill holds its shape on any ground.
         default:
           "border-ring bg-(color:--button-fill) text-(color:--button-fill-ink) hover:bg-(color:--button-fill-strong)",
         secondary:
-          "bg-(color:--button-ink)/10 text-(color:--button-ink) hover:bg-(color:--button-ink)/16 aria-expanded:bg-(color:--button-ink)/16",
+          "border-transparent bg-(color:--button-ink)/10 text-(color:--button-ink) hover:bg-(color:--button-ink)/16 aria-expanded:bg-(color:--button-ink)/16",
         outline:
           "border-(color:--button-ink)/40 text-(color:--button-ink) hover:bg-(color:--button-ink)/10 aria-expanded:bg-(color:--button-ink)/10",
         ghost:
-          "text-(color:--button-ink) hover:bg-(color:--button-ink)/10 aria-expanded:bg-(color:--button-ink)/10",
-        link: "text-(color:--button-ink) underline-offset-4 hover:underline",
+          "border-transparent text-(color:--button-ink) hover:bg-(color:--button-ink)/10 aria-expanded:bg-(color:--button-ink)/10",
+        link: "border-transparent text-(color:--button-ink) underline-offset-4 hover:underline",
       },
       // The heights are multiples of the unit of space. An icon grows with its button.
       //
