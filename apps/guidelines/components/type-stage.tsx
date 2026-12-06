@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { StagePoints } from "./stage-points";
+
 type TypeStageProps = {
   // The height of the stage, as classes.
   height: string;
@@ -12,14 +14,6 @@ type TypeStageProps = {
   style?: CSSProperties;
   children: ReactNode;
 };
-
-// The four points where the lines meet. The lower pair takes the highlight.
-const points = [
-  "top-0 left-0 text-frame-ink",
-  "top-0 left-full text-frame-ink",
-  "top-full left-0 text-highlight",
-  "top-full left-full text-highlight",
-];
 
 // Tight: the box of the text is trimmed to the cap height and the baseline, and gets back
 // the letter spacing that follows its last letter, so the lines sit on the letters.
@@ -38,20 +32,14 @@ export const TypeStage = function TypeStage({
 }: TypeStageProps) {
   return (
     <div
-      className={`@container relative flex items-center overflow-clip px-(--pad) ${height}`}>
+      className={`@container relative flex items-center overflow-clip px-frame-padding ${height}`}>
       <div className={`guides w-fit max-w-full ${isTight ? "" : roomy}`}>
         <p
           className={`text-ink ${isTight ? tight : ""} ${specimen}`}
           style={style}>
           {children}
         </p>
-        {points.map((point) => (
-          <i
-            key={point}
-            className={`absolute -m-1.5 point bg-ground ${point}`}
-            aria-hidden="true"
-          />
-        ))}
+        <StagePoints />
       </div>
     </div>
   );

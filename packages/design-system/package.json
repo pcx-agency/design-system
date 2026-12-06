@@ -3,13 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The PCX design system: color and typography tokens in the Design Tokens Community Group format, a Tailwind CSS theme, the code font and the data the guidelines website reads.",
+  "description": "The PCX design system: color, typography and layout tokens in the Design Tokens Community Group format, a Tailwind CSS theme, the code font and the data the guidelines website reads.",
   "exports": {
     "./theme.css": "./generated/theme.css",
     "./devices.css": "./source/devices.css",
     "./fonts.css": "./source/fonts.css",
     "./color": "./generated/color.ts",
     "./typography": "./generated/typography.ts",
+    "./layout": "./generated/layout.ts",
     "./tokens/*": "./tokens/*",
     "./package.json": "./package.json"
   },

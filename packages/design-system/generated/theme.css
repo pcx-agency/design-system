@@ -4,6 +4,7 @@
 /* The data modules paint with these variables and utilities, so Tailwind must keep every one they name. */
 @source "./color.ts";
 @source "./typography.ts";
+@source "./layout.ts";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
@@ -177,4 +178,91 @@
 
 @utility text-code {
   font-family: var(--font-mono);
+}
+
+/* Layout: the widths where the layout changes, the frame, the corners and the lines. */
+/* These widths replace Tailwind's breakpoints: two sets in two units would sort badly. */
+@theme static {
+  --breakpoint-*: initial;
+  --breakpoint-compact: 361px;
+  --breakpoint-phone: 641px;
+  --breakpoint-narrow: 761px;
+  --breakpoint-tablet: 961px;
+  --breakpoint-laptop: 1101px;
+  --breakpoint-wide: 1241px;
+  --breakpoint-desktop: 1537px;
+  --container-frame: 1280px;
+  --radius-control: calc(var(--radius-xl) * var(--corner-scale));
+  --radius-field: calc(var(--radius-4xl) * var(--corner-scale));
+  --radius-pill: calc(infinity * 1px);
+  --line-hairline: 1px;
+  --line-strong: 2px;
+  --line-dash: 6px;
+}
+
+/* The measures of the frame as utilities, such as px-frame-padding and h-frame-bar. */
+@theme inline {
+  --spacing-frame-margin: var(--frame-margin);
+  --spacing-frame-padding: var(--frame-padding);
+  --spacing-frame-bar: var(--frame-bar);
+}
+
+:root {
+  --frame-margin: 40px;
+  --frame-padding: 32px;
+  --frame-bar: 64px;
+}
+
+/* Continuous corners: where the browser can draw a squircle, these corners take that shape.
+   A squircle is set larger than a round corner to look as round, so the radius grows there.
+   Every other browser draws the round corner. */
+:root {
+  --corner-scale: 1;
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --corner-scale: 1.84;
+  }
+}
+
+@utility rounded-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-field {
+  corner-shape: squircle;
+}
+
+/* Nested corners: a corner inside another takes the radius of the outer one, less the room
+   between the two, in steps of space. So rounded-field-in-4 is the corner of a shape that
+   sits 16 pixels inside a field corner. */
+@utility rounded-control-in-* {
+  border-radius: max(0px, calc(var(--radius-control) - var(--spacing) * --value(number)));
+  corner-shape: squircle;
+}
+
+@utility rounded-field-in-* {
+  border-radius: max(0px, calc(var(--radius-field) - var(--spacing) * --value(number)));
+  corner-shape: squircle;
+}
+
+@media (width < 1101px) {
+  :root {
+    --frame-padding: 24px;
+  }
+}
+
+@media (width < 961px) {
+  :root {
+    --frame-margin: 24px;
+  }
+}
+
+@media (width < 641px) {
+  :root {
+    --frame-margin: 12px;
+    --frame-padding: 16px;
+    --frame-bar: 56px;
+  }
 }

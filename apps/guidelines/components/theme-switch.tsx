@@ -47,7 +47,7 @@ export const ThemeSwitch = function ThemeSwitch() {
   const theme = useSyncExternalStore(subscribe, currentTheme, serverTheme);
   return (
     <div
-      className="inline-flex gap-0.5 rounded-full border border-strong-line p-[3px] max-laptop:ml-auto"
+      className="inline-flex gap-0.5 rounded-pill border border-strong-line p-[3px] max-laptop:ml-auto"
       role="group"
       aria-label="Themes">
       {color.themes.map((choice) => (
@@ -56,7 +56,7 @@ export const ThemeSwitch = function ThemeSwitch() {
           type="button"
           aria-pressed={theme === choice}
           onClick={() => chooseTheme(choice)}
-          className={`rounded-full px-3 py-1 text-label/4.5 font-semi-bold tracking-normal whitespace-nowrap text-muted-ink transition-colors duration-140 hover:text-ink max-phone:px-2 max-tiny:px-1 ${activeLook[choice]}`}>
+          className={`rounded-pill px-3 py-1 text-label/4.5 font-semi-bold tracking-normal whitespace-nowrap text-muted-ink transition-colors duration-140 hover:text-ink max-phone:px-2 ${activeLook[choice]}`}>
           {names[choice]}
         </button>
       ))}

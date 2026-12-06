@@ -17,8 +17,8 @@ Every pull request runs the `checks` workflow: the project checks when there is 
 
 ## What is here
 
-- `packages/design-system`: the color and typography tokens in the Design Tokens Community Group format, the script that builds the brand scales, and the outputs it writes: a Tailwind CSS theme, with one utility per text style such as `text-title`, and the data the website reads.
-- `apps/guidelines`: the brand guidelines website, built with Next.js. It has two pages, Color and Typography.
+- `packages/design-system`: the color, typography, and layout tokens in the Design Tokens Community Group format, the script that builds the brand scales, and the outputs it writes: a Tailwind CSS theme, with one utility per text style such as `text-title` and the utilities of the frame, the corners, and the lines such as `px-frame-padding` and `rounded-control`, and the data the website reads.
+- `apps/guidelines`: the brand guidelines website, built with Next.js. It has three pages: Color, Typography, and Layout.
 
 ## Run it
 

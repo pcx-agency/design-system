@@ -30,7 +30,7 @@ export const TypeOpening = function TypeOpening() {
   return (
     <section className="grid grid-cols-2 items-stretch max-tablet:block">
       {/* A long title takes the full row, so it stands as large as a short one does beside its figure. */}
-      <div className="col-span-full px-(--pad) pt-22 pb-12 max-tablet:pt-16 max-tablet:pb-9">
+      <div className="col-span-full px-frame-padding pt-22 pb-12 max-tablet:pt-16 max-tablet:pb-9">
         <p className="flex items-center gap-3 label text-soft-ink">
           <span className="inline-flex gap-[3px]" aria-hidden="true">
             {color.brands.map((brand) => (
@@ -50,7 +50,7 @@ export const TypeOpening = function TypeOpening() {
           </h1>
         </div>
       </div>
-      <div className="col-start-1 flex flex-col justify-end border-t border-line px-(--pad) py-10 max-tablet:py-8">
+      <div className="col-start-1 flex flex-col justify-end border-t border-line px-frame-padding py-10 max-tablet:py-8">
         <p className="max-w-[30em] text-lead text-muted-ink">
           {sans?.stack[0]} in {inWords(ownWeights.length).toLowerCase()} weights
           and {inWords(typography.styles.length).toLowerCase()} styles, each one
@@ -61,7 +61,7 @@ export const TypeOpening = function TypeOpening() {
           .
         </p>
       </div>
-      <figure className="col-start-2 flex flex-col items-center justify-center gap-2 overflow-hidden border-t border-l border-line px-(--pad) py-10 max-tablet:border-l-0 max-tablet:pt-7 max-tablet:pb-9">
+      <figure className="col-start-2 flex flex-col items-center justify-center gap-2 overflow-hidden border-t border-l border-line px-frame-padding py-10 max-tablet:border-l-0 max-tablet:pt-7 max-tablet:pb-9">
         <TypeFigure />
         <figcaption className="mt-4 label">
           The letters on their lines

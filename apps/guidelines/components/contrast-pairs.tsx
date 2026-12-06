@@ -17,12 +17,13 @@ export const ContrastPairs = function ContrastPairs() {
             {group.pairs.map((pair) => (
               <li key={`${pair.text.token} ${pair.ground.token}`}>
                 <div
-                  className="relative flex aspect-[5/4] items-end rounded-2xl px-[18px] py-3.5 text-[56px] leading-none font-semibold tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:rounded-xl max-phone:text-[40px]"
+                  className="relative flex aspect-[5/4] items-end rounded-field px-[18px] py-3.5 text-[56px] leading-none font-semibold tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px]"
                   style={{
                     backgroundColor: pair.ground.css,
                     color: pair.text.css,
                   }}>
-                  <span className="absolute top-3 right-3 rounded-[5px] border border-current/40 px-[7px] py-0.5 text-label">
+                  {/* The tag sits one step of 16 pixels inside the corner of the field, so it takes the nested corner. */}
+                  <span className="absolute top-4 right-4 rounded-field-in-4 border border-current/40 px-2 py-0.5 text-label">
                     {pair.level}
                   </span>
                   <span aria-hidden="true">Aa</span>

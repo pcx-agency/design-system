@@ -84,7 +84,7 @@ export const ShadeScales = function ShadeScales() {
           className="mt-7 flex items-center gap-3 dash-top pt-5"
           aria-live="polite">
           <span
-            className="size-9 flex-none rounded-[9px] bg-well inner-ring transition-colors duration-140"
+            className="size-9 flex-none rounded-control bg-well inner-ring transition-colors duration-140"
             style={readout ? { backgroundColor: readout.shade.css } : undefined}
           />
           <p className="grid min-w-0 gap-0.5">
@@ -129,7 +129,7 @@ export const ShadeScales = function ShadeScales() {
                     onPointerEnter={() => show(shade)}
                     onFocus={() => show(shade)}
                     onClick={() => copy(shade)}
-                    className="relative block h-14 w-full rounded-[9px] p-0 inner-ring transition-transform duration-140 hover:z-1 hover:scale-108 focus-visible:z-1 focus-visible:scale-108 max-tablet:h-12 max-phone:h-10 max-phone:rounded-md"
+                    className="relative block h-14 w-full rounded-control p-0 inner-ring transition-transform duration-140 hover:z-1 hover:scale-108 focus-visible:z-1 focus-visible:scale-108 max-tablet:h-12 max-phone:h-10 max-phone:rounded-control"
                     style={{ backgroundColor: shade.css, color: shade.ink }}>
                     {shade.isAnchor && (
                       <span

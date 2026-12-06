@@ -13,10 +13,26 @@ import {
   toOklch,
 } from "./color-math.ts";
 import type { Channels, ContrastLevel } from "./color-math.ts";
+import {
+  breakpointCss,
+  breakpoints,
+  continuousScale,
+  frameMeasures,
+  frameWidth,
+  layoutDocument,
+  lineMeasures,
+  measureAt,
+  radii,
+  radiusCss,
+  spaces,
+  tailwindcssTokens,
+  spaceUnit,
+} from "./layout.ts";
 import { pairGroups, pairsRefused, usageRatio } from "./pairs.ts";
 import type { Pair } from "./pairs.ts";
 import { recipes, steps } from "./recipes.ts";
 import type { Recipe, Step } from "./recipes.ts";
+import { tailwindcssVersion } from "./tailwind.ts";
 import {
   mergeDocuments,
   aliasTarget,
@@ -36,22 +52,12 @@ import {
   typographyDocument,
   weights,
 } from "./typography.ts";
+import { extensionKey } from "./values.ts";
 
 const packageRoot = new URL("../", import.meta.url);
-const extensionKey = "pcx-agency.design-system";
 
 export const themes = ["dark", "light"] as const;
 export type Theme = (typeof themes)[number];
-
-const tailwindcssVersion = function tailwindcssVersion(): string {
-  const manifest = JSON.parse(
-    readFileSync(
-      new URL("node_modules/tailwindcss/package.json", packageRoot),
-      "utf8",
-    ),
-  ) as { version: string };
-  return manifest.version;
-};
 
 /* The raw tier */
 
@@ -224,6 +230,7 @@ export const themeCss = function themeCss(): string {
     "/* The data modules paint with these variables and utilities, so Tailwind must keep every one they name. */",
     '@source "./color.ts";',
     '@source "./typography.ts";',
+    '@source "./layout.ts";',
     "",
     '@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));',
     '@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));',
@@ -262,7 +269,7 @@ export const themeCss = function themeCss(): string {
     }
     lines.push("}");
   }
-  lines.push("", ...typographyCss());
+  lines.push("", ...typographyCss(), "", ...layoutCss());
   return `${lines.join("\n")}\n`;
 };
 
@@ -305,6 +312,115 @@ const typographyCss = function typographyCss(): string[] {
     }
   }
   return lines;
+};
+
+/* Layout in the Tailwind CSS theme */
+
+// The continuous corners. Tailwind makes each rounded utility from its radius in the theme.
+// The utilities here add the shape to it, and the corner of a shape that sits inside another.
+const cornerCss = function cornerCss(document: Group): string[] {
+  const continuous = radii(document).filter((radius) => radius.isContinuous);
+  if (continuous.length === 0) {
+    return [];
+  }
+  const css = [
+    "",
+    "/* Continuous corners: where the browser can draw a squircle, these corners take that shape.",
+    "   A squircle is set larger than a round corner to look as round, so the radius grows there.",
+    "   Every other browser draws the round corner. */",
+    ":root {",
+    "  --corner-scale: 1;",
+    "}",
+    "",
+    "@supports (corner-shape: squircle) {",
+    "  :root {",
+    `    --corner-scale: ${continuousScale};`,
+    "  }",
+    "}",
+  ];
+  for (const radius of continuous) {
+    css.push(
+      "",
+      `@utility rounded-${radius.key} {`,
+      "  corner-shape: squircle;",
+      "}",
+    );
+  }
+  css.push(
+    "",
+    "/* Nested corners: a corner inside another takes the radius of the outer one, less the room",
+    "   between the two, in steps of space. So rounded-field-in-4 is the corner of a shape that",
+    "   sits 16 pixels inside a field corner. */",
+  );
+  for (const radius of continuous) {
+    css.push(
+      `@utility rounded-${radius.key}-in-* {`,
+      `  border-radius: max(0px, calc(var(--radius-${radius.key}) - var(--spacing) * --value(number)));`,
+      "  corner-shape: squircle;",
+      "}",
+      "",
+    );
+  }
+  css.pop();
+  return css;
+};
+
+const layoutCss = function layoutCss(): string[] {
+  const document = layoutDocument();
+  const widths = breakpoints(document);
+  const measures = frameMeasures(document);
+  const css: string[] = [
+    "/* Layout: the widths where the layout changes, the frame, the corners and the lines. */",
+    "/* These widths replace Tailwind's breakpoints: two sets in two units would sort badly. */",
+    "@theme static {",
+    "  --breakpoint-*: initial;",
+  ];
+  for (const breakpoint of widths) {
+    css.push(`  --breakpoint-${breakpoint.key}: ${breakpointCss(breakpoint)};`);
+  }
+  css.push(`  --container-frame: ${frameWidth(document)}px;`);
+  for (const radius of radii(document)) {
+    css.push(`  --radius-${radius.key}: ${radiusCss(radius)};`);
+  }
+  for (const line of lineMeasures(document)) {
+    css.push(`  --line-${line.key}: ${line.pixels}px;`);
+  }
+  css.push(
+    "}",
+    "",
+    "/* The measures of the frame as utilities, such as px-frame-padding and h-frame-bar. */",
+    "@theme inline {",
+  );
+  for (const measure of measures) {
+    css.push(`  --spacing-frame-${measure.key}: var(--frame-${measure.key});`);
+  }
+  css.push("}", "", ":root {");
+  for (const measure of measures) {
+    css.push(`  --frame-${measure.key}: ${measure.pixels}px;`);
+  }
+  css.push("}", ...cornerCss(document));
+  // The widest width first, so a narrower one wins where two of them match.
+  const widestFirst = [...widths].sort(
+    (first, second) => second.upTo - first.upTo,
+  );
+  for (const breakpoint of widestFirst) {
+    const changed = measures.flatMap((measure) =>
+      measure.changes
+        .filter((change) => change.breakpoint === breakpoint.key)
+        .map((change) => `    --frame-${measure.key}: ${change.pixels}px;`),
+    );
+    if (changed.length > 0) {
+      css.push(
+        "",
+        `@media (width < ${breakpointCss(breakpoint)}) {`,
+        "  :root {",
+        ...changed,
+        "  }",
+        "}",
+      );
+    }
+  }
+  return css;
 };
 
 /* The data module */
@@ -511,6 +627,72 @@ export const typographyModule = function typographyModule(): string {
   ].join("\n");
 };
 
+/* The layout data module */
+
+export const layoutData = function layoutData() {
+  const document = layoutDocument();
+  const unit = spaceUnit(document);
+  const widths = breakpoints(document);
+  const measures = frameMeasures(document);
+  return {
+    unit,
+    spaces: spaces(document).map((space) => {
+      const units = space.pixels / unit;
+      return {
+        ...space,
+        units,
+        padding: `p-${units}`,
+        gap: `gap-${units}`,
+      };
+    }),
+    breakpoints: widths.map((breakpoint) => ({
+      ...breakpoint,
+      variant: `max-${breakpoint.key}`,
+      // The frame in a window as wide as this width.
+      frame: Object.fromEntries(
+        measures.map((measure) => [
+          measure.key,
+          measureAt(measure, widths, breakpoint.key),
+        ]),
+      ),
+    })),
+    frame: {
+      width: frameWidth(document),
+      utility: "max-w-frame",
+      measures: measures.map((measure) => ({
+        key: measure.key,
+        name: measure.name,
+        description: measure.description,
+        utility: measure.utility,
+        pixels: measure.pixels,
+        css: `var(--frame-${measure.key})`,
+      })),
+    },
+    radii: radii(document).map((radius) => ({
+      ...radius,
+      utility: `rounded-${radius.key}`,
+      // The utility for a corner inside this one. It takes the room between the two as a step of space.
+      nested: radius.isContinuous ? `rounded-${radius.key}-in` : null,
+      css: `var(--radius-${radius.key})`,
+    })),
+    lines: lineMeasures(document).map((line) => ({
+      ...line,
+      css: `var(--line-${line.key})`,
+    })),
+  };
+};
+
+export const layoutModule = function layoutModule(): string {
+  return [
+    "// Generated by scripts/generate.ts from the tokens. Edit the tokens, then run `pnpm generate`.",
+    "",
+    `export const layout = ${JSON.stringify(layoutData(), null, 2)} as const;`,
+    "",
+    "export type LayoutData = typeof layout;",
+    "",
+  ].join("\n");
+};
+
 /* Every output, by its path inside the package */
 
 export const outputs = function outputs(): Map<string, string> {
@@ -520,9 +702,11 @@ export const outputs = function outputs(): Map<string, string> {
   return new Map([
     ["tokens/color.tokens.json", json(colorTokens())],
     ["tokens/slate.tokens.json", json(slateTokens())],
+    ["tokens/tailwind.tokens.json", json(tailwindcssTokens())],
     ["generated/theme.css", themeCss()],
     ["generated/color.ts", colorModule()],
     ["generated/typography.ts", typographyModule()],
+    ["generated/layout.ts", layoutModule()],
   ]);
 };
 

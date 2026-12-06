@@ -3,10 +3,10 @@
 import { typography } from "@pcx-agency/design-system/typography";
 import { useState } from "react";
 
+import { ChoiceStrip } from "./choice-strip";
 import { CopyButton } from "./copy-button";
 import { Section } from "./section";
 import { TypeStage } from "./type-stage";
-import { TypeStrip } from "./type-strip";
 
 type Style = (typeof typography.styles)[number];
 
@@ -110,7 +110,7 @@ export const TypeScale = function TypeScale() {
         specimen={specimenOf(current)}>
         {specimens[current.key]}
       </TypeStage>
-      <TypeStrip
+      <ChoiceStrip
         label="Styles"
         items={items}
         current={current.key}

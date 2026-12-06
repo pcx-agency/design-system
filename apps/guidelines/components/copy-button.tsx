@@ -59,7 +59,7 @@ export const CopyButton = function CopyButton({
         type="button"
         onClick={copy}
         aria-label={`Copy ${code}`}
-        className={`rounded-md px-2 py-1 code transition-colors duration-140 hover:bg-muted-ink/14 ${alignment[align]}`}>
+        className={`rounded-control px-2 py-1 code transition-colors duration-140 hover:bg-muted-ink/14 ${alignment[align]}`}>
         {words[outcome]}
       </button>
       <span role="status" className="sr-only">

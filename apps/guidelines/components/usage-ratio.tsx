@@ -19,7 +19,7 @@ export const UsageRatio = function UsageRatio() {
         {usageRatio.map((entry) => (
           <span
             key={entry.name}
-            className={`rounded-[9px] inner-ring ${entry.isRole ? "hatch-neutral" : ""}`}
+            className={`rounded-control inner-ring ${entry.isRole ? "hatch-neutral" : ""}`}
             style={{
               flex: `${entry.share} 1 0`,
               ...(entry.isRole ? {} : { backgroundColor: entry.css }),
@@ -33,7 +33,7 @@ export const UsageRatio = function UsageRatio() {
             key={entry.name}
             className="grid min-h-[46px] grid-cols-[12px_minmax(0,1fr)_72px] items-center gap-x-3.5">
             <i
-              className="size-3 rounded-[3px] inner-ring"
+              className="size-3 rounded-control inner-ring"
               style={{ backgroundColor: entry.css }}
             />
             <strong className="text-small font-medium text-ink">

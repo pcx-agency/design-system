@@ -3,11 +3,17 @@ export type OpeningFact = { term: string; detail: string };
 type OpeningFactsProps = { facts: readonly OpeningFact[] };
 
 const numberWords: Record<number, string> = {
+  1: "One",
   2: "Two",
+  3: "Three",
   4: "Four",
   5: "Five",
   6: "Six",
+  7: "Seven",
+  8: "Eight",
   10: "Ten",
+  14: "Fourteen",
+  22: "Twenty-two",
 };
 
 // A count in words, so the strip reads as text and keeps to the writing rules.
@@ -27,8 +33,8 @@ const factBorders = [
 
 // On the smallest phones the right padding gives way, so a fact keeps to one line.
 const factPadding = [
-  "px-(--pad) max-roomy:pl-(--pad) max-roomy:pr-3 max-tablet:px-(--pad) max-tiny:pr-2",
-  "px-(--pad) max-roomy:px-3 max-tablet:px-(--pad) max-tiny:pr-2",
+  "px-frame-padding max-roomy:pl-frame-padding max-roomy:pr-3 max-tablet:px-frame-padding max-compact:pr-2",
+  "px-frame-padding max-roomy:px-3 max-tablet:px-frame-padding max-compact:pr-2",
 ];
 
 // The strip of six facts under an opening.

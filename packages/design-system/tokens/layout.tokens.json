@@ -1,0 +1,324 @@
+{
+  "$description": "Layout: the steps of space, the widths where the layout changes, the frame of a page, the corners and the lines. Written by hand. The unit of space and the steps of the corners are Tailwind's own. They are read from the installed tailwindcss package into tailwind.tokens.json, so they are never typed here.",
+  "space": {
+    "$type": "dimension",
+    "$description": "The steps of space the pages use. Each one is a whole number of Tailwind's units of space, so each has its Tailwind utilities. The name of a step is its size in pixels.",
+    "4": {
+      "$description": "Between the fields of a figure, and between a name and its code.",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$description": "Between a dot and its label.",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$description": "Between the links of a row.",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$description": "Between the parts of a read-out.",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "20": {
+      "$description": "Inside a cell, around its content.",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "24": {
+      "$description": "Between a title and what follows it.",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "32": {
+      "$description": "The padding of the frame on a wide window.",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "40": {
+      "$description": "The margin of the frame, and the height of a band.",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "56": {
+      "$description": "Above and below the body of a section.",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      }
+    },
+    "88": {
+      "$description": "Above the title of a page.",
+      "$value": {
+        "value": 88,
+        "unit": "px"
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "The widths where the layout changes. Each value is the widest window of its range, so the variant max-phone applies to every window up to 640 pixels wide.",
+    "compact": {
+      "$description": "Small phones.",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Compact"
+        }
+      }
+    },
+    "phone": {
+      "$description": "Phones.",
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Phone"
+        }
+      }
+    },
+    "narrow": {
+      "$description": "Large phones, and small tablets held upright.",
+      "$value": {
+        "value": 760,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Narrow"
+        }
+      }
+    },
+    "tablet": {
+      "$description": "Tablets. Up to this width, the blocks of a page stack.",
+      "$value": {
+        "value": 960,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Tablet"
+        }
+      }
+    },
+    "laptop": {
+      "$description": "Small laptops, and tablets on their side.",
+      "$value": {
+        "value": 1100,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Laptop"
+        }
+      }
+    },
+    "wide": {
+      "$description": "Laptops.",
+      "$value": {
+        "value": 1240,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Wide"
+        }
+      }
+    },
+    "desktop": {
+      "$description": "Large laptops and desktop screens. Here the frame has reached its full width, and it stands in the middle of the window.",
+      "$value": {
+        "value": 1536,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Desktop"
+        }
+      }
+    }
+  },
+  "frame": {
+    "$type": "dimension",
+    "$description": "The frame of a page: one column between two hatched margins, under a top bar. A measure may change up to a named width. The narrowest width that names it wins.",
+    "width": {
+      "$description": "The widest the frame grows, its margins included.",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Width",
+          "utility": "max-w-frame"
+        }
+      }
+    },
+    "margin": {
+      "$description": "The width of each hatched margin.",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Margin",
+          "utility": "px-frame-margin",
+          "upTo": {
+            "tablet": {
+              "value": 24,
+              "unit": "px"
+            },
+            "phone": {
+              "value": 12,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "padding": {
+      "$description": "The room between a line of the frame and the content.",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Padding",
+          "utility": "px-frame-padding",
+          "upTo": {
+            "laptop": {
+              "value": 24,
+              "unit": "px"
+            },
+            "phone": {
+              "value": 16,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "bar": {
+      "$description": "The height of the top bar.",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Top bar",
+          "utility": "h-frame-bar",
+          "upTo": {
+            "phone": {
+              "value": 56,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "The corners, each named for what it rounds. Control and field point at Tailwind's own steps, and each is a continuous curve where the browser can draw one.",
+    "control": {
+      "$description": "Buttons and small controls.",
+      "$value": "{tailwind.radius.xl}",
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Control",
+          "isContinuous": true
+        }
+      }
+    },
+    "field": {
+      "$description": "Color fields and large shapes.",
+      "$value": "{tailwind.radius.4xl}",
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Field",
+          "isContinuous": true
+        }
+      }
+    },
+    "pill": {
+      "$description": "Tags, switches, and links with a ground. Larger than any of them is tall, so each end is a half circle.",
+      "$value": {
+        "value": 2000,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Pill",
+          "isFull": true
+        }
+      }
+    }
+  },
+  "line": {
+    "$type": "dimension",
+    "$description": "The lines: two weights, and the length of a dash. The colors of the lines are roles in the theme files.",
+    "hairline": {
+      "$description": "Every line of the frame and every divider, solid or dashed.",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Hairline"
+        }
+      }
+    },
+    "strong": {
+      "$description": "The ring of a point, and the focus outline.",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Strong"
+        }
+      }
+    },
+    "dash": {
+      "$description": "One dash and its gap together, along a dashed line.",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Dash"
+        }
+      }
+    }
+  }
+}
