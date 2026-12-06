@@ -254,21 +254,40 @@ export const themeCss = function themeCss(): string {
   for (const role of roles) {
     lines.push(`  --color-${role}: var(--role-${role});`);
   }
-  lines.push("}");
+  lines.push(
+    "}",
+    "",
+    "/* The roles of each theme. They stand in the theme layer, so a utility can set a role on the element that names the theme too. */",
+    "@layer theme {",
+  );
   for (const theme of themes) {
     const document = themeDocument(theme);
     const selector =
       theme === "dark"
-        ? ':root,\n[data-theme="dark"] {'
-        : `[data-theme="${theme}"] {`;
-    lines.push("", selector, `  color-scheme: ${theme};`);
+        ? '  :root,\n  [data-theme="dark"] {'
+        : `  [data-theme="${theme}"] {`;
+    if (theme !== themes[0]) {
+      lines.push("");
+    }
+    lines.push(selector, `    color-scheme: ${theme};`);
     for (const role of roles) {
       lines.push(
-        `  --role-${role}: ${cssValue(resolveColor(document, `role.${role}`))};`,
+        `    --role-${role}: ${cssValue(resolveColor(document, `role.${role}`))};`,
       );
     }
-    lines.push("}");
+    lines.push("  }");
   }
+  lines.push(
+    "}",
+    "",
+    "/* A field that stays dark or light in every theme names itself, so the focus outline inside takes the shade that can be seen on it. */",
+    "@utility on-dark-field {",
+    "  --role-focus: var(--role-focus-on-dark);",
+    "}",
+    "@utility on-light-field {",
+    "  --role-focus: var(--role-focus-on-light);",
+    "}",
+  );
   lines.push("", ...typographyCss(), "", ...layoutCss());
   return `${lines.join("\n")}\n`;
 };

@@ -10,6 +10,7 @@ const pages = [
   { path: "/color", name: "Color" },
   { path: "/typography", name: "Typography" },
   { path: "/layout", name: "Layout" },
+  { path: "/components", name: "Components" },
 ] as const;
 
 export type PagePath = (typeof pages)[number]["path"];
@@ -46,7 +47,8 @@ type TopBarProps = {
 const quietText = "text-small font-medium whitespace-nowrap text-muted-ink";
 
 // The bar stays in view. On a phone the pages don't fit in it, so they stand in a row of
-// their own under the bar, and that row scrolls away with the page.
+// their own under the bar, and that row scrolls away with the page. On the smallest phones
+// the pages spread from edge to edge of that row, so all of them fit.
 export const TopBar = function TopBar({ current, links }: TopBarProps) {
   return (
     <Fragment>
@@ -81,7 +83,7 @@ export const TopBar = function TopBar({ current, links }: TopBarProps) {
       <div className="hidden border-b border-line max-phone:block">
         <PageLinks
           current={current}
-          className={`flex h-10 items-center gap-4 px-[calc(var(--frame-margin)+var(--frame-padding))] ${quietText}`}
+          className={`flex h-10 items-center gap-4 px-[calc(var(--frame-margin)+var(--frame-padding))] max-compact:justify-between max-compact:gap-2 ${quietText}`}
         />
       </div>
     </Fragment>

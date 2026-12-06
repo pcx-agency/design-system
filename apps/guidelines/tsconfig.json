@@ -1,5 +1,10 @@
 {
   "extends": "@pcx.agency/typescript-config/next.json",
+  "compilerOptions": {
+    // The components of the design system import their own files with the extension written
+    // out, the way Node needs it, and this website compiles them.
+    "allowImportingTsExtensions": true
+  },
   "include": [
     "next-env.d.ts",
     "**/*.ts",

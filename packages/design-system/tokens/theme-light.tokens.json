@@ -76,6 +76,14 @@
       "$description": "The focus outline.",
       "$value": "{electric-blue.600}"
     },
+    "focus-on-dark": {
+      "$description": "The focus outline on a field that stays dark in every theme.",
+      "$value": "{electric-blue.500}"
+    },
+    "focus-on-light": {
+      "$description": "The focus outline on a field that stays light in every theme.",
+      "$value": "{electric-blue.600}"
+    },
     "selection": {
       "$description": "Selected text, its fill.",
       "$value": "{digital-pink.400}"
@@ -103,6 +111,90 @@
     "accent": {
       "$description": "The one accent in a view.",
       "$value": "{innovation-yellow.400}"
+    },
+    "ink-strong": {
+      "$description": "The ink as a fill, under the pointer.",
+      "$value": "{slate.800}"
+    },
+    "dark-ink": {
+      "$description": "The dark ink, the same in every theme.",
+      "$value": "{slate.950}"
+    },
+    "dark-ink-strong": {
+      "$description": "The dark ink as a fill, under the pointer.",
+      "$value": "{slate.800}"
+    },
+    "light-ink": {
+      "$description": "The light ink, the same in every theme.",
+      "$value": "{slate.50}"
+    },
+    "light-ink-strong": {
+      "$description": "The light ink as a fill, under the pointer.",
+      "$value": "{slate.200}"
+    },
+    "deep-tech-purple-fill": {
+      "$description": "A filled control in Deep Tech Purple.",
+      "$value": "{deep-tech-purple.900}"
+    },
+    "deep-tech-purple-fill-strong": {
+      "$description": "That fill under the pointer.",
+      "$value": "{deep-tech-purple.800}"
+    },
+    "deep-tech-purple-fill-ink": {
+      "$description": "Letters on that fill.",
+      "$value": "{slate.50}"
+    },
+    "deep-tech-purple-ink": {
+      "$description": "Letters and lines in Deep Tech Purple, on the ground.",
+      "$value": "{deep-tech-purple.700}"
+    },
+    "electric-blue-fill": {
+      "$description": "A filled control in Electric Blue.",
+      "$value": "{electric-blue.600}"
+    },
+    "electric-blue-fill-strong": {
+      "$description": "That fill under the pointer.",
+      "$value": "{electric-blue.700}"
+    },
+    "electric-blue-fill-ink": {
+      "$description": "Letters on that fill.",
+      "$value": "{slate.50}"
+    },
+    "electric-blue-ink": {
+      "$description": "Letters and lines in Electric Blue, on the ground.",
+      "$value": "{electric-blue.700}"
+    },
+    "digital-pink-fill": {
+      "$description": "A filled control in Digital Pink.",
+      "$value": "{digital-pink.600}"
+    },
+    "digital-pink-fill-strong": {
+      "$description": "That fill under the pointer.",
+      "$value": "{digital-pink.700}"
+    },
+    "digital-pink-fill-ink": {
+      "$description": "Letters on that fill.",
+      "$value": "{slate.50}"
+    },
+    "digital-pink-ink": {
+      "$description": "Letters and lines in Digital Pink, on the ground.",
+      "$value": "{digital-pink.700}"
+    },
+    "innovation-yellow-fill": {
+      "$description": "A filled control in Innovation Yellow.",
+      "$value": "{innovation-yellow.300}"
+    },
+    "innovation-yellow-fill-strong": {
+      "$description": "That fill under the pointer.",
+      "$value": "{innovation-yellow.400}"
+    },
+    "innovation-yellow-fill-ink": {
+      "$description": "Letters on that fill.",
+      "$value": "{slate.950}"
+    },
+    "innovation-yellow-ink": {
+      "$description": "Letters and lines in Innovation Yellow, on the ground.",
+      "$value": "{innovation-yellow.800}"
     }
   }
 }

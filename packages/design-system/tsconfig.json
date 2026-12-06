@@ -5,5 +5,10 @@
     "scripts/**/*.ts",
     "tests/**/*.ts",
     "generated/**/*.ts"
-  ]
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@pcx-agency/design-system/*": ["./source/*"]
+    }
+  }
 }
