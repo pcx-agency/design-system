@@ -1,0 +1,4 @@
+/* The stylesheet of the components. Import it after tailwindcss and theme.css.
+   Tailwind doesn't read the files of a package on its own, so this names the components:
+   every class they use is kept. */
+@source "./components";

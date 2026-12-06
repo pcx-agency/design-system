@@ -42,6 +42,20 @@ The lint, format and TypeScript settings come from the PCX dev kit, as the packa
 - The files that `pnpm generate` writes are left out of the format check, in `.prettierignore`.
 - A `postinstall` script keeps `pnpm-lock.yaml` formatted after an install or an add. After a remove, run `pnpm install` or `pnpm format:lock`.
 
+## Components
+
+The components live in the package, in `packages/design-system/source/components`. Each one starts from ShadCN, on Base UI, and is then rewritten onto the tokens.
+
+- Add one from the package folder: `pnpm dlx shadcn@latest add <name> -c .`. The settings are in `components.json`.
+- Then move it onto the design system: color roles in place of ShadCN's colors, the text styles, the corners, full words in names, and `classNames` from `source/class-names.ts` to join classes.
+- A color of a component is a set of roles in the theme tokens: its fill, that fill under the pointer, the letters on the fill, and its ink. A test holds each of them to AA.
+- An icon beside the text of a button takes `data-icon="inline-start"` or `data-icon="inline-end"`, as ShadCN marks it. The button then takes one unit of space off the padding on that side.
+- A field that stays dark or light in every theme takes the `on-dark-field` or the `on-light-field` utility. The focus outline inside then takes the shade that can be seen on it.
+- Tailwind Plus and Catalyst are studied for their design only. Their license doesn't allow their code, or code derived from it, in a library, so none of it goes into the package.
+- A page imports a component by its file, such as `@pcx-agency/design-system/components/button`.
+- The website's stylesheet imports `@pcx-agency/design-system/components.css`, so Tailwind CSS keeps the classes of the components.
+- A component uses the utilities of the package only. The `label` and `code` utilities still live in the website.
+
 ## Fonts
 
 Gilroy is a commercial typeface, so its files never enter the repository. Place `gilroy-regular.woff2`, `gilroy-medium.woff2`, `gilroy-semi-bold.woff2`, `gilroy-bold.woff2` and `gilroy-extra-bold.woff2` in `apps/guidelines/public/fonts/gilroy/` on each Mac. Git ignores that folder. Without the files, the website falls back to the system font.

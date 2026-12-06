@@ -2,8 +2,11 @@
 
 import { base, next, react } from "@pcx.agency/eslint-config";
 
-// The files of the guidelines website. The React and Next rules apply to them only.
+// The files of the guidelines website. The Next rules apply to them only.
 const website = ["apps/guidelines/**/*.{ts,tsx,mjs}"];
+
+// The React rules also apply to the components of the design system.
+const reactFiles = [...website, "packages/design-system/source/**/*.tsx"];
 
 export default [
   {
@@ -12,10 +15,8 @@ export default [
     ignores: ["packages/design-system/generated/**", "**/next-env.d.ts"],
   },
   ...base,
-  ...[...react, ...next].map((configuration) => ({
-    ...configuration,
-    files: website,
-  })),
+  ...react.map((configuration) => ({ ...configuration, files: reactFiles })),
+  ...next.map((configuration) => ({ ...configuration, files: website })),
   {
     // The Next rules look for the pages of the website from its own folder.
     name: "design-system/website",
@@ -26,7 +27,7 @@ export default [
     // Node strips the types when it runs the scripts and the tests of the package, and it
     // only finds the files of a relative import when the extension is written out.
     name: "design-system/package-imports",
-    files: ["packages/design-system/**/*.ts"],
+    files: ["packages/design-system/**/*.{ts,tsx}"],
     rules: { "import-x/extensions": ["error", "ignorePackages"] },
   },
 ];

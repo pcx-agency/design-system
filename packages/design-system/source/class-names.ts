@@ -1,0 +1,19 @@
+import { createCn } from "cn/config";
+
+import { layout } from "../generated/layout.ts";
+import { typography } from "../generated/typography.ts";
+
+// Joins class names and lets a later class win over an earlier one that sets the same thing,
+// so a component takes a class from outside over its own.
+// The merge has to know the names of the design system. Without them it takes a text style
+// such as text-small for a color, and drops it when a text color follows.
+export const classNames = createCn({
+  extend: {
+    theme: {
+      "text": typography.styles.map((style) => style.key),
+      "font-weight": typography.weights.map((weight) => weight.key),
+      "radius": layout.radii.map((radius) => radius.key),
+      "spacing": layout.frame.measures.map((measure) => `frame-${measure.key}`),
+    },
+  },
+});

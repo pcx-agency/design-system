@@ -70,6 +70,8 @@
   --color-frame-ink: var(--role-frame-ink);
   --color-ring: var(--role-ring);
   --color-focus: var(--role-focus);
+  --color-focus-on-dark: var(--role-focus-on-dark);
+  --color-focus-on-light: var(--role-focus-on-light);
   --color-selection: var(--role-selection);
   --color-selection-ink: var(--role-selection-ink);
   --color-well: var(--role-well);
@@ -77,51 +79,129 @@
   --color-action: var(--role-action);
   --color-highlight: var(--role-highlight);
   --color-accent: var(--role-accent);
+  --color-ink-strong: var(--role-ink-strong);
+  --color-dark-ink: var(--role-dark-ink);
+  --color-dark-ink-strong: var(--role-dark-ink-strong);
+  --color-light-ink: var(--role-light-ink);
+  --color-light-ink-strong: var(--role-light-ink-strong);
+  --color-deep-tech-purple-fill: var(--role-deep-tech-purple-fill);
+  --color-deep-tech-purple-fill-strong: var(--role-deep-tech-purple-fill-strong);
+  --color-deep-tech-purple-fill-ink: var(--role-deep-tech-purple-fill-ink);
+  --color-deep-tech-purple-ink: var(--role-deep-tech-purple-ink);
+  --color-electric-blue-fill: var(--role-electric-blue-fill);
+  --color-electric-blue-fill-strong: var(--role-electric-blue-fill-strong);
+  --color-electric-blue-fill-ink: var(--role-electric-blue-fill-ink);
+  --color-electric-blue-ink: var(--role-electric-blue-ink);
+  --color-digital-pink-fill: var(--role-digital-pink-fill);
+  --color-digital-pink-fill-strong: var(--role-digital-pink-fill-strong);
+  --color-digital-pink-fill-ink: var(--role-digital-pink-fill-ink);
+  --color-digital-pink-ink: var(--role-digital-pink-ink);
+  --color-innovation-yellow-fill: var(--role-innovation-yellow-fill);
+  --color-innovation-yellow-fill-strong: var(--role-innovation-yellow-fill-strong);
+  --color-innovation-yellow-fill-ink: var(--role-innovation-yellow-fill-ink);
+  --color-innovation-yellow-ink: var(--role-innovation-yellow-ink);
 }
 
-:root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --role-ground: var(--color-slate-950);
-  --role-ink: var(--color-slate-50);
-  --role-soft-ink: var(--color-slate-300);
-  --role-muted-ink: var(--color-slate-400);
-  --role-line: color-mix(in srgb, var(--color-deep-tech-purple-500) 24%, transparent);
-  --role-strong-line: color-mix(in srgb, var(--color-deep-tech-purple-500) 42%, transparent);
-  --role-margin-fill: color-mix(in srgb, var(--color-deep-tech-purple-900) 38%, transparent);
-  --role-hatch: color-mix(in srgb, var(--color-deep-tech-purple-500) 46%, transparent);
-  --role-frame-ink: var(--color-deep-tech-purple-400);
-  --role-ring: rgb(255 255 255 / 0.1);
-  --role-focus: var(--color-electric-blue-500);
-  --role-selection: var(--color-digital-pink-400);
-  --role-selection-ink: var(--color-slate-950);
-  --role-well: var(--color-slate-900);
-  --role-brand-field: var(--color-deep-tech-purple-900);
-  --role-action: var(--color-electric-blue-500);
-  --role-highlight: var(--color-digital-pink-400);
-  --role-accent: var(--color-innovation-yellow-300);
+/* The roles of each theme. They stand in the theme layer, so a utility can set a role on the element that names the theme too. */
+@layer theme {
+  :root,
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --role-ground: var(--color-slate-950);
+    --role-ink: var(--color-slate-50);
+    --role-soft-ink: var(--color-slate-300);
+    --role-muted-ink: var(--color-slate-400);
+    --role-line: color-mix(in srgb, var(--color-deep-tech-purple-500) 24%, transparent);
+    --role-strong-line: color-mix(in srgb, var(--color-deep-tech-purple-500) 42%, transparent);
+    --role-margin-fill: color-mix(in srgb, var(--color-deep-tech-purple-900) 38%, transparent);
+    --role-hatch: color-mix(in srgb, var(--color-deep-tech-purple-500) 46%, transparent);
+    --role-frame-ink: var(--color-deep-tech-purple-400);
+    --role-ring: rgb(255 255 255 / 0.1);
+    --role-focus: var(--color-electric-blue-500);
+    --role-focus-on-dark: var(--color-electric-blue-500);
+    --role-focus-on-light: var(--color-electric-blue-600);
+    --role-selection: var(--color-digital-pink-400);
+    --role-selection-ink: var(--color-slate-950);
+    --role-well: var(--color-slate-900);
+    --role-brand-field: var(--color-deep-tech-purple-900);
+    --role-action: var(--color-electric-blue-500);
+    --role-highlight: var(--color-digital-pink-400);
+    --role-accent: var(--color-innovation-yellow-300);
+    --role-ink-strong: var(--color-slate-200);
+    --role-dark-ink: var(--color-slate-950);
+    --role-dark-ink-strong: var(--color-slate-800);
+    --role-light-ink: var(--color-slate-50);
+    --role-light-ink-strong: var(--color-slate-200);
+    --role-deep-tech-purple-fill: var(--color-deep-tech-purple-900);
+    --role-deep-tech-purple-fill-strong: var(--color-deep-tech-purple-800);
+    --role-deep-tech-purple-fill-ink: var(--color-slate-50);
+    --role-deep-tech-purple-ink: var(--color-deep-tech-purple-400);
+    --role-electric-blue-fill: var(--color-electric-blue-600);
+    --role-electric-blue-fill-strong: var(--color-electric-blue-700);
+    --role-electric-blue-fill-ink: var(--color-slate-50);
+    --role-electric-blue-ink: var(--color-electric-blue-500);
+    --role-digital-pink-fill: var(--color-digital-pink-600);
+    --role-digital-pink-fill-strong: var(--color-digital-pink-700);
+    --role-digital-pink-fill-ink: var(--color-slate-50);
+    --role-digital-pink-ink: var(--color-digital-pink-400);
+    --role-innovation-yellow-fill: var(--color-innovation-yellow-300);
+    --role-innovation-yellow-fill-strong: var(--color-innovation-yellow-400);
+    --role-innovation-yellow-fill-ink: var(--color-slate-950);
+    --role-innovation-yellow-ink: var(--color-innovation-yellow-300);
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --role-ground: var(--color-slate-50);
+    --role-ink: var(--color-slate-950);
+    --role-soft-ink: var(--color-slate-700);
+    --role-muted-ink: var(--color-slate-600);
+    --role-line: color-mix(in srgb, var(--color-deep-tech-purple-900) 20%, transparent);
+    --role-strong-line: color-mix(in srgb, var(--color-deep-tech-purple-900) 40%, transparent);
+    --role-margin-fill: color-mix(in srgb, var(--color-deep-tech-purple-900) 5%, transparent);
+    --role-hatch: color-mix(in srgb, var(--color-deep-tech-purple-900) 42%, transparent);
+    --role-frame-ink: var(--color-deep-tech-purple-700);
+    --role-ring: color-mix(in srgb, var(--color-slate-950) 10%, transparent);
+    --role-focus: var(--color-electric-blue-600);
+    --role-focus-on-dark: var(--color-electric-blue-500);
+    --role-focus-on-light: var(--color-electric-blue-600);
+    --role-selection: var(--color-digital-pink-400);
+    --role-selection-ink: var(--color-slate-950);
+    --role-well: var(--color-slate-200);
+    --role-brand-field: var(--color-deep-tech-purple-900);
+    --role-action: var(--color-electric-blue-600);
+    --role-highlight: var(--color-digital-pink-600);
+    --role-accent: var(--color-innovation-yellow-400);
+    --role-ink-strong: var(--color-slate-800);
+    --role-dark-ink: var(--color-slate-950);
+    --role-dark-ink-strong: var(--color-slate-800);
+    --role-light-ink: var(--color-slate-50);
+    --role-light-ink-strong: var(--color-slate-200);
+    --role-deep-tech-purple-fill: var(--color-deep-tech-purple-900);
+    --role-deep-tech-purple-fill-strong: var(--color-deep-tech-purple-800);
+    --role-deep-tech-purple-fill-ink: var(--color-slate-50);
+    --role-deep-tech-purple-ink: var(--color-deep-tech-purple-700);
+    --role-electric-blue-fill: var(--color-electric-blue-600);
+    --role-electric-blue-fill-strong: var(--color-electric-blue-700);
+    --role-electric-blue-fill-ink: var(--color-slate-50);
+    --role-electric-blue-ink: var(--color-electric-blue-700);
+    --role-digital-pink-fill: var(--color-digital-pink-600);
+    --role-digital-pink-fill-strong: var(--color-digital-pink-700);
+    --role-digital-pink-fill-ink: var(--color-slate-50);
+    --role-digital-pink-ink: var(--color-digital-pink-700);
+    --role-innovation-yellow-fill: var(--color-innovation-yellow-300);
+    --role-innovation-yellow-fill-strong: var(--color-innovation-yellow-400);
+    --role-innovation-yellow-fill-ink: var(--color-slate-950);
+    --role-innovation-yellow-ink: var(--color-innovation-yellow-800);
+  }
 }
 
-[data-theme="light"] {
-  color-scheme: light;
-  --role-ground: var(--color-slate-50);
-  --role-ink: var(--color-slate-950);
-  --role-soft-ink: var(--color-slate-700);
-  --role-muted-ink: var(--color-slate-600);
-  --role-line: color-mix(in srgb, var(--color-deep-tech-purple-900) 20%, transparent);
-  --role-strong-line: color-mix(in srgb, var(--color-deep-tech-purple-900) 40%, transparent);
-  --role-margin-fill: color-mix(in srgb, var(--color-deep-tech-purple-900) 5%, transparent);
-  --role-hatch: color-mix(in srgb, var(--color-deep-tech-purple-900) 42%, transparent);
-  --role-frame-ink: var(--color-deep-tech-purple-700);
-  --role-ring: color-mix(in srgb, var(--color-slate-950) 10%, transparent);
-  --role-focus: var(--color-electric-blue-600);
-  --role-selection: var(--color-digital-pink-400);
-  --role-selection-ink: var(--color-slate-950);
-  --role-well: var(--color-slate-200);
-  --role-brand-field: var(--color-deep-tech-purple-900);
-  --role-action: var(--color-electric-blue-600);
-  --role-highlight: var(--color-digital-pink-600);
-  --role-accent: var(--color-innovation-yellow-400);
+/* A field that stays dark or light in every theme names itself, so the focus outline inside takes the shade that can be seen on it. */
+@utility on-dark-field {
+  --role-focus: var(--role-focus-on-dark);
+}
+@utility on-light-field {
+  --role-focus: var(--role-focus-on-light);
 }
 
 /* Typography: the families, the weights and one utility per text style, such as text-title. */

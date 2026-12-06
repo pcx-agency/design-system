@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@pcx-agency/design-system/components/button";
 import { Fragment, useEffect, useRef, useState } from "react";
 
 type CopyButtonProps = {
@@ -55,13 +56,17 @@ export const CopyButton = function CopyButton({
 
   return (
     <Fragment>
-      <button
-        type="button"
+      {/* The quiet button, set small and in code type. Its text can still be selected, so the
+          code can be copied by hand when the browser refuses the clipboard. */}
+      <Button
+        color="ink"
+        variant="ghost"
+        size="small"
         onClick={copy}
         aria-label={`Copy ${code}`}
-        className={`rounded-control px-2 py-1 code transition-colors duration-140 hover:bg-muted-ink/14 ${alignment[align]}`}>
+        className={`h-auto border-0 px-2 py-1 text-code font-medium select-text ${alignment[align]}`}>
         {words[outcome]}
-      </button>
+      </Button>
       <span role="status" className="sr-only">
         {announcement[outcome]}
       </span>
