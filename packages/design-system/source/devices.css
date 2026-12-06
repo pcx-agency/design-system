@@ -1,5 +1,6 @@
 /* The devices of the fingerprint look, defined once as Tailwind CSS utilities.
    Each one reads the role variables from theme.css, so it follows the theme.
+   The weight of a line and the length of a dash come from the layout tokens in theme.css.
    Import this file after tailwindcss and theme.css.
    No gradient is used for color: the only gradients here have hard stops and draw a dash or a hatch. */
 
@@ -10,7 +11,7 @@
   background-image: repeating-linear-gradient(
     315deg,
     var(--hatch-stroke, var(--role-hatch)) 0,
-    var(--hatch-stroke, var(--role-hatch)) 1px,
+    var(--hatch-stroke, var(--role-hatch)) var(--line-hairline),
     transparent 0,
     transparent 50%
   );
@@ -26,14 +27,33 @@
   background-attachment: scroll;
 }
 
-/* Dash: a dashed hairline along the top edge, to divide rows inside a block. */
+/* The highlight hatch: strokes in the highlight color on a light wash of it, for a space
+   that a figure measures. */
+@utility hatch-highlight {
+  @apply hatch;
+  --hatch-fill: color-mix(in srgb, var(--role-highlight) 14%, transparent);
+  --hatch-stroke: var(--role-highlight);
+  background-attachment: scroll;
+}
+
+/* The frame hatch: strokes in the frame color on a light wash of it, for a margin
+   that a figure measures. */
+@utility hatch-frame {
+  @apply hatch;
+  --hatch-fill: color-mix(in srgb, var(--role-frame-ink) 14%, transparent);
+  --hatch-stroke: var(--role-frame-ink);
+  background-attachment: scroll;
+}
+
+/* Dash: a dashed hairline along the top edge, to divide rows inside a block.
+   Every dashed line takes the strong line color. A figure may set --dash-color to another. */
 @utility dash-top {
   background-image: linear-gradient(
     to right,
-    var(--role-strong-line) 50%,
+    var(--dash-color, var(--role-strong-line)) 50%,
     transparent 0
   );
-  background-size: 6px 1px;
+  background-size: var(--line-dash) var(--line-hairline);
   background-repeat: repeat-x;
   background-position: left top;
 }
@@ -64,19 +84,35 @@
   &::before {
     inset: var(--guide-block, 0) -100vw;
     background:
-      linear-gradient(to right, var(--role-strong-line) 50%, transparent 0) left
-        top / 6px 1px repeat-x,
-      linear-gradient(to right, var(--role-strong-line) 50%, transparent 0) left
-        bottom / 6px 1px repeat-x;
+      linear-gradient(
+          to right,
+          var(--dash-color, var(--role-strong-line)) 50%,
+          transparent 0
+        )
+        left top / var(--line-dash) var(--line-hairline) repeat-x,
+      linear-gradient(
+          to right,
+          var(--dash-color, var(--role-strong-line)) 50%,
+          transparent 0
+        )
+        left bottom / var(--line-dash) var(--line-hairline) repeat-x;
   }
 
   &::after {
     inset: -100vh var(--guide-inline, 0);
     background:
-      linear-gradient(to bottom, var(--role-strong-line) 50%, transparent 0)
-        left top / 1px 6px repeat-y,
-      linear-gradient(to bottom, var(--role-strong-line) 50%, transparent 0)
-        right top / 1px 6px repeat-y;
+      linear-gradient(
+          to bottom,
+          var(--dash-color, var(--role-strong-line)) 50%,
+          transparent 0
+        )
+        left top / var(--line-hairline) var(--line-dash) repeat-y,
+      linear-gradient(
+          to bottom,
+          var(--dash-color, var(--role-strong-line)) 50%,
+          transparent 0
+        )
+        right top / var(--line-hairline) var(--line-dash) repeat-y;
   }
 }
 
@@ -90,7 +126,7 @@
     top: 0;
     left: 50%;
     width: 100vw;
-    height: 1px;
+    height: var(--line-hairline);
     margin-left: -50vw;
     background: var(--role-line);
     pointer-events: none;
@@ -98,7 +134,8 @@
 }
 
 /* Frame margins: the two hatched margins of the content column, each between two lines.
-   The column sets --gutter, the width of a margin, and its own inline padding to match. */
+   The theme sets --frame-margin, the width of a margin. The column takes the same inline
+   padding, with px-frame-margin. */
 @utility frame-margins {
   position: relative;
 
@@ -108,8 +145,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: var(--gutter);
-    border-inline: 1px solid var(--role-line);
+    width: var(--frame-margin);
+    border-inline: var(--line-hairline) solid var(--role-line);
     @apply hatch;
     pointer-events: none;
   }
@@ -128,23 +165,30 @@
   display: block;
   width: 12px;
   height: 12px;
-  border: 2px solid currentColor;
+  border: var(--line-strong) solid currentColor;
   border-radius: 50%;
 }
 
 /* Inner ring: a hairline inside the edge of a color field, so it holds its shape on any ground. */
 @utility inner-ring {
-  box-shadow: inset 0 0 0 1px var(--role-ring);
+  box-shadow: inset 0 0 0 var(--line-hairline) var(--role-ring);
+}
+
+/* Numeral: a large number in tabular figures. Tabular figures share one width, so the tight
+   letter spacing of a title makes them touch. A large number is set a little open instead. */
+@utility numeral {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 /* Dash, upright: a dashed hairline along the left edge, the vertical twin of dash-top. */
 @utility dash-left {
   background-image: linear-gradient(
     to bottom,
-    var(--role-strong-line) 50%,
+    var(--dash-color, var(--role-strong-line)) 50%,
     transparent 0
   );
-  background-size: 1px 6px;
+  background-size: var(--line-hairline) var(--line-dash);
   background-repeat: repeat-y;
   background-position: left top;
 }

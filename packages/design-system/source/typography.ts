@@ -3,9 +3,18 @@
 
 import { aliasTarget, parseTokenFile } from "./tokens.ts";
 import type { Group } from "./tokens.ts";
+import {
+  childrenOf,
+  extensionOf,
+  groupAt,
+  isGroup,
+  keyOf,
+  pixelsOf,
+  resolveField,
+  resolveValue,
+} from "./values.ts";
 
 const packageRoot = new URL("../", import.meta.url);
-const extensionKey = "pcx-agency.design-system";
 
 export type Dimension = { value: number; unit: "px" | "rem" };
 
@@ -41,87 +50,6 @@ export type TextStyle = {
 
 export const typographyDocument = function typographyDocument(): Group {
   return parseTokenFile(new URL("tokens/typography.tokens.json", packageRoot));
-};
-
-const isGroup = function isGroup(value: unknown): value is Group {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-};
-
-const childrenOf = function childrenOf(group: Group): [string, Group][] {
-  return Object.entries(group).filter(
-    (entry): entry is [string, Group] =>
-      !entry[0].startsWith("$") && isGroup(entry[1]),
-  );
-};
-
-const groupAt = function groupAt(document: Group, path: string): Group {
-  let current: unknown = document;
-  for (const name of path.split(".")) {
-    if (!isGroup(current) || !(name in current)) {
-      throw new Error(`No group or token at ${path}`);
-    }
-    current = current[name];
-  }
-  if (!isGroup(current)) {
-    throw new Error(`${path} is not a group or a token.`);
-  }
-  return current;
-};
-
-// The value at a token path, following aliases until a literal value.
-export const resolveValue = function resolveValue(
-  document: Group,
-  path: string,
-  visited: readonly string[] = [],
-): unknown {
-  if (visited.includes(path)) {
-    throw new Error(`Circular reference: ${[...visited, path].join(" to ")}`);
-  }
-  const token = groupAt(document, path);
-  if (!("$value" in token)) {
-    throw new Error(`${path} is a group, not a token.`);
-  }
-  const target = aliasTarget(token.$value);
-  return target === null
-    ? token.$value
-    : resolveValue(document, target, [...visited, path]);
-};
-
-// A field of a composite value: a literal, or an alias to another token.
-const resolveField = function resolveField(
-  document: Group,
-  value: unknown,
-): unknown {
-  const target = aliasTarget(value);
-  return target === null ? value : resolveValue(document, target);
-};
-
-const pixelsOf = function pixelsOf(value: unknown, where: string): number {
-  if (
-    !isGroup(value) ||
-    typeof value.value !== "number" ||
-    value.unit !== "px"
-  ) {
-    throw new Error(`${where} must be a dimension in pixels.`);
-  }
-  return value.value;
-};
-
-const keyOf = function keyOf(reference: unknown, where: string): string {
-  const target = aliasTarget(reference);
-  const key = target?.split(".").at(-1);
-  if (!key) {
-    throw new Error(`${where} must point at a token.`);
-  }
-  return key;
-};
-
-const extensionOf = function extensionOf(token: Group): Group {
-  const extensions: unknown = token.$extensions;
-  const own: unknown = isGroup(extensions)
-    ? (extensions as Record<string, unknown>)[extensionKey]
-    : undefined;
-  return isGroup(own) ? own : {};
 };
 
 export const families = function families(document: Group): Family[] {

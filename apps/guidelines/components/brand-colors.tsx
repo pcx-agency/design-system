@@ -31,7 +31,7 @@ export const Chips = function Chips() {
       id="brand-colors"
       className="rule"
       aria-labelledby="brand-colors-title">
-      <div className="flex h-14 items-center justify-between gap-4 px-(--pad)">
+      <div className="flex h-14 items-center justify-between gap-4 px-frame-padding">
         <h2 id="brand-colors-title" className="label text-action">
           Brand colors
         </h2>
@@ -43,7 +43,7 @@ export const Chips = function Chips() {
             key={brand.key}
             className={`border-line px-5 pt-5 pb-7 max-tablet:px-3.5 max-tablet:pt-3.5 max-tablet:pb-[22px] ${chipBorders[index] ?? ""}`}>
             <div
-              className="h-80 rounded-2xl inner-ring max-tablet:h-52 max-phone:h-34 max-phone:rounded-xl"
+              className="h-80 rounded-field inner-ring max-tablet:h-52 max-phone:h-34"
               style={{ backgroundColor: brand.css }}
             />
             <h3 className="mt-6 text-heading text-ink max-tablet:mt-[18px] max-tablet:text-sub-heading max-tablet:font-bold">
@@ -56,7 +56,7 @@ export const Chips = function Chips() {
                 </dd>
               </Fact>
               <Fact term="Token">
-                <dd className="text-right text-code text-soft-ink max-wide:text-left max-wide:text-label/5 max-wide:font-medium max-wide:tracking-normal max-wide:whitespace-nowrap max-phone:tracking-[-0.02em] max-tiny:wrap-anywhere max-tiny:whitespace-normal">
+                <dd className="text-right text-code text-soft-ink max-wide:text-left max-wide:text-label/5 max-wide:font-medium max-wide:tracking-normal max-wide:whitespace-nowrap max-phone:tracking-[-0.02em] max-compact:wrap-anywhere max-compact:whitespace-normal">
                   {brand.token}
                 </dd>
               </Fact>

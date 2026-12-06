@@ -18,7 +18,7 @@ const facts = [
 export const Opening = function Opening() {
   return (
     <section className="grid grid-cols-2 items-stretch max-tablet:block">
-      <div className="col-start-1 px-(--pad) pt-22 pb-19 max-tablet:pt-16 max-tablet:pb-12">
+      <div className="col-start-1 px-frame-padding pt-22 pb-19 max-tablet:pt-16 max-tablet:pb-12">
         <p className="flex items-center gap-3 label text-soft-ink">
           <span className="inline-flex gap-[3px]" aria-hidden="true">
             {color.brands.map((brand) => (
@@ -40,7 +40,7 @@ export const Opening = function Opening() {
           , Slate for the neutrals, and a scale of shades for each.
         </p>
       </div>
-      <figure className="col-start-2 flex flex-col items-center justify-center gap-2 overflow-hidden border-l border-line px-(--pad) py-10 max-tablet:border-t max-tablet:border-l-0 max-tablet:pt-7 max-tablet:pb-9">
+      <figure className="col-start-2 flex flex-col items-center justify-center gap-2 overflow-hidden border-l border-line px-frame-padding py-10 max-tablet:border-t max-tablet:border-l-0 max-tablet:pt-7 max-tablet:pb-9">
         <FlatMark />
         <figcaption className="label">The mark, flat, in one color</figcaption>
       </figure>

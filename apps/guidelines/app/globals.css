@@ -47,52 +47,19 @@
   font-display: swap;
 }
 
-/* The families, the weights and the text styles come from the design system's theme. */
+/* The families, the weights, the text styles, the widths where the layout changes, the frame,
+   the corners and the lines come from the design system's theme.
+   One more width is this website's own, for its tightest rows: max-roomy applies up to
+   1180 pixels. */
 @theme {
-  /* The widths where the layout changes. Each max variant applies below its width,
-     so max-tablet covers every window up to 960 pixels wide. */
-  --breakpoint-*: initial;
-  --breakpoint-tiny: 360px;
-  --breakpoint-phone: 641px;
-  --breakpoint-narrow: 761px;
-  --breakpoint-tablet: 961px;
-  --breakpoint-laptop: 1101px;
   --breakpoint-roomy: 1181px;
-  --breakpoint-wide: 1241px;
-}
-
-/* The frame: the width of a hatched margin, the padding inside the column, and the top bar. */
-:root {
-  --gutter: 40px;
-  --pad: 32px;
-  --bar: 64px;
-}
-
-@media (width < 1101px) {
-  :root {
-    --pad: 24px;
-  }
-}
-
-@media (width < 961px) {
-  :root {
-    --gutter: 24px;
-  }
-}
-
-@media (width < 641px) {
-  :root {
-    --gutter: 12px;
-    --pad: 16px;
-    --bar: 56px;
-  }
 }
 
 @layer base {
   html {
     overflow-x: clip;
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--bar) + 8px);
+    scroll-padding-top: calc(var(--frame-bar) + 8px);
     background: var(--role-ground);
   }
 
@@ -114,7 +81,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--role-focus);
+    outline: var(--line-strong) solid var(--role-focus);
     outline-offset: 3px;
   }
 

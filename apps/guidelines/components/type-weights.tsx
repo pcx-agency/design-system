@@ -3,11 +3,11 @@
 import { typography } from "@pcx-agency/design-system/typography";
 import { useState } from "react";
 
+import { ChoiceStrip } from "./choice-strip";
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
 import { TypeStage } from "./type-stage";
-import { TypeStrip } from "./type-strip";
 
 // The weights the system uses. The display weight points at one of them, so it has no cell of its own.
 const ownWeights = typography.weights.filter((weight) => weight.alias === null);
@@ -48,7 +48,7 @@ export const TypeWeights = function TypeWeights() {
       head={
         <div className="mt-7 grid gap-4 dash-top pt-6">
           <p
-            className="text-[56px]/[56px] tracking-[-0.04em] text-ink tabular-nums"
+            className="text-[56px]/[56px] text-ink numeral"
             style={{ fontWeight: current.css }}>
             {current.value}
           </p>
@@ -74,7 +74,7 @@ export const TypeWeights = function TypeWeights() {
         style={{ fontWeight: current.css }}>
         {sans?.stack[0]}
       </TypeStage>
-      <TypeStrip
+      <ChoiceStrip
         label="Weights"
         items={items}
         current={current.key}

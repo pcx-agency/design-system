@@ -81,6 +81,8 @@ test("token names keep to the format: no braces, no periods, no leading dollar",
     "theme-dark",
     "theme-light",
     "typography",
+    "layout",
+    "tailwind",
   ]) {
     visit(
       parseTokenFile(new URL(`tokens/${file}.tokens.json`, packageRoot)),
