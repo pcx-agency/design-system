@@ -42,7 +42,7 @@ export const SpaceSteps = function SpaceSteps() {
       head={
         <div className="mt-7 grid gap-4 dash-top pt-6">
           <p className="flex items-baseline gap-2.5">
-            <span className="text-[56px]/[56px] font-display text-ink numeral">
+            <span className="text-[56px]/[56px] font-display numeral text-ink">
               {current.pixels}
             </span>
             <span className="label">Pixels</span>
@@ -57,7 +57,7 @@ export const SpaceSteps = function SpaceSteps() {
       }>
       <div className="relative flex min-h-[400px] grow items-center overflow-clip max-tablet:min-h-[340px] max-phone:min-h-[280px]">
         <div
-          className="mx-frame-padding guides flex h-50 min-w-0 grow max-tablet:h-40 max-phone:h-32"
+          className="guides mx-frame-padding flex h-50 min-w-0 grow max-tablet:h-40 max-phone:h-32"
           role="img"
           aria-label={`Two things with ${current.pixels} pixels between them.`}>
           <i className={thing} />

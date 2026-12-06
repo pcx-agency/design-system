@@ -1,0 +1,5 @@
+# Written by `pnpm generate`. A test fails when one of them differs from what the generator writes.
+packages/design-system/generated/
+packages/design-system/tokens/color.tokens.json
+packages/design-system/tokens/slate.tokens.json
+packages/design-system/tokens/tailwind.tokens.json

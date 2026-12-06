@@ -48,7 +48,7 @@ export const TypeWeights = function TypeWeights() {
       head={
         <div className="mt-7 grid gap-4 dash-top pt-6">
           <p
-            className="text-[56px]/[56px] text-ink numeral"
+            className="text-[56px]/[56px] numeral text-ink"
             style={{ fontWeight: current.css }}>
             {current.value}
           </p>

@@ -1,13 +1,5 @@
 {
-  "extends": "../../tsconfig.base.json",
-  "compilerOptions": {
-    "target": "es2023",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "allowImportingTsExtensions": true,
-    "erasableSyntaxOnly": true,
-    "types": ["node"]
-  },
+  "extends": "@pcx.agency/typescript-config/node.json",
   "include": [
     "source/**/*.ts",
     "scripts/**/*.ts",

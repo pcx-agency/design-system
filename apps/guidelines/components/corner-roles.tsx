@@ -68,7 +68,7 @@ export const CornerRoles = function CornerRoles() {
         {/* The room between the two shapes is the measured space, so it takes the highlight hatch. */}
         <div className={`col-span-2 max-narrow:col-span-1 ${cell}`}>
           <div
-            className="h-44 rounded-field p-4 hatch-highlight inner-ring max-phone:h-36"
+            className="h-44 rounded-field hatch-highlight p-4 inner-ring max-phone:h-36"
             role="img"
             aria-label={`A shape inside another, with ${room} pixels between the two. The curves of the two corners run side by side.`}>
             <div className="h-full rounded-field-in-4 bg-ground inner-ring" />

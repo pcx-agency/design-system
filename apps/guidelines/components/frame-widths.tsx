@@ -127,7 +127,7 @@ export const FrameWidths = function FrameWidths() {
                     window it gets smaller, so it keeps its room from the lines beside it.
                     The margin takes back the letter spacing after the last figure. */}
                 <p className="grid min-w-0 grow place-items-center">
-                  <span className="block -mr-[0.02em] font-sans text-[min(64px,30cqi)] leading-none font-display text-ink numeral [text-box:trim-both_cap_alphabetic] max-tablet:text-[min(48px,30cqi)] max-phone:text-[32px]">
+                  <span className="-mr-[0.02em] block font-sans text-[min(64px,30cqi)] leading-none font-display numeral text-ink [text-box:trim-both_cap_alphabetic] max-tablet:text-[min(48px,30cqi)] max-phone:text-[32px]">
                     {window}
                   </span>
                 </p>

@@ -32,6 +32,16 @@ pnpm dev
 
 `pnpm dev` serves the website at http://localhost:4260. After a change to a recipe or a token file, run `pnpm generate`, then `pnpm check`.
 
+## Shared settings
+
+The lint, format and TypeScript settings come from the PCX dev kit, as the packages `@pcx.agency/eslint-config`, `@pcx.agency/prettier-config` and `@pcx.agency/typescript-config`.
+
+- `pnpm lint` runs ESLint with the shared rules, the owner's naming rules among them.
+- `pnpm format` formats every file with Prettier and sorts the Tailwind CSS classes. `pnpm format:check` only checks.
+- `pnpm check` runs the type check, the lint, the format check, the tests and the build, in that order.
+- The files that `pnpm generate` writes are left out of the format check, in `.prettierignore`.
+- A `postinstall` script keeps `pnpm-lock.yaml` formatted after an install or an add. After a remove, run `pnpm install` or `pnpm format:lock`.
+
 ## Fonts
 
 Gilroy is a commercial typeface, so its files never enter the repository. Place `gilroy-regular.woff2`, `gilroy-medium.woff2`, `gilroy-semi-bold.woff2`, `gilroy-bold.woff2` and `gilroy-extra-bold.woff2` in `apps/guidelines/public/fonts/gilroy/` on each Mac. Git ignores that folder. Without the files, the website falls back to the system font.
