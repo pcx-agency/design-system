@@ -19,6 +19,11 @@ export const parts = [
     note: "One line of text, in three sizes.",
   },
   {
+    id: "label",
+    name: "Label",
+    note: "The name of a control.",
+  },
+  {
     id: "menu",
     name: "Menu",
     note: "A list of actions that opens from a button.",
