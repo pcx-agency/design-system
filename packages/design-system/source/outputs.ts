@@ -9,6 +9,7 @@ import {
   channelsFromHex,
   contrastRatio,
   hexFromOklch,
+  mixOnto,
   wcagLevel,
   toOklch,
 } from "./color-math.ts";
@@ -32,12 +33,14 @@ import { pairGroups, pairsRefused, usageRatio } from "./pairs.ts";
 import type { Pair } from "./pairs.ts";
 import { recipes, steps } from "./recipes.ts";
 import type { Recipe, Step } from "./recipes.ts";
+import { statusWash, statuses } from "./statuses.ts";
 import { tailwindcssVersion } from "./tailwind.ts";
 import {
   mergeDocuments,
   aliasTarget,
   parseTokenFile,
   resolveColor,
+  tokenAt,
 } from "./tokens.ts";
 import type { Color, Group } from "./tokens.ts";
 import {
@@ -512,6 +515,75 @@ const scaleData = function scaleData(family: string, document: Group): Shade[] {
   });
 };
 
+/* The statuses */
+
+// The brand color a status takes in one theme. Its role must be an alias of the ink of a brand
+// color, so a status is never a color of its own.
+const statusRecipe = function statusRecipe(
+  document: Group,
+  role: string,
+): Recipe {
+  const target = aliasTarget(tokenAt(document, `role.${role}`).$value);
+  const recipe = recipes.find(
+    (candidate) => target === `role.${candidate.key}-ink`,
+  );
+  if (!recipe) {
+    throw new Error(
+      `The role ${role} must be an alias of the ink of a brand color.`,
+    );
+  }
+  return recipe;
+};
+
+// The level of the letters of a status on the hardest ground they meet: the ground of the
+// theme, or a wash of their own ink over it.
+const statusLevel = function statusLevel(
+  document: Group,
+  role: string,
+): ContrastLevel {
+  const ink = resolveColor(document, `role.${role}`).hex;
+  const ground = resolveColor(document, "role.ground").hex;
+  return wcagLevel(
+    Math.min(
+      contrastRatio(ink, ground),
+      contrastRatio(ink, mixOnto(ink, ground, statusWash)),
+    ),
+  );
+};
+
+export const statusData = function statusData() {
+  const dark = themeDocument("dark");
+  const light = themeDocument("light");
+  const wash = Math.round(statusWash * 100);
+  return statuses.map((status) => {
+    const role = `${status.key}-ink`;
+    const recipe = statusRecipe(dark, role);
+    if (statusRecipe(light, role).key !== recipe.key) {
+      throw new Error(
+        `The role ${role} takes a different color in each theme.`,
+      );
+    }
+    return {
+      key: status.key,
+      name: status.name,
+      use: status.use,
+      role,
+      css: `var(--role-${role})`,
+      color: { key: recipe.key, name: recipe.name },
+      // The utilities a part paints a status with: its letters, its line, and the field behind.
+      utilities: {
+        ink: `text-${role}`,
+        line: `border-${role}`,
+        wash: `bg-${role}/${wash}`,
+      },
+      levels: {
+        dark: statusLevel(dark, role),
+        light: statusLevel(light, role),
+      },
+    };
+  });
+};
+
 export const colorData = function colorData() {
   const document = themeDocument("dark");
   const brands = recipes.map((recipe) => ({
@@ -536,6 +608,7 @@ export const colorData = function colorData() {
     roles: roleNames(),
     brands,
     neutral,
+    statuses: statusData(),
     pairs: {
       groups: pairGroups.map((group) => ({
         key: group.key,

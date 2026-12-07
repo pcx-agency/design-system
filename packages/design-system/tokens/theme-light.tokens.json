@@ -195,6 +195,22 @@
     "innovation-yellow-ink": {
       "$description": "Letters and lines in Innovation Yellow, on the ground.",
       "$value": "{innovation-yellow.800}"
+    },
+    "error-ink": {
+      "$description": "The letters, the icon and the line of an error, and of an action that deletes.",
+      "$value": "{role.digital-pink-ink}"
+    },
+    "warning-ink": {
+      "$description": "The letters, the icon and the line of a warning.",
+      "$value": "{role.innovation-yellow-ink}"
+    },
+    "success-ink": {
+      "$description": "The letters, the icon and the line of a success.",
+      "$value": "{role.deep-tech-purple-ink}"
+    },
+    "note-ink": {
+      "$description": "The letters, the icon and the line of a note.",
+      "$value": "{role.electric-blue-ink}"
     }
   }
 }

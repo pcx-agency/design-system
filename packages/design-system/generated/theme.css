@@ -100,6 +100,10 @@
   --color-innovation-yellow-fill-strong: var(--role-innovation-yellow-fill-strong);
   --color-innovation-yellow-fill-ink: var(--role-innovation-yellow-fill-ink);
   --color-innovation-yellow-ink: var(--role-innovation-yellow-ink);
+  --color-error-ink: var(--role-error-ink);
+  --color-warning-ink: var(--role-warning-ink);
+  --color-success-ink: var(--role-success-ink);
+  --color-note-ink: var(--role-note-ink);
 }
 
 /* The roles of each theme. They stand in the theme layer, so a utility can set a role on the element that names the theme too. */
@@ -148,6 +152,10 @@
     --role-innovation-yellow-fill-strong: var(--color-innovation-yellow-400);
     --role-innovation-yellow-fill-ink: var(--color-slate-950);
     --role-innovation-yellow-ink: var(--color-innovation-yellow-300);
+    --role-error-ink: var(--color-digital-pink-400);
+    --role-warning-ink: var(--color-innovation-yellow-300);
+    --role-success-ink: var(--color-deep-tech-purple-400);
+    --role-note-ink: var(--color-electric-blue-500);
   }
 
   [data-theme="light"] {
@@ -193,6 +201,10 @@
     --role-innovation-yellow-fill-strong: var(--color-innovation-yellow-400);
     --role-innovation-yellow-fill-ink: var(--color-slate-950);
     --role-innovation-yellow-ink: var(--color-innovation-yellow-800);
+    --role-error-ink: var(--color-digital-pink-700);
+    --role-warning-ink: var(--color-innovation-yellow-800);
+    --role-success-ink: var(--color-deep-tech-purple-700);
+    --role-note-ink: var(--color-electric-blue-700);
   }
 }
 

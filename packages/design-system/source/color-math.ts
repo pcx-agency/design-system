@@ -128,6 +128,21 @@ export const contrastRatio = function contrastRatio(
   return ((lighter ?? 0) + 0.05) / ((darker ?? 0) + 0.05);
 };
 
+// The color of a wash over a ground: the ink at that strength, from zero to one, with the
+// ground behind it.
+export const mixOnto = function mixOnto(
+  ink: string,
+  ground: string,
+  strength: number,
+): string {
+  const top = channelsFromHex(ink);
+  const under = channelsFromHex(ground);
+  const [red = 0, green = 0, blue = 0] = top.map(
+    (value, index) => value * strength + (under[index] ?? 0) * (1 - strength),
+  );
+  return hexFromChannels([red, green, blue]);
+};
+
 export type ContrastLevel = "AAA" | "AA" | "Fail";
 
 // The level for normal text. WCAG compares the exact ratio, never a rounded one.

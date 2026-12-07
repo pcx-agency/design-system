@@ -5,13 +5,17 @@ import { ComponentsOpening } from "../../components/components-opening";
 import { PageFoot } from "../../components/page-foot";
 import { PartsList } from "../../components/parts-list";
 import { Band } from "../../components/section";
+import { StatusColors } from "../../components/status-colors";
 import { TopBar } from "../../components/top-bar";
 
 export const metadata: Metadata = {
   title: "Components: PCX brand guidelines",
 };
 
-const links = [{ id: "parts", name: "Parts" }];
+const links = [
+  { id: "parts", name: "Parts" },
+  { id: "status-colors", name: "Status colors" },
+];
 
 const ComponentsPage = function ComponentsPage() {
   return (
@@ -28,6 +32,7 @@ const ComponentsPage = function ComponentsPage() {
         <ComponentsOpening />
         <Band />
         <PartsList />
+        <StatusColors />
         <PageFoot />
       </main>
     </Fragment>
