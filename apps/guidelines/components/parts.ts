@@ -19,6 +19,11 @@ export const parts = [
     note: "One line of text, in three sizes.",
   },
   {
+    id: "input-group",
+    name: "Input group",
+    note: "One line around an input and what stands beside it.",
+  },
+  {
     id: "label",
     name: "Label",
     note: "The name of a control.",
