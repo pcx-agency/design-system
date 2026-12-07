@@ -24,6 +24,11 @@ export const parts = [
     note: "A box for a choice that is on or off, in seven colors.",
   },
   {
+    id: "field",
+    name: "Field",
+    note: "A control with its label, its hint and its status.",
+  },
+  {
     id: "input",
     name: "Input",
     note: "One line of text, in three sizes.",

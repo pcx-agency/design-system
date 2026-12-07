@@ -1,0 +1,85 @@
+"use client";
+
+import { Check } from "@pcx-agency/design-system/components/check";
+import { Choice, Fieldset } from "@pcx-agency/design-system/components/field";
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from "@pcx-agency/design-system/components/radio-group";
+import { useState } from "react";
+
+import { projectStory } from "./project-story";
+import { Readout } from "./readout";
+import { Section } from "./section";
+
+const { access, updates } = projectStory;
+
+// A group of radios and a group of check boxes, each a fieldset whose legend names the group.
+// What is chosen is read out under each group.
+export const GroupsForField = function GroupsForField() {
+  const [seen, setSeen] = useState<string>("team");
+  const [chosen, setChosen] = useState<readonly string[]>(["comment"]);
+  const names = updates.choices
+    .filter((choice) => chosen.includes(choice.value))
+    .map((choice) => choice.label);
+
+  return (
+    <Section
+      id="groups"
+      title="Groups"
+      text="Choices that belong together stand in a fieldset, whose legend names the group. Each choice has a label of its own. A group of radios is the fieldset itself, so it is named once.">
+      <div className="grid grid-cols-2 gap-x-14 gap-y-12 max-tablet:grid-cols-1">
+        <div>
+          <Fieldset
+            legend={access.label}
+            hint={access.hint}
+            group={
+              <RadioGroup
+                name="groups-access"
+                value={seen}
+                onValueChange={(next) => setSeen(String(next))}
+              />
+            }>
+            {access.choices.map((choice) => (
+              <Choice
+                key={choice.value}
+                label={choice.label}
+                hint={choice.hint || undefined}>
+                <RadioGroupItem value={choice.value} />
+              </Choice>
+            ))}
+          </Fieldset>
+          <Readout className="mt-6">
+            {access.choices.find((choice) => choice.value === seen)?.label}
+          </Readout>
+        </div>
+        <div>
+          <Fieldset legend={updates.label}>
+            {updates.choices.map((choice) => (
+              <Choice
+                key={choice.value}
+                label={choice.label}
+                hint={choice.hint || undefined}>
+                <Check
+                  name="groups-updates"
+                  value={choice.value}
+                  checked={chosen.includes(choice.value)}
+                  onCheckedChange={(isOn) =>
+                    setChosen(
+                      isOn
+                        ? [...chosen, choice.value]
+                        : chosen.filter((value) => value !== choice.value),
+                    )
+                  }
+                />
+              </Choice>
+            ))}
+          </Fieldset>
+          <Readout className="mt-6">
+            {names.length > 0 ? names.join(", ") : "Nothing chosen"}
+          </Readout>
+        </div>
+      </div>
+    </Section>
+  );
+};
