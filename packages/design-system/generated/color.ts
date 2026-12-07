@@ -59,7 +59,11 @@ export const color = {
     "innovation-yellow-fill",
     "innovation-yellow-fill-strong",
     "innovation-yellow-fill-ink",
-    "innovation-yellow-ink"
+    "innovation-yellow-ink",
+    "error-ink",
+    "warning-ink",
+    "success-ink",
+    "note-ink"
   ],
   "brands": [
     {
@@ -557,6 +561,88 @@ export const color = {
       }
     ]
   },
+  "statuses": [
+    {
+      "key": "error",
+      "name": "Error",
+      "use": "Something went wrong, and the person has to act. An action that deletes takes it too.",
+      "role": "error-ink",
+      "css": "var(--role-error-ink)",
+      "color": {
+        "key": "digital-pink",
+        "name": "Digital Pink"
+      },
+      "utilities": {
+        "ink": "text-error-ink",
+        "line": "border-error-ink",
+        "wash": "bg-error-ink/10"
+      },
+      "levels": {
+        "dark": "AA",
+        "light": "AA"
+      }
+    },
+    {
+      "key": "warning",
+      "name": "Warning",
+      "use": "Nothing is wrong yet, but it may be soon.",
+      "role": "warning-ink",
+      "css": "var(--role-warning-ink)",
+      "color": {
+        "key": "innovation-yellow",
+        "name": "Innovation Yellow"
+      },
+      "utilities": {
+        "ink": "text-warning-ink",
+        "line": "border-warning-ink",
+        "wash": "bg-warning-ink/10"
+      },
+      "levels": {
+        "dark": "AAA",
+        "light": "AA"
+      }
+    },
+    {
+      "key": "success",
+      "name": "Success",
+      "use": "It worked, and nothing more is needed.",
+      "role": "success-ink",
+      "css": "var(--role-success-ink)",
+      "color": {
+        "key": "deep-tech-purple",
+        "name": "Deep Tech Purple"
+      },
+      "utilities": {
+        "ink": "text-success-ink",
+        "line": "border-success-ink",
+        "wash": "bg-success-ink/10"
+      },
+      "levels": {
+        "dark": "AA",
+        "light": "AA"
+      }
+    },
+    {
+      "key": "note",
+      "name": "Note",
+      "use": "Something worth knowing, with no hurry.",
+      "role": "note-ink",
+      "css": "var(--role-note-ink)",
+      "color": {
+        "key": "electric-blue",
+        "name": "Electric Blue"
+      },
+      "utilities": {
+        "ink": "text-note-ink",
+        "line": "border-note-ink",
+        "wash": "bg-note-ink/10"
+      },
+      "levels": {
+        "dark": "AA",
+        "light": "AA"
+      }
+    }
+  ],
   "pairs": {
     "groups": [
       {
