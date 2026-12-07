@@ -29,6 +29,11 @@ export const parts = [
     note: "A list of actions that opens from a button.",
   },
   {
+    id: "multi-line-input",
+    name: "Multi-line input",
+    note: "More than one line of text.",
+  },
+  {
     id: "separator",
     name: "Separator",
     note: "A hairline between two things, solid or dashed.",
