@@ -8,8 +8,8 @@ importers:
   .:
     devDependencies:
       "@pcx.agency/eslint-config":
-        specifier: 0.2.2
-        version: 0.2.2(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
+        specifier: 0.3.0
+        version: 0.3.0(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
       "@pcx.agency/prettier-config":
         specifier: 0.2.1
         version: 0.2.1(prettier@3.10.2)
@@ -883,10 +883,10 @@ packages:
       }
     engines: { node: ">= 8" }
 
-  "@pcx.agency/eslint-config@0.2.2":
+  "@pcx.agency/eslint-config@0.3.0":
     resolution:
       {
-        integrity: sha512-F9A2jNi2ZTMY+obuxQTGXVTUxymbPZs+4u47YjFQcxILI2YfDGWgAnwtPqxZUO4qz8E5DcVZ6t8NeeKFkbDjNQ==,
+        integrity: sha512-MXLMlCC4HcQcsP5vTE2lzKlffhDSCTJNaUA1gbhpWbTb+cYZWvWORWArhFVbjp3hlhTzlLv/PFGYjiqUtN8wOQ==,
       }
     peerDependencies:
       eslint: ">=9.38.0 <10"
@@ -4076,7 +4076,7 @@ snapshots:
       "@nodelib/fs.scandir": 2.1.5
       fastq: 1.20.3
 
-  "@pcx.agency/eslint-config@0.2.2(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)":
+  "@pcx.agency/eslint-config@0.3.0(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)":
     dependencies:
       "@eslint/js": 9.39.5
       "@next/eslint-plugin-next": 16.5.0(eslint@9.39.5(jiti@2.7.0))

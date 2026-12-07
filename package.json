@@ -22,7 +22,7 @@
     "postinstall": "prettier --write pnpm-lock.yaml"
   },
   "devDependencies": {
-    "@pcx.agency/eslint-config": "0.2.2",
+    "@pcx.agency/eslint-config": "0.3.0",
     "@pcx.agency/prettier-config": "0.2.1",
     "@pcx.agency/typescript-config": "0.2.1",
     "@types/node": "22.20.7",
