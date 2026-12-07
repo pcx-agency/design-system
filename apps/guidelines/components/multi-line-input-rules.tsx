@@ -5,6 +5,7 @@ import { Section, Tag } from "./section";
 const rules = [
   "A multi-line input takes the look of the input: its line, its corner, its letters and its statuses are the input's.",
   "A multi-line input has no set height. It starts at a few lines, and grows with its text where the browser can.",
+  "The multi-line input has one size, because a part has sizes only when it can stand on one line with a button.",
   "A person can drag it taller, and never wider.",
   "Its first line starts at the height where the first line of an input does.",
   "An error is set with aria-invalid. A warning and a success are set with data-status on a wrapper around it.",
