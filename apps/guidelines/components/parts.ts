@@ -1,0 +1,45 @@
+import { inWords } from "./opening-facts";
+
+// The parts the design system holds so far, in alphabetical order by name. The id is the
+// last part of the path of the page of a part.
+export const parts = [
+  {
+    id: "badge",
+    name: "Badge",
+    note: "A small label for a state or a kind. Three looks in seven colors.",
+  },
+  {
+    id: "button",
+    name: "Button",
+    note: "An action. Five looks in seven colors, and three sizes.",
+  },
+  {
+    id: "menu",
+    name: "Menu",
+    note: "A list of actions that opens from a button.",
+  },
+  {
+    id: "separator",
+    name: "Separator",
+    note: "A hairline between two things, solid or dashed.",
+  },
+  {
+    id: "toggle",
+    name: "Toggle",
+    note: "A button with two states, on and off.",
+  },
+  {
+    id: "toggle-group",
+    name: "Toggle group",
+    note: "Toggles that belong together, with one choice or many.",
+  },
+] as const;
+
+// The number of parts the package plans to hold.
+export const partsPlanned = 54;
+
+// A count the way the writing rules show it: in digits when it is even or 5, and as a word
+// when it is not.
+export const countOf = function countOf(total: number): string {
+  return total % 2 === 0 || total === 5 ? String(total) : inWords(total);
+};

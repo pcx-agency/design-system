@@ -62,6 +62,7 @@ The components live in the package, in `packages/design-system/source/components
 - The numbers a page shows about a part live in the package beside the part, in `source/components/<part>-measures.ts`, and a test holds the part's classes to them. A page imports them as `@pcx-agency/design-system/measures/<part>`.
 - The test `tests/parts.test.ts` holds the house rules for every component file: no gradient, no glow, no shadow, no typed color and no icon library.
 - There is no look for a destructive action or for an error yet, because the tokens have no status colors.
+- Each part has its own page on the guidelines website, at `apps/guidelines/app/components/<part>/page.tsx`, with its pieces in `apps/guidelines/components/<part>-*.tsx`. The part is also named in `apps/guidelines/components/parts.ts`, which the Components page reads to list the parts and to count them.
 
 ## Fonts
 
