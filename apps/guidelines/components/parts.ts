@@ -69,6 +69,11 @@ export const parts = [
     note: "A hairline between two things, solid or dashed.",
   },
   {
+    id: "slider",
+    name: "Slider",
+    note: "A value on a track, with one thumb or two.",
+  },
+  {
     id: "switch",
     name: "Switch",
     note: "A setting that is on or off, at once.",
