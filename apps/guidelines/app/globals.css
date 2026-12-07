@@ -75,6 +75,15 @@
     color: var(--role-selection-ink);
   }
 
+  /* The color of the focus outline is set at all times, and only its line waits for the focus.
+     An element that animates its colors animates the color of its outline too: set only on
+     focus, it would start as the ink of the letters and fade to the focus color. */
+  *,
+  ::before,
+  ::after {
+    outline-color: var(--role-focus);
+  }
+
   :focus-visible {
     outline: var(--line-strong) solid var(--role-focus);
     outline-offset: 3px;
