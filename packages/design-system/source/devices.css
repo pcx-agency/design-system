@@ -5,15 +5,24 @@
    No gradient is used for color: the only gradients here have hard stops and draw a dash or a hatch. */
 
 /* Hatch: thin diagonal strokes over the margin fill. Fixed to the window, so
-   the margins and the bands share one pattern as the page scrolls. */
+   the margins and the bands share one pattern as the page scrolls.
+   A tile holds two strokes, a quarter and three quarters of the way along its diagonal. So a
+   stroke crosses the edge of a tile at its middle, and meets the stroke of the next tile there.
+   The gradient is a plain one, with every stop written out. Firefox draws a repeating
+   gradient here as dots, and a stroke that starts in the corner of a tile as a dot too. */
 @utility hatch {
+  --hatch-half: calc(var(--line-hairline) / 2);
   background-color: var(--hatch-fill, var(--role-margin-fill));
-  background-image: repeating-linear-gradient(
+  background-image: linear-gradient(
     315deg,
-    var(--hatch-stroke, var(--role-hatch)) 0,
-    var(--hatch-stroke, var(--role-hatch)) var(--line-hairline),
-    transparent 0,
-    transparent 50%
+    transparent calc(25% - var(--hatch-half)),
+    var(--hatch-stroke, var(--role-hatch)) calc(25% - var(--hatch-half)),
+    var(--hatch-stroke, var(--role-hatch)) calc(25% + var(--hatch-half)),
+    transparent calc(25% + var(--hatch-half)),
+    transparent calc(75% - var(--hatch-half)),
+    var(--hatch-stroke, var(--role-hatch)) calc(75% - var(--hatch-half)),
+    var(--hatch-stroke, var(--role-hatch)) calc(75% + var(--hatch-half)),
+    transparent calc(75% + var(--hatch-half))
   );
   background-size: 10px 10px;
   background-attachment: fixed;

@@ -229,6 +229,35 @@ test("the devices take the weight of a line and the length of a dash from the to
   }
 });
 
+test("the hatch is a plain gradient with no stroke in a corner, so Firefox draws its lines", () => {
+  const devices = readFileSync(
+    new URL("../source/devices.css", import.meta.url),
+    "utf8",
+  ).replaceAll(/\/\*[\s\S]*?\*\//g, "");
+  const hatch = devices.slice(
+    devices.indexOf("@utility hatch {"),
+    devices.indexOf("@utility hatch-neutral {"),
+  );
+  // Firefox draws a repeating gradient in a small tile as dots.
+  assert.ok(
+    !devices.includes("repeating-linear-gradient"),
+    "no repeating gradient",
+  );
+  assert.match(hatch, /background-image: linear-gradient\(\s*315deg,/);
+  // A stroke that starts where the gradient starts stands in the corner of a tile, and
+  // Firefox draws it as a dot. So every stop is a share of the way, less or more half a line.
+  const stops = [
+    ...hatch.matchAll(/calc\((\d+)% ([+-]) var\(--hatch-half\)\)/g),
+  ];
+  assert.equal(stops.length, 8, "every stop is written out");
+  assert.deepEqual(
+    [...new Set(stops.map((stop) => stop[1]))],
+    ["25", "75"],
+    "the strokes cross the middle of the edges of a tile",
+  );
+  assert.match(hatch, /--hatch-half: calc\(var\(--line-hairline\) \/ 2\);/);
+});
+
 test("the data module shows the frame at every width, for every measure", () => {
   const data = layoutData();
   const keys = data.frame.measures.map((measure) => measure.key);
