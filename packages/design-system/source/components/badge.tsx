@@ -16,8 +16,11 @@ import { classNames } from "../class-names.ts";
 // Hover, focus and the touch target belong only to a badge that is a link or a button, so a
 // badge that only says something never looks pressable. On a touch screen, such a badge takes
 // a press within 44 pixels each way, whatever its height.
+//
+// The color of the focus outline is named at all times, as in the button, so the outline
+// never fades in from the ink of the letters.
 export const badgeVariants = cva(
-  "relative pointer-coarse:[&:is(a,button)]:after:absolute pointer-coarse:[&:is(a,button)]:after:top-1/2 pointer-coarse:[&:is(a,button)]:after:left-1/2 pointer-coarse:[&:is(a,button)]:after:size-full pointer-coarse:[&:is(a,button)]:after:min-h-11 pointer-coarse:[&:is(a,button)]:after:min-w-11 pointer-coarse:[&:is(a,button)]:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-pill border text-label whitespace-nowrap uppercase transition-colors duration-140 focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "relative pointer-coarse:[&:is(a,button)]:after:absolute pointer-coarse:[&:is(a,button)]:after:top-1/2 pointer-coarse:[&:is(a,button)]:after:left-1/2 pointer-coarse:[&:is(a,button)]:after:size-full pointer-coarse:[&:is(a,button)]:after:min-h-11 pointer-coarse:[&:is(a,button)]:after:min-w-11 pointer-coarse:[&:is(a,button)]:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-pill border text-label whitespace-nowrap uppercase transition-colors duration-140 focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       color: {

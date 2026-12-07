@@ -12,8 +12,11 @@ import { classNames } from "../class-names.ts";
 // own within 44 pixels in width as well. The item of a group stays as wide as it is, because
 // the items stand side by side with 2 pixels or no room between them, so a wider target would
 // cover the neighbor.
+//
+// The color of the focus outline is named at all times, as in the button, so the outline
+// never fades in from the ink of the letters.
 export const toggleBase =
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-focus active:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) outline-focus active:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 // What a toggle looks like in each state, apart from the color of its line and the wash under
 // the pointer: the letters are quiet and take the ink of the color under the pointer, and a

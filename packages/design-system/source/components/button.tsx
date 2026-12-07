@@ -16,8 +16,12 @@ import { classNames } from "../class-names.ts";
 //
 // On a touch screen the button takes a press within 44 pixels each way, whatever its height:
 // an unseen box, centered on it, is never smaller than that.
+//
+// The color of the focus outline is named at all times, and only its line waits for the
+// focus. The button animates its colors, and the color of an outline is one of them: named
+// only on focus, it would start as the ink of the letters and fade to the focus color.
 export const buttonVariants = cva(
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-control border font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 focus-visible:outline-focus active:not-aria-[haspopup]:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-control border font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus active:not-aria-[haspopup]:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       color: {

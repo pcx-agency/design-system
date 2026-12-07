@@ -117,9 +117,9 @@ test("a pressed toggle has the ring around its fill, as the button does", () => 
 
 // What the toggle and the items share with the button.
 const shared = [
-  // The focus outline.
+  // The focus outline: its line on focus, and its color at all times.
   "focus-visible:outline-(length:--line-strong)",
-  "focus-visible:outline-focus",
+  "outline-focus",
   // The disabled look: half as strong, and no pointer.
   "data-disabled:pointer-events-none",
   "data-disabled:opacity-50",

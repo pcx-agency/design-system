@@ -128,6 +128,20 @@ test("every focus outline takes the strong line and the focus color", () => {
   assert.deepEqual(breaches, []);
 });
 
+// A part animates its colors, and the color of an outline is one of them. So the focus color
+// is named at all times, and only the line waits for the focus. Named only on focus, the
+// outline would start as the ink of the letters and fade to the focus color.
+test("no part names the color of its focus outline only on focus", () => {
+  assert.deepEqual(found(/focus-visible:outline-focus\S*/), []);
+  const breaches = files.flatMap(({ name, code }) =>
+    strings(code)
+      .filter((text) => text.includes("focus-visible:outline-(length:"))
+      .filter((text) => !text.split(/\s+/).includes("outline-focus"))
+      .map((text) => `${name}: ${text}`),
+  );
+  assert.deepEqual(breaches, []);
+});
+
 test("every disabled look takes no pointer events and half opacity", () => {
   const breaches = files.flatMap(({ name, code }) =>
     strings(code)
