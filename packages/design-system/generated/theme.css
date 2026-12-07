@@ -208,7 +208,6 @@
 @theme static {
   --font-sans: "Gilroy", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "SFMono-Regular", "Menlo", "Consolas", monospace;
-  --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semi-bold: 600;
   --font-weight-bold: 700;
@@ -237,7 +236,7 @@
   --text-lead: 20px;
   --text-lead--line-height: 30px;
   --text-lead--letter-spacing: 0;
-  --text-lead--font-weight: var(--font-weight-regular);
+  --text-lead--font-weight: var(--font-weight-medium);
   --text-body: 16px;
   --text-body--line-height: 26px;
   --text-body--letter-spacing: 0;

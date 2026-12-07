@@ -74,8 +74,10 @@ export const TypeWeights = function TypeWeights() {
         style={{ fontWeight: current.css }}>
         {sans?.stack[0]}
       </TypeStage>
+      {/* One row: the system uses four weights. */}
       <ChoiceStrip
         label="Weights"
+        columns={4}
         items={items}
         current={current.key}
         onChoose={setCurrentKey}

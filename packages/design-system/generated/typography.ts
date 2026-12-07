@@ -30,17 +30,8 @@ export const typography = {
   ],
   "weights": [
     {
-      "key": "regular",
-      "description": "Leads, the larger running text.",
-      "value": 400,
-      "alias": null,
-      "name": "Regular",
-      "utility": "font-regular",
-      "css": "var(--font-weight-regular)"
-    },
-    {
       "key": "medium",
-      "description": "Running text, notes, codes, and values.",
+      "description": "Leads, running text, notes, codes, and values.",
       "value": 500,
       "alias": null,
       "name": "Medium",
@@ -191,8 +182,8 @@ export const typography = {
       "description": "The sentence that opens a page.",
       "utility": "text-lead",
       "family": "sans",
-      "weight": "regular",
-      "weightValue": 400,
+      "weight": "medium",
+      "weightValue": 500,
       "size": 20,
       "smallest": null,
       "isFluid": false,
