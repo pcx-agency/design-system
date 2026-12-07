@@ -49,6 +49,8 @@ const quietText = "text-small font-medium whitespace-nowrap text-muted-ink";
 // From the broad width up it also links the sections of the page, because only there do the
 // sections of the longest page fit beside the pages. Below the broad width the sections live
 // in the menu at the end of the bar, and below the tablet width the pages do too.
+// A section link never breaks onto a second line. Its padding is 8 pixels, so the seven
+// sections of the Field page leave air between them and the pages.
 export const TopBar = function TopBar({ current, links }: TopBarProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-ground/82 backdrop-blur-[14px]">
@@ -71,7 +73,7 @@ export const TopBar = function TopBar({ current, links }: TopBarProps) {
             <a
               key={link.id}
               href={`#${link.id}`}
-              className="rounded-pill px-3 py-1.5 text-small font-medium text-muted-ink transition-colors duration-140 hover:bg-muted-ink/10 hover:text-ink">
+              className="rounded-pill px-2 py-1.5 text-small font-medium whitespace-nowrap text-muted-ink transition-colors duration-140 hover:bg-muted-ink/10 hover:text-ink">
               {link.name}
             </a>
           ))}
