@@ -1,22 +1,13 @@
 // What the badge page says about the badge. The classes themselves live with the badge, in the
 // design system.
 
-import { color } from "@pcx-agency/design-system/color";
 import type { BadgeProps } from "@pcx-agency/design-system/components/badge";
+import { badgeMeasures as measures } from "@pcx-agency/design-system/measures/badge";
 
-type ColorKey = NonNullable<BadgeProps["color"]>;
+import { partColors } from "./part-colors";
+import type { PartColor } from "./part-colors";
 
-export type BadgeColor = {
-  key: ColorKey;
-  // The short name, beside the row of the color.
-  name: string;
-  // The full name, for the read-out.
-  nameInFull: string;
-  note: string;
-  // A field under the row of the color, as classes. An ink that stays the same in every theme
-  // only reads on the other ground. The field names itself, so the focus outline follows it.
-  field?: string;
-};
+type ColorKey = PartColor["key"];
 
 // What the page says about each color.
 const notes: Record<ColorKey, string> = {
@@ -31,35 +22,13 @@ const notes: Record<ColorKey, string> = {
   "light-ink": "The light ink in every theme, for a dark field.",
 };
 
-export const badgeColors: readonly BadgeColor[] = [
-  ...color.brands.map((brand) => ({
-    key: brand.key,
-    // "Deep Tech Purple" is "Purple" beside its row.
-    name: brand.name.split(" ").at(-1) ?? brand.name,
-    nameInFull: brand.name,
-    note: notes[brand.key],
-  })),
-  {
-    key: "ink",
-    name: "Ink",
-    nameInFull: "Ink",
-    note: notes.ink,
-  },
-  {
-    key: "dark-ink",
-    name: "Dark ink",
-    nameInFull: "Dark ink",
-    note: notes["dark-ink"],
-    field: "bg-light-ink on-light-field",
-  },
-  {
-    key: "light-ink",
-    name: "Light ink",
-    nameInFull: "Light ink",
-    note: notes["light-ink"],
-    field: "bg-dark-ink on-dark-field",
-  },
-];
+// The colors are the ones every part takes. Only the note is the badge's own.
+export type BadgeColor = PartColor;
+
+export const badgeColors: readonly BadgeColor[] = partColors.map((entry) => ({
+  ...entry,
+  note: notes[entry.key],
+}));
 
 export type BadgeLook = {
   key: NonNullable<BadgeProps["variant"]>;
@@ -71,12 +40,12 @@ export const badgeLooks: readonly BadgeLook[] = [
   {
     key: "outline",
     name: "Outline",
-    description: "A hairline in the ink at 40 percent, and no field.",
+    description: `A hairline in the ink at ${measures.strength} percent, and no field.`,
   },
   {
     key: "soft",
     name: "Soft",
-    description: "No line, and a field of the ink at 10 percent.",
+    description: `No line, and a field of the ink at ${measures.washes.quiet} percent.`,
   },
   {
     key: "solid",
@@ -97,19 +66,13 @@ export const badgeSizes: readonly BadgeSize[] = [
   {
     key: "default",
     name: "Default",
-    height: 24,
+    height: measures.heights.default,
     description: "Beside text, or in a row of facts.",
   },
   {
     key: "large",
     name: "Large",
-    height: 28,
+    height: measures.heights.large,
     description: "Under a title, where a label stands alone.",
   },
 ];
-
-// The dot of a badge with a point, in pixels.
-export const badgePoint = 6;
-
-// The target of a press on a touch screen, in pixels, for a badge that is a link or a button.
-export const badgePressTarget = 44;

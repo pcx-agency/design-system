@@ -1,9 +1,9 @@
 import { Toggle } from "@pcx-agency/design-system/components/toggle";
 
-import { bordersBetween, cell } from "./button-sizes";
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
+import { bordersBetween, cell, threeCells } from "./three-cells";
 import { toggleSizes } from "./toggle-data";
 
 // The toggle at each size, one cell for each. Every toggle stands on the same line, so the
@@ -15,7 +15,7 @@ export const ToggleSizes = function ToggleSizes() {
       title="Sizes"
       text={`${inWords(toggleSizes.length)} sizes, the same as the button. Each height is a multiple of the unit of space.`}
       isFlush>
-      <div className="grid grow grid-cols-3 max-narrow:grid-cols-1">
+      <div className={`grow ${threeCells}`}>
         {toggleSizes.map((size, index) => (
           <article
             key={size.key}

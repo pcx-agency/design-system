@@ -15,6 +15,10 @@ import {
   toggleWash,
 } from "./toggle.tsx";
 
+// The look a group takes when it names none, for the group and for its items. It is written
+// once, because the variants of both and the values the group hands to its items read it.
+const defaultLook = { variant: "pill", size: "default" } as const;
+
 // The container of a group. Its height is the button's, and the items stand inside its line.
 // It takes the color, so its line and the dividers between joined items read the variables of
 // that color, and the items inherit the same variables.
@@ -33,7 +37,7 @@ import {
 // corners of both stay round and still match.
 //
 // Every look names the color of its own line, and the base names none.
-const toggleGroupVariants = cva(
+export const toggleGroupVariants = cva(
   "inline-flex border data-[orientation=vertical]:flex-col",
   {
     variants: {
@@ -56,8 +60,7 @@ const toggleGroupVariants = cva(
     ],
     defaultVariants: {
       color: "ink",
-      variant: "pill",
-      size: "default",
+      ...defaultLook,
     },
   },
 );
@@ -110,10 +113,7 @@ const toggleGroupItemVariants = cva(
         className: "group-data-[orientation=vertical]/toggle-group:h-12",
       },
     ],
-    defaultVariants: {
-      variant: "pill",
-      size: "default",
-    },
+    defaultVariants: defaultLook,
   },
 );
 
@@ -121,10 +121,7 @@ const toggleGroupItemVariants = cva(
 // of the color, and the items inherit them.
 type ToggleGroupLook = VariantProps<typeof toggleGroupItemVariants>;
 
-const ToggleGroupContext = createContext<ToggleGroupLook>({
-  variant: "pill",
-  size: "default",
-});
+const ToggleGroupContext = createContext<ToggleGroupLook>(defaultLook);
 
 export type ToggleGroupProps<Value extends string = string> = Omit<
   ToggleGroupPrimitive.Props<Value>,
@@ -162,8 +159,8 @@ export const ToggleGroup = function ToggleGroup<Value extends string = string>({
       {...props}>
       <ToggleGroupContext.Provider
         value={{
-          variant: variant ?? "pill",
-          size: size ?? "default",
+          variant: variant ?? defaultLook.variant,
+          size: size ?? defaultLook.size,
         }}>
         {children}
       </ToggleGroupContext.Provider>

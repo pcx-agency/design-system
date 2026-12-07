@@ -4,15 +4,7 @@ import { buttonSizes } from "./button-data";
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
-
-// Lines between the cells: three columns, then one below the narrow width.
-export const bordersBetween = [
-  "",
-  "border-l max-narrow:border-t max-narrow:border-l-0",
-  "border-l max-narrow:border-t max-narrow:border-l-0",
-];
-
-export const cell = "border-line px-frame-padding py-14 max-tablet:py-9";
+import { bordersBetween, cell, threeCells } from "./three-cells";
 
 // The button at each size, one cell for each. Every button stands on the same line, so the
 // heights can be compared.
@@ -23,7 +15,7 @@ export const ButtonSizes = function ButtonSizes() {
       title="Sizes"
       text={`${inWords(buttonSizes.length)} sizes. Each height is a multiple of the unit of space.`}
       isFlush>
-      <div className="grid grow grid-cols-3 max-narrow:grid-cols-1">
+      <div className={`grow ${threeCells}`}>
         {buttonSizes.map((size, index) => (
           <article
             key={size.key}

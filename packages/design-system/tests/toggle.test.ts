@@ -7,11 +7,12 @@ import {
   contrastRatio,
   hexFromChannels,
 } from "../source/color-math.ts";
+import { toggleMeasures } from "../source/components/toggle-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-// The classes of the toggle and of its group, read from their source: a test can't run the
-// components themselves.
+// The classes of the toggle, read from its source: a test can't run the component itself. The
+// group has its own file, toggle-group.test.ts.
 const read = function read(name: string) {
   return readFileSync(
     new URL(`../source/components/${name}.tsx`, import.meta.url),
@@ -21,7 +22,7 @@ const read = function read(name: string) {
 
 // The strings the sources share as constants, by name, such as `toggleBase`.
 const constants = new Map<string, string>();
-for (const name of ["toggle", "toggle-group"]) {
+for (const name of ["toggle"]) {
   for (const [, key = "", , value = ""] of read(name).matchAll(
     /^(?:export )?const (\w+) =\s*(["`])((?:(?!\2)[^])*)\2;/gm,
   )) {
@@ -41,7 +42,6 @@ const expand = function expand(source: string): string {
 
 const button = read("button");
 const toggle = expand(read("toggle"));
-const group = expand(read("toggle-group"));
 
 // A class that sets the color of a line, with the variants in front of it taken off.
 const lineColor = /^border-(transparent|\(color:)/;
@@ -69,7 +69,6 @@ const basesOf = function basesOf(source: string) {
 };
 
 const [toggleBase = ""] = basesOf(toggle);
-const [groupBase = "", itemBase = ""] = basesOf(group);
 
 test("every look of the toggle names the color of its own line, and the base names none", () => {
   assert.ok(
@@ -83,23 +82,8 @@ test("every look of the toggle names the color of its own line, and the base nam
   }
 });
 
-test("every look of the toggle group names the color of its own line, and the base names none", () => {
-  assert.deepEqual(lineColorsOf(groupBase), []);
-  assert.deepEqual(lineColorsOf(itemBase), []);
-  for (const look of ["pill", "outline"]) {
-    const classes = entry(group, look);
-    assert.equal(lineColorsOf(classes).length, 1, `${look}: ${classes}`);
-  }
-  const items = group.slice(group.indexOf("toggleGroupItemVariants"));
-  for (const look of ["pill", "outline"]) {
-    const classes = entry(items, look);
-    assert.equal(lineColorsOf(classes).length, 1, `item ${look}: ${classes}`);
-  }
-});
-
-test("no toggle and no group names the strong line for a line of its own", () => {
+test("no toggle names the strong line for a line of its own", () => {
   assert.doesNotMatch(toggle, /strong-line/);
-  assert.doesNotMatch(group, /strong-line/);
 });
 
 test("a pressed toggle has the ring around its fill, as the button does", () => {
@@ -109,10 +93,6 @@ test("a pressed toggle has the ring around its fill, as the button does", () => 
       look,
     );
   }
-  const items = group.slice(group.indexOf("toggleGroupItemVariants"));
-  assert.ok(
-    entry(items, "pill").split(" ").includes("data-pressed:border-ring"),
-  );
 });
 
 // What the toggle and the items share with the button.
@@ -130,56 +110,18 @@ const shared = [
   "active:translate-y-px",
 ];
 
-test("the toggle and both looks of a group item hold the focus outline, the disabled look and the touch target", () => {
+test("the toggle holds the focus outline, the disabled look and the touch target", () => {
   const buttonBase = basesOf(button)[0] ?? "";
-  const items = group.slice(group.indexOf("toggleGroupItemVariants"));
-  for (const [name, classes] of [
-    ["toggle", toggleBase],
-    ["item", itemBase],
-    ["pill item", `${itemBase} ${entry(items, "pill")}`],
-    ["outline item", `${itemBase} ${entry(items, "outline")}`],
-  ] as const) {
-    const names = classes.split(" ");
-    for (const required of shared) {
-      assert.ok(names.includes(required), `${name}: ${required}`);
-      assert.ok(
-        buttonBase.split(" ").includes(required) ||
-          required === "active:translate-y-px",
-        `the button has ${required}`,
-      );
-    }
-  }
-  assert.ok(toggleBase.split(" ").includes("pointer-coarse:after:min-w-11"));
-  assert.ok(!itemBase.split(" ").includes("pointer-coarse:after:min-w-11"));
-});
-
-// The unit of space, in pixels.
-const unit = 4;
-
-test("the three heights of the toggle group are multiples of the unit of space", () => {
-  const heights = ["small", "default", "large"].map((size) => {
-    const classes = entry(group, size);
-    const [, number = ""] = /h-(\d+)\b/.exec(classes) ?? [];
-    return Number(number) * unit;
-  });
-  assert.deepEqual(heights, [32, 40, 48]);
-  for (const height of heights) {
-    assert.equal(height % unit, 0);
-  }
-});
-
-test("a pill item is 8 pixels shorter than its container", () => {
-  const items = [
-    ["small", "h-6"],
-    ["default", "h-8"],
-    ["large", "h-10"],
-  ];
-  for (const [size, height] of items) {
-    assert.match(
-      group,
-      new RegExp(`variant: "pill", size: "${size}", className: "${height}"`),
+  const names = toggleBase.split(" ");
+  for (const required of shared) {
+    assert.ok(names.includes(required), `toggle: ${required}`);
+    assert.ok(
+      buttonBase.split(" ").includes(required) ||
+        required === "active:translate-y-px",
+      `the button has ${required}`,
     );
   }
+  assert.ok(toggleBase.split(" ").includes("pointer-coarse:after:min-w-11"));
 });
 
 // The classes of the sizes of the first `cva` call, by name.
@@ -200,36 +142,6 @@ test("the toggle has the sizes of the button", () => {
   assert.equal(own.size, 6);
   for (const [name, classes] of own) {
     assert.equal(classes, buttonSizes.get(name), name);
-  }
-});
-
-test("each size of the pill group names its corner, half the height, from the spacing scale", () => {
-  const corners = [
-    ["small", 16],
-    ["default", 20],
-    ["large", 24],
-  ] as const;
-  for (const [size, radius] of corners) {
-    const [, step = ""] =
-      new RegExp(
-        `variant: "pill", size: "${size}", className: "rounded-\\[--spacing\\((\\d+)\\)\\]"`,
-      ).exec(group) ?? [];
-    assert.equal(Number(step) * unit, radius, size);
-  }
-  assert.doesNotMatch(entry(group, "pill"), /rounded-pill/);
-});
-
-test("every corner of an outline item that takes the container's radius takes its shape too", () => {
-  const items = group.slice(group.indexOf("toggleGroupItemVariants"));
-  const classes = entry(items, "outline").split(" ");
-  const rounded = classes.filter((name) => name.includes("--radius-control"));
-  assert.equal(rounded.length, 4);
-  for (const name of rounded) {
-    const prefix = name.slice(0, name.lastIndexOf(":") + 1);
-    assert.ok(
-      classes.includes(`${prefix}[corner-shape:squircle]`),
-      `${name} has no shape`,
-    );
   }
 });
 
@@ -371,4 +283,85 @@ test("the letters of every color reach AA at rest, on the wash and when pressed,
     }
   }
   assert.equal(count, themes.length * 7);
+});
+
+// The pixels of the one class with this prefix, such as 40 for `h-10`.
+const pixelsOf = function pixelsOf(classes: string[], prefix: string) {
+  const escaped = prefix.replaceAll("[", "\\[").replaceAll("]", "\\]");
+  const found = classes.find((name) =>
+    new RegExp(`^${escaped}-[\\d.]+$`).test(name),
+  );
+  assert.ok(found, `a class ${prefix}- in ${classes.join(" ")}`);
+  return Number(found.slice(prefix.length + 1)) * toggleMeasures.unit;
+};
+
+test("every size is the measures: its height, the room at its sides and beside an icon, its gap and its icon", () => {
+  const own = sizesOf(toggle);
+  for (const size of ["small", "default", "large"] as const) {
+    const classes = (own.get(size) ?? "").split(" ");
+    assert.equal(
+      pixelsOf(classes, "h"),
+      toggleMeasures.heights[size],
+      `${size} h`,
+    );
+    assert.equal(
+      pixelsOf(classes, "px"),
+      toggleMeasures.padding[size],
+      `${size} px`,
+    );
+    assert.equal(
+      pixelsOf(classes, "gap"),
+      toggleMeasures.gap[size],
+      `${size} gap`,
+    );
+    assert.equal(
+      pixelsOf(classes, "has-data-[icon=inline-start]:pl"),
+      toggleMeasures.beside[size],
+      `${size} beside`,
+    );
+    assert.ok(
+      classes.includes(
+        `[&_svg:not([class*='size-'])]:size-${toggleMeasures.icon[size] / toggleMeasures.unit}`,
+      ),
+      `${size} icon`,
+    );
+  }
+});
+
+test("the line, its share, the wash and the quiet letters of a fixed ink are the measures", () => {
+  assert.ok(toggleBase.split(" ").includes("border"));
+  assert.equal(toggleMeasures.line, 1, "a class `border` draws one pixel");
+  assert.equal(wash * 100, toggleMeasures.wash);
+  for (const color of colorRoles) {
+    assert.equal(color.line.strength * 100, toggleMeasures.strength, color.key);
+  }
+  for (const color of colorRoles.slice(5)) {
+    assert.equal(
+      color.quietInk.strength * 100,
+      toggleMeasures.quiet,
+      color.key,
+    );
+  }
+});
+
+test("the motion, the nudge and the touch target are the measures, read from the classes", () => {
+  const names = toggleBase.split(" ");
+  assert.ok(names.includes(`duration-${toggleMeasures.motion}`));
+  assert.equal(toggleMeasures.nudge, 1);
+  assert.ok(names.includes("active:translate-y-px"));
+  for (const side of ["h", "w"]) {
+    assert.ok(
+      names.includes(
+        `pointer-coarse:after:min-${side}-${toggleMeasures.touch / toggleMeasures.unit}`,
+      ),
+      side,
+    );
+  }
+});
+
+test("the default is the ghost look in the ink of the theme, at the default size", () => {
+  assert.match(
+    toggle,
+    /defaultVariants:\s*\{\s*color: "ink",\s*variant: "ghost",\s*size: "default",?\s*\}/,
+  );
 });

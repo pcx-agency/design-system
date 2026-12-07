@@ -25,7 +25,8 @@ const Fact = function Fact({ term, children }: FactProps) {
 const valueText =
   "text-right text-small font-medium text-soft-ink max-wide:text-left";
 
-export const Chips = function Chips() {
+// The four brand colors as chips, each with its codes, under a strip that names them.
+export const ColorsForBrand = function ColorsForBrand() {
   return (
     <section
       id="brand-colors"

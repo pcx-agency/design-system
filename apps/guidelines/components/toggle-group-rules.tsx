@@ -1,6 +1,6 @@
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";
-import { insidePill, toggleGroupSizes } from "./toggle-data";
+import { insidePill, toggleGroupSizes } from "./toggle-group-data";
 
 const heights = toggleGroupSizes.map((size) => size.height);
 

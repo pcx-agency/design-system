@@ -9,8 +9,8 @@ import { IconCheck, IconChevron } from "./icons.tsx";
 
 // A menu of actions on Base UI, in parts: the menu holds the state, the trigger opens it, and
 // the content is its panel, with rows inside. Any element can be the trigger, through
-// `render`, such as a Button. There is no destructive look yet: the tokens have no status
-// colors, so a row that deletes looks like any other until they do.
+// `render`, such as a Button. A row that deletes looks like any other: the tokens have the
+// roles of an error, but the Menu has no look for such a row yet.
 //
 // The panel has 4 pixels of padding, so the corner of a row is the corner of the panel less
 // those 4 pixels (`rounded-control-in-1`). If the padding of the panel changes, so must that
@@ -23,7 +23,8 @@ const rowHighlighted =
 
 // A row is 40 pixels tall on every screen, and has no press nudge. It doesn't grow on a touch
 // screen, because rows stand stacked with no room between them, so a taller target would cover
-// the row beside it. An icon in it is 16 pixels. Its words are in the small style at the semi-bold weight, as a button is. Every part that is a row takes these classes.
+// the row beside it. An icon in it is 16 pixels. Its words are in the small style at the
+// semi-bold weight, as a button is. Every part that is a row takes these classes.
 const rowBase = `group/menu-item relative flex h-10 cursor-default items-center gap-2 rounded-control-in-1 px-3 text-small font-semi-bold text-ink outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-ink ${rowHighlighted}`;
 
 // The panel moves in from the side of its trigger, and fades. With reduced motion it only appears.
@@ -33,19 +34,23 @@ const motionPanel =
 // Classes from outside win over the part's own.
 type ClassNamed<Props> = Omit<Props, "className"> & { className?: string };
 
-export const Menu = function Menu(props: MenuPrimitive.Root.Props) {
+export type MenuProps = MenuPrimitive.Root.Props;
+
+// The menu itself. It draws nothing: it holds whether the menu is open, and its trigger and its
+// content stand inside it.
+export const Menu = function Menu(props: MenuProps) {
   return <MenuPrimitive.Root data-slot="menu" {...props} />;
 };
 
+export type MenuTriggerProps = MenuPrimitive.Trigger.Props;
+
 // The element that opens the menu. A trigger that is not a button passes its own element
 // through `render`.
-export const MenuTrigger = function MenuTrigger(
-  props: MenuPrimitive.Trigger.Props,
-) {
+export const MenuTrigger = function MenuTrigger(props: MenuTriggerProps) {
   return <MenuPrimitive.Trigger data-slot="menu-trigger" {...props} />;
 };
 
-type MenuContentProps = ClassNamed<MenuPrimitive.Popup.Props> &
+export type MenuContentProps = ClassNamed<MenuPrimitive.Popup.Props> &
   Pick<
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
@@ -85,15 +90,21 @@ export const MenuContent = function MenuContent({
   );
 };
 
-export const MenuGroup = function MenuGroup(props: MenuPrimitive.Group.Props) {
+export type MenuGroupProps = MenuPrimitive.Group.Props;
+
+// Rows that belong together. It renders a group, with no look of its own: a `MenuLabel` inside
+// it names the group.
+export const MenuGroup = function MenuGroup(props: MenuGroupProps) {
   return <MenuPrimitive.Group data-slot="menu-group" {...props} />;
 };
+
+export type PropsForMenuLabel = ClassNamed<MenuPrimitive.GroupLabel.Props>;
 
 // The heading of a group. It must stand inside a `MenuGroup`, which it names.
 export const MenuLabel = function MenuLabel({
   className,
   ...props
-}: ClassNamed<MenuPrimitive.GroupLabel.Props>) {
+}: PropsForMenuLabel) {
   return (
     <MenuPrimitive.GroupLabel
       data-slot="menu-label"
@@ -106,11 +117,13 @@ export const MenuLabel = function MenuLabel({
   );
 };
 
+export type MenuItemProps = ClassNamed<MenuPrimitive.Item.Props>;
+
 // A row that does something. Disabled rows are half as strong and take no pointer.
 export const MenuItem = function MenuItem({
   className,
   ...props
-}: ClassNamed<MenuPrimitive.Item.Props>) {
+}: MenuItemProps) {
   return (
     <MenuPrimitive.Item
       data-slot="menu-item"
@@ -120,13 +133,15 @@ export const MenuItem = function MenuItem({
   );
 };
 
+export type PropsForMenuItemLink = ClassNamed<MenuPrimitive.LinkItem.Props>;
+
 // A row that is a link, such as a page or a section. It is a real link, so it can be opened in a
 // new tab, and it closes the menu when it is pressed.
 export const MenuItemLink = function MenuItemLink({
   className,
   closeOnClick = true,
   ...props
-}: ClassNamed<MenuPrimitive.LinkItem.Props>) {
+}: PropsForMenuItemLink) {
   return (
     <MenuPrimitive.LinkItem
       data-slot="menu-link-item"
@@ -137,18 +152,23 @@ export const MenuItemLink = function MenuItemLink({
   );
 };
 
-export const MenuInner = function MenuInner(
-  props: MenuPrimitive.SubmenuRoot.Props,
-) {
+export type MenuInnerProps = MenuPrimitive.SubmenuRoot.Props;
+
+// An inner menu, which opens from a row of its parent. It draws nothing: its trigger, a
+// `MenuInnerTrigger`, and its content, a `MenuInnerContent`, stand inside it.
+export const MenuInner = function MenuInner(props: MenuInnerProps) {
   return <MenuPrimitive.SubmenuRoot data-slot="menu-inner" {...props} />;
 };
+
+export type MenuInnerTriggerProps =
+  ClassNamed<MenuPrimitive.SubmenuTrigger.Props>;
 
 // A row that opens another panel. While that panel is open, the row has a wash of the ink.
 export const MenuInnerTrigger = function MenuInnerTrigger({
   className,
   children,
   ...props
-}: ClassNamed<MenuPrimitive.SubmenuTrigger.Props>) {
+}: MenuInnerTriggerProps) {
   return (
     <MenuPrimitive.SubmenuTrigger
       data-slot="menu-inner-trigger"
@@ -164,16 +184,18 @@ export const MenuInnerTrigger = function MenuInnerTrigger({
   );
 };
 
+export type MenuInnerContentProps = MenuContentProps;
+
 // The panel of an inner menu looks like the panel of the menu. It opens at the side of its row,
 // level with the first row of that panel: the align offset is -5, the 4 pixels of padding and
-// the 1 pixel line of the parent. The row ends 5 pixels inside the outer edge of the parent
-// panel, so the side offset is 9: 5 to reach that edge, and 4 of air beyond it.
+// the line of the parent, one pixel. The row ends 5 pixels inside the outer edge of the parent
+// panel, so the side offset is nine: 5 to reach that edge, and 4 of air beyond it.
 export const MenuInnerContent = function MenuInnerContent({
   alignOffset = -5,
   side = "right",
   sideOffset = 9,
   ...props
-}: MenuContentProps) {
+}: MenuInnerContentProps) {
   return (
     <MenuContent
       data-slot="menu-inner-content"
@@ -189,18 +211,20 @@ export const MenuInnerContent = function MenuInnerContent({
 // such row line up.
 const columnMark = "flex size-4 shrink-0 items-center justify-center";
 
+export type PropsForMenuCheck = ClassNamed<MenuPrimitive.CheckboxItem.Props>;
+
 // A row that is on or off. A check stands in its column while it is on.
-export const MenuCheckboxItem = function MenuCheckboxItem({
+export const MenuCheck = function MenuCheck({
   className,
   children,
   ...props
-}: ClassNamed<MenuPrimitive.CheckboxItem.Props>) {
+}: PropsForMenuCheck) {
   return (
     <MenuPrimitive.CheckboxItem
-      data-slot="menu-checkbox-item"
+      data-slot="menu-check-item"
       className={classNames(rowBase, className)}
       {...props}>
-      <span className={columnMark} data-slot="menu-checkbox-mark">
+      <span className={columnMark} data-slot="menu-check-mark">
         <MenuPrimitive.CheckboxItemIndicator>
           <IconCheck />
         </MenuPrimitive.CheckboxItemIndicator>
@@ -210,18 +234,24 @@ export const MenuCheckboxItem = function MenuCheckboxItem({
   );
 };
 
+export type MenuRadioGroupProps = MenuPrimitive.RadioGroup.Props;
+
+// Rows of which a single one is on. It renders a group, with no look of its own: it holds the
+// value, and its rows are `MenuRadioItem`.
 export const MenuRadioGroup = function MenuRadioGroup(
-  props: MenuPrimitive.RadioGroup.Props,
+  props: MenuRadioGroupProps,
 ) {
   return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />;
 };
+
+export type MenuRadioItemProps = ClassNamed<MenuPrimitive.RadioItem.Props>;
 
 // One row of a group where a single row is on. A dot stands in its column while it is chosen.
 export const MenuRadioItem = function MenuRadioItem({
   className,
   children,
   ...props
-}: ClassNamed<MenuPrimitive.RadioItem.Props>) {
+}: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
       data-slot="menu-radio-item"
@@ -237,11 +267,13 @@ export const MenuRadioItem = function MenuRadioItem({
   );
 };
 
+export type MenuSeparatorProps = ClassNamed<MenuPrimitive.Separator.Props>;
+
 // A hairline that reaches both edges of the panel, with 4 pixels above and below.
 export const MenuSeparator = function MenuSeparator({
   className,
   ...props
-}: ClassNamed<MenuPrimitive.Separator.Props>) {
+}: MenuSeparatorProps) {
   return (
     <MenuPrimitive.Separator
       data-slot="menu-separator"
@@ -254,13 +286,15 @@ export const MenuSeparator = function MenuSeparator({
   );
 };
 
+export type MenuShortcutProps = ComponentProps<"span">;
+
 // The keys of a row, in the code type, at the end of the row. It stands inside a row. It is
 // hidden from screen readers, so the keys don't become part of the name of the row: the caller
 // names the keys on the row with `aria-keyshortcuts`.
 export const MenuShortcut = function MenuShortcut({
   className,
   ...props
-}: ComponentProps<"span">) {
+}: MenuShortcutProps) {
   return (
     <span
       aria-hidden="true"

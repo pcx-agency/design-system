@@ -11,6 +11,8 @@ import { useState } from "react";
 
 import { buttonLooks } from "./button-data";
 import { inWords } from "./opening-facts";
+import { Readout } from "./readout";
+import { Row } from "./row";
 import { Section } from "./section";
 
 const actions = ["Rename", "Duplicate", "Move to folder", "Archive"];
@@ -23,37 +25,31 @@ export const MenuLooks = function MenuLooks() {
 
   return (
     <Section
-      id="menu"
-      title="Menu"
+      id="looks"
+      title="Looks"
       text={`The same menu, opened from each of the ${inWords(buttonLooks.length).toLowerCase()} looks of the Button. Open one and choose a row.`}
       isFlush
       head={
-        <div className="mt-7 dash-top pt-6" aria-live="polite">
-          <p className="label">Last row chosen</p>
-          <p className="mt-2 text-heading text-ink">{chosen}</p>
-        </div>
+        <Readout label="Last row chosen" className="mt-7">
+          {chosen}
+        </Readout>
       }>
       <ul className="flex grow flex-col justify-center dash-between px-frame-padding py-14 max-tablet:py-9">
         {buttonLooks.map((look) => (
-          <li
-            key={look.key}
-            className="grid grid-cols-[144px_minmax(0,1fr)] items-center gap-x-8 gap-y-3 py-6 first:pt-0 last:pb-0 max-narrow:grid-cols-1">
-            <div className="flex">
-              <Menu>
-                <MenuTrigger render={<Button variant={look.key} />}>
-                  {look.name}
-                </MenuTrigger>
-                <MenuContent>
-                  {actions.map((action) => (
-                    <MenuItem key={action} onClick={() => setChosen(action)}>
-                      {action}
-                    </MenuItem>
-                  ))}
-                </MenuContent>
-              </Menu>
-            </div>
-            <p className="text-small text-muted-ink">{look.description}</p>
-          </li>
+          <Row key={look.key} width="large" description={look.description}>
+            <Menu>
+              <MenuTrigger render={<Button variant={look.key} />}>
+                {look.name}
+              </MenuTrigger>
+              <MenuContent>
+                {actions.map((action) => (
+                  <MenuItem key={action} onClick={() => setChosen(action)}>
+                    {action}
+                  </MenuItem>
+                ))}
+              </MenuContent>
+            </Menu>
+          </Row>
         ))}
       </ul>
     </Section>

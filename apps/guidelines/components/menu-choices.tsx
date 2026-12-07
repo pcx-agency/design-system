@@ -3,7 +3,7 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 import {
   Menu,
-  MenuCheckboxItem,
+  MenuCheck,
   MenuContent,
   MenuGroup,
   MenuLabel,
@@ -16,6 +16,7 @@ import { menuMeasures as measures } from "@pcx-agency/design-system/measures/men
 import { useState } from "react";
 
 import { MenuSpecimen } from "./menu-specimen";
+import { Readouts } from "./readout";
 import { Section } from "./section";
 
 const densities = ["Compact", "Comfortable", "Spacious"];
@@ -28,9 +29,9 @@ export const MenuChoices = function MenuChoices() {
   const [density, setDensity] = useState("Comfortable");
 
   const readout = [
-    { term: "Show grid", detail: showGrid ? "On" : "Off" },
-    { term: "Show rulers", detail: showRulers ? "On" : "Off" },
-    { term: "Density", detail: density },
+    { label: "Show grid", value: showGrid ? "On" : "Off" },
+    { label: "Show rulers", value: showRulers ? "On" : "Off" },
+    { label: "Density", value: density },
   ];
 
   return (
@@ -39,20 +40,9 @@ export const MenuChoices = function MenuChoices() {
       title="Choices"
       text="Rows with a check, for what is on or off, and rows with a dot, for one of several."
       isFlush
-      head={
-        <dl className="mt-7 grid gap-3 dash-top pt-6" aria-live="polite">
-          {readout.map((entry) => (
-            <div key={entry.term} className="flex justify-between gap-4">
-              <dt className="label">{entry.term}</dt>
-              <dd className="text-small font-semi-bold text-ink">
-                {entry.detail}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      }>
+      head={<Readouts items={readout} layout="beside" className="mt-7" />}>
       <MenuSpecimen
-        note={`A check or a dot stands in a column of ${measures.iconSize} pixels at the start of the row, so the words of every row line up.`}>
+        note={`A check or a dot stands in a column of ${measures.icon} pixels at the start of the row, so the words of every row line up.`}>
         <Menu>
           <MenuTrigger render={<Button variant="secondary" />}>
             View
@@ -60,16 +50,12 @@ export const MenuChoices = function MenuChoices() {
           <MenuContent>
             <MenuGroup>
               <MenuLabel>Show</MenuLabel>
-              <MenuCheckboxItem
-                checked={showGrid}
-                onCheckedChange={setShowGrid}>
+              <MenuCheck checked={showGrid} onCheckedChange={setShowGrid}>
                 Show grid
-              </MenuCheckboxItem>
-              <MenuCheckboxItem
-                checked={showRulers}
-                onCheckedChange={setShowRulers}>
+              </MenuCheck>
+              <MenuCheck checked={showRulers} onCheckedChange={setShowRulers}>
                 Show rulers
-              </MenuCheckboxItem>
+              </MenuCheck>
             </MenuGroup>
             <MenuSeparator />
             <MenuGroup>

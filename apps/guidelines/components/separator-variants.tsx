@@ -4,13 +4,7 @@ import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
 import { separatorLooks } from "./separator-data";
-
-// Lines between the cells: three columns, then one below the narrow width.
-const bordersBetween = [
-  "",
-  "border-l max-narrow:border-t max-narrow:border-l-0",
-  "border-l max-narrow:border-t max-narrow:border-l-0",
-];
+import { bordersBetween, cell, threeCells } from "./three-cells";
 
 // The words the vertical separators stand between.
 const actions = ["Save", "Share", "Archive"];
@@ -21,15 +15,15 @@ const actions = ["Save", "Share", "Archive"];
 export const SeparatorVariants = function SeparatorVariants() {
   return (
     <Section
-      id="separator"
-      title="Separator"
+      id="variants"
+      title="Variants"
       text={`${inWords(separatorLooks.length)} looks, each one horizontal and vertical. The parent sets the space around a separator.`}
       isFlush>
-      <div className="grid grow grid-cols-3 max-narrow:grid-cols-1">
+      <div className={`grow ${threeCells}`}>
         {separatorLooks.map((look, index) => (
           <article
             key={look.key}
-            className={`border-line px-frame-padding py-14 max-tablet:py-9 ${bordersBetween[index] ?? ""}`}>
+            className={`${cell} ${bordersBetween[index] ?? ""}`}>
             <div className="grid gap-3 text-sub-heading text-ink">
               <p>Start a project</p>
               <Separator variant={look.key} />

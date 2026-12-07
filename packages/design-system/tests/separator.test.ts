@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { separatorMeasures as measures } from "../source/components/separator-measures.ts";
+
 // The classes of the separator, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/separator.tsx", import.meta.url),
@@ -61,4 +63,26 @@ test("the hairline comes from the token", () => {
   assert.match(code, /h-\(--line-hairline\)/);
   assert.match(code, /w-\(--line-hairline\)/);
   assert.doesNotMatch(code, /\b(h|w)-px\b/);
+});
+
+// The separator draws its line and its dash through the tokens, so the measures are held to the
+// values the theme gives them.
+const theme = readFileSync(
+  new URL("../generated/theme.css", import.meta.url),
+  "utf8",
+);
+
+test("the line and the dash are the measures, read from the tokens the separator draws with", () => {
+  assert.match(theme, new RegExp(`--line-hairline: ${measures.line}px;`));
+  assert.match(theme, new RegExp(`--line-dash: ${measures.dash}px;`));
+});
+
+test("the measures count the directions and the looks", () => {
+  for (const [key, count] of [
+    ["orientation", measures.directions],
+    ["variant", measures.looks],
+  ] as const) {
+    const [, block = ""] = new RegExp(`${key}: \\{([^}]+)\\}`).exec(code) ?? [];
+    assert.equal([...block.matchAll(/^\s*\w+:/gm)].length, count, key);
+  }
 });

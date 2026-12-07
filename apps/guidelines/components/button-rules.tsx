@@ -4,7 +4,7 @@ import { Section, Tag } from "./section";
 
 const heights = buttonSizes.map((size) => size.height);
 
-// Only rules the components already follow. The owner sets the rules.
+// Only rules the button already follows. The owner sets the rules.
 const rules = [
   "Every component starts from ShadCN, then moves onto the tokens.",
   "A component takes its colors from the roles, never from a raw shade.",
@@ -17,12 +17,12 @@ const rules = [
   "On a touch screen, a button takes a press within 44 pixels each way, whatever its height.",
 ];
 
-export const ComponentsRules = function ComponentsRules() {
+export const ButtonRules = function ButtonRules() {
   return (
     <Section
       id="rules"
       title="Rules"
-      text="A few rules the components already follow."
+      text="A few rules the button already follows."
       head={<Tag>Proposed</Tag>}>
       <RuleList rules={rules} />
     </Section>

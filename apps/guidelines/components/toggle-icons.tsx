@@ -2,8 +2,8 @@ import { Toggle } from "@pcx-agency/design-system/components/toggle";
 import { Bell, Star } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { bordersBetween, cell } from "./button-sizes";
 import { Section } from "./section";
+import { bordersBetween, cell, threeCells } from "./three-cells";
 
 type Form = {
   key: string;
@@ -61,14 +61,14 @@ export const ToggleIcons = function ToggleIcons() {
       title="Icons"
       text="An icon beside the text, or alone. It grows with the size of its toggle."
       isFlush>
-      <div className="grid grow grid-cols-3 max-narrow:grid-cols-1">
+      <div className={`grow ${threeCells}`}>
         {forms.map((form, index) => (
           <article
             key={form.key}
             className={`${cell} ${bordersBetween[index] ?? ""}`}>
             <div className="flex">{form.specimen}</div>
             <h3 className="mt-8 text-heading text-ink">{form.name}</h3>
-            <p className="mt-2 text-small text-muted-ink">{form.description}</p>
+            <p className="mt-1 text-small text-muted-ink">{form.description}</p>
           </article>
         ))}
       </div>

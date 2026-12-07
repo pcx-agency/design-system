@@ -1,6 +1,7 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 
-import { CopyButton } from "./copy-button";
+import { focusHeld } from "./focus-held";
+import { Row } from "./row";
 import { Section } from "./section";
 
 type State = {
@@ -28,7 +29,7 @@ const states: readonly State[] = [
     description:
       "From the keyboard, the strong line stands around the button in the focus color.",
     code: "outline-focus",
-    held: "outline-(length:--line-strong) outline-offset-3 outline-focus",
+    held: focusHeld,
     isDisabled: false,
   },
   {
@@ -41,7 +42,7 @@ const states: readonly State[] = [
   },
 ];
 
-// The states of the button, one row for each. Each button is held in its state, and it
+// The states of the button, one shared row for each. Each button is held in its state, and it
 // stays out of the way of the keyboard.
 export const ButtonStates = function ButtonStates() {
   return (
@@ -51,28 +52,20 @@ export const ButtonStates = function ButtonStates() {
       text="What the button shows under the pointer, from the keyboard and when it can't be pressed.">
       <ul className="dash-between">
         {states.map((state) => (
-          <li
+          <Row
             key={state.key}
-            className="grid grid-cols-[144px_minmax(0,1fr)_auto] items-center gap-x-8 gap-y-4 py-7 first:pt-0 last:pb-0 max-narrow:grid-cols-1">
-            <div className="flex" aria-hidden="true">
-              <Button
-                tabIndex={-1}
-                disabled={state.isDisabled}
-                className={`pointer-events-none ${state.held}`}>
-                Save changes
-              </Button>
-            </div>
-            <div>
-              <h3 className="text-heading text-ink">{state.name}</h3>
-              <p className="mt-1 text-small text-muted-ink">
-                {state.description}
-              </p>
-            </div>
-            {/* Where the code moves under the name, it lines up with it on the left. */}
-            <div className="flex max-narrow:-ml-2">
-              <CopyButton code={state.code} align="right" />
-            </div>
-          </li>
+            width="large"
+            name={state.name}
+            description={state.description}
+            code={state.code}
+            isPicture>
+            <Button
+              tabIndex={-1}
+              disabled={state.isDisabled}
+              className={`pointer-events-none ${state.held}`}>
+              Save changes
+            </Button>
+          </Row>
         ))}
       </ul>
     </Section>

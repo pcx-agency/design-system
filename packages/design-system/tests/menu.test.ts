@@ -42,7 +42,7 @@ const pixelsOf = function pixelsOf(classes: string[], prefix: string) {
 const rowParts = [
   "MenuItem",
   "MenuItemLink",
-  "MenuCheckboxItem",
+  "MenuCheck",
   "MenuRadioItem",
   "MenuInnerTrigger",
 ];
@@ -51,12 +51,12 @@ const panel = partSource("MenuContent");
 const row = classesOf("rowBase");
 
 test("the measures hold the row: its height, padding, gap and icon", () => {
-  assert.equal(pixelsOf(row, "h"), measures.rowHeight);
-  assert.equal(pixelsOf(row, "px"), measures.rowPadding);
-  assert.equal(pixelsOf(row, "gap"), measures.rowGap);
+  assert.equal(pixelsOf(row, "h"), measures.row.height);
+  assert.equal(pixelsOf(row, "px"), measures.row.padding);
+  assert.equal(pixelsOf(row, "gap"), measures.row.gap);
   assert.ok(
     row.includes(
-      `[&_svg:not([class*='size-'])]:size-${measures.iconSize / measures.unit}`,
+      `[&_svg:not([class*='size-'])]:size-${measures.icon / measures.unit}`,
     ),
   );
   assert.ok(row.includes("text-small"));
@@ -67,15 +67,15 @@ test("the measures hold the row: its height, padding, gap and icon", () => {
 
 test("the measures hold the panel: width, padding, offsets, blur and wash", () => {
   const classes = panel.split(/[\s"]+/);
-  assert.equal(pixelsOf(classes, "min-w"), measures.panelMinimumWidth);
-  assert.equal(pixelsOf(classes, "p"), measures.panelPadding);
-  assert.match(panel, new RegExp(`sideOffset = ${measures.panelOffset},`));
+  assert.equal(pixelsOf(classes, "min-w"), measures.panel.minimumWidth);
+  assert.equal(pixelsOf(classes, "p"), measures.panel.padding);
+  assert.match(panel, new RegExp(`sideOffset = ${measures.panel.offset},`));
   assert.match(
     panel,
     new RegExp(`collisionPadding=\\{${measures.windowRoom}\\}`),
   );
-  assert.ok(classes.includes(`backdrop-blur-[${measures.panelBlur}px]`));
-  assert.ok(classes.includes(`bg-ground/${measures.panelWash}`));
+  assert.ok(classes.includes(`backdrop-blur-[${measures.panel.blur}px]`));
+  assert.ok(classes.includes(`bg-ground/${measures.panel.wash}`));
   for (const name of ["rounded-control", "border", "border-strong-line"]) {
     assert.ok(classes.includes(name), name);
   }
@@ -83,17 +83,17 @@ test("the measures hold the panel: width, padding, offsets, blur and wash", () =
 
 test("the measures hold the corner of a row: the panel's radius less its padding", () => {
   // The padding is one unit of space, so the corner steps in by one.
-  assert.equal(measures.panelPadding, measures.unit);
+  assert.equal(measures.panel.padding, measures.unit);
   assert.ok(row.includes("rounded-control-in-1"));
   assert.ok(!row.includes("rounded-control"));
 });
 
 test("the measures hold the label, the dot, the motion and the inner menu", () => {
   const label = partSource("MenuLabel");
-  assert.ok(label.includes(`h-${measures.labelHeight / measures.unit} `));
+  assert.ok(label.includes(`h-${measures.label.height / measures.unit} `));
   assert.ok(
     source.includes(
-      `size-${measures.dotSize / measures.unit} rounded-full bg-current`,
+      `size-${measures.dot / measures.unit} rounded-full bg-current`,
     ),
   );
   assert.ok(classesOf("motionPanel").includes(`duration-${measures.motion}`));
@@ -142,9 +142,7 @@ test("a link row closes the menu by default, and the shortcut is hidden from scr
 
 test("the choice rows keep a mark column, the label, the separator and the shortcut follow their tokens", () => {
   assert.ok(
-    classesOf("columnMark").includes(
-      `size-${measures.iconSize / measures.unit}`,
-    ),
+    classesOf("columnMark").includes(`size-${measures.icon / measures.unit}`),
   );
   assert.match(source, /<IconCheck \/>/);
   assert.match(source, /px-3 text-label text-muted-ink uppercase/);
@@ -191,4 +189,22 @@ test("nothing in the menu types a color, a shadow or an icon library", () => {
   }
   assert.match(icons, /"stroke": "currentColor"/);
   assert.match(icons, /"aria-hidden": true/);
+});
+
+// A name whose last word ends in a long letter takes the "For" form, as `PropsForMenuLabel`.
+test("every exported part has an exported type of its props, named by the naming rule", () => {
+  const parts = [...source.matchAll(/^export const (\w+) = function/gm)].map(
+    ([, name = ""]) => name,
+  );
+  assert.equal(parts.length, measures.parts);
+  for (const name of parts) {
+    const type = /[dfhlkb]$/.test(name) ? `PropsFor${name}` : `${name}Props`;
+    assert.match(source, new RegExp(`^export type ${type}\\b`, "m"), name);
+    assert.match(partSource(name), new RegExp(`\\b${type}\\b`), name);
+  }
+});
+
+test("a row that deletes looks like any other: the menu draws no color of a status", () => {
+  assert.doesNotMatch(source, /\b(?:error|warning|success)-(?:ink|fill)/);
+  assert.doesNotMatch(source, /destructive|variant/);
 });
