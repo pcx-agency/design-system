@@ -56,6 +56,7 @@ The components live in the package, in `packages/design-system/source/components
 - The website's stylesheet imports `@pcx-agency/design-system/components.css`, so Tailwind CSS keeps the classes of the components.
 - A component uses the utilities of the package only. The `label` and `code` utilities still live in the website.
 - A part shares the button's props and looks where it can: `variant`, `color` and `size`, the same seven colors, the focus outline, the touch target of 44 pixels and the disabled look. Where a part can't follow one of them, its comment says why.
+- A badge is a link or a button only through `render`, and only then does it take hover, focus and the touch target. An outline, in a badge, a button or a toggle, takes the ink of its own color at 40 percent. A page that wants the line of the frame or the yellow point on a badge sets them itself, as `Tag` does. A toggle group hands `variant`, `size` and `color` to its items, and every item needs a `value`.
 - The test `tests/parts.test.ts` holds the house rules for every component file: no gradient, no glow, no shadow, no typed color and no icon library.
 - There is no look for a destructive action or for an error yet, because the tokens have no status colors.
 

@@ -10,7 +10,8 @@ import {
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-// The classes of the toggle, read from its source: a test can't run the component itself.
+// The classes of the toggle and of its group, read from their source: a test can't run the
+// components themselves.
 const read = function read(name: string) {
   return readFileSync(
     new URL(`../source/components/${name}.tsx`, import.meta.url),
@@ -18,12 +19,14 @@ const read = function read(name: string) {
   );
 };
 
-// The strings the source shares as constants, by name, such as `toggleBase`.
+// The strings the sources share as constants, by name, such as `toggleBase`.
 const constants = new Map<string, string>();
-for (const [, key = "", , value = ""] of read("toggle").matchAll(
-  /^(?:export )?const (\w+) =\s*(["`])((?:(?!\2)[^])*)\2;/gm,
-)) {
-  constants.set(key, value);
+for (const name of ["toggle", "toggle-group"]) {
+  for (const [, key = "", , value = ""] of read(name).matchAll(
+    /^(?:export )?const (\w+) =\s*(["`])((?:(?!\2)[^])*)\2;/gm,
+  )) {
+    constants.set(key, value);
+  }
 }
 
 // A source with every `${name}` replaced by the string of that constant, so a check sees the
@@ -38,12 +41,16 @@ const expand = function expand(source: string): string {
 
 const button = read("button");
 const toggle = expand(read("toggle"));
+const group = expand(read("toggle-group"));
 
-// A class that sets the color of a line.
+// A class that sets the color of a line, with the variants in front of it taken off.
 const lineColor = /^border-(transparent|\(color:)/;
 
 const lineColorsOf = function lineColorsOf(classes: string) {
-  return classes.split(" ").filter((name) => lineColor.test(name));
+  return classes
+    .split(" ")
+    .map((name) => name.replace(/^not-first:/, ""))
+    .filter((name) => lineColor.test(name));
 };
 
 // The classes of one entry of a `cva` call, such as a look.
@@ -62,6 +69,7 @@ const basesOf = function basesOf(source: string) {
 };
 
 const [toggleBase = ""] = basesOf(toggle);
+const [groupBase = "", itemBase = ""] = basesOf(group);
 
 test("every look of the toggle names the color of its own line, and the base names none", () => {
   assert.ok(
@@ -75,8 +83,23 @@ test("every look of the toggle names the color of its own line, and the base nam
   }
 });
 
-test("no toggle names the strong line for a line of its own", () => {
+test("every look of the toggle group names the color of its own line, and the base names none", () => {
+  assert.deepEqual(lineColorsOf(groupBase), []);
+  assert.deepEqual(lineColorsOf(itemBase), []);
+  for (const look of ["pill", "outline"]) {
+    const classes = entry(group, look);
+    assert.equal(lineColorsOf(classes).length, 1, `${look}: ${classes}`);
+  }
+  const items = group.slice(group.indexOf("toggleGroupItemVariants"));
+  for (const look of ["pill", "outline"]) {
+    const classes = entry(items, look);
+    assert.equal(lineColorsOf(classes).length, 1, `item ${look}: ${classes}`);
+  }
+});
+
+test("no toggle and no group names the strong line for a line of its own", () => {
   assert.doesNotMatch(toggle, /strong-line/);
+  assert.doesNotMatch(group, /strong-line/);
 });
 
 test("a pressed toggle has the ring around its fill, as the button does", () => {
@@ -86,9 +109,13 @@ test("a pressed toggle has the ring around its fill, as the button does", () => 
       look,
     );
   }
+  const items = group.slice(group.indexOf("toggleGroupItemVariants"));
+  assert.ok(
+    entry(items, "pill").split(" ").includes("data-pressed:border-ring"),
+  );
 });
 
-// What the toggle shares with the button.
+// What the toggle and the items share with the button.
 const shared = [
   // The focus outline.
   "focus-visible:outline-(length:--line-strong)",
@@ -103,18 +130,56 @@ const shared = [
   "active:translate-y-px",
 ];
 
-test("the toggle holds the focus outline, the disabled look and the touch target", () => {
+test("the toggle and both looks of a group item hold the focus outline, the disabled look and the touch target", () => {
   const buttonBase = basesOf(button)[0] ?? "";
-  const names = toggleBase.split(" ");
-  for (const required of shared) {
-    assert.ok(names.includes(required), required);
-    assert.ok(
-      buttonBase.split(" ").includes(required) ||
-        required === "active:translate-y-px",
-      `the button has ${required}`,
+  const items = group.slice(group.indexOf("toggleGroupItemVariants"));
+  for (const [name, classes] of [
+    ["toggle", toggleBase],
+    ["item", itemBase],
+    ["pill item", `${itemBase} ${entry(items, "pill")}`],
+    ["outline item", `${itemBase} ${entry(items, "outline")}`],
+  ] as const) {
+    const names = classes.split(" ");
+    for (const required of shared) {
+      assert.ok(names.includes(required), `${name}: ${required}`);
+      assert.ok(
+        buttonBase.split(" ").includes(required) ||
+          required === "active:translate-y-px",
+        `the button has ${required}`,
+      );
+    }
+  }
+  assert.ok(toggleBase.split(" ").includes("pointer-coarse:after:min-w-11"));
+  assert.ok(!itemBase.split(" ").includes("pointer-coarse:after:min-w-11"));
+});
+
+// The unit of space, in pixels.
+const unit = 4;
+
+test("the three heights of the toggle group are multiples of the unit of space", () => {
+  const heights = ["small", "default", "large"].map((size) => {
+    const classes = entry(group, size);
+    const [, number = ""] = /h-(\d+)\b/.exec(classes) ?? [];
+    return Number(number) * unit;
+  });
+  assert.deepEqual(heights, [32, 40, 48]);
+  for (const height of heights) {
+    assert.equal(height % unit, 0);
+  }
+});
+
+test("a pill item is 8 pixels shorter than its container", () => {
+  const items = [
+    ["small", "h-6"],
+    ["default", "h-8"],
+    ["large", "h-10"],
+  ];
+  for (const [size, height] of items) {
+    assert.match(
+      group,
+      new RegExp(`variant: "pill", size: "${size}", className: "${height}"`),
     );
   }
-  assert.ok(names.includes("pointer-coarse:after:min-w-11"));
 });
 
 // The classes of the sizes of the first `cva` call, by name.
@@ -135,6 +200,36 @@ test("the toggle has the sizes of the button", () => {
   assert.equal(own.size, 6);
   for (const [name, classes] of own) {
     assert.equal(classes, buttonSizes.get(name), name);
+  }
+});
+
+test("each size of the pill group names its corner, half the height, from the spacing scale", () => {
+  const corners = [
+    ["small", 16],
+    ["default", 20],
+    ["large", 24],
+  ] as const;
+  for (const [size, radius] of corners) {
+    const [, step = ""] =
+      new RegExp(
+        `variant: "pill", size: "${size}", className: "rounded-\\[--spacing\\((\\d+)\\)\\]"`,
+      ).exec(group) ?? [];
+    assert.equal(Number(step) * unit, radius, size);
+  }
+  assert.doesNotMatch(entry(group, "pill"), /rounded-pill/);
+});
+
+test("every corner of an outline item that takes the container's radius takes its shape too", () => {
+  const items = group.slice(group.indexOf("toggleGroupItemVariants"));
+  const classes = entry(items, "outline").split(" ");
+  const rounded = classes.filter((name) => name.includes("--radius-control"));
+  assert.equal(rounded.length, 4);
+  for (const name of rounded) {
+    const prefix = name.slice(0, name.lastIndexOf(":") + 1);
+    assert.ok(
+      classes.includes(`${prefix}[corner-shape:squircle]`),
+      `${name} has no shape`,
+    );
   }
 });
 
