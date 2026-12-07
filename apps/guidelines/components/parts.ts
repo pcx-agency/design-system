@@ -54,6 +54,11 @@ export const parts = [
     note: "One choice out of a few, in seven colors.",
   },
   {
+    id: "select",
+    name: "Select",
+    note: "One choice from a list that opens.",
+  },
+  {
     id: "separator",
     name: "Separator",
     note: "A hairline between two things, solid or dashed.",
