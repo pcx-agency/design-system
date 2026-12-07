@@ -59,6 +59,11 @@ export const parts = [
     note: "A hairline between two things, solid or dashed.",
   },
   {
+    id: "switch",
+    name: "Switch",
+    note: "A setting that is on or off, at once.",
+  },
+  {
     id: "toggle",
     name: "Toggle",
     note: "A button with two states, on and off.",
