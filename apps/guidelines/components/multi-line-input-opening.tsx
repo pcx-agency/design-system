@@ -1,9 +1,6 @@
 import { MultiLineInput } from "@pcx-agency/design-system/components/multi-line-input";
 
-import {
-  multiLineInputSizes,
-  multiLineInputStatuses,
-} from "./multi-line-input-data";
+import { multiLineInputStatuses } from "./multi-line-input-data";
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
@@ -11,7 +8,7 @@ import { projectStory } from "./project-story";
 const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Sizes", detail: inWords(multiLineInputSizes.length) },
+  { term: "Sizes", detail: "One" },
   { term: "Statuses", detail: inWords(multiLineInputStatuses.length) },
   { term: "Look", detail: "The input's" },
   { term: "Height", detail: "Grows" },
