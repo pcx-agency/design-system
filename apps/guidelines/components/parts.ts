@@ -49,6 +49,11 @@ export const parts = [
     note: "More than one line of text.",
   },
   {
+    id: "native-select",
+    name: "Native select",
+    note: "The browser's own list of choices, in the look of a field.",
+  },
+  {
     id: "radio-group",
     name: "Radio group",
     note: "One choice out of a few, in seven colors.",
