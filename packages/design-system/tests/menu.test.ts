@@ -1,0 +1,194 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import { menuMeasures as measures } from "../source/components/menu-measures.ts";
+
+// The classes of the menu, read from its source: a test can't run the component itself.
+const read = function read(name: string) {
+  return readFileSync(
+    new URL(`../source/components/${name}`, import.meta.url),
+    "utf8",
+  );
+};
+const source = read("menu.tsx");
+const icons = read("icons.tsx");
+
+// The classes of a named constant in the source.
+const classesOf = function classesOf(name: string) {
+  const [, text = ""] =
+    new RegExp(`const ${name} =\\s*(?:\`|")([^"\`]+)(?:\`|")`).exec(source) ??
+    [];
+  return text.split(" ");
+};
+
+// The source of one exported part, up to the next one.
+const partSource = function partSource(name: string) {
+  const start = source.indexOf(`export const ${name} =`);
+  assert.notEqual(start, -1, name);
+  const next = source.indexOf("\nexport const ", start + 1);
+  return source.slice(start, next === -1 ? undefined : next);
+};
+
+// The pixels a class of the unit of space draws, such as 10 for `h-10`.
+const pixelsOf = function pixelsOf(classes: string[], prefix: string) {
+  const found = classes.find((name) =>
+    new RegExp(`^${prefix}-[\\d.]+$`).test(name),
+  );
+  assert.ok(found, `a class ${prefix}- in the row`);
+  return Number(found.slice(prefix.length + 1)) * measures.unit;
+};
+
+const rowParts = [
+  "MenuItem",
+  "MenuItemLink",
+  "MenuCheckboxItem",
+  "MenuRadioItem",
+  "MenuInnerTrigger",
+];
+
+const panel = partSource("MenuContent");
+const row = classesOf("rowBase");
+
+test("the measures hold the row: its height, padding, gap and icon", () => {
+  assert.equal(pixelsOf(row, "h"), measures.rowHeight);
+  assert.equal(pixelsOf(row, "px"), measures.rowPadding);
+  assert.equal(pixelsOf(row, "gap"), measures.rowGap);
+  assert.ok(
+    row.includes(
+      `[&_svg:not([class*='size-'])]:size-${measures.iconSize / measures.unit}`,
+    ),
+  );
+  assert.ok(row.includes("text-small"));
+  assert.ok(row.includes("font-semi-bold"));
+  assert.ok(row.includes("text-ink"));
+  assert.ok(row.includes("[&_svg]:text-muted-ink"));
+});
+
+test("the measures hold the panel: width, padding, offsets, blur and wash", () => {
+  const classes = panel.split(/[\s"]+/);
+  assert.equal(pixelsOf(classes, "min-w"), measures.panelMinimumWidth);
+  assert.equal(pixelsOf(classes, "p"), measures.panelPadding);
+  assert.match(panel, new RegExp(`sideOffset = ${measures.panelOffset},`));
+  assert.match(
+    panel,
+    new RegExp(`collisionPadding=\\{${measures.windowRoom}\\}`),
+  );
+  assert.ok(classes.includes(`backdrop-blur-[${measures.panelBlur}px]`));
+  assert.ok(classes.includes(`bg-ground/${measures.panelWash}`));
+  for (const name of ["rounded-control", "border", "border-strong-line"]) {
+    assert.ok(classes.includes(name), name);
+  }
+});
+
+test("the measures hold the corner of a row: the panel's radius less its padding", () => {
+  // The padding is one unit of space, so the corner steps in by one.
+  assert.equal(measures.panelPadding, measures.unit);
+  assert.ok(row.includes("rounded-control-in-1"));
+  assert.ok(!row.includes("rounded-control"));
+});
+
+test("the measures hold the label, the dot, the motion and the inner menu", () => {
+  const label = partSource("MenuLabel");
+  assert.ok(label.includes(`h-${measures.labelHeight / measures.unit} `));
+  assert.ok(
+    source.includes(
+      `size-${measures.dotSize / measures.unit} rounded-full bg-current`,
+    ),
+  );
+  assert.ok(classesOf("motionPanel").includes(`duration-${measures.motion}`));
+  const innerMenu = partSource("MenuInnerContent");
+  assert.match(
+    innerMenu,
+    new RegExp(`alignOffset = ${measures.innerMenuAlignOffset},`),
+  );
+  assert.match(
+    innerMenu,
+    new RegExp(`sideOffset = ${measures.innerMenuSideOffset},`),
+  );
+});
+
+test("the measures count the exported parts", () => {
+  assert.equal((source.match(/^export const /gm) ?? []).length, measures.parts);
+});
+
+test("every row part takes the same row classes, and a row has no press nudge or touch growth", () => {
+  for (const name of rowParts) {
+    assert.match(partSource(name), /\browBase\b/, name);
+  }
+  assert.ok(!row.some((name) => name.startsWith("pointer-coarse")));
+  assert.ok(!row.some((name) => name.includes("active:")));
+  assert.ok(row.includes("data-disabled:opacity-50"));
+  assert.ok(row.includes("data-disabled:pointer-events-none"));
+});
+
+test("the highlighted row names the Electric Blue field and its letters, for text, icon and shortcut", () => {
+  const highlighted = classesOf("rowHighlighted");
+  assert.deepEqual(highlighted.toSorted(), [
+    "data-highlighted:[&_svg]:text-electric-blue-fill-ink",
+    "data-highlighted:bg-electric-blue-fill",
+    "data-highlighted:text-electric-blue-fill-ink",
+  ]);
+  assert.match(
+    partSource("MenuShortcut"),
+    /group-data-highlighted\/menu-item:text-electric-blue-fill-ink/,
+  );
+});
+
+test("a link row closes the menu by default, and the shortcut is hidden from screen readers", () => {
+  assert.match(partSource("MenuItemLink"), /closeOnClick = true/);
+  assert.match(partSource("MenuShortcut"), /aria-hidden="true"/);
+});
+
+test("the choice rows keep a mark column, the label, the separator and the shortcut follow their tokens", () => {
+  assert.ok(
+    classesOf("columnMark").includes(
+      `size-${measures.iconSize / measures.unit}`,
+    ),
+  );
+  assert.match(source, /<IconCheck \/>/);
+  assert.match(source, /px-3 text-label text-muted-ink uppercase/);
+  assert.match(source, /-mx-1 my-1 h-\(--line-hairline\) bg-line/);
+  assert.match(source, /font-mono text-code text-muted-ink/);
+});
+
+test("the inner menu trigger ends with a chevron and has the ink at 10 percent while open", () => {
+  assert.match(source, /<IconChevron className="ml-auto" \/>/);
+  assert.match(source, /data-popup-open:not-data-highlighted:bg-ink\/10/);
+});
+
+test("the panel stands still with reduced motion", () => {
+  const motion = classesOf("motionPanel");
+  assert.ok(motion.includes("motion-reduce:transition-none"));
+  assert.ok(motion.includes("data-starting-style:opacity-0"));
+});
+
+test("the menu keeps its parts, with the inner menu names built on Inner and no second portal", () => {
+  for (const name of [
+    "Menu",
+    "MenuTrigger",
+    "MenuContent",
+    "MenuGroup",
+    "MenuLabel",
+    ...rowParts,
+    "MenuRadioGroup",
+    "MenuSeparator",
+    "MenuShortcut",
+    "MenuInner",
+    "MenuInnerContent",
+  ]) {
+    assert.match(source, new RegExp(`export const ${name} =`), name);
+  }
+  assert.doesNotMatch(source, /export const MenuPortal/);
+});
+
+test("nothing in the menu types a color, a shadow or an icon library", () => {
+  for (const text of [source, icons]) {
+    assert.doesNotMatch(text, /#[\da-fA-F]{3,8}\b/);
+    assert.doesNotMatch(text, /\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\(/);
+    assert.doesNotMatch(text, /\bshadow-|\bring-1\b|box-shadow/);
+    assert.doesNotMatch(text, /lucide|react-icons|heroicons|phosphor|tabler/);
+  }
+  assert.match(icons, /"stroke": "currentColor"/);
+  assert.match(icons, /"aria-hidden": true/);
+});

@@ -47,7 +47,7 @@ export const ThemeSwitch = function ThemeSwitch() {
   const theme = useSyncExternalStore(subscribe, currentTheme, serverTheme);
   return (
     <div
-      className="inline-flex gap-0.5 rounded-pill border border-strong-line p-[3px] max-laptop:ml-auto"
+      className="inline-flex gap-0.5 rounded-pill border border-strong-line p-[3px] max-broad:ml-auto"
       role="group"
       aria-label="Themes">
       {color.themes.map((choice) => (

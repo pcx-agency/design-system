@@ -42,10 +42,12 @@
 
 /* The families, the weights, the text styles, the widths where the layout changes, the frame,
    the corners and the lines come from the design system's theme.
-   One more width is this website's own, for its tightest rows: max-roomy applies up to
-   1180 pixels. */
+   Two more widths are this website's own. One is for its tightest rows: max-roomy applies up
+   to 1180 pixels. The other is where the top bar has room for the sections of the longest
+   page beside the pages: max-broad applies up to 1320 pixels. */
 @theme {
   --breakpoint-roomy: 1181px;
+  --breakpoint-broad: 1321px;
 }
 
 @layer base {
