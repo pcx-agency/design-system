@@ -1,20 +1,18 @@
 import { color } from "@pcx-agency/design-system/color";
 import { Button } from "@pcx-agency/design-system/components/button";
 
-import { buttonColors, buttonLooks, buttonSizes } from "./button-data";
+import { buttonColors } from "./button-data";
 import { ComponentStage } from "./component-stage";
-import { OpeningFacts, inWords } from "./opening-facts";
-
-// The components the design system holds so far.
-const components = ["Button"];
+import { OpeningFacts } from "./opening-facts";
+import { countOf, parts, partsPlanned } from "./parts";
 
 const facts = [
-  { term: "Components", detail: inWords(components.length) },
+  { term: "Built", detail: countOf(parts.length) },
+  { term: "Planned", detail: countOf(partsPlanned) },
+  { term: "To build", detail: countOf(partsPlanned - parts.length) },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Colors", detail: inWords(buttonColors.length) },
-  { term: "Looks", detail: inWords(buttonLooks.length) },
-  { term: "Sizes", detail: inWords(buttonSizes.length) },
+  { term: "Colors", detail: countOf(buttonColors.length) },
 ];
 
 export const ComponentsOpening = function ComponentsOpening() {
@@ -43,8 +41,9 @@ export const ComponentsOpening = function ComponentsOpening() {
       </div>
       <div className="col-start-1 flex flex-col justify-end border-t border-line px-frame-padding py-10 max-tablet:py-8">
         <p className="max-w-[30em] text-lead text-muted-ink">
-          Parts that are built once and used on every page. Each one starts from
-          ShadCN, and takes its colors, its type and its corners from{" "}
+          {countOf(parts.length)} of {countOf(partsPlanned)} parts are built.
+          Each one starts from ShadCN, and takes its colors, its type and its
+          corners from{" "}
           <mark className="bg-transparent whitespace-nowrap text-ink underline decoration-highlight decoration-dashed decoration-1 underline-offset-3">
             the tokens
           </mark>

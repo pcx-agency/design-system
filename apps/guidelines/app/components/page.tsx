@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 
-import { ButtonColors } from "../../components/button-colors";
-import { ButtonIcons } from "../../components/button-icons";
-import { ButtonSizes } from "../../components/button-sizes";
-import { ButtonStates } from "../../components/button-states";
 import { ComponentsOpening } from "../../components/components-opening";
-import { ComponentsRules } from "../../components/components-rules";
 import { PageFoot } from "../../components/page-foot";
+import { PartsList } from "../../components/parts-list";
 import { Band } from "../../components/section";
 import { TopBar } from "../../components/top-bar";
 
@@ -15,13 +11,7 @@ export const metadata: Metadata = {
   title: "Components: PCX brand guidelines",
 };
 
-const links = [
-  { id: "button", name: "Button" },
-  { id: "sizes", name: "Sizes" },
-  { id: "icons", name: "Icons" },
-  { id: "states", name: "States" },
-  { id: "rules", name: "Rules" },
-];
+const links = [{ id: "parts", name: "Parts" }];
 
 const ComponentsPage = function ComponentsPage() {
   return (
@@ -37,11 +27,7 @@ const ComponentsPage = function ComponentsPage() {
         className="frame-margins mx-auto max-w-frame px-frame-margin">
         <ComponentsOpening />
         <Band />
-        <ButtonColors />
-        <ButtonSizes />
-        <ButtonIcons />
-        <ButtonStates />
-        <ComponentsRules />
+        <PartsList />
         <PageFoot />
       </main>
     </Fragment>
