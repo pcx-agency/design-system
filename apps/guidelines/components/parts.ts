@@ -49,6 +49,11 @@ export const parts = [
     note: "More than one line of text.",
   },
   {
+    id: "radio-group",
+    name: "Radio group",
+    note: "One choice out of a few, in seven colors.",
+  },
+  {
     id: "separator",
     name: "Separator",
     note: "A hairline between two things, solid or dashed.",
