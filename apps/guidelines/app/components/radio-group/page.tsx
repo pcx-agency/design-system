@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+
+import { PageFrame } from "../../../components/page-frame";
+import { RadioGroupColors } from "../../../components/radio-group-colors";
+import { RadioGroupInUse } from "../../../components/radio-group-in-use";
+import { RadioGroupOpening } from "../../../components/radio-group-opening";
+import { RadioGroupRules } from "../../../components/radio-group-rules";
+import { RadioGroupStates } from "../../../components/radio-group-states";
+import { Band } from "../../../components/section";
+
+export const metadata: Metadata = {
+  title: "Radio group: PCX brand guidelines",
+};
+
+const links = [
+  { id: "colors", name: "Colors" },
+  { id: "states", name: "States and statuses" },
+  { id: "in-use", name: "In use" },
+  { id: "rules", name: "Rules" },
+];
+
+const RadioGroupPage = function RadioGroupPage() {
+  return (
+    <PageFrame current="/components" links={links}>
+      <RadioGroupOpening />
+      <Band />
+      <RadioGroupColors />
+      <RadioGroupStates />
+      <RadioGroupInUse />
+      <RadioGroupRules />
+    </PageFrame>
+  );
+};
+
+export default RadioGroupPage;
