@@ -19,6 +19,11 @@ export const parts = [
     note: "Buttons that belong together, joined into one shape.",
   },
   {
+    id: "check",
+    name: "Check box",
+    note: "A box for a choice that is on or off, in seven colors.",
+  },
+  {
     id: "input",
     name: "Input",
     note: "One line of text, in three sizes.",
