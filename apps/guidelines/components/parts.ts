@@ -14,6 +14,11 @@ export const parts = [
     note: "An action. Five looks in seven colors, and three sizes.",
   },
   {
+    id: "input",
+    name: "Input",
+    note: "One line of text, in three sizes.",
+  },
+  {
     id: "menu",
     name: "Menu",
     note: "A list of actions that opens from a button.",
