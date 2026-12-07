@@ -14,6 +14,11 @@ export const parts = [
     note: "An action. Five looks in seven colors, and three sizes.",
   },
   {
+    id: "button-group",
+    name: "Button group",
+    note: "Buttons that belong together, joined into one shape.",
+  },
+  {
     id: "input",
     name: "Input",
     note: "One line of text, in three sizes.",
