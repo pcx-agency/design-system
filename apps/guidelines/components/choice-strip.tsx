@@ -7,7 +7,7 @@ export type StripItem = {
   weight?: string;
 };
 
-type Columns = 5 | 7;
+type Columns = 4 | 5 | 7;
 
 type ChoiceStripProps = {
   // What the strip chooses, for assistive technology.
@@ -26,6 +26,7 @@ type ChoiceStripProps = {
 };
 
 const grids: Record<Columns, string> = {
+  4: "grid-cols-4",
   5: "grid-cols-5",
   7: "grid-cols-7",
 };

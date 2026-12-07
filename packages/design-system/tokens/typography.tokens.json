@@ -22,12 +22,8 @@
     },
     "weight": {
       "$type": "fontWeight",
-      "regular": {
-        "$description": "Leads, the larger running text.",
-        "$value": 400
-      },
       "medium": {
-        "$description": "Running text, notes, codes, and values.",
+        "$description": "Leads, running text, notes, codes, and values.",
         "$value": 500
       },
       "semi-bold": {
@@ -122,7 +118,7 @@
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": { "value": 20, "unit": "px" },
-        "fontWeight": "{font.weight.regular}",
+        "fontWeight": "{font.weight.medium}",
         "letterSpacing": { "value": 0, "unit": "px" },
         "lineHeight": 1.5
       },

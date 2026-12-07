@@ -1,6 +1,11 @@
+import { typography } from "@pcx-agency/design-system/typography";
 import type { CSSProperties, ReactNode } from "react";
 
+import { inWords } from "./opening-facts";
 import { Section } from "./section";
+
+// The weights the system uses. The display weight points at one of them, so it isn't counted twice.
+const ownWeights = typography.weights.filter((weight) => weight.alias === null);
 
 type PartProps = {
   // The key of the text style, such as title.
@@ -53,7 +58,7 @@ export const TypeInUse = function TypeInUse() {
       </Part>
       <Part style="title" space="mt-3">
         <h3 className="text-title text-balance text-ink">
-          Five weights, one family
+          {inWords(ownWeights.length)} weights, one family
         </h3>
       </Part>
       <Part style="lead" space="mt-4">
