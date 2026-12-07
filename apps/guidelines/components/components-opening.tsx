@@ -1,8 +1,7 @@
 import { color } from "@pcx-agency/design-system/color";
-import { Button } from "@pcx-agency/design-system/components/button";
 
 import { buttonColors } from "./button-data";
-import { ComponentStage } from "./component-stage";
+import { ComponentsFigure } from "./components-figure";
 import { OpeningFacts } from "./opening-facts";
 import { countOf, parts, partsPlanned } from "./parts";
 
@@ -51,12 +50,7 @@ export const ComponentsOpening = function ComponentsOpening() {
         </p>
       </div>
       <figure className="col-start-2 flex flex-col items-center justify-center border-t border-l border-line max-tablet:border-l-0">
-        <ComponentStage size="h-[280px] w-full max-phone:h-60">
-          <Button size="large">Start a project</Button>
-        </ComponentStage>
-        <figcaption className="mb-10 label max-tablet:mb-9">
-          The button on its guides
-        </figcaption>
+        <ComponentsFigure />
       </figure>
       <OpeningFacts facts={facts} />
     </section>
