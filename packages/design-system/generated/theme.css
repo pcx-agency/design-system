@@ -68,6 +68,7 @@
   --color-margin-fill: var(--role-margin-fill);
   --color-hatch: var(--role-hatch);
   --color-frame-ink: var(--role-frame-ink);
+  --color-field-line: var(--role-field-line);
   --color-ring: var(--role-ring);
   --color-focus: var(--role-focus);
   --color-focus-on-dark: var(--role-focus-on-dark);
@@ -101,6 +102,9 @@
   --color-innovation-yellow-fill-ink: var(--role-innovation-yellow-fill-ink);
   --color-innovation-yellow-ink: var(--role-innovation-yellow-ink);
   --color-error-ink: var(--role-error-ink);
+  --color-error-fill: var(--role-error-fill);
+  --color-error-fill-strong: var(--role-error-fill-strong);
+  --color-error-fill-ink: var(--role-error-fill-ink);
   --color-warning-ink: var(--role-warning-ink);
   --color-success-ink: var(--role-success-ink);
   --color-note-ink: var(--role-note-ink);
@@ -120,6 +124,7 @@
     --role-margin-fill: color-mix(in srgb, var(--color-deep-tech-purple-900) 38%, transparent);
     --role-hatch: color-mix(in srgb, var(--color-deep-tech-purple-500) 46%, transparent);
     --role-frame-ink: var(--color-deep-tech-purple-400);
+    --role-field-line: var(--color-slate-500);
     --role-ring: rgb(255 255 255 / 0.1);
     --role-focus: var(--color-electric-blue-500);
     --role-focus-on-dark: var(--color-electric-blue-500);
@@ -153,6 +158,9 @@
     --role-innovation-yellow-fill-ink: var(--color-slate-950);
     --role-innovation-yellow-ink: var(--color-innovation-yellow-300);
     --role-error-ink: var(--color-digital-pink-400);
+    --role-error-fill: var(--color-digital-pink-600);
+    --role-error-fill-strong: var(--color-digital-pink-700);
+    --role-error-fill-ink: var(--color-slate-50);
     --role-warning-ink: var(--color-innovation-yellow-300);
     --role-success-ink: var(--color-deep-tech-purple-400);
     --role-note-ink: var(--color-electric-blue-500);
@@ -169,6 +177,7 @@
     --role-margin-fill: color-mix(in srgb, var(--color-deep-tech-purple-900) 5%, transparent);
     --role-hatch: color-mix(in srgb, var(--color-deep-tech-purple-900) 42%, transparent);
     --role-frame-ink: var(--color-deep-tech-purple-700);
+    --role-field-line: var(--color-slate-500);
     --role-ring: color-mix(in srgb, var(--color-slate-950) 10%, transparent);
     --role-focus: var(--color-electric-blue-600);
     --role-focus-on-dark: var(--color-electric-blue-500);
@@ -202,6 +211,9 @@
     --role-innovation-yellow-fill-ink: var(--color-slate-950);
     --role-innovation-yellow-ink: var(--color-innovation-yellow-800);
     --role-error-ink: var(--color-digital-pink-700);
+    --role-error-fill: var(--color-digital-pink-600);
+    --role-error-fill-strong: var(--color-digital-pink-700);
+    --role-error-fill-ink: var(--color-slate-50);
     --role-warning-ink: var(--color-innovation-yellow-800);
     --role-success-ink: var(--color-deep-tech-purple-700);
     --role-note-ink: var(--color-electric-blue-700);
