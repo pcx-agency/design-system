@@ -3,6 +3,7 @@ import { layout } from "@pcx-agency/design-system/layout";
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
+import { bordersBetween, cell, threeCells } from "./three-cells";
 
 type Radius = (typeof layout.radii)[number];
 
@@ -12,15 +13,6 @@ const fills: Record<Radius["key"], string> = {
   field: "bg-brand-field inner-ring",
   pill: "bg-highlight",
 };
-
-// Lines between the cells: three columns, then one below the narrow width.
-const borders = [
-  "",
-  "border-l max-narrow:border-t max-narrow:border-l-0",
-  "border-l max-narrow:border-t max-narrow:border-l-0",
-];
-
-const cell = "border-line px-frame-padding py-14 max-tablet:py-9";
 
 const sizeOf = function sizeOf(radius: Radius): string {
   return radius.isFull ? "Full" : `${radius.pixels}px`;
@@ -39,11 +31,11 @@ export const CornerRoles = function CornerRoles() {
       title="Corners"
       text={`${inWords(layout.radii.length)} corners, each named for what takes it. Control and Field are continuous curves where the browser can draw them.`}
       isFlush>
-      <div className="grid grid-cols-3 max-narrow:grid-cols-1">
+      <div className={threeCells}>
         {layout.radii.map((radius, index) => (
           <article
             key={radius.key}
-            className={`${cell} ${borders[index] ?? ""}`}>
+            className={`${cell} ${bordersBetween[index] ?? ""}`}>
             <div
               className={`h-28 ${radius.utility} ${fills[radius.key]}`}
               aria-hidden="true"
@@ -74,7 +66,7 @@ export const CornerRoles = function CornerRoles() {
             <div className="h-full rounded-field-in-4 bg-ground inner-ring" />
           </div>
         </div>
-        <div className={`${cell} ${borders[1]}`}>
+        <div className={`${cell} ${bordersBetween[1]}`}>
           <h3 className="text-heading text-ink">Nested</h3>
           <div className="mt-1 flex">
             <CopyButton code="rounded-field-in-4" align="start" />

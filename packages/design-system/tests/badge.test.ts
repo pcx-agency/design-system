@@ -7,6 +7,7 @@ import {
   contrastRatio,
   hexFromChannels,
 } from "../source/color-math.ts";
+import { badgeMeasures as measures } from "../source/components/badge-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
@@ -215,4 +216,114 @@ test("the solid look of each color reaches AA, at rest and under the pointer, in
       }
     }
   }
+});
+
+// The pixels of the one class with this prefix, such as 24 for `h-6`.
+const pixelsOf = function pixelsOf(classes: string[], prefix: string) {
+  const found = classes.find((name) =>
+    new RegExp(`^${prefix}-[\\d.]+$`).test(name),
+  );
+  assert.ok(found, `a class ${prefix}- in ${classes.join(" ")}`);
+  return Number(found.slice(prefix.length + 1)) * measures.unit;
+};
+
+// The classes of one size, from the block of the sizes.
+const sizeOf = function sizeOf(name: string): string[] {
+  const block = source.slice(source.indexOf("size: {"));
+  const [, classes = ""] =
+    new RegExp(`\\b${name}:\\s*"([^"]+)"`).exec(block) ?? [];
+  return classes.split(" ");
+};
+
+test("every size is the measures: its height, the room at its sides and its gap", () => {
+  for (const size of ["default", "large"] as const) {
+    const classes = sizeOf(size);
+    assert.equal(pixelsOf(classes, "h"), measures.heights[size], `${size} h`);
+    assert.equal(pixelsOf(classes, "px"), measures.padding[size], `${size} px`);
+    assert.equal(pixelsOf(classes, "gap"), measures.gap[size], `${size} gap`);
+    // On the side of the dot the room is less, by half a unit of space.
+    const [, room = ""] =
+      new RegExp(
+        `point: true, size: "${size}", className: "pl-([\\d.]+)"`,
+      ).exec(source) ?? [];
+    assert.equal(Number(room) * measures.unit, measures.beside[size], size);
+    assert.equal(
+      measures.padding[size] - measures.beside[size],
+      measures.unit / 2,
+    );
+  }
+});
+
+test("the dot is the measure, a circle in the color its look names", () => {
+  const point = classesOf("true");
+  assert.ok(point.includes(`before:size-${measures.dot / measures.unit}`));
+  assert.ok(point.includes("before:rounded-full"));
+  assert.ok(point.includes("before:bg-(color:--badge-dot)"));
+});
+
+test("the line of the outline look and the washes are the shares of the measures", () => {
+  const { quiet, strong } = measures.washes;
+  assert.ok(base.includes("border"));
+  assert.equal(measures.line, 1, "a class `border` draws one pixel");
+  assert.ok(
+    classesOf("outline").includes(
+      `border-(color:--badge-ink)/${measures.strength}`,
+    ),
+  );
+  assert.ok(classesOf("soft").includes(`bg-(color:--badge-ink)/${quiet}`));
+  assert.ok(
+    classesOf("soft").includes(
+      `[&:is(a,button)]:hover:bg-(color:--badge-ink)/${strong}`,
+    ),
+  );
+  assert.ok(
+    classesOf("outline").includes(
+      `[&:is(a,button)]:hover:bg-(color:--badge-ink)/${quiet}`,
+    ),
+  );
+});
+
+// What the badge shares with the button, for a badge that is a link or a button.
+test("the focus outline is the button's, its color named at all times", () => {
+  for (const name of [
+    "outline-focus",
+    "focus-visible:outline-(length:--line-strong)",
+    "focus-visible:outline-offset-3",
+  ]) {
+    assert.ok(base.includes(name), name);
+  }
+});
+
+test("a badge that is a link or a button takes the touch target of the button, and only such a badge", () => {
+  const press = "pointer-coarse:[&:is(a,button)]:after:";
+  for (const name of [
+    "absolute",
+    "top-1/2",
+    "left-1/2",
+    "size-full",
+    `min-h-${measures.touch / measures.unit}`,
+    `min-w-${measures.touch / measures.unit}`,
+    "-translate-1/2",
+  ]) {
+    assert.ok(base.includes(`${press}${name}`), name);
+  }
+  assert.ok(base.includes("relative"));
+  // No other class of the badge draws a target or answers the pointer for every badge.
+  assert.ok(!base.some((name) => name.startsWith("pointer-coarse:after:")));
+  assert.ok(!source.split(/[\s"`]/).some((name) => /^hover:/.test(name)));
+});
+
+test("the motion is the measure, read from the classes", () => {
+  assert.ok(base.includes(`duration-${measures.motion}`));
+});
+
+test("the badge is a pill, by the token of the pill", () => {
+  assert.ok(base.includes("rounded-pill"));
+});
+
+test("the default is the outline look in the ink of the theme, at the default size and with no dot", () => {
+  assert.match(
+    source,
+    /defaultVariants:\s*\{\s*color: "ink",\s*variant: "outline",\s*size: "default",\s*point: false,?\s*\}/,
+  );
 });

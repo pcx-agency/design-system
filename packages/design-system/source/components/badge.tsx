@@ -65,7 +65,7 @@ export const badgeVariants = cva(
       },
     },
     compoundVariants: [
-      // The dot carries air inside its own box, so on its side the padding is one unit of
+      // The dot carries air inside its own box, so on its side the padding is half a unit of
       // space smaller.
       { point: true, size: "default", className: "pl-1.5" },
       { point: true, size: "large", className: "pl-2" },

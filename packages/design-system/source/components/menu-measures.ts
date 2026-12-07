@@ -5,22 +5,22 @@
 export const menuMeasures = {
   // The unit of space, which the classes of the menu count in.
   unit: 4,
-  rowHeight: 40,
-  rowPadding: 12,
-  rowGap: 8,
-  iconSize: 16,
-  labelHeight: 32,
+  row: { height: 40, padding: 12, gap: 8 },
+  icon: 16,
+  label: { height: 32 },
   // The dot of a radio row.
-  dotSize: 6,
-  panelMinimumWidth: 192,
-  panelPadding: 4,
-  // The room between the panel and its trigger.
-  panelOffset: 8,
+  dot: 6,
+  panel: {
+    minimumWidth: 192,
+    padding: 4,
+    // The room between the panel and its trigger.
+    offset: 8,
+    blur: 14,
+    // The ground under the panel, in percent.
+    wash: 82,
+  },
   // The room between the panel and the edge of the window.
   windowRoom: 8,
-  panelBlur: 14,
-  // The ground under the panel, in percent.
-  panelWash: 82,
   motion: 140,
   // Where the panel of an inner menu stands beside its row: level with the first row (the padding
   // and the line of the parent), and past the outer edge of the parent by that and 4 of air.

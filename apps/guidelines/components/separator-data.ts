@@ -32,9 +32,3 @@ export const separatorLooks: readonly SeparatorLook[] = [
       "A dashed hairline in the strong line. It reads lighter, because half of it is air.",
   },
 ];
-
-// The weight of a hairline, in pixels, as the line token sets it.
-export const hairlineWeight = 1;
-
-// The length of a dash, in pixels, as the line token sets it.
-export const segmentSpan = 6;

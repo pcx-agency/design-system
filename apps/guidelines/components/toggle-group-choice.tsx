@@ -8,7 +8,9 @@ import { Bold, Italic, Underline } from "lucide-react";
 import { useState } from "react";
 
 import { CopyButton } from "./copy-button";
+import { Readout } from "./readout";
 import { Section } from "./section";
+import { bordersBetween, cell, threeCells } from "./three-cells";
 
 // A group with one choice ends with nothing chosen when the item that is on is pressed again.
 // These groups keep the last choice, so they store the next value only when it isn't empty.
@@ -39,8 +41,8 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
       title="Choice"
       text="One item at a time, or any number with multiple. The group says its value as it changes, and a column keeps working with the arrow keys."
       isFlush>
-      <div className="grid grow grid-cols-3 max-narrow:grid-cols-1">
-        <article className="border-line px-frame-padding py-14 max-tablet:py-9">
+      <div className={`grow ${threeCells}`}>
+        <article className={`${cell} ${bordersBetween[0]}`}>
           <div className="flex h-12 items-end">
             <ToggleGroup
               color="electric-blue"
@@ -56,13 +58,11 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
           <div className="mt-1 flex">
             <CopyButton code="multiple={false}" align="start" />
           </div>
-          <p
-            className="mt-4 text-small text-muted-ink tabular-nums"
-            aria-live="polite">
-            Value: {sayValue(one)}
-          </p>
+          <Readout label="Value" className="mt-8">
+            {sayValue(one)}
+          </Readout>
         </article>
-        <article className="border-l border-line px-frame-padding py-14 max-tablet:py-9 max-narrow:border-t max-narrow:border-l-0">
+        <article className={`${cell} ${bordersBetween[1]}`}>
           <div className="flex h-12 items-end">
             <ToggleGroup
               multiple
@@ -86,13 +86,11 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
           <div className="mt-1 flex">
             <CopyButton code="multiple" align="start" />
           </div>
-          <p
-            className="mt-4 text-small text-muted-ink tabular-nums"
-            aria-live="polite">
-            Value: {sayValue(many)}
-          </p>
+          <Readout label="Value" className="mt-8">
+            {sayValue(many)}
+          </Readout>
         </article>
-        <article className="border-l border-line px-frame-padding py-14 max-tablet:py-9 max-narrow:border-t max-narrow:border-l-0">
+        <article className={`${cell} ${bordersBetween[2]}`}>
           <div className="flex items-end">
             <ToggleGroup
               orientation="vertical"
@@ -109,11 +107,9 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
           <div className="mt-1 flex">
             <CopyButton code='orientation="vertical"' align="start" />
           </div>
-          <p
-            className="mt-4 text-small text-muted-ink tabular-nums"
-            aria-live="polite">
-            Value: {sayValue(column)}
-          </p>
+          <Readout label="Value" className="mt-8">
+            {sayValue(column)}
+          </Readout>
         </article>
       </div>
     </Section>

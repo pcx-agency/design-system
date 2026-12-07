@@ -16,7 +16,7 @@ const items = [
 export const SeparatorInUse = function SeparatorInUse() {
   return (
     <Section
-      id="use"
+      id="in-use"
       title="In use"
       text="A stack of rows with a separator between them only, never above the first or below the last.">
       <div>

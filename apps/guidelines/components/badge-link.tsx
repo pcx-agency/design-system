@@ -1,8 +1,10 @@
 import { Badge } from "@pcx-agency/design-system/components/badge";
+import { badgeMeasures as measures } from "@pcx-agency/design-system/measures/badge";
 
 import { badgeLooks } from "./badge-data";
 import { CopyButton } from "./copy-button";
 import { Section } from "./section";
+import { bordersBetween, cell, threeCells } from "./three-cells";
 
 // The badge as a link and as a button, in each look. A link or a button answers the pointer
 // with a field, and the keyboard with the focus outline.
@@ -13,11 +15,11 @@ export const BadgeLink = function BadgeLink() {
       title="As a link"
       text="With render, the badge becomes a link or a button. Only then does it answer the pointer and the keyboard."
       isFlush>
-      <div className="grid grow grid-cols-3 max-narrow:grid-cols-1">
+      <div className={`grow ${threeCells}`}>
         {badgeLooks.map((look, index) => (
           <article
             key={look.key}
-            className={`border-line px-frame-padding py-14 max-tablet:py-9 ${index === 0 ? "" : "border-l max-narrow:border-t max-narrow:border-l-0"}`}>
+            className={`${cell} ${bordersBetween[index] ?? ""}`}>
             <div className="flex h-12 flex-wrap items-end gap-3">
               <Badge
                 color="electric-blue"
@@ -39,8 +41,10 @@ export const BadgeLink = function BadgeLink() {
               <CopyButton code={`variant="${look.key}"`} align="start" />
             </div>
             <p className="mt-4 text-small text-muted-ink">
-              {look.key === "outline" && "A field of the ink at 10 percent."}
-              {look.key === "soft" && "A field of the ink at 16 percent."}
+              {look.key === "outline" &&
+                `A field of the ink at ${measures.washes.quiet} percent.`}
+              {look.key === "soft" &&
+                `A field of the ink at ${measures.washes.strong} percent.`}
               {look.key === "solid" && "The strong fill of the color."}
             </p>
           </article>

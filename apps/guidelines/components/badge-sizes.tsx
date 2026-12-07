@@ -7,14 +7,7 @@ import { ReadingBadge, useHeightReading } from "./badge-measured";
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
-
-// Lines between the cells: two columns, then one below the narrow width.
-const bordersBetween = [
-  "",
-  "border-l max-narrow:border-t max-narrow:border-l-0",
-];
-
-const cell = "border-line px-frame-padding py-14 max-tablet:py-9";
+import { bordersBetween, cell } from "./three-cells";
 
 type SizeBoxProps = {
   size: NonNullable<BadgeProps["size"]>;

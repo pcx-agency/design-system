@@ -11,22 +11,22 @@ export const MenuRules = function MenuRules() {
     (weight) => weight.key === "semi-bold",
   );
   const rules = [
-    `The panel is at least ${measures.panelMinimumWidth} pixels wide, with ${measures.panelPadding} pixels of padding, and sits ${measures.panelOffset} pixels from its trigger and ${measures.windowRoom} pixels inside the window.`,
-    `The panel takes the field of the top bar: the ground at ${measures.panelWash} percent, with a blur of ${measures.panelBlur} pixels, inside a hairline in the strong line. It has no shadow.`,
-    `A row is ${measures.rowHeight} pixels tall, with ${measures.rowPadding} pixels of padding at each side and a gap of ${measures.rowGap} pixels. It doesn't grow on a touch screen.`,
+    `The panel is at least ${measures.panel.minimumWidth} pixels wide, with ${measures.panel.padding} pixels of padding, and sits ${measures.panel.offset} pixels from its trigger and ${measures.windowRoom} pixels inside the window.`,
+    `The panel takes the field of the top bar: the ground at ${measures.panel.wash} percent, with a blur of ${measures.panel.blur} pixels, inside a hairline in the strong line. It has no shadow.`,
+    `A row is ${measures.row.height} pixels tall, with ${measures.row.padding} pixels of padding at each side and a gap of ${measures.row.gap} pixels. It doesn't grow on a touch screen.`,
     `A row is set in the small style at the semi-bold weight, ${semiBold?.value}, as a button is.`,
-    `The corner of a row is the corner of the panel less the ${measures.panelPadding} pixels of padding.`,
-    `An icon in a row is ${measures.iconSize} pixels, in the muted ink. A check or a dot stands in a column of ${measures.iconSize} pixels at the start, and the dot is ${measures.dotSize} pixels.`,
+    `The corner of a row is the corner of the panel less the ${measures.panel.padding} pixels of padding.`,
+    `An icon in a row is ${measures.icon} pixels, in the muted ink. A check or a dot stands in a column of ${measures.icon} pixels at the start, and the dot is ${measures.dot} pixels.`,
     "The row under the pointer or the keyboard is a solid field in Electric Blue, and its text, icon and shortcut take the letters of that field.",
     `A disabled row is half as strong and takes no pointer. The panel moves and fades in ${measures.motion} milliseconds, and it only appears with reduced motion.`,
-    "There is no destructive look yet, because the tokens have no status colors.",
+    "There is no destructive look yet: a row that deletes looks like any other row.",
   ];
 
   return (
     <Section
       id="rules"
       title="Rules"
-      text="A few rules the menu already follows, with the sizes read from its data."
+      text="A few rules the menu already follows."
       head={<Tag>Proposed</Tag>}>
       <RuleList rules={rules} />
     </Section>

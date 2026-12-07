@@ -74,3 +74,17 @@ export const Band = function Band() {
     <div className="rule -mx-frame-margin h-10 hatch" aria-hidden="true" />
   );
 };
+
+type SubheadingProps = { children: ReactNode };
+
+// A heading inside the body of a section, over a list of its own, such as "States". It keeps
+// room above it wherever something stands before it. Every one after the first also stands
+// under a line, so the lists read apart: the first is the first heading of its level among its
+// siblings, whatever stands before it.
+export const Subheading = function Subheading({ children }: SubheadingProps) {
+  return (
+    <h3 className="border-line text-heading text-ink not-first:mt-14 not-first-of-type:border-t not-first-of-type:pt-10">
+      {children}
+    </h3>
+  );
+};

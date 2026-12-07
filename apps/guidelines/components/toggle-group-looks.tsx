@@ -6,7 +6,7 @@ import {
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
-import { toggleGroupLooks, toggleGroupSizes } from "./toggle-data";
+import { toggleGroupLooks, toggleGroupSizes } from "./toggle-group-data";
 
 // Both looks in the three sizes, one row for each look. Every group stands on the same line
 // of its row, so the heights can be compared. The groups are real, so they answer the

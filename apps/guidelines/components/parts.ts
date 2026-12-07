@@ -1,6 +1,6 @@
 import { inWords } from "./opening-facts";
 
-// The parts the design system holds so far, in alphabetical order by name. The id is the
+// The parts the design system holds so far, in alphabetical order by name. The ID is the
 // last part of the path of the page of a part.
 export const parts = [
   {

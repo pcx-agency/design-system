@@ -17,7 +17,7 @@ import { Section } from "./section";
 
 // A row that opens a second panel at its side. The panel looks like the first, and the row
 // keeps a wash of the ink while the panel is open.
-export const MenuInnerSection = function MenuInnerSection() {
+export const MenuInnerMenu = function MenuInnerMenu() {
   return (
     <Section
       id="inner-menu"
