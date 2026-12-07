@@ -1,3 +1,4 @@
+import { Badge } from "@pcx-agency/design-system/components/badge";
 import type { ReactNode } from "react";
 
 type SectionProps = {
@@ -52,13 +53,18 @@ export const Section = function Section({
 
 type TagProps = { children: ReactNode };
 
-// A small outlined tag with a dot in the accent color.
+// A small outlined tag with a dot: the large badge, as a paragraph. The purple line, the muted
+// letters and the yellow point are devices of the page, not colors of the badge, whose ink
+// outline reads its own ink. So the tag sets all three itself, and the classes from outside win.
 export const Tag = function Tag({ children }: TagProps) {
   return (
-    <p className="mt-5 inline-flex items-center gap-2 rounded-pill border border-strong-line py-[5px] pr-2.5 pl-2 label whitespace-nowrap">
-      <i className="size-1.5 rounded-full bg-accent" />
+    <Badge
+      render={<p />}
+      size="large"
+      point
+      className="mt-5 border-(color:--role-strong-line) text-(color:--role-muted-ink) [--badge-dot:var(--role-accent)]">
       {children}
-    </p>
+    </Badge>
   );
 };
 

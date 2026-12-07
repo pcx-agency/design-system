@@ -55,6 +55,9 @@ The components live in the package, in `packages/design-system/source/components
 - A page imports a component by its file, such as `@pcx-agency/design-system/components/button`.
 - The website's stylesheet imports `@pcx-agency/design-system/components.css`, so Tailwind CSS keeps the classes of the components.
 - A component uses the utilities of the package only. The `label` and `code` utilities still live in the website.
+- A part shares the button's props and looks where it can: `variant`, `color` and `size`, the same seven colors, the focus outline, the touch target of 44 pixels and the disabled look. Where a part can't follow one of them, its comment says why.
+- The test `tests/parts.test.ts` holds the house rules for every component file: no gradient, no glow, no shadow, no typed color and no icon library.
+- There is no look for a destructive action or for an error yet, because the tokens have no status colors.
 
 ## Fonts
 
