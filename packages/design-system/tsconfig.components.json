@@ -9,5 +9,9 @@
     "allowImportingTsExtensions": true,
     "types": []
   },
-  "include": ["source/components/**/*.tsx", "source/class-names.ts"]
+  "include": [
+    "source/components/**/*.tsx",
+    "source/components/**/*.ts",
+    "source/class-names.ts"
+  ]
 }

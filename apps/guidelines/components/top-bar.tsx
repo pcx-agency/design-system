@@ -1,7 +1,6 @@
-import { Fragment } from "react";
-
 import { Logo } from "./logo";
 import { ThemeSwitch } from "./theme-switch";
+import { TopBarMenu } from "./top-bar-menu";
 
 export type PageLink = { id: string; name: string };
 
@@ -46,46 +45,48 @@ type TopBarProps = {
 
 const quietText = "text-small font-medium whitespace-nowrap text-muted-ink";
 
-// The bar stays in view. On a phone the pages don't fit in it, so they stand in a row of
-// their own under the bar, and that row scrolls away with the page. On the smallest phones
-// the pages spread from edge to edge of that row, so all of them fit.
+// The bar stays in view. From the tablet width up it names the guidelines and links the pages.
+// From the broad width up it also links the sections of the page, because only there do the
+// sections of the longest page fit beside the pages. Below the broad width the sections live
+// in the menu at the end of the bar, and below the tablet width the pages do too.
 export const TopBar = function TopBar({ current, links }: TopBarProps) {
   return (
-    <Fragment>
-      <header className="sticky top-0 z-20 border-b border-line bg-ground/82 backdrop-blur-[14px]">
-        <div className="mx-auto flex h-frame-bar max-w-frame items-center gap-5 px-[calc(var(--frame-margin)+var(--frame-padding))]">
-          <a className="inline-flex text-ink" href="#top">
-            <Logo label="PCX" className="h-[22px]" />
-          </a>
-          <div
-            className={`flex items-center gap-2.5 border-l border-line pl-5 max-phone:hidden ${quietText}`}>
-            <span>Brand guidelines</span>
-            <i className="text-muted-ink/60 not-italic" aria-hidden="true">
-              /
-            </i>
-            <PageLinks current={current} className="flex gap-3" />
-          </div>
-          <nav
-            className="ml-auto flex gap-1 max-laptop:hidden"
-            aria-label="On this page">
-            {links.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className="rounded-pill px-3 py-1.5 text-small font-medium text-muted-ink transition-colors duration-140 hover:bg-muted-ink/10 hover:text-ink">
-                {link.name}
-              </a>
-            ))}
-          </nav>
-          <ThemeSwitch />
+    <header className="sticky top-0 z-20 border-b border-line bg-ground/82 backdrop-blur-[14px]">
+      <div className="mx-auto flex h-frame-bar max-w-frame items-center gap-5 px-[calc(var(--frame-margin)+var(--frame-padding))]">
+        <a className="inline-flex text-ink" href="#top">
+          <Logo label="PCX" className="h-[22px]" />
+        </a>
+        <div
+          className={`flex items-center gap-2.5 border-l border-line pl-5 max-tablet:hidden ${quietText}`}>
+          <span>Brand guidelines</span>
+          <i className="text-muted-ink/60 not-italic" aria-hidden="true">
+            /
+          </i>
+          <PageLinks current={current} className="flex gap-3" />
         </div>
-      </header>
-      <div className="hidden border-b border-line max-phone:block">
-        <PageLinks
-          current={current}
-          className={`flex h-10 items-center gap-4 px-[calc(var(--frame-margin)+var(--frame-padding))] max-compact:justify-between max-compact:gap-2 ${quietText}`}
+        <nav
+          className="ml-auto flex gap-1 max-broad:hidden"
+          aria-label="On this page">
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className="rounded-pill px-3 py-1.5 text-small font-medium text-muted-ink transition-colors duration-140 hover:bg-muted-ink/10 hover:text-ink">
+              {link.name}
+            </a>
+          ))}
+        </nav>
+        <ThemeSwitch />
+        {/* Where the section links are hidden, a menu holds them and the pages. */}
+        <TopBarMenu
+          pages={pages.map((page) => ({ href: page.path, name: page.name }))}
+          currentHref={current}
+          sections={links.map((link) => ({
+            href: `#${link.id}`,
+            name: link.name,
+          }))}
         />
       </div>
-    </Fragment>
+    </header>
   );
 };
