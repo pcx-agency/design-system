@@ -98,8 +98,8 @@ const colorRoles = [
   return {
     key,
     fill: role("fill"),
-    fillInk: role("fill-ink"),
-    fillStrong: role("fill-strong"),
+    lettersOnFill: role("fill-ink"),
+    strongFill: role("fill-strong"),
     ink: role("ink"),
   };
 });
@@ -118,7 +118,9 @@ test("the badge has the seven colors of the button, each with its four roles", (
     ],
   );
   for (const entry of colorRoles) {
-    assert.ok(entry.fill && entry.fillInk && entry.fillStrong && entry.ink);
+    assert.ok(
+      entry.fill && entry.lettersOnFill && entry.strongFill && entry.ink,
+    );
   }
 });
 
@@ -205,13 +207,13 @@ test("the solid look of each color reaches AA, at rest and under the pointer, in
   for (const theme of themes) {
     const document = themeDocument(theme);
     for (const entry of colorRoles) {
-      const letters = resolveColor(document, `role.${entry.fillInk}`);
-      for (const field of [entry.fill, entry.fillStrong]) {
+      const letters = resolveColor(document, `role.${entry.lettersOnFill}`);
+      for (const field of [entry.fill, entry.strongFill]) {
         const behind = resolveColor(document, `role.${field}`);
         const ratio = contrastRatio(letters.hex, behind.hex);
         assert.ok(
           ratio >= floor,
-          `${theme} ${entry.fillInk} on ${field}: ${ratio.toFixed(2)}`,
+          `${theme} ${entry.lettersOnFill} on ${field}: ${ratio.toFixed(2)}`,
         );
       }
     }
