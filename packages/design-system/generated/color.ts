@@ -28,6 +28,7 @@ export const color = {
     "margin-fill",
     "hatch",
     "frame-ink",
+    "field-line",
     "ring",
     "focus",
     "focus-on-dark",
@@ -61,6 +62,9 @@ export const color = {
     "innovation-yellow-fill-ink",
     "innovation-yellow-ink",
     "error-ink",
+    "error-fill",
+    "error-fill-strong",
+    "error-fill-ink",
     "warning-ink",
     "success-ink",
     "note-ink"

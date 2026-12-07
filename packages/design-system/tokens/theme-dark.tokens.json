@@ -62,6 +62,10 @@
       "$description": "The outline of a point where guides meet.",
       "$value": "{deep-tech-purple.400}"
     },
+    "field-line": {
+      "$description": "The line around a field at rest. It is Slate, the quiet line of the brand, at a shade that reaches three to one against the ground in both themes.",
+      "$value": "{slate.500}"
+    },
     "ring": {
       "$description": "The inner edge of a color field, so it holds its shape on the ground.",
       "$value": {
@@ -198,6 +202,18 @@
     "error-ink": {
       "$description": "The letters, the icon and the line of an error, and of an action that deletes.",
       "$value": "{role.digital-pink-ink}"
+    },
+    "error-fill": {
+      "$description": "The fill of a control that is on while it is in an error, such as a check box or a switch.",
+      "$value": "{role.digital-pink-fill}"
+    },
+    "error-fill-strong": {
+      "$description": "The fill of an error under the pointer.",
+      "$value": "{role.digital-pink-fill-strong}"
+    },
+    "error-fill-ink": {
+      "$description": "The mark on the fill of an error.",
+      "$value": "{role.digital-pink-fill-ink}"
     },
     "warning-ink": {
       "$description": "The letters, the icon and the line of a warning.",
