@@ -28,6 +28,8 @@ const pageInWords = function pageInWords(target: number) {
 // Previous and next only, for a list with no page numbers to show. Below the phone width the
 // word hides, and the link keeps its name from its label. The read-out says where the person
 // is and where each link leads, so the ends of the list show: there a link leads nowhere.
+// A screen reader hears only the current page when it changes. The two others follow from it,
+// and three values read in a row with no label would tell a listener nothing.
 export const PaginationSimple = function PaginationSimple() {
   const [page, setPage] = useState(4);
   const addressOf = (target: number) =>
@@ -64,8 +66,16 @@ export const PaginationSimple = function PaginationSimple() {
         className="mt-10"
         items={[
           { label: "Current page", value: readoutForPagination(page, total) },
-          { label: "Previous leads to", value: pageInWords(page - 1) },
-          { label: "Next leads to", value: pageInWords(page + 1) },
+          {
+            label: "Previous leads to",
+            value: pageInWords(page - 1),
+            isSilent: true,
+          },
+          {
+            label: "Next leads to",
+            value: pageInWords(page + 1),
+            isSilent: true,
+          },
         ]}
       />
     </Section>
