@@ -34,6 +34,11 @@ export const parts = [
     note: "A box for a choice that is on or off, in seven colors.",
   },
   {
+    id: "collapsible",
+    name: "Collapsible",
+    note: "A panel that opens and closes, with no look of its own.",
+  },
+  {
     id: "context-menu",
     name: "Context menu",
     note: "The menu of a pointer, opened by a right-click or a long press.",
