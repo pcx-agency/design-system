@@ -5,6 +5,8 @@ import { measuresForSwitch as measures } from "@pcx-agency/design-system/measure
 
 import { focusHeld } from "./focus-held";
 import { partColors } from "./part-colors";
+import { editorName, nextEditorName } from "./project-people";
+import { projectStory } from "./project-story";
 
 export const colorsForSwitch = partColors;
 
@@ -83,7 +85,38 @@ export const statusesForSwitch: readonly ((typeof statesForSwitch)[number] & {
     description:
       "The whole switch takes the error color, on or off: its line and its thumb, and when it is on, its fill. No part of it keeps its own color. A mark and words say it too, because a color is never the only sign.",
     code: "aria-invalid",
-    message: "This setting can't be saved yet.",
+    message: "Add a contact email before you turn this on.",
     isInvalid: true,
   },
 ];
+
+// The rows of the settings screen: the two shared settings of the story and two more of the
+// same project, each with a second line that says what it does. A switch takes hold at once.
+const [summary, shared] = projectStory.settings;
+
+export const settingsForSwitch = [
+  {
+    value: summary.value,
+    label: summary.label,
+    description: "Every Monday, a short note on what changed in the project.",
+    isOn: true,
+  },
+  {
+    value: shared.value,
+    label: shared.label,
+    description: `${editorName} and ${nextEditorName} find it in their own list.`,
+    isOn: true,
+  },
+  {
+    value: "comments",
+    label: "Let clients comment on pages",
+    description: "A client with the link can leave a note beside any page.",
+    isOn: false,
+  },
+  {
+    value: "approval",
+    label: "Ask before a page goes live",
+    description: "No page is published until the owner says yes.",
+    isOn: false,
+  },
+] as const;
