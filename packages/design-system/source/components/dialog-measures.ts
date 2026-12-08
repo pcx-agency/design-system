@@ -1,0 +1,37 @@
+// What the Dialog measures, as data: the numbers the guidelines page shows. It has no
+// "use client", so a page on the server reads it too. The component draws these numbers in its
+// classes, and a test holds the two together, so a number here that the component no longer
+// draws fails `pnpm test`. Sizes are in pixels and times in milliseconds.
+import { buttonMeasures } from "./button-measures.ts";
+import { menuMeasures } from "./menu-measures.ts";
+
+export const dialogMeasures = {
+  // The unit of space, which the classes of the dialog count in.
+  unit: menuMeasures.unit,
+  // The widest the dialog stands.
+  width: 448,
+  // The room between the dialog and each edge of the window, which is also the least room it
+  // keeps there on a phone.
+  windowRoom: 16,
+  // The room inside the dialog, and between its blocks.
+  padding: 24,
+  gap: 16,
+  // The room between the name and the words under it.
+  headerGap: 8,
+  // The room between two actions.
+  footerGap: 8,
+  // The room above the actions: the gap between the blocks and 16 more.
+  footerRoom: 32,
+  // The body, which scrolls: the room between its lines and its words, and how far inside it
+  // its focus outline is drawn.
+  body: { padding: 16, focusInset: 2 },
+  // The button that closes it: its height, and its room from the top and the end corner.
+  close: { size: buttonMeasures.heights.small, room: 12 },
+  // The room kept at the end of the head, so a long name never runs under the close button.
+  closeClearance: 32,
+  // The move, which is a rise.
+  rise: 4,
+  motion: menuMeasures.motion,
+  // The count of exported parts.
+  parts: 9,
+} as const;
