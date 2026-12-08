@@ -1,21 +1,13 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 import { ArrowRight, Plus } from "lucide-react";
-import type { ReactNode } from "react";
 
-import { Section } from "./section";
-import { bordersBetween, cell, threeCells } from "./three-cells";
-
-type Form = {
-  key: string;
-  name: string;
-  description: string;
-  specimen: ReactNode;
-};
+import { IconForms } from "./icon-forms";
+import type { IconForm } from "./icon-forms";
 
 // The icons only decorate here, so assistive technology skips them. The button with only an
 // icon carries a name of its own. An icon beside text says where it stands, so the button
 // takes one unit of space off the padding on that side.
-const forms: readonly Form[] = [
+const forms: readonly IconForm[] = [
   {
     key: "first",
     name: "Icon first",
@@ -56,24 +48,9 @@ const forms: readonly Form[] = [
 // The button with an icon, one cell for each form.
 export const ButtonIcons = function ButtonIcons() {
   return (
-    <Section
-      id="icons"
-      title="Icons"
+    <IconForms
       text="An icon beside the text, or alone. It grows with the size of its button."
-      isFlush>
-      <div className={`grow ${threeCells}`}>
-        {forms.map((form, index) => (
-          <article
-            key={form.key}
-            className={`${cell} ${bordersBetween[index] ?? ""}`}>
-            <div className="flex">{form.specimen}</div>
-            <h3 className="mt-8 text-heading text-ink">{form.name}</h3>
-            <p className="mt-1 text-body text-pretty text-muted-ink">
-              {form.description}
-            </p>
-          </article>
-        ))}
-      </div>
-    </Section>
+      forms={forms}
+    />
   );
 };
