@@ -12,8 +12,8 @@ type ColorKey = PartColor["key"];
 // What the page says about each color.
 const notes: Record<ColorKey, string> = {
   "deep-tech-purple": "The ink of Deep Tech Purple, and its fill.",
-  "electric-blue": "The ink of Electric Blue, and its 600 fill.",
-  "digital-pink": "The ink of Digital Pink, and its 600 fill.",
+  "electric-blue": "The ink of Electric Blue, on its 600 fill.",
+  "digital-pink": "The ink of Digital Pink, on its 600 fill.",
   "innovation-yellow":
     "The ink of Innovation Yellow, with dark letters on its fill.",
   "ink":
@@ -45,7 +45,7 @@ export const badgeLooks: readonly BadgeLook[] = [
   {
     key: "soft",
     name: "Soft",
-    description: `No line, and a field of the ink at ${measures.washes.quiet} percent.`,
+    description: `No line, a field of ink at ${measures.washes.quiet} percent.`,
   },
   {
     key: "solid",
