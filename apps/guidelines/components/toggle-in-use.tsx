@@ -6,7 +6,7 @@ import { useState } from "react";
 
 import { inWords } from "./opening-facts";
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The pages of the Studio website, each with who changed it last and when.
@@ -48,11 +48,9 @@ export const ToggleInUse = function ToggleInUse() {
           {count}
         </p>
       </ScreenHead>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {pages.map((page) => (
-          <li
-            key={page.name}
-            className="flex items-center justify-between gap-4 py-4">
+          <ScreenRow key={page.name} gap={4}>
             <div className="min-w-0">
               <p className="text-body text-ink">{page.name}</p>
               <p className="mt-1 text-small text-muted-ink">{page.line}</p>
@@ -65,9 +63,9 @@ export const ToggleInUse = function ToggleInUse() {
               aria-label={`Star ${page.name}`}>
               <Star aria-hidden="true" />
             </Toggle>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

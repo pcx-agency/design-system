@@ -1,6 +1,6 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { stepsForTrail, teamForTrail } from "./trail-data";
 import { ShownSteps } from "./trail-shown-steps";
@@ -26,19 +26,17 @@ export const InUseForTrail = function InUseForTrail() {
         <ScreenHead title={current} text={teamForTrail.line}>
           <Button size="small">{teamForTrail.action}</Button>
         </ScreenHead>
-        <ul className="dash-between dash-top">
+        <ScreenList>
           {teamForTrail.people.map((person) => (
-            <li
-              key={person.name}
-              className="flex items-center justify-between gap-4 py-4">
+            <ScreenRow key={person.name} gap={4}>
               <span className="grid gap-1">
                 <span className="text-body text-ink">{person.name}</span>
                 <span className="text-small text-muted-ink">{person.seen}</span>
               </span>
               <span className="text-small text-muted-ink">{person.role}</span>
-            </li>
+            </ScreenRow>
           ))}
-        </ul>
+        </ScreenList>
       </div>
     </Section>
   );

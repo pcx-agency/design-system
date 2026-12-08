@@ -12,7 +12,7 @@ import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { sampleAddress, stayOnPage } from "./sample-link";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The activity of a project in the sample tool. The name of each person is a link to their
@@ -38,15 +38,13 @@ export const InUseForHoverCard = function InUseForHoverCard() {
           {inWords(activityForHoverCard.length)} updates
         </span>
       </ScreenHead>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {activityForHoverCard.map((entry) => {
           const person = peopleForHoverCard.find(
             (card) => card.name === entry.person,
           );
           return (
-            <li
-              key={`${entry.person} ${entry.did}`}
-              className="flex items-baseline justify-between gap-6 py-4">
+            <ScreenRow key={`${entry.person} ${entry.did}`} align="baseline">
               <p className="text-body text-muted-ink">
                 <HoverCard
                   onOpenChange={(isOpen) => {
@@ -68,10 +66,10 @@ export const InUseForHoverCard = function InUseForHoverCard() {
               <span className="shrink-0 text-small text-muted-ink">
                 {entry.when}
               </span>
-            </li>
+            </ScreenRow>
           );
         })}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

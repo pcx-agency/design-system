@@ -16,7 +16,7 @@ import { useState } from "react";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { Facts, ScreenHead } from "./screen";
+import { Facts, ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 import {
   contactTerm,
@@ -42,7 +42,7 @@ export const SheetInUse = function SheetInUse() {
         </Readout>
       }>
       <ScreenHead title={words.heading} text={words.quiet} />
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {sheetProjects.map((project) => (
           <ProjectRow key={project.name} project={project}>
             <Sheet
@@ -83,7 +83,7 @@ export const SheetInUse = function SheetInUse() {
             </Sheet>
           </ProjectRow>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

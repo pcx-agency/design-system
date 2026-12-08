@@ -11,7 +11,7 @@ import {
 } from "./pagination-data";
 import { Run } from "./pagination-run";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 const total = Math.ceil(projectsForPagination.length / sizeForPagination);
@@ -41,19 +41,17 @@ export const PaginationInUse = function PaginationInUse() {
         text={`The team has ${count} projects, and the one edited last stands at the top.`}>
         <Button size="small">New project</Button>
       </ScreenHead>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {shown.map((project) => (
-          <li
-            key={project.name}
-            className="flex items-center justify-between gap-4 py-4">
+          <ScreenRow key={project.name} gap={4}>
             <span className="grid gap-1">
               <span className="text-body text-ink">{project.name}</span>
               <span className="text-small text-muted-ink">{project.owner}</span>
             </span>
             <span className="text-small text-muted-ink">{project.state}</span>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
       <div className="mt-8">
         <Run
           page={page}

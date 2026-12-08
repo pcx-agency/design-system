@@ -17,7 +17,7 @@ import { useId, useState } from "react";
 import { inWords } from "./opening-facts";
 import { projectsToFilter, projectStates } from "./pop-up-data";
 import type { ProjectState } from "./pop-up-data";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The words over the list, with the counts in words.
@@ -115,19 +115,17 @@ export const PopUpInUse = function PopUpInUse() {
           </PopUpContent>
         </PopUp>
       </ScreenHead>
-      <ul className="dash-between dash-top" aria-live="polite">
+      <ScreenList isLive>
         {shown.map((project) => (
-          <li
-            key={project.name}
-            className="flex items-center justify-between gap-6 py-4">
+          <ScreenRow key={project.name}>
             <span className="grid gap-1">
               <span className="text-body text-ink">{project.name}</span>
               <span className="text-small text-muted-ink">{project.lead}</span>
             </span>
             <span className="label">{project.state}</span>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

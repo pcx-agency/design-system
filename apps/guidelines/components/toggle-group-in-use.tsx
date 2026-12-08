@@ -9,7 +9,7 @@ import { useState } from "react";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 type Status = "active" | "done";
@@ -81,11 +81,9 @@ export const ToggleGroupInUse = function ToggleGroupInUse() {
           <ToggleGroupItem value="done">Done</ToggleGroupItem>
         </ToggleGroup>
       </ScreenHead>
-      <ul className="dash-between dash-top" aria-live="polite">
+      <ScreenList isLive>
         {shown.map((project) => (
-          <li
-            key={project.name}
-            className="flex items-center justify-between gap-4 py-4">
+          <ScreenRow key={project.name} gap={4}>
             <div className="min-w-0">
               <p className="text-body text-ink">{project.name}</p>
               <p className="mt-1 text-small text-muted-ink">{project.line}</p>
@@ -100,9 +98,9 @@ export const ToggleGroupInUse = function ToggleGroupInUse() {
               onClick={open(project.name)}>
               Open
             </Button>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

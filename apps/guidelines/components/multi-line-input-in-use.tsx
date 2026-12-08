@@ -9,7 +9,7 @@ import type { FormEvent } from "react";
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
 type Note = { key: string; person: string; date: string; text: string };
@@ -71,7 +71,7 @@ export const MultiLineInputInUse = function MultiLineInputInUse() {
         title="Notes"
         text={`What the team decided on ${projectStory.name.value}, oldest first, so a new person can catch up.`}
       />
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {notes.map((note) => (
           <li key={note.key} className="grid gap-1 py-4">
             <span className="flex items-baseline justify-between gap-6">
@@ -85,7 +85,7 @@ export const MultiLineInputInUse = function MultiLineInputInUse() {
             </span>
           </li>
         ))}
-      </ul>
+      </ScreenList>
       <form
         className="grid gap-2 dash-top pt-6"
         onSubmit={add}

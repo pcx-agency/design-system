@@ -27,7 +27,7 @@ import {
 } from "./context-menu-data";
 import { pageRowClasses } from "./context-menu-page-row";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
 type PropsForProjectRows = {
@@ -96,7 +96,7 @@ export const ContextMenuInUse = function ContextMenuInUse() {
           New project
         </Button>
       </ScreenHead>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {projectRows.map((project) => (
           <li key={project.name} className="py-2">
             <ContextMenu>
@@ -131,7 +131,7 @@ export const ContextMenuInUse = function ContextMenuInUse() {
             </ContextMenu>
           </li>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

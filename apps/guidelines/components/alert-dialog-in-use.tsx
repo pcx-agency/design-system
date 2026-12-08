@@ -19,7 +19,7 @@ import { flushSync } from "react-dom";
 import { alertProjects, deleteWords, inUseWords } from "./alert-dialog-data";
 import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 type PropsForProjectRow = {
@@ -54,7 +54,7 @@ const ProjectRow = function ProjectRow({
   };
 
   return (
-    <li ref={row} className="flex items-center justify-between gap-6 py-4">
+    <ScreenRow ref={row}>
       <div className="min-w-0">
         <p className="text-body font-semi-bold text-ink">{name}</p>
         <p className="text-small text-muted-ink">{detail}</p>
@@ -89,7 +89,7 @@ const ProjectRow = function ProjectRow({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </li>
+    </ScreenRow>
   );
 };
 
@@ -134,7 +134,7 @@ export const AlertDialogInUse = function AlertDialogInUse() {
             {inUseWords.empty}
           </p>
         ) : (
-          <ul className="dash-between dash-top">
+          <ScreenList>
             {projects.map((project) => (
               <ProjectRow
                 key={project.name}
@@ -148,7 +148,7 @@ export const AlertDialogInUse = function AlertDialogInUse() {
                 }
               />
             ))}
-          </ul>
+          </ScreenList>
         )}
       </div>
     </Section>

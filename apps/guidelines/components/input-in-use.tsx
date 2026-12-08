@@ -8,7 +8,7 @@ import type { FormEvent } from "react";
 
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
 const { name, address, contact, team, change } = projectStory;
@@ -78,7 +78,7 @@ export const InputInUse = function InputInUse() {
             {change.save}
           </Button>
         </ScreenHead>
-        <ul className="dash-between dash-top">
+        <ScreenList>
           {details.map((detail) => {
             const id = `${identity}-${detail.key}`;
             return (
@@ -104,7 +104,7 @@ export const InputInUse = function InputInUse() {
               </li>
             );
           })}
-        </ul>
+        </ScreenList>
       </form>
     </Section>
   );

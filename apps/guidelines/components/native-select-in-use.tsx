@@ -12,7 +12,7 @@ import { NativeTypeChoices } from "./native-select-choices";
 import { nativeSettings, typeItems } from "./native-select-data";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The ID of the select of a setting, which its label names in `for`.
@@ -62,11 +62,9 @@ export const NativeSelectInUse = function NativeSelectInUse() {
             {projectStory.change.save}
           </Button>
         </ScreenHead>
-        <ul className="dash-between dash-top">
+        <ScreenList>
           {nativeSettings.map((setting) => (
-            <li
-              key={setting.label}
-              className="flex items-center justify-between gap-8 py-4 max-narrow:flex-col max-narrow:items-stretch max-narrow:gap-3">
+            <ScreenRow key={setting.label} gap={8} isWideEnd>
               <div className="grid min-w-0 gap-1">
                 <Label
                   for={selectIdentity(setting.label)}
@@ -97,9 +95,9 @@ export const NativeSelectInUse = function NativeSelectInUse() {
                   ))
                 )}
               </NativeSelect>
-            </li>
+            </ScreenRow>
           ))}
-        </ul>
+        </ScreenList>
       </form>
     </Section>
   );

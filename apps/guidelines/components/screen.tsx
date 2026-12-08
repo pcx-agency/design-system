@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 type PropsForScreenHead = {
   // The name of the screen, in the heading style.
@@ -92,5 +92,74 @@ export const Facts = function Facts({
         </div>
       ))}
     </dl>
+  );
+};
+
+type PropsForScreenList = {
+  // The rows of the list: a `ScreenRow` each, or a row of its own where the list needs columns.
+  children: ReactNode;
+  // True where the rows change with a choice above them, so a screen reader says the new rows.
+  isLive?: boolean;
+  // The room and the size of the list, as classes, where its screen sets them.
+  className?: string;
+};
+
+// The body of a screen under its head: the rows of the screen, with a dashed line above the
+// first row and between the rows. The "In use" examples and the other screens of the Alert
+// dialog, Collapsible, Context menu, Hover card, Input, Input group, Multi-line input, Native
+// select, Navigation menu, Pagination, Pop-up, Select, Sheet, Slider, Switch, Toggle, Toggle
+// group and Trail pages use it, so every list of a screen starts and parts its rows the same way.
+export const ScreenList = function ScreenList({
+  children,
+  isLive = false,
+  className = "",
+}: PropsForScreenList) {
+  return (
+    <ul
+      className={`dash-between dash-top ${className}`}
+      aria-live={isLive ? "polite" : undefined}>
+      {children}
+    </ul>
+  );
+};
+
+// The room between the start of a row and its end, as whole classes, so Tailwind finds them.
+const rowGaps = {
+  4: "gap-4",
+  6: "gap-6",
+  8: "gap-8",
+} as const;
+
+type PropsForScreenRow = {
+  // The start of the row, then its end: the words of the row, then its action or its value.
+  children: ReactNode;
+  // How the start and the end of the row line up. The middle suits a row whose end is a
+  // control; the first line of words suits a row whose end is a word, such as a date.
+  align?: "center" | "baseline";
+  // The room between the start and the end, in steps of the spacing scale.
+  gap?: keyof typeof rowGaps;
+  // True where the end is a field, such as a select. Below the narrow width it moves under the
+  // words of the row and takes the full width, as the end of the head of a screen does.
+  isWideEnd?: boolean;
+  // The row itself, where its example moves the focus from one row to the next.
+  ref?: Ref<HTMLLIElement>;
+};
+
+// One row of a `ScreenList`: its words at the start and what belongs to them at the end, on
+// one line, with 16 pixels above and under them. The pages that list their rows in a screen
+// use it, so the rows of every screen keep one height and one edge.
+export const ScreenRow = function ScreenRow({
+  children,
+  align = "center",
+  gap = 6,
+  isWideEnd = false,
+  ref,
+}: PropsForScreenRow) {
+  return (
+    <li
+      ref={ref}
+      className={`flex ${align === "baseline" ? "items-baseline" : "items-center"} justify-between ${rowGaps[gap]} py-4 ${isWideEnd ? "max-narrow:flex-col max-narrow:items-stretch max-narrow:gap-3" : ""}`}>
+      {children}
+    </li>
   );
 };
