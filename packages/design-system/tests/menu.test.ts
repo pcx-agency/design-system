@@ -161,6 +161,16 @@ test("the panel stands still with reduced motion", () => {
   assert.ok(motion.includes("data-starting-style:opacity-0"));
 });
 
+test("the panel takes a container, so a page can stand it inside one of its own elements", () => {
+  assert.match(source, /Pick<MenuPrimitive\.Portal\.Props, "container">/);
+  assert.ok(panel.includes("<MenuPrimitive.Portal container={container}>"));
+});
+
+test("the panel passes on what it does where the window has no room", () => {
+  assert.match(source, /"sideOffset" \| "collisionAvoidance"/);
+  assert.ok(panel.includes("collisionAvoidance={collisionAvoidance}"));
+});
+
 test("the menu keeps its parts, with the inner menu names built on Inner and no second portal", () => {
   for (const name of [
     "Menu",

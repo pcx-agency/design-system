@@ -4,6 +4,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import type { ComponentProps } from "react";
 
 import { classNames } from "../class-names.ts";
+import type { ClassNamed } from "../class-names.ts";
 
 import { IconCheck, IconChevron } from "./icons.tsx";
 
@@ -31,9 +32,6 @@ const rowBase = `group/menu-item relative flex h-10 cursor-default items-center 
 const motionPanel =
   "transition-[opacity,translate] duration-140 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1 data-[side=right]:data-starting-style:-translate-x-1 data-[side=right]:data-ending-style:-translate-x-1 data-[side=left]:data-starting-style:translate-x-1 data-[side=left]:data-ending-style:translate-x-1";
 
-// Classes from outside win over the part's own.
-type ClassNamed<Props> = Omit<Props, "className"> & { className?: string };
-
 export type MenuProps = MenuPrimitive.Root.Props;
 
 // The menu itself. It draws nothing: it holds whether the menu is open, and its trigger and its
@@ -53,28 +51,35 @@ export const MenuTrigger = function MenuTrigger(props: MenuTriggerProps) {
 export type MenuContentProps = ClassNamed<MenuPrimitive.Popup.Props> &
   Pick<
     MenuPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >;
+    "align" | "alignOffset" | "side" | "sideOffset" | "collisionAvoidance"
+  > &
+  Pick<MenuPrimitive.Portal.Props, "container">;
 
 // The panel of the menu: at least 192 pixels wide, a hairline in the strong line, and the
 // field of the top bar, the ground at 82 percent with a blur. It sits 8 pixels from its
-// trigger and keeps 8 pixels from the edge of the window. It has no shadow.
+// trigger and keeps 8 pixels from the edge of the window. It has no shadow. `container` moves
+// it from the end of the page into an element of the caller, as every part with a portal does.
+// `collisionAvoidance` says what the panel does where the window has no room: by default it
+// turns to the other side, and a caller can hold it in place.
 export const MenuContent = function MenuContent({
   align = "start",
   alignOffset = 0,
   side = "bottom",
   sideOffset = 8,
+  collisionAvoidance,
+  container,
   className,
   ...props
 }: MenuContentProps) {
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal container={container}>
       <MenuPrimitive.Positioner
         className="isolate z-50 outline-none"
         align={align}
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
+        collisionAvoidance={collisionAvoidance}
         collisionPadding={8}>
         <MenuPrimitive.Popup
           data-slot="menu-content"

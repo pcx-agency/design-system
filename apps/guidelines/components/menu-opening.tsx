@@ -1,12 +1,13 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+"use client";
+
 import {
-  Menu,
-  MenuContent,
   MenuItem,
-  MenuTrigger,
+  MenuShortcut,
 } from "@pcx-agency/design-system/components/menu";
 import { menuMeasures as measures } from "@pcx-agency/design-system/measures/menu";
 
+import { projectPointed, projectRows } from "./menu-data";
+import { MenuShown } from "./menu-shown";
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
@@ -21,6 +22,12 @@ const facts = [
   { term: "Motion", detail: `${motion}ms` },
 ];
 
+// The field of the row under the pointer, held on in the picture, so the figure shows it.
+const pointed =
+  "bg-electric-blue-fill text-electric-blue-fill-ink [&_svg]:text-electric-blue-fill-ink";
+
+// The figure holds the menu of a project open under its trigger, alone in the middle of its
+// guides, with the pointer on a row. The trigger is live and opens the same menu.
 export const MenuOpening = function MenuOpening() {
   return (
     <Opening
@@ -28,17 +35,24 @@ export const MenuOpening = function MenuOpening() {
       lead="A panel of actions that opens from any element, such as a button. The row under the pointer or the keyboard takes a solid field in Electric Blue, the color of what is active."
       facts={facts}
       figure={
-        <PartFigure caption="The menu on its guides">
-          <Menu>
-            <MenuTrigger render={<Button size="large" />}>
-              Open the menu
-            </MenuTrigger>
-            <MenuContent>
-              <MenuItem>Start a project</MenuItem>
-              <MenuItem>Save changes</MenuItem>
-              <MenuItem>Share</MenuItem>
-            </MenuContent>
-          </Menu>
+        <PartFigure caption="The menu of a project, held open">
+          <MenuShown trigger="Project" box="h-[170px] w-56">
+            {(container) =>
+              projectRows.map((entry) => (
+                <MenuItem
+                  key={entry.name}
+                  aria-keyshortcuts={entry.keysNamed}
+                  className={
+                    container && entry.name === projectPointed ? pointed : ""
+                  }>
+                  {entry.name}
+                  {entry.keys === undefined ? null : (
+                    <MenuShortcut>{entry.keys}</MenuShortcut>
+                  )}
+                </MenuItem>
+              ))
+            }
+          </MenuShown>
         </PartFigure>
       }
     />
