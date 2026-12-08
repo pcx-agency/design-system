@@ -89,6 +89,11 @@ export const parts = [
     note: "The browser's own list of choices, in the look of a field.",
   },
   {
+    id: "navigation-menu",
+    name: "Navigation menu",
+    note: "A bar of links and triggers for the main pages of a website.",
+  },
+  {
     id: "pop-up",
     name: "Pop-up",
     note: "A panel that opens beside any element.",
