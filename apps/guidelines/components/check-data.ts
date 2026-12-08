@@ -3,6 +3,7 @@
 
 import { measuresForCheck as measures } from "@pcx-agency/design-system/measures/check";
 
+import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
 import { partColors } from "./part-colors";
 import { projectStory } from "./project-story";
@@ -65,23 +66,8 @@ export const statesForCheck: readonly StateForCheck[] = [
     code: "outline-focus",
     held: focusHeld,
   },
-  {
-    ...none,
-    key: "disabled-off",
-    name: "Disabled, off",
-    description: "Half as strong, and it takes no press.",
-    code: "disabled",
-    isDisabled: true,
-  },
-  {
-    ...none,
-    key: "disabled-on",
-    name: "Disabled, on",
-    description: "The same half strength, with its fill and its check.",
-    code: "disabled",
-    isDisabled: true,
-    isChecked: true,
-  },
+  { ...none, ...statesWhenDisabled.off },
+  { ...none, ...statesWhenDisabled.on("check"), isChecked: true },
 ];
 
 // A status never leans on color alone: the line, a mark and words carry it together.

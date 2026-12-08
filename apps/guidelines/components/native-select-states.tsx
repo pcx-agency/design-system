@@ -11,7 +11,7 @@ import {
 import { projectStory } from "./project-story";
 import { Row } from "./row";
 import { StateLists } from "./state-lists";
-import { StatusMessage } from "./status-message";
+import { StatusRow } from "./status-row";
 
 type SpecimenProps = {
   name: string;
@@ -84,30 +84,19 @@ export const NativeSelectStates = function NativeSelectStates() {
       statuses={nativeSelectStatuses.map((status) => {
         const messageId = `native-select-status-${status.key}`;
         return (
-          <Row
+          <StatusRow
             key={status.key}
             width="field"
-            level={4}
-            name={status.name}
-            description={status.description}
-            code={status.code}
-            belowControl={
-              <StatusMessage id={messageId} status={status.key}>
-                {status.message}
-              </StatusMessage>
-            }>
-            <div
-              className="w-full"
-              data-status={status.key === "error" ? undefined : status.key}>
-              {/* An error asks for a choice, so its select shows none yet, as its message says. */}
-              <Specimen
-                name={status.name}
-                value={status.key === "error" ? "" : typeValue}
-                isInvalid={status.key === "error"}
-                messageId={messageId}
-              />
-            </div>
-          </Row>
+            status={status}
+            messageId={messageId}>
+            {/* An error asks for a choice, so its select shows none yet, as its message says. */}
+            <Specimen
+              name={status.name}
+              value={status.key === "error" ? "" : typeValue}
+              isInvalid={status.key === "error"}
+              messageId={messageId}
+            />
+          </StatusRow>
         );
       })}
     />

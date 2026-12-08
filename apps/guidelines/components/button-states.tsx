@@ -1,8 +1,7 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 
 import { focusHeld } from "./focus-held";
-import { Row } from "./row";
-import { Section } from "./section";
+import { StatesSection } from "./states-section";
 
 type State = {
   key: string;
@@ -46,28 +45,18 @@ const states: readonly State[] = [
 // stays out of the way of the keyboard.
 export const ButtonStates = function ButtonStates() {
   return (
-    <Section
-      id="states"
-      title="States"
-      text="What the button shows under the pointer, from the keyboard and when it can't be pressed.">
-      <ul className="dash-between">
-        {states.map((state) => (
-          <Row
-            key={state.key}
-            width="large"
-            name={state.name}
-            description={state.description}
-            code={state.code}
-            isPicture>
-            <Button
-              tabIndex={-1}
-              disabled={state.isDisabled}
-              className={`pointer-events-none ${state.held}`}>
-              Save changes
-            </Button>
-          </Row>
-        ))}
-      </ul>
-    </Section>
+    <StatesSection
+      text="What the button shows under the pointer, from the keyboard and when it can't be pressed."
+      width="large"
+      states={states}>
+      {(state) => (
+        <Button
+          tabIndex={-1}
+          disabled={state.isDisabled}
+          className={`pointer-events-none ${state.held}`}>
+          Save changes
+        </Button>
+      )}
+    </StatesSection>
   );
 };

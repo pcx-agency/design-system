@@ -1,8 +1,7 @@
 import { Toggle } from "@pcx-agency/design-system/components/toggle";
 
 import { focusHeld } from "./focus-held";
-import { Row } from "./row";
-import { Section } from "./section";
+import { StatesSection } from "./states-section";
 
 type State = {
   key: string;
@@ -60,30 +59,20 @@ const states: readonly State[] = [
 // stays out of the way of the keyboard.
 export const ToggleStates = function ToggleStates() {
   return (
-    <Section
-      id="states"
-      title="States"
-      text="What the toggle shows under the pointer, from the keyboard, when it is on and when it can't be pressed.">
-      <ul className="dash-between">
-        {states.map((state) => (
-          <Row
-            key={state.key}
-            width="large"
-            name={state.name}
-            description={state.description}
-            code={state.code}
-            isPicture>
-            <Toggle
-              variant="outline"
-              tabIndex={-1}
-              defaultPressed={state.isPressed}
-              disabled={state.isDisabled}
-              className={`pointer-events-none ${state.held}`}>
-              Show grid
-            </Toggle>
-          </Row>
-        ))}
-      </ul>
-    </Section>
+    <StatesSection
+      text="What the toggle shows under the pointer, from the keyboard, when it is on and when it can't be pressed."
+      width="large"
+      states={states}>
+      {(state) => (
+        <Toggle
+          variant="outline"
+          tabIndex={-1}
+          defaultPressed={state.isPressed}
+          disabled={state.isDisabled}
+          className={`pointer-events-none ${state.held}`}>
+          Show grid
+        </Toggle>
+      )}
+    </StatesSection>
   );
 };

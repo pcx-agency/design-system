@@ -10,9 +10,9 @@ import {
 import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";
-import { Row } from "./row";
+import { projectStory } from "./project-story";
 import { sampleAddress, stayOnPage } from "./sample-link";
-import { Section } from "./section";
+import { StatesSection } from "./states-section";
 import { statesForTrail } from "./trail-data";
 
 // A step, on its own, inside the pieces of a trail, so it takes the type of the trail from the
@@ -60,7 +60,7 @@ const controls: Record<string, ReactNode> = {
   ),
   current: (
     <Step label="Current page">
-      <PageForTrail>Studio website</PageForTrail>
+      <PageForTrail>{projectStory.name.value}</PageForTrail>
     </Step>
   ),
 };
@@ -70,23 +70,12 @@ const controls: Record<string, ReactNode> = {
 // pointer or the keyboard.
 export const StatesForTrail = function StatesForTrail() {
   return (
-    <Section
-      id="states"
-      title="States"
-      text="What a step shows at rest, under the pointer, from the keyboard, and as the current page.">
-      <ul className="dash-between">
-        {statesForTrail.map((state) => (
-          <Row
-            key={state.key}
-            width="large"
-            name={state.name}
-            description={state.description}
-            code={state.code}
-            isPicture={state.key !== "rest"}>
-            {controls[state.key]}
-          </Row>
-        ))}
-      </ul>
-    </Section>
+    <StatesSection
+      text="What a step shows at rest, under the pointer, from the keyboard, and as the current page."
+      width="large"
+      states={statesForTrail}
+      live="rest">
+      {(state) => controls[state.key]}
+    </StatesSection>
   );
 };

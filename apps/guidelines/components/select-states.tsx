@@ -21,7 +21,7 @@ import {
 } from "./select-data";
 import { SelectHeld } from "./select-held";
 import { StateLists } from "./state-lists";
-import { StatusMessage } from "./status-message";
+import { StatusRow } from "./status-row";
 
 type SpecimenProps = {
   name: string;
@@ -104,29 +104,18 @@ export const SelectStates = function SelectStates() {
       statuses={selectStatuses.map((status) => {
         const messageId = `select-status-${status.key}`;
         return (
-          <Row
+          <StatusRow
             key={status.key}
             width="field"
-            level={4}
-            name={status.name}
-            description={status.description}
-            code={status.code}
-            belowControl={
-              <StatusMessage id={messageId} status={status.key}>
-                {status.message}
-              </StatusMessage>
-            }>
-            <div
-              className="w-full"
-              data-status={status.key === "error" ? undefined : status.key}>
-              <Specimen
-                name={status.name}
-                value={status.key === "error" ? undefined : typeValue}
-                isInvalid={status.key === "error"}
-                messageId={messageId}
-              />
-            </div>
-          </Row>
+            status={status}
+            messageId={messageId}>
+            <Specimen
+              name={status.name}
+              value={status.key === "error" ? undefined : typeValue}
+              isInvalid={status.key === "error"}
+              messageId={messageId}
+            />
+          </StatusRow>
         );
       })}
     />

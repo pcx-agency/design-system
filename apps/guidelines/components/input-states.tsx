@@ -4,7 +4,7 @@ import { inputStates, inputStatuses } from "./input-data";
 import { projectStory } from "./project-story";
 import { Row } from "./row";
 import { StateLists } from "./state-lists";
-import { StatusMessage } from "./status-message";
+import { StatusRow } from "./status-row";
 
 // The states and the statuses of the input. A state is rest, focus or disabled. A status is
 // an error, a warning or a success, and it never leans on color alone: the line, a mark and
@@ -35,31 +35,20 @@ export const InputStates = function InputStates() {
       statuses={inputStatuses.map((status) => {
         const messageId = `input-status-${status.key}`;
         return (
-          <Row
+          <StatusRow
             key={status.key}
             width="field-large"
-            level={4}
-            name={status.name}
-            description={status.description}
-            code={status.code}
-            belowControl={
-              <StatusMessage id={messageId} status={status.key}>
-                {status.message}
-              </StatusMessage>
-            }>
-            <div
-              className="w-full"
-              data-status={status.key === "error" ? undefined : status.key}>
-              <Input
-                defaultValue={
-                  status.key === "error" ? "" : projectStory.name.value
-                }
-                aria-label={`${projectStory.name.label}, ${status.name.toLowerCase()}`}
-                aria-describedby={messageId}
-                aria-invalid={status.key === "error" ? true : undefined}
-              />
-            </div>
-          </Row>
+            status={status}
+            messageId={messageId}>
+            <Input
+              defaultValue={
+                status.key === "error" ? "" : projectStory.name.value
+              }
+              aria-label={`${projectStory.name.label}, ${status.name.toLowerCase()}`}
+              aria-describedby={messageId}
+              aria-invalid={status.key === "error" ? true : undefined}
+            />
+          </StatusRow>
         );
       })}
     />

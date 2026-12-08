@@ -3,6 +3,7 @@
 
 import { radioGroupMeasures as measures } from "@pcx-agency/design-system/measures/radio-group";
 
+import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
 import { partColors } from "./part-colors";
 import { editorName, nextEditorName } from "./project-people";
@@ -55,23 +56,8 @@ export const radioGroupStates: readonly RadioGroupState[] = [
     code: "outline-focus",
     held: focusHeld,
   },
-  {
-    ...none,
-    key: "disabled-off",
-    name: "Disabled, off",
-    description: "Half as strong, and it takes no press.",
-    code: "disabled",
-    isDisabled: true,
-  },
-  {
-    ...none,
-    key: "disabled-on",
-    name: "Disabled, on",
-    description: "The same half strength, with its fill and its dot.",
-    code: "disabled",
-    isDisabled: true,
-    isChosen: true,
-  },
+  { ...none, ...statesWhenDisabled.off },
+  { ...none, ...statesWhenDisabled.on("dot"), isChosen: true },
 ];
 
 // A status never leans on color alone: the line, a mark and words carry it together.
