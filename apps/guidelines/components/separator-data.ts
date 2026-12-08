@@ -3,6 +3,8 @@
 
 import type { SeparatorProps } from "@pcx-agency/design-system/components/separator";
 
+import { editorName, nextEditorName, ownerName } from "./project-people";
+
 export type SeparatorLook = {
   key: NonNullable<SeparatorProps["variant"]>;
   name: string;
@@ -32,3 +34,32 @@ export const separatorLooks: readonly SeparatorLook[] = [
       "A dashed hairline in the strong line. It reads lighter, because half of it is air.",
   },
 ];
+
+// The two projects of the list in each cell of the variants, with the date each is due.
+export const separatorProjects = [
+  { name: "Studio website", due: "June 12" },
+  { name: "Coffee shop store", due: "July 4" },
+] as const;
+
+// The actions of the small toolbar under the list, parted by vertical separators.
+export const separatorActions = ["Open", "Share", "Archive"] as const;
+
+// The steps of the launch checklist of the in-use example: each with who does it and when, and
+// its state.
+export const separatorSteps = [
+  {
+    name: "Check the page list",
+    detail: `${editorName}, done on May 8`,
+    state: "Done",
+  },
+  {
+    name: "Review the home page",
+    detail: `${nextEditorName}, due on May 12`,
+    state: "In review",
+  },
+  {
+    name: "Point the address to the website",
+    detail: `${ownerName}, due on June 12`,
+    state: "To do",
+  },
+] as const;
