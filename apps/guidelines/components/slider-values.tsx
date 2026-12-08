@@ -8,8 +8,8 @@ import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 import { Row } from "./row";
 import { Section } from "./section";
-import { dollars, weeks } from "./slider-data";
-import { SliderReadout } from "./slider-readout";
+import { dollarsRange, weeks, widestBudget, widestWeeks } from "./slider-data";
+import { SliderReadout, SliderValue } from "./slider-readout";
 
 const { length, budget } = projectStory;
 
@@ -25,16 +25,19 @@ export const SliderValues = function SliderValues() {
     <Section
       id="values"
       title="Values"
-      text="One value, a range, a vertical slider and a disabled one. Drag a thumb, or press the arrow keys when it has the focus, and read the value above it.">
+      text="One value, a range, a vertical slider and a disabled one. Drag a thumb, or press the arrow keys when it has the focus, and read the value as it moves.">
       <ul className="dash-between">
         <Row
           width="field-large"
-          isTall
           name="One value"
-          description={`One thumb. It moves by ${inWords(length.step).toLowerCase()} ${length.unit}, so the value is never in between.`}
+          description={`One thumb sets one number, in steps of ${inWords(length.step).toLowerCase()} ${length.unit}.`}
           code={`step={${length.step}}`}>
           <div className="grid w-full gap-3">
-            <SliderReadout name={length.label} value={weeks(single)} />
+            <SliderReadout
+              name={length.label}
+              value={weeks(single)}
+              widest={widestWeeks}
+            />
             <Slider
               value={single}
               onValueChange={setSingle}
@@ -47,14 +50,14 @@ export const SliderValues = function SliderValues() {
         </Row>
         <Row
           width="field-large"
-          isTall
           name="Range"
           description="A list of two values gives two thumbs, each with its own name for a screen reader. The group has a name too."
           code={`aria-label="${budget.label}"`}>
           <div className="grid w-full gap-3">
             <SliderReadout
               name={budget.label}
-              value={`${dollars(low)} to ${dollars(high)}`}
+              value={dollarsRange(low, high)}
+              widest={widestBudget}
             />
             <Slider
               value={range}
@@ -69,11 +72,10 @@ export const SliderValues = function SliderValues() {
         </Row>
         <Row
           width="field-large"
-          isTall
           name="Vertical"
-          description="The same part, turned. The box around it sets its height, and the value grows toward the top."
+          description="It is the same part, turned upright. Its box sets the height, and the value grows upward."
           code='orientation="vertical"'>
-          <div className="flex items-stretch gap-6">
+          <div className="flex w-full items-stretch justify-center gap-6">
             <div
               style={{ height: sliderMeasures.minimumHeight }}
               className="shrink-0">
@@ -87,24 +89,29 @@ export const SliderValues = function SliderValues() {
                 accessibleNames={length.label}
               />
             </div>
-            <div className="grid content-start gap-1">
+            {/* The value keeps the room of the widest one, so the slider beside it, centered
+                with it, never moves as the thumb moves. */}
+            <div className="grid content-start justify-items-start gap-1">
               <p className="label">{length.label}</p>
-              <p
-                className="text-heading text-ink tabular-nums"
-                aria-live="polite">
-                {weeks(vertical)}
-              </p>
+              <SliderValue
+                value={weeks(vertical)}
+                widest={widestWeeks}
+                align="start"
+              />
             </div>
           </div>
         </Row>
         <Row
           width="field-large"
-          isTall
           name="Disabled"
-          description="Half as strong, and it takes no press and no drag."
+          description="At half strength, the slider takes no press and no drag."
           code="disabled">
           <div className="grid w-full gap-3">
-            <SliderReadout name={length.label} value={weeks(length.value)} />
+            <SliderReadout
+              name={length.label}
+              value={weeks(length.value)}
+              widest={widestWeeks}
+            />
             <Slider
               disabled
               defaultValue={length.value}

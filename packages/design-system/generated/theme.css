@@ -70,6 +70,7 @@
   --color-frame-ink: var(--role-frame-ink);
   --color-field-line: var(--role-field-line);
   --color-ring: var(--role-ring);
+  --color-scrim: var(--role-scrim);
   --color-focus: var(--role-focus);
   --color-focus-on-dark: var(--role-focus-on-dark);
   --color-focus-on-light: var(--role-focus-on-light);
@@ -126,6 +127,7 @@
     --role-frame-ink: var(--color-deep-tech-purple-400);
     --role-field-line: var(--color-slate-500);
     --role-ring: rgb(255 255 255 / 0.1);
+    --role-scrim: color-mix(in srgb, var(--color-slate-950) 60%, transparent);
     --role-focus: var(--color-electric-blue-500);
     --role-focus-on-dark: var(--color-electric-blue-500);
     --role-focus-on-light: var(--color-electric-blue-600);
@@ -179,6 +181,7 @@
     --role-frame-ink: var(--color-deep-tech-purple-700);
     --role-field-line: var(--color-slate-500);
     --role-ring: color-mix(in srgb, var(--color-slate-950) 10%, transparent);
+    --role-scrim: color-mix(in srgb, var(--color-slate-950) 40%, transparent);
     --role-focus: var(--color-electric-blue-600);
     --role-focus-on-dark: var(--color-electric-blue-500);
     --role-focus-on-light: var(--color-electric-blue-600);

@@ -7,8 +7,14 @@ type SectionProps = {
   text: string;
   // More of the head, below its text, such as a tag or a read-out.
   head?: ReactNode;
-  // A flush body has no padding of its own, so what stands in it reaches the lines around the block.
+  // A flush body has no padding of its own, so what stands in it reaches the lines around the
+  // block.
   isFlush?: boolean;
+  // A centered body holds an example with a size of its own, such as a form, a button or a
+  // trail, in the middle of the block. An example that stretches needs no such body: it takes
+  // the full width. Either way no room stands empty at one side of an example. What stands in
+  // a centered body is as wide as its content, so a form in it says `w-full` with its cap.
+  isCentered?: boolean;
   children: ReactNode;
 };
 
@@ -19,6 +25,9 @@ const bodyPadding = "px-frame-padding py-14 max-tablet:pt-9";
 const bodyFlush =
   "flex flex-col max-tablet:mt-9 max-tablet:border-t max-tablet:border-line";
 
+// A centered body is a column too, with what it holds in its middle, both ways.
+const bodyCentered = "flex flex-col items-center justify-center";
+
 // A block with a label column: the title and its text stay in view beside the body.
 export const Section = function Section({
   id,
@@ -26,6 +35,7 @@ export const Section = function Section({
   text,
   head,
   isFlush = false,
+  isCentered = false,
   children,
 }: SectionProps) {
   return (
@@ -38,13 +48,14 @@ export const Section = function Section({
           <h2 id={`${id}-title`} className="text-title text-ink">
             {title}
           </h2>
-          <p className="mt-3.5 text-small text-muted-ink max-tablet:max-w-[34em]">
+          <p className="mt-3.5 text-small text-pretty text-muted-ink max-tablet:max-w-[34em]">
             {text}
           </p>
           {head}
         </div>
       </div>
-      <div className={`min-w-0 ${isFlush ? bodyFlush : bodyPadding}`}>
+      <div
+        className={`min-w-0 ${isFlush ? bodyFlush : bodyPadding} ${isCentered ? bodyCentered : ""}`}>
         {children}
       </div>
     </section>

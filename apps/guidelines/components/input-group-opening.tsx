@@ -6,7 +6,6 @@ import {
 import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
 import { Search } from "lucide-react";
 
-import { inputGroupSizes } from "./input-group-data";
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
@@ -16,7 +15,7 @@ const facts = [
   { term: "Primitives", detail: "Base UI" },
   { term: "Parts", detail: inWords(inputGroupMeasures.parts) },
   { term: "Places", detail: inWords(inputGroupMeasures.places) },
-  { term: "Sizes", detail: inWords(inputGroupSizes.length) },
+  { term: "Height", detail: `${inputGroupMeasures.height}px` },
   { term: "Statuses", detail: "Three" },
 ];
 
@@ -28,7 +27,7 @@ export const InputGroupOpening = function InputGroupOpening() {
       facts={facts}
       figure={
         <PartFigure caption="The input group on its guides">
-          <InputGroup size="large" className="w-[360px] max-w-full">
+          <InputGroup className="w-[360px] max-w-full">
             <InputGroupAddon>
               <Search aria-hidden="true" />
             </InputGroupAddon>

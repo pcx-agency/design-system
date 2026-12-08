@@ -6,7 +6,7 @@ import { Section, Tag } from "./section";
 // Only rules the field already follows. The owner sets the rules.
 const rules = [
   "Every control of a form stands in a field, or a choice, with a label. A hidden label is still there for a screen reader.",
-  "The field ties the label, the hint and the message to the control. A caller never wires them by hand.",
+  "The field ties the label, the description and the message to the control. A caller never wires them by hand.",
   "A status is set with status and message on the field, never with classes on the control.",
   `A status never leans on color alone: the message always draws its mark, ${measuresForField.mark} pixels, ${measuresForField.gaps.mark} pixels before the words.`,
   "An error makes the field invalid. A warning and a success describe the control.",

@@ -21,7 +21,7 @@ export const InputTypes = function InputTypes() {
               key={type.key}
               width="field-large"
               name={type.name}
-              description={`On a phone: ${type.phone}`}
+              description={type.phone}
               code={`type="${type.key}"`}
               above={<Label for={id}>{type.label}</Label>}>
               <Input id={id} type={type.key} placeholder={type.placeholder} />

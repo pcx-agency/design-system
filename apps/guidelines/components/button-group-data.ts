@@ -5,7 +5,15 @@ import { buttonGroupMeasures as measures } from "@pcx-agency/design-system/measu
 
 import { buttonSizes } from "./button-data";
 
+// What each size is for, said for a group: it stands where a button of its size would.
+const groupUses: Record<(typeof buttonSizes)[number]["key"], string> = {
+  small: "In a toolbar or a table, where several groups share a tight row.",
+  default: "The size for every other place, such as the head of a project.",
+  large: "Beside the one large action at the top of a page.",
+};
+
 export const buttonGroupSizes = buttonSizes.map((size) => ({
   ...size,
   height: measures.heights[size.key],
+  description: groupUses[size.key],
 }));

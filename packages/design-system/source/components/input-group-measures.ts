@@ -5,20 +5,20 @@
 export const inputGroupMeasures = {
   // The unit of space, which the classes of the group count in.
   unit: 4,
-  // The heights of the group, which are the heights of the button.
-  heights: { small: 32, default: 40, large: 48 },
+  // The height of the group, which is the height of the default button.
+  height: 40,
   // The size of a mark inside an add-on.
-  marks: { small: 16, default: 16, large: 20 },
+  mark: 16,
   // The room at the side of the group, which is the side padding of the field.
-  padding: { small: 12, default: 16, large: 20 },
+  padding: 16,
   // The room between the input and an add-on at its side.
   room: 8,
   // The room between a button and the edge of the line, the line included.
   buttonInset: 4,
   // The width of the line.
   line: 1,
-  // The heights of a button inside the group, 8 pixels under the group.
-  buttonHeights: { small: 24, default: 32, large: 40 },
+  // The height of a button inside the group, 8 pixels under the group.
+  buttonHeight: 32,
   // The role of the line at rest, which is the field's.
   lineRole: "field-line",
   // How long the line takes to change color, which is the field's.

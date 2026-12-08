@@ -2,7 +2,7 @@ import { NativeSelect } from "@pcx-agency/design-system/components/native-select
 import { nativeSelectMeasures as measures } from "@pcx-agency/design-system/measures/native-select";
 
 import { NativeTypeChoices } from "./native-select-choices";
-import { nativeSelectSizes } from "./native-select-data";
+import { typeValue } from "./native-select-data";
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
@@ -11,7 +11,7 @@ const facts = [
   { term: "Parts", detail: inWords(measures.parts) },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Sizes", detail: inWords(nativeSelectSizes.length) },
+  { term: "Height", detail: `${measures.height}px` },
   { term: "List", detail: "Browser" },
   { term: "Scripts", detail: "None" },
 ];
@@ -25,7 +25,9 @@ export const NativeSelectOpening = function NativeSelectOpening() {
       figure={
         <PartFigure caption="The native select on its guides">
           <div className="w-64 max-w-full">
-            <NativeSelect size="large" aria-label={projectStory.type.label}>
+            <NativeSelect
+              aria-label={projectStory.type.label}
+              defaultValue={typeValue}>
               <NativeTypeChoices />
             </NativeSelect>
           </div>

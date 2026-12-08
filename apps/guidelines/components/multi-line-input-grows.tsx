@@ -44,7 +44,7 @@ export const MultiLineInputGrows = function MultiLineInputGrows() {
           </span>
         </p>
       }>
-      <div className="max-w-md">
+      <div>
         <MultiLineInput
           aria-label={projectStory.brief.label}
           placeholder={projectStory.brief.placeholder}
@@ -52,12 +52,13 @@ export const MultiLineInputGrows = function MultiLineInputGrows() {
           onChange={(event) => setText(event.target.value)}
         />
       </div>
-      {/* Below the narrow width the code moves under the words, as it does in a row. */}
+      {/* The code stands on the middle line of its words, and below the narrow width it moves
+          under them, as it does in a row. */}
       <ul className="mt-12 dash-between">
         {notes.map((note) => (
           <li
             key={note.key}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-8 gap-y-4 py-7 first:pt-0 last:pb-0 max-narrow:grid-cols-1">
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 gap-y-4 py-7 first:pt-0 last:pb-0 max-narrow:grid-cols-1">
             <div>
               <h3 className="text-heading text-ink">{note.name}</h3>
               <p className="mt-1 text-small text-muted-ink">

@@ -29,7 +29,7 @@ export const RadioGroupColors = function RadioGroupColors() {
     <ColorRows
       id="colors"
       title="Colors"
-      text={`${inWords(radioGroupColors.length)} colors. Each group has one circle that is off and one that is chosen. Point at a circle to read its color. Press one to choose it.`}
+      text={`${inWords(radioGroupColors.length)} colors, each a group with one circle that is off and one that is chosen. Point at a circle to read its color, and press one to choose it.`}
       colors={radioGroupColors}
       readouts={[
         {

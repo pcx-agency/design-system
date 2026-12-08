@@ -5,6 +5,7 @@ import { measuresForCheck as measures } from "@pcx-agency/design-system/measures
 
 import { focusHeld } from "./focus-held";
 import { partColors } from "./part-colors";
+import { projectStory } from "./project-story";
 
 export const colorsForCheck = partColors;
 
@@ -94,7 +95,30 @@ export const statusesForCheck: readonly ((typeof statesForCheck)[number] & {
     description:
       "The whole box takes the error color, on or off: its line, and when it is on, its fill and its check. No part of it keeps its own color. A mark and words say it too, because a color is never the only sign.",
     code: "aria-invalid",
-    message: "This choice can't be saved yet.",
+    message: "Choose at least one update to get by email.",
     isInvalid: true,
   },
 ];
+
+// The rows of the notifications screen: the shared words of the story, each with a second line
+// that says when the email is sent. The box on top sets all of them at once.
+const { updates } = projectStory;
+
+const whenSent: Record<(typeof updates.choices)[number]["value"], string> = {
+  review: "A draft page of the website waits for your notes.",
+  comment: "A person on the team writes a note beside a page of the website.",
+  live: "Sent once only, on the day the website opens.",
+};
+
+export const updatesForCheck = {
+  label: updates.label,
+  all: {
+    label: updates.all,
+    description: "Turns every update below on or off at once.",
+  },
+  choices: updates.choices.map((choice) => ({
+    value: choice.value,
+    label: choice.label,
+    description: whenSent[choice.value],
+  })),
+};

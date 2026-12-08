@@ -1,18 +1,10 @@
 // What the Select pages say about the select. The classes live with the part. Every word of
-// an example comes from the one story, and every number from the measures of the part.
+// an example comes from the one story.
 
-import { selectMeasures } from "@pcx-agency/design-system/measures/select";
-
-import { buttonSizes } from "./button-data";
+import { editorName, nextEditorName, ownerName } from "./project-people";
 import { projectStory } from "./project-story";
 
 const { type } = projectStory;
-
-// The sizes, with the names and notes of the button and the heights of the select.
-export const selectSizes = buttonSizes.map((size) => ({
-  ...size,
-  height: selectMeasures.heights[size.key],
-}));
 
 // Every choice of the type, flat, so the trigger can read the label of the chosen row before
 // the panel has ever opened.
@@ -56,14 +48,15 @@ export const selectStates: readonly SelectRow[] = [
   {
     key: "disabled",
     name: "Disabled",
-    description: "Half as strong, and it takes no press.",
+    description:
+      "The trigger stands at half strength, and it takes no press and no key.",
     code: "disabled",
   },
   {
     key: "disabled-row",
     name: "Disabled row",
     description:
-      "A row that can't be chosen stays in the list, half as strong. The keyboard skips it.",
+      "A row that can't be chosen stays in the list at half strength. The arrow keys still reach it, and Enter does nothing on it.",
     code: "disabled",
   },
 ];
@@ -83,7 +76,7 @@ export const selectStatuses: readonly SelectStatus[] = [
     description:
       "The line turns to the error ink, from aria-invalid on the control. Inside a field, the field sets it.",
     code: "aria-invalid",
-    message: `${type.placeholder}.`,
+    message: `${type.placeholder} before you save the project.`,
   },
   {
     key: "warning",
@@ -91,7 +84,7 @@ export const selectStatuses: readonly SelectStatus[] = [
     description:
       "The line turns to the warning ink, from a data-status on anything around the control.",
     code: 'data-status="warning"',
-    message: `Check the ${noun}.`,
+    message: `Check the ${noun} with the client.`,
   },
   {
     key: "success",
@@ -99,6 +92,39 @@ export const selectStatuses: readonly SelectStatus[] = [
     description:
       "The line turns to the success ink, from a data-status on anything around the control.",
     code: 'data-status="success"',
-    message: `The ${noun} is saved.`,
+    message: `Your team now sees the new ${noun}.`,
+  },
+];
+
+export type TypeProject = {
+  name: string;
+  // Who leads the project, and when it is due.
+  detail: string;
+  // The value of its type.
+  type: string;
+};
+
+// The projects of the team in the list of the In use block, each with the type the client
+// asked for.
+export const typeProjects: readonly TypeProject[] = [
+  {
+    name: projectStory.name.value,
+    detail: `${ownerName}, due June 12`,
+    type: "website",
+  },
+  {
+    name: "Coffee shop store",
+    detail: `${editorName}, due July 4`,
+    type: "online-store",
+  },
+  {
+    name: "Clinic booking",
+    detail: `${nextEditorName}, due August 20`,
+    type: "web-application",
+  },
+  {
+    name: "Travel journal",
+    detail: `${editorName}, due September 8`,
+    type: "iphone-application",
   },
 ];

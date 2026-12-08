@@ -13,15 +13,16 @@ type StateRowProps = {
   // True when the control only pictures a state, so a screen reader passes it by.
   isPicture?: boolean;
   // A second control that is too wide to stand beside the first. It takes a line of its own
-  // under it, so the first one stays centered on the name.
+  // under it, and the two are centered on the middle of the row together.
   below?: ReactNode;
-  // The control of the row. Where two fit side by side, both stand on the line of the name.
+  // The control of the row. Where two fit side by side, both stand on one line.
   children: ReactNode;
 };
 
 // One row of a state or a status of a small control, under the sub-heading of its list: the
 // shared row, with the control in its small column and the message under the description. The
-// pages of the check box, the radio group and the switch all show their states with this.
+// pages of the check box and the radio group show their states with this. The page of the
+// switch builds the same row with a wider column, so its pair of switches fits on one line.
 export const StateRow = function StateRow({
   name,
   description,
@@ -39,13 +40,7 @@ export const StateRow = function StateRow({
       description={description}
       code={code}
       isPicture={isPicture}
-      belowControl={
-        below ? (
-          <div className="mt-2 flex h-(--text-heading--line-height) items-center">
-            {below}
-          </div>
-        ) : null
-      }
+      belowControl={below ? <div className="mt-2 flex">{below}</div> : null}
       belowDescription={
         message ? (
           <StatusMessage id={message.id} status="error">

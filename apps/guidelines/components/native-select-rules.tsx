@@ -1,19 +1,17 @@
 import { nativeSelectMeasures as measures } from "@pcx-agency/design-system/measures/native-select";
 
-import { nativeSelectSizes } from "./native-select-data";
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";
 
-const heights = nativeSelectSizes.map((size) => size.height);
-
-// Only rules the native select already follows, with the sizes read from its data. The owner
-// sets the rules.
+// Only rules the native select already follows, with the numbers read from its measures. The
+// owner sets the rules.
 const rules = [
-  `The native select has the heights of a button and an input: ${heights.slice(0, -1).join(", ")} and ${heights.at(-1)} pixels.`,
+  `The native select has one size, at the height of the default button and of an input: ${measures.height} pixels. A project that needs another size builds it in the project, on top of this part.`,
   "It takes the look of an input: the same line, corner and size of letters. The line at rest is Slate, the color of quiet lines.",
-  "A select is pressed like a button, so its letters have the weight of a button at every size.",
-  `The room at the start is ${measures.padding.start.small}, ${measures.padding.start.default} and ${measures.padding.start.large} pixels, the room of an input. A width goes on the wrapper, and the select fills it.`,
+  "A select is pressed like a button, so its letters have the weight of a button.",
+  `The room at the start is ${measures.padding.start} pixels, the room of an input. A width goes on the wrapper, and the select fills it.`,
   `The browser's own arrow is gone. The chevron is ${measures.icon} pixels, in the muted ink, at the end, and it takes no press.`,
+  "With no value yet, the first row asks for one, and the select shows it in the muted ink, as the placeholder of the select. A chosen value is in the ink.",
   "The options and the groups take the ground and the ink of the theme, so the browser's list reads in the dark theme.",
   "An error turns the line to the error ink, from aria-invalid. A warning or a success does the same from a data-status on anything around the select.",
   "A status never leans on color alone: the line, a mark and words carry it together.",

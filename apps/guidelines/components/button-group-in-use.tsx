@@ -11,17 +11,31 @@ import {
   MenuItem,
   MenuTrigger,
 } from "@pcx-agency/design-system/components/menu";
-import { ChevronDown, Redo2, Undo2 } from "lucide-react";
+import { ChevronDown, Redo2, Share2, Undo2 } from "lucide-react";
 import { useState } from "react";
 
+import { ownerName } from "./project-people";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
+import { Facts, ScreenHead } from "./screen";
 import { Section } from "./section";
 
-const { brief, send } = projectStory;
+const { send } = projectStory;
 
-// The toolbar of the project brief: undo and redo joined, a share button, and a filled save button
-// split from its menu. The groups stand apart, and the last action is read out.
+// The project page the toolbar belongs to: its name, a quiet line, and a list of facts.
+const facts = {
+  name: "Studio website",
+  line: `Last edited by ${ownerName} on May 14`,
+  rows: [
+    { label: "Owner", value: ownerName },
+    { label: "Status", value: "In review" },
+    { label: "Due", value: "June 12" },
+    { label: "Pages", value: "12" },
+  ],
+} as const;
+
+// The toolbar of a project page: undo and redo joined, a share button, and a filled save button
+// split from its menu. The groups stand apart, and the last action is read out beside the page.
 export const ButtonGroupInUse = function ButtonGroupInUse() {
   const [last, setLast] = useState("Nothing yet");
   const run = function run(action: string) {
@@ -32,49 +46,69 @@ export const ButtonGroupInUse = function ButtonGroupInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The toolbar of the project brief. Three groups stand apart, and each joins its own buttons.">
-      <ButtonGroup aria-label={brief.label} className="flex-wrap">
-        <ButtonGroup aria-label="History">
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Undo"
-            onClick={run("Undo")}>
-            <Undo2 aria-hidden="true" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Redo"
-            onClick={run("Redo")}>
-            <Redo2 aria-hidden="true" />
-          </Button>
+      text="The toolbar of a project page. Three groups stand apart, and each joins its own buttons."
+      head={
+        <Readout label="Last action" className="mt-7">
+          {last}
+        </Readout>
+      }>
+      <ScreenHead title={facts.name} text={facts.line}>
+        <ButtonGroup aria-label="Project actions" className="flex-wrap">
+          <ButtonGroup aria-label="History">
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Undo"
+              onClick={run("Undo")}>
+              <Undo2 aria-hidden="true" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Redo"
+              onClick={run("Redo")}>
+              <Redo2 aria-hidden="true" />
+            </Button>
+          </ButtonGroup>
+          {/* On a phone the share button keeps only its icon, so the toolbar stays on one
+              line. Each form is a group of its own, so the group rounds its corners. */}
+          <ButtonGroup aria-label="Share" className="max-narrow:hidden">
+            <Button variant="outline" onClick={run("Share")}>
+              <Share2 data-icon="inline-start" aria-hidden="true" />
+              Share
+            </Button>
+          </ButtonGroup>
+          <ButtonGroup aria-label="Share" className="narrow:hidden">
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="Share"
+              onClick={run("Share")}>
+              <Share2 aria-hidden="true" />
+            </Button>
+          </ButtonGroup>
+          <ButtonGroup aria-label="Save">
+            <Button onClick={run(send)}>{send}</Button>
+            <ButtonGroupSeparator />
+            <Menu>
+              <MenuTrigger
+                render={<Button size="icon" aria-label="More ways to save" />}>
+                <ChevronDown aria-hidden="true" />
+              </MenuTrigger>
+              <MenuContent align="end">
+                <MenuItem onClick={run("Save as a draft")}>
+                  Save as a draft
+                </MenuItem>
+                <MenuItem onClick={run("Save a copy")}>Save a copy</MenuItem>
+              </MenuContent>
+            </Menu>
+          </ButtonGroup>
         </ButtonGroup>
-        <ButtonGroup aria-label="Share">
-          <Button variant="outline" onClick={run("Share")}>
-            Share
-          </Button>
-        </ButtonGroup>
-        <ButtonGroup aria-label="Save">
-          <Button onClick={run(send)}>{send}</Button>
-          <ButtonGroupSeparator />
-          <Menu>
-            <MenuTrigger
-              render={<Button size="icon" aria-label="More ways to save" />}>
-              <ChevronDown aria-hidden="true" />
-            </MenuTrigger>
-            <MenuContent align="end">
-              <MenuItem onClick={run("Save as a draft")}>
-                Save as a draft
-              </MenuItem>
-              <MenuItem onClick={run("Save a copy")}>Save a copy</MenuItem>
-            </MenuContent>
-          </Menu>
-        </ButtonGroup>
-      </ButtonGroup>
-      <Readout label="Last action" className="mt-8">
-        {last}
-      </Readout>
+      </ScreenHead>
+      <Facts
+        items={facts.rows.map((row) => ({ term: row.label, value: row.value }))}
+        hasLineAbove
+      />
     </Section>
   );
 };

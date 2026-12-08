@@ -11,7 +11,7 @@ import {
 import { recipes, steps } from "../source/recipes.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-// The scales Shawqi accepted, from 50 to 950. The generator must reproduce them exactly.
+// The scales the owner accepted, from 50 to 950. The generator must reproduce them exactly.
 const accepted: Record<string, readonly string[]> = {
   "deep-tech-purple": [
     "#F3F5FF",

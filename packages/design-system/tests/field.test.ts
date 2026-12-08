@@ -122,24 +122,24 @@ test("the layout of a group of choices is read from the props of the group, neve
   assert.match(fieldset, /\(group \? \{\} : \{ "data-slot": "fieldset" \}\)/);
 });
 
-test("the label takes the classes of a label, and the hint and the message are small", () => {
+test("the label takes the classes of a label, and the description and the message are small", () => {
   for (const part of ["Field", "Choice"]) {
     assert.match(partSource(part), /classNames\(\s*classesForLabel,/);
   }
-  const hint = constantClasses("hintClasses");
-  assert.ok(hint.includes("text-small"));
-  assert.ok(hint.includes("text-muted-ink"));
+  const description = constantClasses("descriptionClasses");
+  assert.ok(description.includes("text-small"));
+  assert.ok(description.includes("text-muted-ink"));
   assert.ok(constantClasses("messageClasses").includes("text-small"));
 });
 
-// The fault this names: a description from outside was spread after the hint, so it took the
-// place of the hint, and a screen reader no longer read the hint with the group.
-test("a description given to a fieldset joins its hint, and never takes its place", () => {
+// The fault this names: a description from outside was spread after the fieldset's own, so it
+// took its place, and a screen reader no longer read the fieldset's description with the group.
+test("a description from outside joins the description of a fieldset, and never takes its place", () => {
   const fieldset = partSource("Fieldset");
-  assert.match(fieldset, /"aria-describedby": descriptions,\s*\.\.\.props/);
+  assert.match(fieldset, /"aria-describedby": fromOutside,\s*\.\.\.props/);
   assert.match(
     fieldset,
-    /\[hint \? hintId : undefined, descriptions\]\s*\.filter\(Boolean\)\s*\.join\(" "\)/,
+    /\[description \? descriptionId : undefined, fromOutside\]\s*\.filter\(Boolean\)\s*\.join\(" "\)/,
   );
   assert.match(
     fieldset,
@@ -147,16 +147,17 @@ test("a description given to a fieldset joins its hint, and never takes its plac
   );
 });
 
-test("the legend is a sub-heading in the ink, and its hint is small and muted", () => {
+test("the legend is a sub-heading in the ink, and its description is small and muted", () => {
   const fieldset = partSource("Fieldset");
   const [, legend = ""] =
     /FieldsetPrimitive\.Legend[^>]*className="([^"]+)"/.exec(fieldset) ?? [];
   assert.ok(legend.split(" ").includes("text-sub-heading"));
   assert.ok(legend.split(" ").includes("text-ink"));
-  const [, hint = ""] =
-    /data-slot="fieldset-hint"\s*className="([^"]+)"/.exec(fieldset) ?? [];
-  assert.ok(hint.split(" ").includes("text-small"));
-  assert.ok(hint.split(" ").includes("text-muted-ink"));
+  const [, description = ""] =
+    /data-slot="fieldset-description"\s*className="([^"]+)"/.exec(fieldset) ??
+    [];
+  assert.ok(description.split(" ").includes("text-small"));
+  assert.ok(description.split(" ").includes("text-muted-ink"));
 });
 
 test("an inline control stands in a box one line of the label high", () => {
@@ -246,10 +247,10 @@ test("the word a screen reader hears before a message is the name of its status"
   }
 });
 
-// The words of a hint and a message are small, so they need AA on the ground.
+// The words of a description and a message are small, so they need AA on the ground.
 const floor = 4.5;
 
-test("the hint and the ink of every status reach AA on the ground, in each theme", () => {
+test("the description and the ink of every status reach AA on the ground, in each theme", () => {
   for (const theme of themes) {
     const document = themeDocument(theme);
     const ground = resolveColor(document, "role.ground").hex;

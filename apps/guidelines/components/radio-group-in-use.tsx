@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@pcx-agency/design-system/components/button";
 import { Choice, Fieldset } from "@pcx-agency/design-system/components/field";
 import {
   RadioGroup,
@@ -8,44 +9,64 @@ import {
 import { useState } from "react";
 
 import { projectStory } from "./project-story";
+import { accessForRadioGroup as access } from "./radio-group-data";
 import { Readout } from "./readout";
+import { ScreenHead } from "./screen";
 import { Section } from "./section";
 
-const { access } = projectStory;
+// The rows of the group, parted by dashed lines. They are plain blocks, not a list, because
+// the group itself is what a screen reader names and counts. The first row starts at the
+// legend and the last one ends the screen, so neither takes room on its open side.
+const row = "py-4 first:pt-0 last:pb-0";
 
-// Who can see the project: one group of three circles, in a fieldset whose legend names the
-// group. Each circle is a choice of the Field part, which names it with its label and centers
-// it on the first line of that label. The choice is read out below.
+// The sharing screen of the project: one group of three circles, in a fieldset whose legend
+// names the group, one circle to a row. Each circle is a choice of the Field part, which names
+// it with its label and centers it on the first line of that label. The choice is read out
+// beside the screen.
 export const RadioGroupInUse = function RadioGroupInUse() {
-  const [chosen, setChosen] = useState<string>(access.choices[0].value);
+  const [chosen, setChosen] = useState<string>(access.choices[1]?.value ?? "");
   const label = access.choices.find((choice) => choice.value === chosen)?.label;
 
   return (
     <Section
       id="in-use"
       title="In use"
-      text="One group of three circles. Each circle is a choice of the Field part, which names it and centers it on its label.">
-      <form className="grid gap-6" onSubmit={(event) => event.preventDefault()}>
-        <Fieldset
-          legend={access.label}
-          hint={access.hint}
-          group={
-            <RadioGroup
-              name="in-use-access"
-              value={chosen}
-              onValueChange={(next) => setChosen(String(next))}
-            />
-          }>
-          {access.choices.map((choice) => (
-            <Choice
-              key={choice.value}
-              label={choice.label}
-              hint={choice.hint || undefined}>
-              <RadioGroupItem value={choice.value} />
-            </Choice>
-          ))}
-        </Fieldset>
-        <Readout>{label}</Readout>
+      text="The sharing screen of the project. One group of three circles, each a choice of the Field part, which names it and centers it on its label."
+      head={
+        <Readout label="Who can see it" className="mt-7">
+          {label}
+        </Readout>
+      }>
+      <form className="grid" onSubmit={(event) => event.preventDefault()}>
+        <ScreenHead
+          title="Sharing"
+          text={`Choose who finds ${projectStory.name.value} and who can open its pages.`}>
+          <Button type="submit" size="small">
+            {projectStory.change.save}
+          </Button>
+        </ScreenHead>
+        <div className="dash-top pt-6">
+          <Fieldset
+            legend={access.label}
+            description={access.description}
+            group={
+              <RadioGroup
+                name="in-use-access"
+                value={chosen}
+                onValueChange={(next) => setChosen(String(next))}
+              />
+            }>
+            <div className="dash-between">
+              {access.choices.map((choice) => (
+                <div key={choice.value} className={row}>
+                  <Choice label={choice.label} description={choice.description}>
+                    <RadioGroupItem value={choice.value} />
+                  </Choice>
+                </div>
+              ))}
+            </div>
+          </Fieldset>
+        </div>
       </form>
     </Section>
   );

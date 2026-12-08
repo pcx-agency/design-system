@@ -13,10 +13,13 @@ export const StatusColors = function StatusColors() {
       text="An error, a warning, a success and a note each take one brand color, in every part. A status never leans on color alone: it carries an icon and words too.">
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 max-phone:grid-cols-1 max-phone:gap-y-6">
         {color.statuses.map((status) => (
-          <li key={status.key}>
+          // A column, so the code name stands at the foot of its cell: the names of one row sit on
+          // one line, however many lines the use above them takes.
+          <li key={status.key} className="flex flex-col">
             <div
               className={`relative flex aspect-[5/2] items-end rounded-field px-[18px] py-3.5 text-[56px] leading-none font-semibold tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px] ${status.utilities.wash} ${status.utilities.ink}`}>
-              {/* The tag sits one step of 16 pixels inside the corner of the field, so it takes the nested corner. */}
+              {/* The tag sits one step of 16 pixels inside the corner of the field, so it takes
+                  the nested corner. */}
               <span className="absolute top-4 right-4 rounded-field-in-4 border border-current/40 px-2 py-0.5 text-label">
                 <span className="light:hidden">{status.levels.dark}</span>
                 <span className="dark:hidden">{status.levels.light}</span>
@@ -29,7 +32,7 @@ export const StatusColors = function StatusColors() {
               </strong>
               {status.use}
             </p>
-            <p className="mt-2 code text-muted-ink">{status.role}</p>
+            <p className="mt-auto pt-2 code text-muted-ink">{status.role}</p>
           </li>
         ))}
       </ul>

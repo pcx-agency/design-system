@@ -9,13 +9,13 @@ import { menuMeasures } from "./menu-measures.ts";
 export const selectMeasures = {
   // The unit of space, which the classes count in.
   unit: menuMeasures.unit,
-  // The heights of the trigger, which are the button's and the input's.
-  heights: inputMeasures.heights,
+  // The height of the trigger, which is the input's.
+  height: inputMeasures.height,
   padding: {
     // The room at the start of the trigger, which is the field's.
     start: inputMeasures.paddingX,
     // The room at the end of the trigger, beside the chevron: one unit less than at the start.
-    end: { small: 8, default: 12, large: 16 },
+    end: 12,
   },
   // The room between the value and the chevron.
   triggerGap: 8,

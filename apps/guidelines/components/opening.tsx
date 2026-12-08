@@ -65,10 +65,12 @@ export const Opening = function Opening({
   }
   return (
     <section className="grid grid-cols-2 items-stretch max-tablet:block">
-      {/* A long title takes the full row, so it stands as large as a short one does beside its figure. */}
+      {/* A long title takes the full row, so it stands as large as a short one does beside
+          its figure. */}
       <div className="col-span-full px-frame-padding pt-22 pb-12 max-tablet:pt-16 max-tablet:pb-9">
         <Kicker />
-        {/* The display style is sized by the width of this block, so the long title always fits. */}
+        {/* The display style is sized by the width of this block, so the long title always
+            fits. */}
         <div className="@container">
           <h1 className="mt-7 -ml-[0.05em] text-display text-ink">{title}</h1>
         </div>
@@ -87,6 +89,13 @@ type PartFigureProps = {
   caption: string;
   // The guides touch the part, for a part shown enlarged.
   isTight?: boolean;
+  // The height of the stage, as a class, for a part that needs more than the 280 pixels of
+  // every other figure: a drawer over the screen in its window.
+  size?: string;
+  // The height of the stage on a phone, as a class, for a part that needs more than the 240
+  // pixels of every other figure there: a sheet or a drawer in its window, which stacks its
+  // actions on a phone, or a panel with its trigger.
+  phoneSize?: string;
   // The part, as it stands on the stage.
   children: ReactNode;
 };
@@ -95,11 +104,13 @@ type PartFigureProps = {
 export const PartFigure = function PartFigure({
   caption,
   isTight = false,
+  size = "h-[280px]",
+  phoneSize = "max-phone:h-60",
   children,
 }: PartFigureProps) {
   return (
     <figure className="col-start-2 flex flex-col items-center justify-center border-t border-l border-line max-tablet:border-l-0">
-      <ComponentStage size="h-[280px] w-full max-phone:h-60" isTight={isTight}>
+      <ComponentStage size={`${size} w-full ${phoneSize}`} isTight={isTight}>
         {children}
       </ComponentStage>
       <figcaption className="mb-10 label max-tablet:mb-9">{caption}</figcaption>

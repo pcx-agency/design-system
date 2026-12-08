@@ -1,4 +1,5 @@
 import { MultiLineInput } from "@pcx-agency/design-system/components/multi-line-input";
+import { multiLineInputMeasures } from "@pcx-agency/design-system/measures/multi-line-input";
 
 import { multiLineInputStatuses } from "./multi-line-input-data";
 import { Opening, PartFigure } from "./opening";
@@ -8,10 +9,13 @@ import { projectStory } from "./project-story";
 const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Sizes", detail: "One" },
+  {
+    term: "Least height",
+    detail: `${multiLineInputMeasures.startingHeight}px`,
+  },
   { term: "Statuses", detail: inWords(multiLineInputStatuses.length) },
   { term: "Look", detail: "The input's" },
-  { term: "Height", detail: "Grows" },
+  { term: "Grows", detail: "With its text" },
 ];
 
 export const MultiLineInputOpening = function MultiLineInputOpening() {

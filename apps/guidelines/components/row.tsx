@@ -13,25 +13,30 @@ const columns = {
   "large": "grid-cols-[144px_minmax(0,1fr)_auto]",
   // A select or a native select.
   "field-small": "grid-cols-[minmax(0,18rem)_minmax(0,1fr)_auto]",
-  // A field with its label, its hint and its message.
+  // A field with its label, its description and its message.
   "field": "grid-cols-[minmax(0,20rem)_minmax(0,1fr)_auto]",
-  // An input, a multi-line input, an input group or a slider, and the sizes of a field.
+  // An input, a multi-line input, an input group or a slider.
   "field-large": "grid-cols-[minmax(0,24rem)_minmax(0,1fr)_auto]",
+  // A panel held open for a picture, such as a menu, which is too small to fill a line of its
+  // own: it stands in the middle of this column, with its words beside it.
+  "panel": "grid-cols-[minmax(0,25rem)_minmax(0,1fr)_auto]",
+  // A surface, such as a dialog or a panel, or an item as wide as the block, such as an item
+  // of an accordion. The control stands on a line of its own across the row, in the middle of
+  // it unless it stretches, and its words stand under it.
+  "full": "grid-cols-[minmax(0,1fr)_auto]",
 } as const;
 
 export type RowWidth = keyof typeof columns;
 
-// An empty line in the text style of the name: a space of no width. The row lines up the first
-// baseline of each of its cells, so this line stands level with the first line of the name,
-// and what is centered on it is centered on that line too, however tall it is and however many
-// lines the name takes.
-const Strut = function Strut({ line }: { line: string }) {
-  return (
-    <span className={`w-0 ${line}`} aria-hidden="true">
-      {"\u200B"}
-    </span>
-  );
-};
+// Beside a field or a panel, the words would be left with too little room for a code at the
+// end of the row too, and would break into lines of three or four words. So the code of such
+// a row stands under its description.
+const codeBelowWidths: readonly RowWidth[] = [
+  "field-small",
+  "field",
+  "field-large",
+  "panel",
+];
 
 type RowProps = {
   width: RowWidth;
@@ -45,7 +50,7 @@ type RowProps = {
   code?: string;
   // A measure at the end of the row, such as a height, with the code under it.
   value?: string;
-  // The label of a field, over its control. The control stays level with the name.
+  // The label of a field, over its control.
   above?: ReactNode;
   // Under the control: the message of a field, or a second control too wide to stand beside
   // the first.
@@ -55,21 +60,21 @@ type RowProps = {
   // True when the control only pictures a state, so a screen reader passes it by. What stands
   // under the control is still read.
   isPicture?: boolean;
-  // For a control much taller than a line, such as a multi-line input or a card: the name
-  // starts at the top, level with the top of the control.
-  isTall?: boolean;
   // Below the narrow width the control stays beside the name, and the end moves under the
   // name. For a control as small as a line.
   isKeptBeside?: boolean;
-  // The control. Where two fit side by side, both stand on the line of the name.
+  // The control. Where two fit side by side, both stand on one line.
   children: ReactNode;
 };
 
 // One row of a list: a control, its name with what it means, and a code or a measure at the
-// end. The middle of the control, the middle of the first line of the name and the middle of
-// the end stand on one line, whatever the height of the control. Below the narrow width the
-// three stand one under another. Every list of states, statuses, sizes and kinds is built from
-// this, so no page places a control beside its words by hand.
+// end. The three are centered on one line, the middle of the row, whatever the height of each:
+// a small control stands in the middle of its words, and words stand in the middle of a tall
+// control. Below the narrow width the three stand one under another. Every list of states,
+// statuses, sizes and kinds is built from this, so no page places a control beside its words by
+// hand. Every row of one list takes the same width, so the names stand in one line down the
+// list, and a control fills its column: a list picks the width that fits its widest control,
+// `panel` where that is a small panel held open, or `full` where it is a surface.
 export const Row = function Row({
   width,
   name,
@@ -81,43 +86,55 @@ export const Row = function Row({
   belowControl,
   belowDescription,
   isPicture = false,
-  isTall = false,
   isKeptBeside = false,
   children,
 }: RowProps) {
   const Heading = level === 4 ? "h4" : "h3";
-  // With a label over the control, the label takes a row of its own, and the rest the next.
-  const second = above ? "narrow:row-start-2" : "";
+  const isFull = width === "full";
+  // A surface and a panel stand in the middle of their room.
+  const isCentered = isFull || width === "panel";
   const end = isKeptBeside ? "max-narrow:col-start-2" : "";
+  // The code of a row with a field stands under the description, unless a measure holds the end.
+  const isCodeBelow =
+    codeBelowWidths.includes(width) &&
+    value === undefined &&
+    code !== undefined;
   // With nothing at the end, the name takes the room of the end too.
-  const hasEnd = value !== undefined || code !== undefined;
-  // The line the control is centered on: the first line of what stands beside it.
-  const line = name === undefined ? "text-small" : "text-heading";
+  const hasEnd = !isCodeBelow && (value !== undefined || code !== undefined);
   return (
     <li
-      className={`grid ${columns[width]} ${isKeptBeside ? "max-narrow:grid-cols-[64px_minmax(0,1fr)] max-narrow:gap-x-6" : "max-narrow:grid-cols-1"} ${isTall ? "items-start" : "items-baseline"} gap-x-8 gap-y-4 py-7 first:pt-0 last:pb-0`}>
-      {/* The label stands as close to its control as a stacked field puts it. */}
-      {above ? <div className="-mb-2 grid">{above}</div> : null}
-      <div className={second}>
-        <div className="flex items-center" aria-hidden={isPicture || undefined}>
-          <Strut line={line} />
-          <div className="flex min-w-0 grow items-center gap-3">{children}</div>
+      className={`grid ${columns[width]} ${isKeptBeside ? "max-narrow:grid-cols-[64px_minmax(0,1fr)] max-narrow:gap-x-6" : "max-narrow:grid-cols-1"} items-center gap-x-8 ${isFull ? "gap-y-6" : "gap-y-5"} py-7 first:pt-0 last:pb-0`}>
+      <div className={isFull ? "col-span-full" : ""}>
+        {/* The label stands as close to its control as a stacked field puts it. */}
+        {above ? <div className="mb-2 grid">{above}</div> : null}
+        {/* A picture is inert: it takes no focus and no press, and a screen reader passes it
+            by. `aria-hidden` says the same to a browser too old to know `inert`. */}
+        <div
+          className={`flex min-w-0 items-center gap-3 ${isCentered ? "justify-center" : ""}`}
+          inert={isPicture || undefined}
+          aria-hidden={isPicture || undefined}>
+          {children}
         </div>
         {belowControl}
       </div>
-      <div className={`${second} ${hasEnd ? "" : "narrow:col-span-2"}`}>
+      <div className={hasEnd ? "" : "narrow:col-span-2"}>
         {name === undefined ? null : (
           <Heading className="text-heading text-ink">{name}</Heading>
         )}
         <p
-          className={`text-small text-muted-ink ${name === undefined ? "" : "mt-1"}`}>
+          className={`text-small text-pretty text-muted-ink ${name === undefined ? "" : "mt-1"}`}>
           {description}
         </p>
         {belowDescription}
+        {isCodeBelow ? (
+          <div className="mt-3 flex">
+            <CopyButton code={code} align="start" />
+          </div>
+        ) : null}
       </div>
       {value === undefined ? null : (
         <div
-          className={`grid justify-items-end gap-1 max-narrow:justify-items-start ${second} ${end}`}>
+          className={`grid justify-items-end gap-1 max-narrow:justify-items-start ${end}`}>
           <p className="text-heading text-ink tabular-nums">{value}</p>
           {code === undefined ? null : (
             <div className="flex max-narrow:-ml-2">
@@ -126,10 +143,9 @@ export const Row = function Row({
           )}
         </div>
       )}
-      {value === undefined && code !== undefined ? (
+      {value === undefined && code !== undefined && !isCodeBelow ? (
         // Where the code moves under the name, it lines up with it on the left.
-        <div className={`flex items-center max-narrow:-ml-2 ${second} ${end}`}>
-          <Strut line={line} />
+        <div className={`flex max-narrow:-ml-2 ${end}`}>
           <CopyButton code={code} align="right" />
         </div>
       ) : null}

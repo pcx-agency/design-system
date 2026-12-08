@@ -32,13 +32,17 @@ export type ReadoutItem = {
   label: string;
   // The value, which changes as a person uses the example.
   value: ReactNode;
+  // True where the control beside the read-out says the value itself, as a slider does, so a
+  // screen reader doesn't hear it twice.
+  isSilent?: boolean;
 };
 
 type ReadoutsProps = {
   items: readonly ReadoutItem[];
   // The label stands over its value, or at the start of one line with the value at its end,
-  // for a list of short values.
-  layout?: "stacked" | "beside";
+  // for a list of short values. In columns, each value stands under the field it reads, in
+  // the two columns of a form with the same room between them.
+  layout?: "stacked" | "beside" | "columns";
   // The room above the read-out, as classes.
   className?: string;
 };
@@ -51,9 +55,13 @@ export const Readouts = function Readouts({
   className = "",
 }: ReadoutsProps) {
   const isBeside = layout === "beside";
+  const grid = {
+    stacked: "gap-5",
+    beside: "gap-3",
+    columns: "grid-cols-2 gap-x-8 gap-y-5 max-narrow:grid-cols-1",
+  }[layout];
   return (
-    <dl
-      className={`grid dash-top pt-6 ${isBeside ? "gap-3" : "gap-5"} ${className}`}>
+    <dl className={`grid dash-top pt-6 ${grid} ${className}`}>
       {items.map((item) => (
         <div
           key={item.label}
@@ -63,7 +71,9 @@ export const Readouts = function Readouts({
               : "grid gap-2"
           }>
           <dt className="label">{item.label}</dt>
-          <dd className="text-heading text-ink" aria-live="polite">
+          <dd
+            className="text-heading text-ink"
+            aria-live={item.isSilent ? undefined : "polite"}>
             {item.value}
           </dd>
         </div>

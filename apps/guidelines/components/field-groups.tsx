@@ -28,11 +28,13 @@ export const GroupsForField = function GroupsForField() {
       id="groups"
       title="Groups"
       text="Choices that belong together stand in a fieldset, whose legend names the group. Each choice has a label of its own. A group of radios is the fieldset itself, so it is named once.">
+      {/* Each column ends with its read-out, at the bottom of the row, so the two read-outs
+          stand on one line whatever the height of the group above each. */}
       <div className="grid grid-cols-2 gap-x-14 gap-y-12 max-tablet:grid-cols-1">
-        <div>
+        <div className="flex flex-col gap-6">
           <Fieldset
             legend={access.label}
-            hint={access.hint}
+            description={access.description}
             group={
               <RadioGroup
                 name="groups-access"
@@ -44,22 +46,22 @@ export const GroupsForField = function GroupsForField() {
               <Choice
                 key={choice.value}
                 label={choice.label}
-                hint={choice.hint || undefined}>
+                description={choice.description || undefined}>
                 <RadioGroupItem value={choice.value} />
               </Choice>
             ))}
           </Fieldset>
-          <Readout className="mt-6">
+          <Readout className="mt-auto">
             {access.choices.find((choice) => choice.value === seen)?.label}
           </Readout>
         </div>
-        <div>
+        <div className="flex flex-col gap-6">
           <Fieldset legend={updates.label}>
             {updates.choices.map((choice) => (
               <Choice
                 key={choice.value}
                 label={choice.label}
-                hint={choice.hint || undefined}>
+                description={choice.description || undefined}>
                 <Check
                   name="groups-updates"
                   value={choice.value}
@@ -75,7 +77,7 @@ export const GroupsForField = function GroupsForField() {
               </Choice>
             ))}
           </Fieldset>
-          <Readout className="mt-6">
+          <Readout className="mt-auto">
             {names.length > 0 ? names.join(", ") : "Nothing chosen"}
           </Readout>
         </div>

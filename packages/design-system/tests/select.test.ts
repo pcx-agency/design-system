@@ -73,8 +73,8 @@ test("no name of the select has a letter that ends high before a capital", () =>
   assert.doesNotMatch(source, /\b\w*[dfhlkb][A-Z]\w*\b(?=\s*=\s*function)/);
 });
 
-test("the trigger takes the look of a field, with its sizes, and never retypes it", () => {
-  assert.match(trigger, /inputVariants\(\{ size \}\)/);
+test("the trigger takes the look of a field, and never retypes it", () => {
+  assert.match(trigger, /inputVariants\(\)/);
   assert.match(source, /import \{ inputVariants \} from "\.\/input\.tsx"/);
   // None of the classes of the field is typed again.
   assert.doesNotMatch(trigger, /rounded-control|--role-frame-ink/);
@@ -84,23 +84,18 @@ test("the trigger takes the look of a field, with its sizes, and never retypes i
 });
 
 // The owner's rule of 2026-12-07: a select is pressed like a button, so it takes the weight of
-// a button at every size. The fault this names: the value was lighter than the rows of its own
-// list, so a large value looked tall and lean beside them.
-test("the letters of the select have the weight of a button at every size", () => {
+// a button. The fault this names: the value was lighter than the rows of its own list.
+test("the letters of the select have the weight of a button", () => {
   const heavy = typography.weights.find((weight) => weight.key === "semi-bold");
   assert.equal(heavy?.value, 600);
   const utility = heavy?.utility ?? "";
-  // The weight is in the base, so no size can leave it out, and it stands after the classes
-  // of the field, so it wins over the weight a large field names.
+  // The weight stands after the classes of the field, so it wins over a weight from the field.
   assert.ok(
-    (source.match(/triggerVariants = cva\(\s*"([^"]+)"/)?.[1] ?? "")
+    (source.match(/triggerOwn =\s*"([^"]+)"/)?.[1] ?? "")
       .split(" ")
       .includes(utility),
   );
-  assert.match(
-    source,
-    /inputVariants\(\{ size \}\),\s*triggerVariants\(\{ size \}\)/,
-  );
+  assert.match(source, /inputVariants\(\), triggerOwn, className/);
   assert.ok(button.split(/[\s"]/).includes(utility));
 });
 
@@ -120,8 +115,7 @@ test("the trigger turns its line to the error ink for data-invalid, which Base U
 });
 
 test("the trigger is a button: the pointer cursor, the touch target, and the placeholder in the muted ink", () => {
-  const classes =
-    source.match(/triggerVariants = cva\(\s*"([^"]+)"/)?.[1] ?? "";
+  const classes = source.match(/triggerOwn =\s*"([^"]+)"/)?.[1] ?? "";
   const names = classes.split(" ");
   for (const required of [
     "cursor-pointer",
@@ -140,15 +134,19 @@ test("the chevron is turned down, 16 pixels, in the muted ink", () => {
 });
 
 test("the end padding of the trigger leaves the chevron one unit of space nearer the edge than the letters start", () => {
-  const [, block = ""] = /size: \{([^}]+)\}/.exec(source) ?? [];
-  for (const [size, start] of Object.entries(inputMeasures.paddingX)) {
-    const [, step = ""] = new RegExp(`${size}: "pr-(\\d+)"`).exec(block) ?? [];
-    assert.equal(
-      Number(step) * inputMeasures.unit,
-      start - inputMeasures.unit,
-      size,
-    );
-  }
+  const classes = source.match(/triggerOwn =\s*"([^"]+)"/)?.[1] ?? "";
+  assert.equal(
+    pixelsOf(classes.split(" "), "pr"),
+    inputMeasures.paddingX - inputMeasures.unit,
+  );
+});
+
+// The owner's word of 2026-12-08: the trigger has one size, and a project that needs a smaller
+// or a larger one draws it on top of this one.
+test("the trigger has no size", () => {
+  const code = trigger.replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /\bsize\b(?!-)/);
+  assert.doesNotMatch(source, /\bcva\(|VariantProps|\b(?:small|large):/);
 });
 
 test("the row of the select is the row of the Menu: height, padding, gap, corner, icon and letters", () => {
@@ -214,6 +212,18 @@ test("the panel opens under its trigger, never over it, and is at least as wide"
   assert.match(panel, /side = "bottom"/);
 });
 
+test("the content passes the side, the alignment, their offsets and the container to Base UI", () => {
+  for (const name of ["align", "alignOffset", "side", "sideOffset"]) {
+    assert.match(panel, new RegExp(`${name}=\\{${name}\\}`), name);
+  }
+  assert.match(panel, /Portal container=\{container\}/);
+});
+
+test("the panel passes on what it does where the window has no room", () => {
+  assert.match(source, /"sideOffset" \| "collisionAvoidance"/);
+  assert.ok(panel.includes("collisionAvoidance={collisionAvoidance}"));
+});
+
 test("the label of a group is the Menu's label", () => {
   const label = partSource("SelectGroupLabel");
   assert.ok(label.includes(`h-${measures.label.height / measures.unit} `));
@@ -231,24 +241,12 @@ test("the label of the select is Base UI's own, a div, in the look of every labe
 });
 
 test("the measures of the select are the classes that draw them", () => {
-  const triggerClasses =
-    source.match(/triggerVariants = cva\(\s*"([^"]+)"/)?.[1] ?? "";
-  const [, block = ""] = /size: \{([^}]+)\}/.exec(source) ?? [];
-  for (const [size, pixels] of Object.entries(own.padding.end)) {
-    assert.match(block, new RegExp(`${size}: "pr-${pixels / own.unit}"`), size);
-  }
-  // The room at the start is the field's, which grows with the size.
-  for (const [size, pixels] of Object.entries(own.padding.start)) {
-    assert.match(
-      input,
-      new RegExp(`${size}: "h-\\d+ px-${pixels / own.unit} `),
-      size,
-    );
-  }
-  // The heights are the field's: the input draws them.
-  for (const [size, pixels] of Object.entries(own.heights)) {
-    assert.match(input, new RegExp(`${size}: "h-${pixels / own.unit} `), size);
-  }
+  const triggerClasses = source.match(/triggerOwn =\s*"([^"]+)"/)?.[1] ?? "";
+  assert.equal(pixelsOf(triggerClasses.split(" "), "pr"), own.padding.end);
+  // The room at the start and the height are the field's: the input draws them.
+  const inputBase = (input.match(/cva\(\s*"([^"]+)"/)?.[1] ?? "").split(" ");
+  assert.equal(pixelsOf(inputBase, "px"), own.padding.start);
+  assert.equal(pixelsOf(inputBase, "h"), own.height);
   assert.ok(
     triggerClasses.split(" ").includes(`gap-${own.triggerGap / own.unit}`),
   );

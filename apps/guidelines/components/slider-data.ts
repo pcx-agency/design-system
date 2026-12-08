@@ -17,6 +17,23 @@ export const weeks = function weeks(count: number): string {
   return `${count} ${projectStory.length.unit}`;
 };
 
+// A range of money, such as "$4,000 to $12,000".
+export const dollarsRange = function dollarsRange(
+  low: number,
+  high: number,
+): string {
+  return `${dollars(low)} to ${dollars(high)}`;
+};
+
+// The widest value each slider of the story can show. A read-out keeps this room, so nothing
+// beside it moves while a thumb moves. Every digit is as wide as the others, so the most of
+// each scale is the widest.
+export const widestWeeks = weeks(projectStory.length.most);
+export const widestBudget = dollarsRange(
+  projectStory.budget.most,
+  projectStory.budget.most,
+);
+
 export type SliderStatus = {
   key: "error";
   name: string;
@@ -34,6 +51,6 @@ export const sliderStatuses: readonly SliderStatus[] = [
     code: "aria-invalid",
     description:
       "The filled part and the thumb take the error color, and the empty part stays Slate, so the value still reads. A mark and words say it too, because a color is never the only sign.",
-    message: "This value can't be saved yet.",
+    message: "The client asked for six weeks at the most.",
   },
 ];

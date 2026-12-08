@@ -15,22 +15,22 @@ const { name, updates, settings } = projectStory;
 const [live] = updates.choices.slice(-1);
 const [summary] = settings;
 
-// The measure of each layout, read from the part.
+// The measure of each layout, read from the part. It ends the sentence of the description.
 const measures: Record<LayoutForField, string> = {
-  "stacked": `${measuresForField.gaps.stacked} pixels between the parts.`,
-  "inline": `${measuresForField.gaps.inline} pixels between the control and the label.`,
-  "inline-end": `${measuresForField.gaps.inline} pixels at the least between the label and the control.`,
+  "stacked": `with ${measuresForField.gaps.stacked} pixels between the parts.`,
+  "inline": `with ${measuresForField.gaps.inline} pixels between the two.`,
+  "inline-end": `with ${measuresForField.gaps.inline} pixels at the least between the two.`,
 };
 
 // A field in each layout, with the control that layout is for.
 const samples: Record<LayoutForField, ReactNode> = {
   "stacked": (
-    <Field label={name.label} hint={name.hint}>
+    <Field label={name.label} description={name.description}>
       <Input name="layout-name" defaultValue={name.value} />
     </Field>
   ),
   "inline": (
-    <Field label={live?.label} hint={live?.hint} layout="inline">
+    <Field label={live?.label} description={live?.description} layout="inline">
       <Check name="layout-live" defaultChecked />
     </Field>
   ),
@@ -51,8 +51,7 @@ export const LayoutsForField = function LayoutsForField() {
         {layoutsForField.map((layout) => (
           <Row
             key={layout.key}
-            width="field"
-            isTall
+            width="field-large"
             name={layout.name}
             description={`${layout.description} ${measures[layout.key]}`}
             code={`layout="${layout.key}"`}>

@@ -5,6 +5,8 @@ import { radioGroupMeasures as measures } from "@pcx-agency/design-system/measur
 
 import { focusHeld } from "./focus-held";
 import { partColors } from "./part-colors";
+import { editorName, nextEditorName } from "./project-people";
+import { projectStory } from "./project-story";
 
 export const radioGroupColors = partColors;
 
@@ -83,7 +85,27 @@ export const radioGroupStatuses: readonly ((typeof radioGroupStates)[number] & {
     description:
       "Every circle takes the error color whole, chosen or not: its line, and when it is chosen, its fill and its dot. It is set with aria-invalid on the group. A mark and words say it too.",
     code: "aria-invalid",
-    message: "This choice can't be saved yet.",
+    message: "Choose who can see the project first.",
     isInvalid: true,
   },
 ];
+
+// The rows of the sharing screen: the shared words of the story, each with a second line that
+// says who finds the project.
+const { access } = projectStory;
+
+const whoFinds: Record<(typeof access.choices)[number]["value"], string> = {
+  me: "Nobody but you can find the project.",
+  team: `${editorName} and ${nextEditorName} can open every page of it.`,
+  link: "A client opens the website without an account.",
+};
+
+export const accessForRadioGroup = {
+  label: access.label,
+  description: access.description,
+  choices: access.choices.map((choice) => ({
+    value: choice.value,
+    label: choice.label,
+    description: whoFinds[choice.value],
+  })),
+};

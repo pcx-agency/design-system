@@ -36,6 +36,24 @@ export const IconChevron = function IconChevron(props: IconProps) {
   );
 };
 
+// A cross, for the button that closes a layer.
+export const IconClose = function IconClose(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="m4 4 8 8M12 4l-8 8" />
+    </svg>
+  );
+};
+
+// Three dots, for the steps that a row of links leaves out.
+export const IconMore = function IconMore(props: IconProps) {
+  return (
+    <svg {...propsMark} strokeWidth={2} {...props}>
+      <path d="M3 8h.01M8 8h.01M13 8h.01" />
+    </svg>
+  );
+};
+
 // The marks of a status are one circle with a sign inside, and the sign is what tells them
 // apart, so a status never leans on color alone: a cross for an error, a mark of exclamation
 // for a warning and a check for a success.

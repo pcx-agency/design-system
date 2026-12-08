@@ -75,6 +75,27 @@
   }
 }
 
+/* Dash, top and bottom: the same hairline along both edges of a block that scrolls between
+   them. The lines belong to the block and not to its words, so they stay while the words move. */
+@utility dash-top-bottom {
+  background-image:
+    linear-gradient(
+      to right,
+      var(--dash-color, var(--role-strong-line)) 50%,
+      transparent 0
+    ),
+    linear-gradient(
+      to right,
+      var(--dash-color, var(--role-strong-line)) 50%,
+      transparent 0
+    );
+  background-size: var(--line-dash) var(--line-hairline);
+  background-repeat: repeat-x;
+  background-position:
+    left top,
+    left bottom;
+}
+
 /* Guides: dashed lines along the four edges of a figure, out to the edges of its panel.
    The figure sets --guide-block and --guide-inline: how far in from its edges the lines sit.
    The panel around it clips the lines with overflow hidden. */

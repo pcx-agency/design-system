@@ -17,3 +17,9 @@ export const classNames = createCn({
     },
   },
 });
+
+// The props of a primitive with its class as plain text, so a part can merge its own classes
+// with the ones from outside. Classes from outside win over the part's own.
+export type ClassNamed<Props> = Omit<Props, "className"> & {
+  className?: string;
+};

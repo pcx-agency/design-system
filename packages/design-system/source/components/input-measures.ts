@@ -4,13 +4,12 @@
 export const inputMeasures = {
   // The unit of space, which the classes of the input count in.
   unit: 4,
-  // The heights are the button's.
-  heights: { small: 32, default: 40, large: 48 },
+  // The height, which is the height of the default button.
+  height: 40,
   // The room at each side of the letters.
-  paddingX: { small: 12, default: 16, large: 20 },
-  // The height of a line of letters. The small and the default size take it from their text
-  // style. The large size names its own, the line of running text at its size.
-  lineHeights: { small: 20, default: 26, large: 28 },
+  paddingX: 16,
+  // The height of a line of letters, which comes from the text style of the letters.
+  lineHeight: 26,
   // The line around the field.
   line: 1,
   // The role of the line at rest: Slate, the color of quiet lines.

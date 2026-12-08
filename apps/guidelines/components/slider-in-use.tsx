@@ -3,54 +3,115 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 import { Slider } from "@pcx-agency/design-system/components/slider";
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 
 import { projectStory } from "./project-story";
+import { Readout } from "./readout";
+import { ScreenHead } from "./screen";
 import { Section } from "./section";
-import { dollars } from "./slider-data";
-import { SliderReadout } from "./slider-readout";
+import { dollarsRange, weeks, widestBudget, widestWeeks } from "./slider-data";
+import { SliderValue } from "./slider-readout";
 
-const { budget } = projectStory;
+const { budget, length } = projectStory;
 
-// The budget of the project in a small form: the name and the range above the slider, one
-// thumb for each end, and the button of the story that sends the form.
+type PropsForPlanRow = {
+  name: string;
+  // One line under the name, on what the slider sets.
+  description: string;
+  value: string;
+  widest: string;
+  // The slider, under the name and the value.
+  children: ReactNode;
+};
+
+// One row of the plan: the name at the start with the value at the end of its line, a line of
+// words under them, and the slider across the row. Both rows take this, so their edges line
+// up. The value shares the line of the name, so on a phone the words under them keep the full
+// width of the row.
+const PlanRow = function PlanRow({
+  name,
+  description,
+  value,
+  widest,
+  children,
+}: PropsForPlanRow) {
+  return (
+    <li className="grid gap-5 py-6">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1">
+        <h4 className="text-body text-ink">{name}</h4>
+        <SliderValue value={value} widest={widest} />
+        <p className="col-span-2 text-small text-pretty text-muted-ink">
+          {description}
+        </p>
+      </div>
+      {children}
+    </li>
+  );
+};
+
+// The plan of a project in the sample tool: how long it runs and what it may cost, a slider
+// each, in rows parted by dashed lines. The button saves the plan, and what was saved last is
+// read out beside it.
 export const SliderInUse = function SliderInUse() {
+  const [span, setSpan] = useState<number>(length.value);
   const [range, setRange] = useState<readonly number[]>(budget.value);
-  const [saved, setSaved] = useState("");
+  const [saved, setSaved] = useState("None yet");
   const [low = 0, high = 0] = range;
 
   const save = function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSaved(`Saved: ${dollars(low)} to ${dollars(high)}.`);
+    setSaved(`${weeks(span)}, ${dollarsRange(low, high)}`);
   };
 
   return (
     <Section
       id="in-use"
       title="In use"
-      text="A range in a form. The two ends are read out above it, and the button sends the form.">
-      <form onSubmit={save} className="grid max-w-sm gap-8">
-        <div className="grid gap-3">
-          <SliderReadout
+      text="Two sliders set the plan of a project, each with its value at the end of its row, and the button saves the two together."
+      head={
+        <Readout label="Last saved" className="mt-7">
+          {saved}
+        </Readout>
+      }>
+      <form onSubmit={save}>
+        <ScreenHead
+          title="Project plan"
+          text={`How long ${projectStory.name.value} runs, and what the client may pay for it.`}>
+          <Button type="submit" size="small">
+            {projectStory.change.save}
+          </Button>
+        </ScreenHead>
+        <ul className="dash-between dash-top">
+          <PlanRow
+            name={length.label}
+            description="The weeks the team works on it, two at a time."
+            value={weeks(span)}
+            widest={widestWeeks}>
+            <Slider
+              value={span}
+              onValueChange={setSpan}
+              min={length.least}
+              max={length.most}
+              step={length.step}
+              accessibleNames={length.label}
+            />
+          </PlanRow>
+          <PlanRow
             name={budget.label}
-            value={`${dollars(low)} to ${dollars(high)}`}
-          />
-          <Slider
-            min={budget.least}
-            max={budget.most}
-            step={budget.step}
-            value={range}
-            onValueChange={setRange}
-            aria-label={budget.label}
-            accessibleNames={[budget.lowest, budget.highest]}
-          />
-        </div>
-        <div className="flex items-center gap-5">
-          <Button type="submit">{projectStory.send}</Button>
-          <p className="text-small text-muted-ink" aria-live="polite">
-            {saved}
-          </p>
-        </div>
+            description="The lowest and the highest sum the client agreed to."
+            value={dollarsRange(low, high)}
+            widest={widestBudget}>
+            <Slider
+              value={range}
+              onValueChange={setRange}
+              min={budget.least}
+              max={budget.most}
+              step={budget.step}
+              aria-label={budget.label}
+              accessibleNames={[budget.lowest, budget.highest]}
+            />
+          </PlanRow>
+        </ul>
       </form>
     </Section>
   );

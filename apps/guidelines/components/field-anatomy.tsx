@@ -10,11 +10,11 @@ import { Section } from "./section";
 const { name } = projectStory;
 
 // The height of each part of the sample: one line of the label, the input, and one line each
-// for the hint and the message. The names beside the field stand at these heights.
+// for the description and the message. The names beside the field stand at these heights.
 const rowHeights = {
   label: "h-(--text-small--line-height)",
   control: "h-10",
-  hint: "h-(--text-small--line-height)",
+  description: "h-(--text-small--line-height)",
   message: "h-(--text-small--line-height)",
 } as const;
 
@@ -29,7 +29,7 @@ export const AnatomyForField = function AnatomyForField() {
         <div className="grid w-[32rem] max-w-full grid-cols-[minmax(0,20rem)_auto] items-start gap-x-6 gap-y-6 max-narrow:w-72 max-narrow:grid-cols-1">
           <Field
             label={name.label}
-            hint={name.hint}
+            description={name.description}
             status="error"
             message="Enter a name for the project.">
             <Input name="anatomy-name" placeholder={name.placeholder} />

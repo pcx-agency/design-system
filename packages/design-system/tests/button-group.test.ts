@@ -209,17 +209,27 @@ test("the separator is the Separator across the group, in the letters of the fil
   assert.equal(Object.keys(separatorColors).length, 7);
 });
 
-test("the cell of words is built from inputVariants, so it has the line, the corner, the heights and the padding of a field", () => {
+// A field has one size, the default one, so the cell takes it from the field and names only
+// the small and the large size itself, on top of it.
+test("the cell of words is built from inputVariants, so it has the line, the corner, the height and the padding of a field", () => {
   const part = partSource("ButtonGroupText");
-  assert.match(part, /inputVariants\(\{ size \}\)/);
-  assert.doesNotMatch(source, /buttonGroupTextVariants/);
+  assert.match(
+    part,
+    /inputVariants\(\),\s*buttonGroupTextVariants\(\{ size \}\)/,
+  );
   assert.ok(part.includes("text-muted-ink"));
   assert.doesNotMatch(part, /\b(?:border|rounded-control|px-\d|h-\d+)\b/);
-  const input = read("input");
-  const heights = ["small", "default", "large"].map((name) => {
-    const [, number = ""] = new RegExp(`${name}: "h-(\\d+)`).exec(input) ?? [];
-    return Number(number) * measures.unit;
-  });
+  const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(read("input")) ?? [];
+  const [, sizes = ""] =
+    /buttonGroupTextVariants = cva\("", \{\s*variants: \{\s*size: \{([^}]+)\}/.exec(
+      source,
+    ) ?? [];
+  assert.match(sizes, /default: "",/);
+  const heights = [
+    /small: "h-(\d+) /.exec(sizes)?.[1],
+    /(?:^|\s)h-(\d+)\s/.exec(` ${inputBase} `)?.[1],
+    /large: "h-(\d+) /.exec(sizes)?.[1],
+  ].map((steps) => Number(steps) * measures.unit);
   assert.deepEqual(heights, Object.values(measures.heights));
 });
 
@@ -240,7 +250,7 @@ test("the measures are the numbers the classes draw", () => {
   // The cell of words takes the motion of a field: the group sets no duration in its own
   // classes, so the one the cell draws is the input's.
   assert.doesNotMatch(source, /\bduration-/);
-  assert.match(partSource("ButtonGroupText"), /inputVariants\(\{ size \}\)/);
+  assert.match(partSource("ButtonGroupText"), /inputVariants\(\)/);
   assert.equal(measures.motion, inputMeasures.motion);
   const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(read("input")) ?? [];
   assert.ok(inputBase.split(" ").includes(`duration-${measures.motion}`));

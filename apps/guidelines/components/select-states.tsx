@@ -19,6 +19,7 @@ import {
   typeItems,
   typeValue,
 } from "./select-data";
+import { SelectHeld } from "./select-held";
 import { StateLists } from "./state-lists";
 import { StatusMessage } from "./status-message";
 
@@ -27,7 +28,6 @@ type SpecimenProps = {
   value?: string;
   isDisabled?: boolean;
   isInvalid?: boolean;
-  valueDisabled?: string;
   // The ID of the message that describes the trigger, for a status.
   messageId?: string;
   // The classes that hold the trigger in a state, so it shows without a pointer.
@@ -41,7 +41,6 @@ const Specimen = function Specimen({
   value,
   isDisabled = false,
   isInvalid = false,
-  valueDisabled,
   messageId,
   held = "",
 }: SpecimenProps) {
@@ -56,7 +55,7 @@ const Specimen = function Specimen({
         <SelectValue placeholder={projectStory.type.placeholder} />
       </SelectTrigger>
       <SelectContent>
-        <TypeChoices valueDisabled={valueDisabled} />
+        <TypeChoices />
       </SelectContent>
     </Select>
   );
@@ -64,7 +63,7 @@ const Specimen = function Specimen({
 
 const controls: Record<string, ReactNode> = {
   "rest": <Specimen name="Rest" />,
-  "open": <Specimen name="Open" value={typeValue} />,
+  "open": <SelectHeld name="Open" />,
   "focus": (
     <Specimen
       name="Focus"
@@ -74,18 +73,18 @@ const controls: Record<string, ReactNode> = {
   ),
   "disabled": <Specimen name="Disabled" value={typeValue} isDisabled />,
   "disabled-row": (
-    <Specimen
-      name="Disabled row"
-      value={typeValue}
-      valueDisabled={typeDisabled}
-    />
+    <SelectHeld name="Disabled row" valueDisabled={typeDisabled} />
   ),
 };
 
-// The states and the statuses of the select. The states are live, and the focus one is held,
-// so it shows without the keyboard. A status carries a line, a mark and words together. In the
-// part, the message is drawn by the Field. Here it stands under the trigger, as the Field puts
-// it, so a status can be seen on its own.
+// The rows that are pictures: the focus, held without the keyboard, and the open panel, held
+// open with the disabled row in view.
+const pictures: readonly string[] = ["open", "focus", "disabled-row"];
+
+// The states and the statuses of the select. The rest and the disabled states are live, and the
+// others are held, so each shows the state its name says. A status carries a line, a mark and
+// words together. In the part, the message is drawn by the Field. Here it stands under the
+// trigger, as the Field puts it, so a status can be seen on its own.
 export const SelectStates = function SelectStates() {
   return (
     <StateLists
@@ -93,12 +92,12 @@ export const SelectStates = function SelectStates() {
       states={selectStates.map((state) => (
         <Row
           key={state.key}
-          width="field-small"
+          width="field"
           level={4}
           name={state.name}
           description={state.description}
           code={state.code}
-          isPicture={state.key === "focus"}>
+          isPicture={pictures.includes(state.key)}>
           {controls[state.key]}
         </Row>
       ))}
@@ -107,7 +106,7 @@ export const SelectStates = function SelectStates() {
         return (
           <Row
             key={status.key}
-            width="field-small"
+            width="field"
             level={4}
             name={status.name}
             description={status.description}

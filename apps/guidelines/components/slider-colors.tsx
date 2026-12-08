@@ -17,8 +17,10 @@ const onField: Partial<Record<PartColor["key"], string>> = {
   "light-ink": "text-light-ink [--role-ink:var(--role-light-ink)]",
 };
 
-// Every color of the slider, one row for each, in three columns of fixed widths: the name, the
-// slider, and the code. All seven sliders are as wide as each other and start on one line.
+// Every color of the slider, one row for each, in three columns: the name, the slider, and the
+// code. The name and the code keep fixed widths, the code's as wide as the longest one, so all
+// seven sliders are as wide as each other, start and end on one line, and fill the room
+// between the two, with no hole before a short code.
 export const SliderColors = function SliderColors() {
   return (
     <Section
@@ -30,7 +32,7 @@ export const SliderColors = function SliderColors() {
         {sliderColors.map((entry) => (
           <li
             key={entry.key}
-            className={`grid grow grid-cols-[88px_minmax(0,24rem)_minmax(0,1fr)] items-center gap-x-8 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 ${entry.field ?? ""}`}>
+            className={`grid grow grid-cols-[88px_minmax(0,1fr)_14rem] items-center gap-x-8 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 ${entry.field ?? ""}`}>
             <p
               className={`text-small font-semi-bold ${onField[entry.key] ?? "text-ink"}`}>
               {entry.name}

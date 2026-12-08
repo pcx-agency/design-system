@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { contrastRatio } from "../source/color-math.ts";
+import { buttonMeasures } from "../source/components/button-measures.ts";
 import { inputGroupMeasures as measures } from "../source/components/input-group-measures.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
@@ -49,25 +50,24 @@ const pixelsOf = function pixelsOf(classes: string, prefix: string) {
   return Number(number) * unit;
 };
 
-// The classes of one size in a block of sizes.
-const sizeOf = function sizeOf(block: string, name: string) {
-  const [, classes = ""] =
-    new RegExp(`${name}:\\s*"([^"]+)"`).exec(block) ?? [];
-  return classes;
-};
-
 const group = constant("groupLook");
 const inputBase = /cva\(\s*"([^"]+)"/.exec(input)?.[1] ?? "";
-const [, inputSizes = ""] = /size: \{([^}]+)\}/.exec(input) ?? [];
-const [, groupSizes = ""] =
-  /const inputGroupSizes = \{([^]+?)\} as const/.exec(source) ?? [];
+
+// The pixels a variable of the group holds, such as 16 for `[--input-group-mark:--spacing(4)]`.
+const variableOf = function variableOf(name: string) {
+  const [, steps = ""] =
+    new RegExp(`^\\[--input-group-${name}:--spacing\\((\\d+)\\)\\]$`).exec(
+      group.find((item) => item.startsWith(`[--input-group-${name}:`)) ?? "",
+    ) ?? [];
+  assert.notEqual(steps, "", name);
+  return Number(steps) * unit;
+};
 
 test("the group has no role of its own and takes its look from inputVariants", () => {
   const part = partSource("InputGroup");
   assert.doesNotMatch(part, /role=/);
   assert.match(part, /data-disabled=/);
-  assert.match(part, /inputVariants\(\{ size \}\)/);
-  assert.match(part, /size = "default"/);
+  assert.match(part, /inputVariants\(\)/);
   // The line, the corner and the status lines are the field's, so they are never retyped.
   const retyped = [
     "rounded-control",
@@ -84,16 +84,20 @@ test("the group has no role of its own and takes its look from inputVariants", (
   }
 });
 
-test("the group has the three heights of the button, from the field", () => {
-  const heights = ["small", "default", "large"].map((name) =>
-    pixelsOf(sizeOf(inputSizes, name), "h"),
-  );
-  assert.deepEqual(heights, [32, 40, 48]);
-  for (const height of heights) {
-    assert.equal(height % unit, 0);
-  }
-  for (const name of ["h-8", "h-10", "h-12"]) {
-    assert.ok(button.includes(`${name} `), `the button has ${name}`);
+test("the group has the height of the default button, from the field", () => {
+  const height = pixelsOf(inputBase, "h");
+  assert.equal(height, buttonMeasures.heights.default);
+  assert.equal(height % unit, 0);
+});
+
+// The owner's word of 2026-12-08: the group has one size, and a project that needs a smaller
+// or a larger one draws it on top of this one.
+test("the group and its parts have no size", () => {
+  const code = source.replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /\b(?:small|large):|data-size|InputGroupSize\b/);
+  for (const name of ["InputGroup", "InputGroupInput", "InputGroupText"]) {
+    const part = partSource(name).replace(/^\s*\/\/.*$/gm, "");
+    assert.doesNotMatch(part, /\bsize\b(?!-)/, name);
   }
 });
 
@@ -158,15 +162,8 @@ test("the group has no side padding of its own, and its parts hold the room", ()
   );
 });
 
-test("a mark is 16 pixels in the small and default group, and 20 in the large one", () => {
-  const marks = ["small", "default", "large"].map((name) => {
-    const [, steps = ""] =
-      /\[--input-group-mark:--spacing\((\d+)\)\]/.exec(
-        sizeOf(groupSizes, name),
-      ) ?? [];
-    return Number(steps) * unit;
-  });
-  assert.deepEqual(marks, [16, 16, 20]);
+test("a mark is 16 pixels", () => {
+  assert.equal(variableOf("mark"), 16);
   const addon = partSource("InputGroupAddon");
   assert.ok(
     source.includes("[&>svg:not([class*='size-'])]:size-(--input-group-mark)"),
@@ -174,18 +171,8 @@ test("a mark is 16 pixels in the small and default group, and 20 in the large on
   assert.doesNotMatch(addon, /size-4|size-5/);
 });
 
-test("the side room of the group is the padding of the field at every size", () => {
-  const padding = ["small", "default", "large"].map((name) => {
-    const [, steps = ""] =
-      /\[--input-group-padding:--spacing\((\d+)\)\]/.exec(
-        sizeOf(groupSizes, name),
-      ) ?? [];
-    return Number(steps) * unit;
-  });
-  const fields = ["small", "default", "large"].map((name) =>
-    pixelsOf(sizeOf(inputSizes, name), "px"),
-  );
-  assert.deepEqual(padding, fields);
+test("the side room of the group is the padding of the field", () => {
+  assert.equal(variableOf("padding"), pixelsOf(inputBase, "px"));
 });
 
 test("an add-on has two places, and the marks and words in it are in the muted ink", () => {
@@ -209,28 +196,14 @@ test("an add-on that holds a button keeps the button 4 pixels from the edge of t
 });
 
 test("the measures are the numbers the classes draw", () => {
-  const sizes = ["small", "default", "large"] as const;
-  for (const name of sizes) {
-    assert.equal(
-      pixelsOf(sizeOf(inputSizes, name), "h"),
-      measures.heights[name],
-      `${name} height`,
-    );
-    assert.equal(
-      pixelsOf(sizeOf(inputSizes, name), "px"),
-      measures.padding[name],
-      `${name} padding`,
-    );
-    const mark = /\[--input-group-mark:--spacing\((\d+)\)\]/.exec(
-      sizeOf(groupSizes, name),
-    )?.[1];
-    assert.equal(Number(mark) * measures.unit, measures.marks[name], name);
-    assert.equal(
-      measures.buttonHeights[name],
-      measures.heights[name] - 2 * measures.buttonInset,
-      `${name} button`,
-    );
-  }
+  assert.equal(pixelsOf(inputBase, "h"), measures.height);
+  assert.equal(pixelsOf(inputBase, "px"), measures.padding);
+  assert.equal(variableOf("padding"), measures.padding);
+  assert.equal(variableOf("mark"), measures.mark);
+  assert.equal(
+    measures.buttonHeight,
+    measures.height - 2 * measures.buttonInset,
+  );
   // The room between the input and an add-on at its side.
   assert.ok(
     group.some((name) =>
@@ -242,7 +215,7 @@ test("the measures are the numbers the classes draw", () => {
   // own classes, so the one it draws is the input's.
   assert.ok(inputBase.split(" ").includes(`border-${measures.lineRole}`));
   assert.doesNotMatch(source, /\bduration-/);
-  assert.match(source, /inputVariants\(\{ size \}\)/);
+  assert.match(source, /inputVariants\(\)/);
   assert.equal(measures.motion, inputMeasures.motion);
   assert.ok(inputBase.split(" ").includes(`duration-${measures.motion}`));
   assert.equal(
@@ -294,11 +267,11 @@ test("the control has no line, no corner and no outline of its own, and fills th
   assert.match(partSource("InputGroupInput"), /<Input\b/);
 });
 
-test("the input of the group takes the size of the group", () => {
-  for (const name of ["InputGroupInput"]) {
-    assert.match(partSource(name), /size=\{size\}/, name);
-    assert.match(partSource(name), /data-slot="input-group-control"/, name);
-  }
+test("the input of the group is the control the group reads", () => {
+  assert.match(
+    partSource("InputGroupInput"),
+    /data-slot="input-group-control"/,
+  );
 });
 
 // The fault this names: the outline of a button stands outside it, and a button of the group
@@ -314,30 +287,21 @@ test("a button of the group is the Button, 8 pixels shorter than the group", () 
   assert.match(part, /<Button\b/);
   assert.ok(part.includes("rounded-control-in-1!"));
   assert.doesNotMatch(part, /cva\(|rounded-control "/);
-  // The group is 32, 40 and 48. The buttons it takes are 24, 32 and 40.
+  // The group is 40 pixels tall, so the buttons it takes are 32.
   const [, sizes = ""] =
     /inputGroupButtonSizes = \{([^]+?)\} as const/.exec(source) ?? [];
   const buttonHeights: Record<string, number> = {
-    "small": 32,
-    "icon-small": 32,
-    "default": 40,
-    "icon": 40,
+    "small": buttonMeasures.heights.small,
+    "icon-small": buttonMeasures.heights.small,
   };
-  const groupHeights = { small: 32, default: 40, large: 48 };
-  for (const [name, height] of Object.entries(groupHeights)) {
-    const [, block = ""] =
-      new RegExp(`${name}: \\{([^]+?)\\},\\n  [a-z}]`).exec(sizes) ?? [];
-    assert.notEqual(block, "", name);
-    for (const kind of ["text", "icon"]) {
-      const [, buttonSize = "", extra = ""] =
-        new RegExp(
-          `\\b${kind}: \\{ size: "([a-z-]+)", className: "([^"]*)"`,
-        ).exec(block) ?? [];
-      const set = /(?:^|\s)(?:h|size)-([\d.]+)/.exec(extra)?.[1];
-      const real =
-        set === undefined ? buttonHeights[buttonSize] : Number(set) * unit;
-      assert.equal(real, height - 2 * unit, `${name} ${kind}`);
-    }
+  for (const kind of ["text", "icon"]) {
+    const [, buttonSize = ""] =
+      new RegExp(`\\b${kind}: "([a-z-]+)"`).exec(sizes) ?? [];
+    assert.equal(
+      buttonHeights[buttonSize],
+      measures.height - 2 * measures.buttonInset,
+      kind,
+    );
   }
 });
 
