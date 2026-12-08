@@ -2,7 +2,19 @@
 // design system.
 
 export const factsForLabel = [
-  { key: "size", name: "Size", detail: "Small text, in the ink" },
-  { key: "weight", name: "Weight", detail: "Semi-bold" },
-  { key: "dim", name: "When disabled", detail: "Half opacity, no press" },
+  {
+    key: "size",
+    name: "Size",
+    detail: "Small text, the size of the description under a field.",
+  },
+  {
+    key: "weight",
+    name: "Weight",
+    detail: "Semi-bold, so it stands apart from what a person types.",
+  },
+  {
+    key: "dim",
+    name: "When disabled",
+    detail: "Half as strong, and a press on it does nothing.",
+  },
 ] as const;

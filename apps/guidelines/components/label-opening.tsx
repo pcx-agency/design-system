@@ -8,16 +8,16 @@ const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Element", detail: "label" },
   { term: "Type", detail: "Small, semi-bold" },
-  { term: "Ink", detail: "The ink" },
+  { term: "Color", detail: "The ink" },
   { term: "Disabled", detail: "Half opacity" },
-  { term: "Needs", detail: "for" },
+  { term: "Names", detail: "One control" },
 ];
 
 export const OpeningForLabel = function OpeningForLabel() {
   return (
     <Opening
       title="Label"
-      lead="The name of a control. A press on it reaches the control, and a screen reader reads the two together."
+      lead="The name of a control, in small semi-bold text. A press on it reaches the control, and a screen reader reads the two together."
       facts={facts}
       figure={
         <PartFigure caption="The label on its guides">
