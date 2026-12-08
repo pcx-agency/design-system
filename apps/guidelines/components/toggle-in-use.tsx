@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { inWords } from "./opening-facts";
 import { editorName, nextEditorName, ownerName } from "./project-people";
+import { projectStory } from "./project-story";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
@@ -43,7 +44,7 @@ export const ToggleInUse = function ToggleInUse() {
       text="An icon-only toggle at the end of each row of a list. Each one is named for its row.">
       <ScreenHead
         title="Pages"
-        text="The pages of the Studio website. Star the ones you open most, so they stay at hand.">
+        text={`The pages of the ${projectStory.name.value}. Star the ones you open most, so they stay at hand.`}>
         <p className="label whitespace-nowrap" aria-live="polite">
           {count}
         </p>

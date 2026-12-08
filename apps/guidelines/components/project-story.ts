@@ -3,12 +3,45 @@
 // the examples belong together and no page makes up a story of its own. They are sample
 // words, not the words of PCX. A number in them is even, or 5.
 
+// The projects of the sample team, the one due first at the top: the name of each, its type as
+// the value of a choice of the select of types, and the day it is due. The first is the project
+// of the story. Every list of projects takes its names and its days from here, so a project
+// keeps one name and one day on every page.
+export const storyProjects = {
+  studio: { name: "Studio website", type: "website", due: "June 12" },
+  coffee: { name: "Coffee shop store", type: "online-store", due: "July 4" },
+  clinic: {
+    name: "Clinic booking",
+    type: "web-application",
+    due: "August 20",
+  },
+  travel: {
+    name: "Travel journal",
+    type: "iphone-application",
+    due: "September 8",
+  },
+  recipe: { name: "Recipe library", type: "website", due: "October 2" },
+  city: {
+    name: "City guide",
+    type: "android-application",
+    due: "November 6",
+  },
+} as const;
+
+// Two projects the team has handed over, with the day each was done.
+export const pastProjects = {
+  garden: { name: "Garden planner", done: "April 20" },
+  bike: { name: "Bike repair shop", done: "March 8" },
+} as const;
+
+const { studio, coffee, clinic, travel, recipe, city } = storyProjects;
+
 export const projectStory = {
   // An input for a name.
   name: {
     label: "Project name",
     placeholder: "Name of the project",
-    value: "Studio website",
+    value: studio.name,
     description: "The name your team sees on each page.",
   },
   // An input for an address, and the words a group puts around it.
@@ -127,12 +160,12 @@ export const projectStory = {
     label: "Search projects",
     placeholder: "Name of a project",
     projects: [
-      "Studio website",
-      "Coffee shop store",
-      "Clinic booking",
-      "Travel journal",
-      "Recipe library",
-      "City guide",
+      studio.name,
+      coffee.name,
+      clinic.name,
+      travel.name,
+      recipe.name,
+      city.name,
     ],
   },
   // A form in a layer over the page, which adds a page to the website of the project.
@@ -155,3 +188,14 @@ export const projectStory = {
 
 // The first few projects of the list, for an example that needs a short one.
 export const firstProjects = projectStory.search.projects.slice(0, 3);
+
+// The name of a type of project, such as "Online store", from the value of its choice.
+export const typeName = function typeName(
+  value: (typeof storyProjects)[keyof typeof storyProjects]["type"],
+): string {
+  return (
+    projectStory.type.groups
+      .flatMap((group) => [...group.choices])
+      .find((choice) => choice.value === value)?.label ?? ""
+  );
+};

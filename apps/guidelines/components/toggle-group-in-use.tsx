@@ -8,32 +8,37 @@ import {
 import { useState } from "react";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
+import { pastProjects, storyProjects } from "./project-story";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
+
+const { studio, coffee } = storyProjects;
+const { garden, bike } = pastProjects;
 
 type Status = "active" | "done";
 
 // The projects of the team, with who leads each one and when it is due or was done.
 const projects: readonly { name: string; line: string; status: Status }[] = [
   {
-    name: "Studio website",
-    line: `${ownerName}, due June 12`,
+    name: studio.name,
+    line: `${ownerName}, due ${studio.due}`,
     status: "active",
   },
   {
-    name: "Coffee shop store",
-    line: `${editorName}, due July 4`,
+    name: coffee.name,
+    line: `${editorName}, due ${coffee.due}`,
     status: "active",
   },
   {
-    name: "Garden planner",
-    line: `${nextEditorName}, done on April 20`,
+    name: garden.name,
+    line: `${nextEditorName}, done on ${garden.done}`,
     status: "done",
   },
   {
-    name: "Bike repair shop",
-    line: `${editorName}, done on March 8`,
+    name: bike.name,
+    line: `${editorName}, done on ${bike.done}`,
     status: "done",
   },
 ];
@@ -50,7 +55,7 @@ const lines: Record<Status, string> = {
 // out beside the list.
 export const ToggleGroupInUse = function ToggleGroupInUse() {
   const [filter, setFilter] = useState<string[]>(["active"]);
-  const [opened, setOpened] = useState("None yet");
+  const [opened, setOpened] = useState<string>(readoutWords.none);
   const status: Status = filter[0] === "done" ? "done" : "active";
   const shown = projects.filter((project) => project.status === status);
   const open = function open(name: string) {

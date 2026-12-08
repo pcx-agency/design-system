@@ -17,6 +17,7 @@ import { useState } from "react";
 
 import { SelectForType, typeChoices } from "./field-controls";
 import { projectStory } from "./project-story";
+import { readoutWords } from "./readout-words";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
 
@@ -122,7 +123,7 @@ export const InUseForField = function InUseForField() {
                 {/* An answer not given yet is quiet, so the given ones stand out. */}
                 <dd
                   className={`truncate text-heading ${entry.detail === "" ? "text-muted-ink" : "text-ink"}`}>
-                  {entry.detail || "Nothing yet"}
+                  {entry.detail || readoutWords.nothing}
                 </dd>
               </div>
             ))}

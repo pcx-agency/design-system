@@ -2,6 +2,9 @@
 // in the design system. The words come from the story of the project.
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
+import { storyProjects } from "./project-story";
+
+const { studio, coffee, clinic, travel, recipe, city } = storyProjects;
 
 export type InputGroupRow = {
   key: string;
@@ -82,37 +85,37 @@ export const inputGroupStatuses: readonly InputGroupRow[] = [
 // The projects of the search example, with what a list of projects shows about each.
 export const teamProjects = [
   {
-    name: "Studio website",
+    name: studio.name,
     lead: ownerName,
     state: "In review",
     updated: "May 14",
   },
   {
-    name: "Coffee shop store",
+    name: coffee.name,
     lead: editorName,
     state: "In progress",
     updated: "May 12",
   },
   {
-    name: "Clinic booking",
+    name: clinic.name,
     lead: nextEditorName,
     state: "In progress",
     updated: "May 10",
   },
   {
-    name: "Travel journal",
+    name: travel.name,
     lead: editorName,
     state: "On hold",
     updated: "April 18",
   },
   {
-    name: "Recipe library",
+    name: recipe.name,
     lead: editorName,
     state: "Draft",
     updated: "April 28",
   },
   {
-    name: "City guide",
+    name: city.name,
     lead: nextEditorName,
     state: "Draft",
     updated: "March 30",

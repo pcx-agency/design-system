@@ -19,6 +19,7 @@ import type { ReactNode } from "react";
 import { hintActions } from "./hint-data";
 import type { HintAction } from "./hint-data";
 import { editorName, nextEditorName, ownerName } from "./project-people";
+import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { Facts, ScreenHead } from "./screen";
@@ -92,7 +93,7 @@ export const HintInUse = function HintInUse() {
       }>
       <ScreenHead
         title={page.name}
-        text={`A page of Studio website, edited last by ${page.editor}.`}
+        text={`A page of ${projectStory.name.value}, edited last by ${page.editor}.`}
         isLive>
         <HintProvider>
           {/* The room inside the last button is taken back outside it, so its icon ends on

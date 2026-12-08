@@ -5,7 +5,9 @@ import type { PopUpContentProps } from "@pcx-agency/design-system/components/pop
 import { popUpMeasures as measures } from "@pcx-agency/design-system/measures/pop-up";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
+
+const { studio, coffee, clinic, travel, recipe, city } = storyProjects;
 
 type Side = NonNullable<PopUpContentProps["side"]>;
 type Align = NonNullable<PopUpContentProps["align"]>;
@@ -117,7 +119,7 @@ export const projectValues: readonly ProjectValue[] = [
   {
     key: "due",
     label: "Due date",
-    value: "June 12",
+    value: studio.due,
     title: "Change due date",
     description: "The team plans the work of each week back from this day.",
     type: "text",
@@ -138,12 +140,12 @@ export const projectsToFilter: readonly {
   lead: string;
   state: ProjectState;
 }[] = [
-  { name: "Studio website", lead: ownerName, state: "In review" },
-  { name: "Coffee shop store", lead: editorName, state: "Live" },
-  { name: "Clinic booking", lead: nextEditorName, state: "Draft" },
-  { name: "Travel journal", lead: editorName, state: "In review" },
-  { name: "Recipe library", lead: ownerName, state: "Draft" },
-  { name: "City guide", lead: nextEditorName, state: "Live" },
+  { name: studio.name, lead: ownerName, state: "In review" },
+  { name: coffee.name, lead: editorName, state: "Live" },
+  { name: clinic.name, lead: nextEditorName, state: "Draft" },
+  { name: travel.name, lead: editorName, state: "In review" },
+  { name: recipe.name, lead: ownerName, state: "Draft" },
+  { name: city.name, lead: nextEditorName, state: "Live" },
 ];
 
 export type PopUpState = {

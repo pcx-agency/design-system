@@ -4,7 +4,9 @@
 import { contextMenuMeasures } from "@pcx-agency/design-system/measures/context-menu";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
+
+const { studio, coffee, clinic, travel } = storyProjects;
 
 // The project the pages of the first list belong to.
 export const projectName = projectStory.name.value;
@@ -121,10 +123,10 @@ export const contextMenuStates: readonly ContextMenuState[] = [
 
 // The projects of the list in use, with who leads each and when it is due.
 export const projectRows = [
-  { name: "Studio website", detail: `${ownerName}, due June 12` },
-  { name: "Coffee shop store", detail: `${editorName}, due July 4` },
-  { name: "Clinic booking", detail: `${nextEditorName}, due August 20` },
-  { name: "Travel journal", detail: `${editorName}, due September 8` },
+  { name: studio.name, detail: `${ownerName}, due ${studio.due}` },
+  { name: coffee.name, detail: `${editorName}, due ${coffee.due}` },
+  { name: clinic.name, detail: `${nextEditorName}, due ${clinic.due}` },
+  { name: travel.name, detail: `${editorName}, due ${travel.due}` },
 ] as const;
 
 // The rows of the menu of a project.

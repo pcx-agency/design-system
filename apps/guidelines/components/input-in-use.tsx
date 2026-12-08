@@ -8,6 +8,7 @@ import type { FormEvent } from "react";
 
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
@@ -52,7 +53,7 @@ const details = [
 // words. The form does not leave the page: the name it saved is read out beside it.
 export const InputInUse = function InputInUse() {
   const identity = useId();
-  const [saved, setSaved] = useState("Not yet");
+  const [saved, setSaved] = useState<string>(readoutWords.notYet);
 
   const save = function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
+import { projectStory } from "./project-story";
 import { separatorLooks } from "./separator-data";
 
 const facts = [
@@ -41,7 +42,9 @@ export const SeparatorOpening = function SeparatorOpening() {
       figure={
         <PartFigure caption="The separator on its guides">
           <div className="w-72 max-w-full">
-            <p className="text-sub-heading text-ink">Studio website</p>
+            <p className="text-sub-heading text-ink">
+              {projectStory.name.value}
+            </p>
             <p className="mt-1 text-small text-muted-ink">
               Two pages wait for a review this week.
             </p>

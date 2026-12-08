@@ -5,7 +5,7 @@
 import type { DrawerProps } from "@pcx-agency/design-system/components/drawer";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects, typeName } from "./project-story";
 import type { Fact } from "./screen";
 
 // The words of the drawer of project activity, opened at each edge, with its list of changes.
@@ -123,14 +123,11 @@ export const drawerSnapPoints: readonly {
 
 // The projects a person picks from in the example with snap points, the one due first at the
 // top, each with its kind and the day it is due.
-export const drawerProjects: readonly { name: string; detail: string }[] = [
-  { name: "Studio website", detail: "Website, due June 12" },
-  { name: "Coffee shop store", detail: "Online store, due July 4" },
-  { name: "Clinic booking", detail: "Web application, due August 20" },
-  { name: "Travel journal", detail: "iPhone application, due September 8" },
-  { name: "Recipe library", detail: "Website, due October 2" },
-  { name: "City guide", detail: "Android application, due November 6" },
-];
+export const drawerProjects: readonly { name: string; detail: string }[] =
+  Object.values(storyProjects).map((project) => ({
+    name: project.name,
+    detail: `${typeName(project.type)}, due ${project.due}`,
+  }));
 
 // The words around the actions of the example in use.
 export const drawerActionWords = {

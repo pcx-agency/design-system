@@ -27,6 +27,7 @@ import {
 } from "./context-menu-data";
 import { pageRowClasses } from "./context-menu-page-row";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
@@ -77,7 +78,7 @@ const ProjectRows = function ProjectRows({
 // pointer, and the button at the end of the row opens the same rows under it, so a person
 // without a pointer reaches every action. The action chosen last is read out beside the list.
 export const ContextMenuInUse = function ContextMenuInUse() {
-  const [chosen, setChosen] = useState<string>("None yet");
+  const [chosen, setChosen] = useState<string>(readoutWords.none);
 
   return (
     <Section
