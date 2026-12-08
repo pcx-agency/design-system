@@ -29,7 +29,8 @@ const sayValue = function sayValue(value: readonly string[]) {
 };
 
 // One choice, and many. The groups are real, and the value of each is read out under it as
-// it changes.
+// it changes. Each group stands in the middle of an area as tall as the column, the tallest of
+// the three, so the groups share one middle line and the names under them start on one line.
 export const ToggleGroupChoice = function ToggleGroupChoice() {
   const [one, setOne] = useState<string[]>(["board"]);
   const [many, setMany] = useState<string[]>(["bold", "italic"]);
@@ -43,7 +44,7 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
       isFlush>
       <div className={`grow ${threeCells}`}>
         <article className={`${cell} ${bordersBetween[0]}`}>
-          <div className="flex h-12 items-end">
+          <div className="flex h-24 items-center">
             <ToggleGroup
               color="electric-blue"
               value={one}
@@ -63,7 +64,7 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
           </Readout>
         </article>
         <article className={`${cell} ${bordersBetween[1]}`}>
-          <div className="flex h-12 items-end">
+          <div className="flex h-24 items-center">
             <ToggleGroup
               multiple
               variant="outline"
@@ -91,7 +92,7 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
           </Readout>
         </article>
         <article className={`${cell} ${bordersBetween[2]}`}>
-          <div className="flex items-end">
+          <div className="flex h-24 items-center">
             <ToggleGroup
               orientation="vertical"
               size="small"
