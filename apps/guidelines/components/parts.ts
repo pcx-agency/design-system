@@ -153,6 +153,11 @@ export const parts = [
     name: "Toggle group",
     note: "Toggles that belong together, with one choice or many.",
   },
+  {
+    id: "trail",
+    name: "Trail",
+    note: "The pages above the current one, as a row of links.",
+  },
 ] as const;
 
 // The number of parts the package plans to hold.
