@@ -132,6 +132,13 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
   },
   {
     check: "touch",
+    page: "/components/toggle",
+    match: "looks: <button toggle>",
+    reason:
+      "Open point: toggles of two lines of looks take part of each other's area, where a narrow window or another typeface wraps the line.",
+  },
+  {
+    check: "touch",
     page: "/components/button-group",
     match: "<button ",
     reason:

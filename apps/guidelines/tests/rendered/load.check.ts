@@ -40,9 +40,11 @@ for (const width of [1440, 360]) {
         const page = await context.newPage();
         const breaches: string[] = [];
         page.on("console", (message) => {
-          if (message.type() === "error") {
-            breaches.push(`console error: ${message.text().slice(0, 200)}`);
-          }
+          if (message.type() !== "error") return;
+          // A request that fails writes a line of its own to the console, under its address,
+          // so the files that are let through are let through here too.
+          if (isExempt(message.location().url)) return;
+          breaches.push(`console error: ${message.text().slice(0, 200)}`);
         });
         page.on("pageerror", (error) => {
           breaches.push(`page error: ${String(error).slice(0, 200)}`);
