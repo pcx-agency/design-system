@@ -6,52 +6,50 @@ import {
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
+import { bordersBetween, cell } from "./three-cells";
 import { toggleGroupLooks, toggleGroupSizes } from "./toggle-group-data";
 
-// Both looks in the three sizes, one row for each look. Every group stands on the same line
-// of its row, so the heights can be compared. The groups are real, so they answer the
-// pointer and the keyboard.
+// Both looks in the three sizes, one cell for each look, side by side as the cells of the choice
+// below. Each cell is built the same way, so its name, its code, its words and its three groups
+// stand on the lines of the cell beside it, and the groups of one size share a middle line. The
+// groups are real, so they answer the pointer and the keyboard.
 export const ToggleGroupLooks = function ToggleGroupLooks() {
   return (
     <Section
       id="looks"
       title="Looks"
-      text={`${inWords(toggleGroupLooks.length)} looks in ${inWords(toggleGroupSizes.length).toLowerCase()} sizes. The height of a group is the height of a button.`}
+      text={`${inWords(toggleGroupLooks.length)} looks, each in ${inWords(toggleGroupSizes.length).toLowerCase()} sizes. The height of a group is the height of a button.`}
       isFlush>
-      <ul className="flex grow flex-col" aria-label="Looks">
-        {toggleGroupLooks.map((look) => (
+      <ul
+        className="grid grow grid-cols-2 max-narrow:grid-cols-1"
+        aria-label="Looks">
+        {toggleGroupLooks.map((look, index) => (
           <li
             key={look.key}
-            className="border-line px-frame-padding py-10 not-first:border-t">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="text-heading text-ink">{look.name}</h3>
-              <div className="flex">
-                <CopyButton code={`variant="${look.key}"`} align="right" />
-              </div>
+            className={`${cell} ${bordersBetween[index] ?? ""}`}>
+            <h3 className="text-heading text-ink">{look.name}</h3>
+            <div className="mt-1 flex">
+              <CopyButton code={`variant="${look.key}"`} align="start" />
             </div>
-            <p className="mt-1 text-small text-muted-ink">{look.description}</p>
-            {/* One row for each size, so nothing can run past the edge. The label column has a
-                fixed width, so all six groups start on the same vertical line. */}
-            <div className="mt-8 grid gap-y-5">
+            {/* Two lines of room, so the groups of both cells start on one line. */}
+            <p className="mt-4 min-h-[2lh] text-small text-muted-ink">
+              {look.description}
+            </p>
+            <div className="mt-8 grid gap-y-6">
               {toggleGroupSizes.map((size) => (
-                <div
-                  key={size.key}
-                  className="grid grid-cols-[--spacing(48)_minmax(0,1fr)] items-center gap-x-6 gap-y-3 max-phone:grid-cols-1">
+                <div key={size.key} className="grid justify-items-start gap-2">
                   <p className="text-small text-muted-ink tabular-nums">
                     {size.name}, {size.height}px
-                    {look.key === "pill" ? `, items ${size.itemHeight}px` : ""}
                   </p>
-                  <div className="flex justify-start">
-                    <ToggleGroup
-                      variant={look.key}
-                      size={size.key}
-                      defaultValue={["week"]}
-                      aria-label={`${look.name}, ${size.name}`}>
-                      <ToggleGroupItem value="day">Day</ToggleGroupItem>
-                      <ToggleGroupItem value="week">Week</ToggleGroupItem>
-                      <ToggleGroupItem value="month">Month</ToggleGroupItem>
-                    </ToggleGroup>
-                  </div>
+                  <ToggleGroup
+                    variant={look.key}
+                    size={size.key}
+                    defaultValue={["week"]}
+                    aria-label={`${look.name}, ${size.name}`}>
+                    <ToggleGroupItem value="day">Day</ToggleGroupItem>
+                    <ToggleGroupItem value="week">Week</ToggleGroupItem>
+                    <ToggleGroupItem value="month">Month</ToggleGroupItem>
+                  </ToggleGroup>
                 </div>
               ))}
             </div>
