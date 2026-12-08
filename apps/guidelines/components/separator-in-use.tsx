@@ -3,6 +3,7 @@ import { Separator } from "@pcx-agency/design-system/components/separator";
 import { Fragment } from "react";
 
 import { inWords } from "./opening-facts";
+import { projectStory } from "./project-story";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
 import { separatorSteps } from "./separator-data";
@@ -19,7 +20,7 @@ export const SeparatorInUse = function SeparatorInUse() {
       text="The launch checklist of a project. A separator stands between the steps only, never above the first or below the last.">
       <ScreenHead
         title="Launch checklist"
-        text="What the team does before the Studio website goes live.">
+        text={`What the team does before the ${projectStory.name.value} goes live.`}>
         <span className="shrink-0 label whitespace-nowrap">
           {inWords(separatorSteps.length)} steps
         </span>

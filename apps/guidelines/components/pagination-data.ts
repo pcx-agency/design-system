@@ -4,7 +4,7 @@
 
 import { inWords } from "./opening-facts";
 import { projectPeople } from "./project-people";
-import { projectStory } from "./project-story";
+import { pastProjects, projectStory } from "./project-story";
 
 // A place in a run: a page number, or null for the pages that were left out.
 export type PlaceForPagination = number | null;
@@ -57,8 +57,8 @@ const states = ["In review", "Live", "Draft", "Live", "In review"];
 // fourteen more, so the list has five pages. Each has an owner from the team and a state.
 export const projectsForPagination: readonly ProjectForPagination[] = [
   ...projectStory.search.projects,
-  "Garden planner",
-  "Bike repair shop",
+  pastProjects.garden.name,
+  pastProjects.bike.name,
   "Music school",
   "Art gallery",
   "Bakery orders",

@@ -9,6 +9,7 @@ import { useState } from "react";
 import { activityForHoverCard, peopleForHoverCard } from "./hover-card-data";
 import { SampleForHoverCard } from "./hover-card-sample";
 import { inWords } from "./opening-facts";
+import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { sampleAddress, stayOnPage } from "./sample-link";
@@ -33,7 +34,7 @@ export const InUseForHoverCard = function InUseForHoverCard() {
       }>
       <ScreenHead
         title="Activity"
-        text="What the team did on Studio website this week, the newest first.">
+        text={`What the team did on ${projectStory.name.value} this week, the newest first.`}>
         <span className="label">
           {inWords(activityForHoverCard.length)} updates
         </span>

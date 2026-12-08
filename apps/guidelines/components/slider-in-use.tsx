@@ -7,6 +7,7 @@ import type { FormEvent, ReactNode } from "react";
 
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 import { dollarsRange, weeks, widestBudget, widestWeeks } from "./slider-data";
@@ -55,7 +56,7 @@ const PlanRow = function PlanRow({
 export const SliderInUse = function SliderInUse() {
   const [span, setSpan] = useState<number>(length.value);
   const [range, setRange] = useState<readonly number[]>(budget.value);
-  const [saved, setSaved] = useState("None yet");
+  const [saved, setSaved] = useState<string>(readoutWords.none);
   const [low = 0, high = 0] = range;
 
   const save = function save(event: FormEvent<HTMLFormElement>) {

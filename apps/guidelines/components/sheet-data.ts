@@ -6,8 +6,10 @@ import type { SheetSide } from "@pcx-agency/design-system/components/sheet";
 import { sheetMeasures } from "@pcx-agency/design-system/measures/sheet";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects, typeName } from "./project-story";
 import type { Fact } from "./screen";
+
+const { studio, coffee, clinic } = storyProjects;
 
 // The words of the sheet of project details, held open in the figure and the states, and
 // opened at each side. Its description fills two lines of the sheet.
@@ -103,24 +105,24 @@ export const sheetProjects: readonly {
   changed: string;
 }[] = [
   {
-    name: "Studio website",
-    type: "Website",
+    name: studio.name,
+    type: typeName(studio.type),
     owner: ownerName,
     team: projectStory.team.people,
     contact: projectStory.contact.value,
     changed: "May 12",
   },
   {
-    name: "Coffee shop store",
-    type: "Online store",
+    name: coffee.name,
+    type: typeName(coffee.type),
     owner: editorName,
     team: "Two people",
     contact: projectStory.contact.value,
     changed: "May 8",
   },
   {
-    name: "Clinic booking",
-    type: "Web application",
+    name: clinic.name,
+    type: typeName(clinic.type),
     owner: nextEditorName,
     team: "Six people",
     contact: projectStory.contact.value,

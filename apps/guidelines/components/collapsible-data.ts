@@ -3,10 +3,12 @@
 // from the measures of the part.
 
 import { ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
 import type { Fact } from "./screen";
 
 const { name, type, contact, team, address, length, access } = projectStory;
+
+const { studio, coffee, clinic, recipe, travel, city } = storyProjects;
 
 // The project the details example shows: its name, its kind and its state.
 export const detailsProject = {
@@ -20,7 +22,7 @@ export const detailsProject = {
 export const factsShown: readonly Fact[] = [
   { term: type.label, value: type.groups[0].choices[0].label },
   { term: "Owner", value: ownerName },
-  { term: "Due date", value: "June 12" },
+  { term: "Due date", value: studio.due },
 ];
 
 export const factsHeld: readonly Fact[] = [
@@ -47,15 +49,15 @@ export type CollapsibleProject = {
 
 // The projects of the list: the first ones always stand there, and the rest wait in the panel.
 export const projectsShown: readonly CollapsibleProject[] = [
-  { name: "Studio website", state: "In review", changed: "May 14" },
-  { name: "Coffee shop store", state: "In progress", changed: "May 12" },
-  { name: "Clinic booking", state: "In progress", changed: "May 10" },
+  { name: studio.name, state: "In review", changed: "May 14" },
+  { name: coffee.name, state: "In progress", changed: "May 12" },
+  { name: clinic.name, state: "In progress", changed: "May 10" },
 ];
 
 export const projectsHeld: readonly CollapsibleProject[] = [
-  { name: "Recipe library", state: "Draft", changed: "April 28" },
-  { name: "Travel journal", state: "On hold", changed: "April 18" },
-  { name: "City guide", state: "Draft", changed: "March 30" },
+  { name: recipe.name, state: "Draft", changed: "April 28" },
+  { name: travel.name, state: "On hold", changed: "April 18" },
+  { name: city.name, state: "Draft", changed: "March 30" },
 ];
 
 export type CollapsibleState = {

@@ -2,9 +2,10 @@
 // an example comes from the one story.
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
 
 const { type } = projectStory;
+const { studio, coffee, clinic, travel } = storyProjects;
 
 // Every choice of the type, flat, so the trigger can read the label of the chosen row before
 // the panel has ever opened.
@@ -108,23 +109,23 @@ export type TypeProject = {
 // asked for.
 export const typeProjects: readonly TypeProject[] = [
   {
-    name: projectStory.name.value,
-    detail: `${ownerName}, due June 12`,
-    type: "website",
+    name: studio.name,
+    detail: `${ownerName}, due ${studio.due}`,
+    type: studio.type,
   },
   {
-    name: "Coffee shop store",
-    detail: `${editorName}, due July 4`,
-    type: "online-store",
+    name: coffee.name,
+    detail: `${editorName}, due ${coffee.due}`,
+    type: coffee.type,
   },
   {
-    name: "Clinic booking",
-    detail: `${nextEditorName}, due August 20`,
-    type: "web-application",
+    name: clinic.name,
+    detail: `${nextEditorName}, due ${clinic.due}`,
+    type: clinic.type,
   },
   {
-    name: "Travel journal",
-    detail: `${editorName}, due September 8`,
-    type: "iphone-application",
+    name: travel.name,
+    detail: `${editorName}, due ${travel.due}`,
+    type: travel.type,
   },
 ];

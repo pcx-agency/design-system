@@ -6,7 +6,7 @@
 import { navigationMenuMeasures as measures } from "@pcx-agency/design-system/measures/navigation-menu";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
 import { sampleAddress } from "./sample-link";
 
 export type NavigationMenuEntry = {
@@ -110,7 +110,7 @@ export const navigationMenuActivity = {
     },
     {
       key: "launch",
-      what: `${ownerName} set the launch of ${projectStory.name.value} for June 12`,
+      what: `${ownerName} set the launch of ${projectStory.name.value} for ${storyProjects.studio.due}`,
       when: "May 10",
     },
     {

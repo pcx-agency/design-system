@@ -15,8 +15,9 @@ import { ChevronDown, Redo2, Share2, Undo2 } from "lucide-react";
 import { useState } from "react";
 
 import { ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { Facts, ScreenHead } from "./screen";
 import { Section } from "./section";
 
@@ -24,12 +25,12 @@ const { send } = projectStory;
 
 // The project page the toolbar belongs to: its name, a quiet line, and a list of facts.
 const facts = {
-  name: "Studio website",
+  name: projectStory.name.value,
   line: `Last edited by ${ownerName} on May 14`,
   rows: [
     { label: "Owner", value: ownerName },
     { label: "Status", value: "In review" },
-    { label: "Due", value: "June 12" },
+    { label: "Due", value: storyProjects.studio.due },
     { label: "Pages", value: "12" },
   ],
 } as const;
@@ -37,7 +38,7 @@ const facts = {
 // The toolbar of a project page: undo and redo joined, a share button, and a filled save button
 // split from its menu. The groups stand apart, and the last action is read out beside the page.
 export const ButtonGroupInUse = function ButtonGroupInUse() {
-  const [last, setLast] = useState("Nothing yet");
+  const [last, setLast] = useState<string>(readoutWords.nothing);
   const run = function run(action: string) {
     return () => setLast(action);
   };

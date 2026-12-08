@@ -12,6 +12,7 @@ import { NativeTypeChoices } from "./native-select-choices";
 import { nativeSettings, typeItems } from "./native-select-data";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
@@ -38,7 +39,7 @@ const wordsFor = function wordsFor(
 // the ID of its select, so a press on the name moves to the select, and the form works with no
 // script. Every select is as wide as the others, so they stand in one column down the list.
 export const NativeSelectInUse = function NativeSelectInUse() {
-  const [change, setChange] = useState("None yet");
+  const [change, setChange] = useState<string>(readoutWords.none);
 
   return (
     <Section

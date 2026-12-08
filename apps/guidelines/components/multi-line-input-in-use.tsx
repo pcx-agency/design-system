@@ -9,6 +9,7 @@ import type { FormEvent } from "react";
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
@@ -38,7 +39,7 @@ export const MultiLineInputInUse = function MultiLineInputInUse() {
   const identity = useId();
   const [notes, setNotes] = useState<readonly Note[]>(firstNotes);
   const [text, setText] = useState("");
-  const [last, setLast] = useState("None yet");
+  const [last, setLast] = useState<string>(readoutWords.none);
 
   const add = function add(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

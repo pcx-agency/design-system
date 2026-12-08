@@ -11,6 +11,7 @@ import { useState } from "react";
 
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { TypeChoices } from "./select-choices";
@@ -22,7 +23,7 @@ const { type } = projectStory;
 // its row, as the reference page puts an action there. Every select is as wide as the others,
 // so the triggers stand in one column down the list. The last change is read out beside it.
 export const SelectInUse = function SelectInUse() {
-  const [change, setChange] = useState("None yet");
+  const [change, setChange] = useState<string>(readoutWords.none);
 
   return (
     <Section

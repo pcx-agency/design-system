@@ -44,7 +44,7 @@ export const leftOutForTrail: readonly StepForTrail[] = [
 // A trail of seven steps with longer names, which wraps onto a second line on a phone.
 export const longForTrail: readonly StepForTrail[] = [
   { name: "Projects", href: addresses.projects },
-  { name: "Studio website", href: addresses.project },
+  { name: projectStory.name.value, href: addresses.project },
   { name: "Website redesign", href: addresses.redesign },
   { name: "Home", href: addresses.home },
   { name: "Sections", href: addresses.sections },
