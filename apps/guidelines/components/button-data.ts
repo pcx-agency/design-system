@@ -56,18 +56,19 @@ export const buttonSizes: readonly ButtonSize[] = [
     key: "small",
     name: "Small",
     height: 32,
-    description: "In a bar, or in a tight row.",
+    description: "In a toolbar, a table or any tight row where room is short.",
   },
   {
     key: "default",
     name: "Default",
     height: 40,
-    description: "Everywhere else.",
+    description: "The size for every other place, such as forms and dialogs.",
   },
   {
     key: "large",
     name: "Large",
     height: 48,
-    description: "The one action of an opening.",
+    description:
+      "The one main action at the top of a page, such as a home page.",
   },
 ];

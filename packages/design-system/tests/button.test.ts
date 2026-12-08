@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { contrastRatio } from "../source/color-math.ts";
+import { buttonClasses } from "../source/components/button-classes.ts";
 import { buttonMeasures as measures } from "../source/components/button-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
@@ -41,6 +42,14 @@ test("every look of the button names the color of its own line, and the base nam
 
 const [, baseText = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
 const base = baseText.split(" ");
+
+test("the classes other parts take from the button are the button's own", () => {
+  for (const classes of Object.values(buttonClasses)) {
+    for (const name of classes.split(" ")) {
+      assert.ok(base.includes(name), name);
+    }
+  }
+});
 
 const colorKeys = [
   "deep-tech-purple",

@@ -32,7 +32,7 @@ const forms: readonly Form[] = [
     key: "last",
     name: "Icon last",
     description:
-      "The icon stands after the text, with less padding on its side.",
+      "The icon follows the text and points on to what comes next. The padding on its side is smaller.",
     specimen: (
       <Button>
         See the work
