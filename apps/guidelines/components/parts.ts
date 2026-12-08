@@ -104,6 +104,11 @@ export const parts = [
     note: "A bar of links and triggers for the main pages of a website.",
   },
   {
+    id: "pagination",
+    name: "Pagination",
+    note: "Links to the pages of a long list.",
+  },
+  {
     id: "pop-up",
     name: "Pop-up",
     note: "A panel that opens beside any element.",
