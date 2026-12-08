@@ -7,53 +7,104 @@ import { useId, useState } from "react";
 import type { FormEvent } from "react";
 
 import { projectStory } from "./project-story";
+import { Readout } from "./readout";
+import { ScreenHead } from "./screen";
 import { Section } from "./section";
 
-const { name, contact } = projectStory;
+const { name, address, contact, team, change } = projectStory;
 
-// A short form of two inputs and a button, all from the story. Each input has a label that
-// names it with for, and the button sends the form. The form does not leave the page: it says
-// what it received.
+// The four details of the project, each with the type that matches what is typed, so a phone
+// shows the keyboard to match.
+const details = [
+  {
+    key: "name",
+    type: "text",
+    label: name.label,
+    description: name.description,
+    value: name.value,
+  },
+  {
+    key: "address",
+    type: "url",
+    label: address.label,
+    description: address.description,
+    value: `${address.before}${address.value}${address.after}`,
+  },
+  {
+    key: "contact",
+    type: "email",
+    label: contact.label,
+    description: contact.description,
+    value: contact.value,
+  },
+  {
+    key: "team",
+    type: "number",
+    label: team.label,
+    description: team.description,
+    value: String(team.value),
+  },
+] as const;
+
+// The details screen of the project in the sample tool. Each row names its input on the left,
+// with its description under the label, and the input stands on the right, so the four inputs
+// keep one width and one edge down the list. Below the narrow width the input moves under its
+// words. The form does not leave the page: the name it saved is read out beside it.
 export const InputInUse = function InputInUse() {
   const identity = useId();
-  const [saved, setSaved] = useState("");
+  const [saved, setSaved] = useState("Not yet");
 
   const save = function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    setSaved(`Saved: ${String(data.get("name"))}.`);
+    setSaved(`${String(data.get("name"))}, just now`);
   };
 
   return (
     <Section
       id="in-use"
       title="In use"
-      text="Two inputs and a button, in a form. Each label names its input, and the button sends the form.">
-      <form onSubmit={save} className="grid max-w-md gap-6">
-        <div className="grid gap-2">
-          <Label for={`${identity}-name`}>{name.label}</Label>
-          <Input
-            id={`${identity}-name`}
-            name="name"
-            required
-            defaultValue={name.value}
-          />
-        </div>
-        <div className="grid gap-2">
-          <Label for={`${identity}-contact`}>{contact.label}</Label>
-          <Input
-            id={`${identity}-contact`}
-            name="contact"
-            type="email"
-            placeholder={contact.placeholder}
-          />
-        </div>
-        <div className="flex items-center gap-5">
-          <Button type="submit">{projectStory.send}</Button>
-          <p className="text-small text-muted-ink" aria-live="polite">
-            {saved}
-          </p>
-        </div>
+      text="The details screen of a project. Each input has a label and a description beside it, and a type that matches what is typed."
+      head={
+        <Readout label="Last saved" className="mt-7">
+          {saved}
+        </Readout>
+      }>
+      <form className="grid" onSubmit={save}>
+        <ScreenHead
+          title="Project details"
+          text="What your team and the client see about the project, kept in one place.">
+          <Button type="submit" size="small">
+            {change.save}
+          </Button>
+        </ScreenHead>
+        <ul className="dash-between dash-top">
+          {details.map((detail) => {
+            const id = `${identity}-${detail.key}`;
+            return (
+              <li
+                key={detail.key}
+                className="grid grid-cols-[minmax(0,1fr)_minmax(0,22rem)] items-center gap-x-8 gap-y-3 py-5 last:pb-0 max-narrow:grid-cols-1">
+                <div className="grid gap-1">
+                  <Label for={id}>{detail.label}</Label>
+                  <p
+                    id={`${id}-description`}
+                    className="text-small text-muted-ink">
+                    {detail.description}
+                  </p>
+                </div>
+                <Input
+                  id={id}
+                  name={detail.key}
+                  type={detail.type}
+                  required
+                  defaultValue={detail.value}
+                  aria-describedby={`${id}-description`}
+                />
+              </li>
+            );
+          })}
+        </ul>
       </form>
     </Section>
   );

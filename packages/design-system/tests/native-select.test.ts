@@ -28,6 +28,22 @@ const inputSource = readFileSync(
   new URL("../source/components/input.tsx", import.meta.url),
   "utf8",
 );
+const inputBase = (inputSource.match(/cva\(\s*"([^"]+)"/)?.[1] ?? "").split(
+  " ",
+);
+const [, ownText = ""] =
+  /const nativeSelectOwn =\s*"([^"]+)"/.exec(source) ?? [];
+const nativeOwn = ownText.split(" ");
+const [, chevronText = ""] = /const chevronEnd = "([^"]+)"/.exec(source) ?? [];
+
+// The pixels a class of the unit of space draws, such as 40 for `pr-10`.
+const pixelsOf = function pixelsOf(classes: readonly string[], prefix: string) {
+  const found = classes.find((name) =>
+    new RegExp(`^${prefix}-\\d+$`).test(name),
+  );
+  assert.ok(found, `a class ${prefix}- in the classes`);
+  return Number(found.slice(prefix.length + 1)) * own.unit;
+};
 
 test("the native select exports its three parts", () => {
   for (const name of [
@@ -40,28 +56,25 @@ test("the native select exports its three parts", () => {
   assert.equal((source.match(/^export const /gm) ?? []).length, own.parts);
 });
 
-test("the select takes the look of a field with its size, and never retypes it", () => {
-  assert.match(select, /inputVariants\(\{ size \}\)/);
+test("the select takes the look of a field, and never retypes it", () => {
+  assert.match(select, /inputVariants\(\)/);
   assert.match(source, /import \{ inputVariants \} from "\.\/input\.tsx"/);
   assert.doesNotMatch(source, /rounded-control border|--role-frame-ink/);
 });
 
 // The owner's rule of 2026-12-07: a select is pressed like a button, so it takes the weight of
-// a button at every size, as the trigger of the Select does.
-test("the letters of the native select have the weight of a button at every size", () => {
+// a button, as the trigger of the Select does.
+test("the letters of the native select have the weight of a button", () => {
   const heavy = typography.weights.find((weight) => weight.key === "semi-bold");
   assert.equal(heavy?.value, 600);
-  const base =
-    source.match(/nativeSelectVariants = cva\(\s*"([^"]+)"/)?.[1] ?? "";
-  // The weight is in the base, so no size can leave it out, and it stands after the classes
-  // of the field, so it wins over the weight a large field names.
-  assert.ok(base.split(" ").includes(heavy?.utility ?? ""));
+  // The weight stands after the classes of the field, so it wins over a weight from the field.
+  assert.ok(nativeOwn.includes(heavy?.utility ?? ""));
   const selectSource = readFileSync(
     new URL("../source/components/select.tsx", import.meta.url),
     "utf8",
   );
   assert.ok(
-    (selectSource.match(/triggerVariants = cva\(\s*"([^"]+)"/)?.[1] ?? "")
+    (selectSource.match(/triggerOwn =\s*"([^"]+)"/)?.[1] ?? "")
       .split(" ")
       .includes(heavy?.utility ?? ""),
   );
@@ -75,20 +88,26 @@ test("the wrapper is relative and full width, and the class from outside reaches
   // The select takes no class from outside, and fills its wrapper.
   assert.match(
     select,
-    /className=\{classNames\(\s*inputVariants\(\{ size \}\),\s*nativeSelectVariants\(\{ size \}\),?\s*\)\}/,
+    /className=\{classNames\(inputVariants\(\), nativeSelectOwn\)\}/,
   );
-  assert.match(inputSource, /"w-full min-w-0 /);
+  assert.ok(inputBase.includes("w-full"));
+  assert.ok(inputBase.includes("min-w-0"));
 });
 
 test("the browser's own arrow is gone, and the room at the end is the chevron's", () => {
-  const [, base = ""] =
-    /nativeSelectVariants = cva\(\s*"([^"]+)"/.exec(source) ?? [];
-  assert.ok(base.split(" ").includes("appearance-none"));
-  assert.ok(base.split(" ").includes("cursor-pointer"));
-  const [, block = ""] = /size: \{([^}]+)\}/.exec(source) ?? [];
-  for (const [size, pixels] of Object.entries(own.padding.end)) {
-    assert.match(block, new RegExp(`${size}: "pr-${pixels / own.unit}"`), size);
-  }
+  assert.ok(nativeOwn.includes("appearance-none"));
+  assert.ok(nativeOwn.includes("cursor-pointer"));
+  assert.equal(pixelsOf(nativeOwn, "pr"), own.padding.end);
+});
+
+// The owner's word of 2026-12-08: the native select has one size, and a project that needs a
+// smaller or a larger one draws it on top of this one.
+test("the native select has no size", () => {
+  // The `size` of HTML, a width in characters, stays out of the props.
+  assert.match(source, /ComponentProps<"select">,\s*"className" \| "size"/);
+  const code = select.replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /\bsize\b(?!-)/);
+  assert.doesNotMatch(source, /\bcva\(|VariantProps|\b(?:small|large):/);
 });
 
 test("the chevron is turned down, 16 pixels, in the muted ink, and takes no pointer", () => {
@@ -102,31 +121,12 @@ test("the chevron is turned down, 16 pixels, in the muted ink, and takes no poin
       `<IconChevron className="size-${own.icon / own.unit} rotate-90" />`,
     ),
   );
-  const [, ends = ""] = /chevronEnds = \{([^}]+)\}/.exec(source) ?? [];
-  for (const [size, pixels] of Object.entries(own.chevronEnd)) {
-    assert.match(
-      ends,
-      new RegExp(`${size}: "right-${pixels / own.unit}"`),
-      size,
-    );
-  }
+  assert.equal(pixelsOf([chevronText], "right"), own.chevronEnd);
 });
 
-test("the heights and the line are the field's, which the input draws", () => {
-  for (const [size, pixels] of Object.entries(own.padding.start)) {
-    assert.match(
-      inputSource,
-      new RegExp(`${size}: "h-\\d+ px-${pixels / own.unit} `),
-      size,
-    );
-  }
-  for (const [size, pixels] of Object.entries(own.heights)) {
-    assert.match(
-      inputSource,
-      new RegExp(`${size}: "h-${pixels / own.unit} `),
-      size,
-    );
-  }
+test("the height, the room at the start and the line are the field's, which the input draws", () => {
+  assert.equal(pixelsOf(inputBase, "px"), own.padding.start);
+  assert.equal(pixelsOf(inputBase, "h"), own.height);
   assert.match(inputSource, new RegExp(`border border-${own.lineRole} `));
 });
 
@@ -140,6 +140,13 @@ test("the select is the control of Base UI drawn as a select, so a Field labels 
 test("the rows and the groups take the ground and the ink of the theme", () => {
   assert.match(partSource("NativeSelectOption"), /"bg-ground text-ink"/);
   assert.match(partSource("NativeSelectOptionGroup"), /"bg-ground text-ink"/);
+});
+
+test("while the empty row is the chosen one, the select takes the muted ink, as a placeholder, and its rows keep theirs", () => {
+  assert.ok(
+    nativeOwn.includes("has-[option[value='']:checked]:text-muted-ink"),
+  );
+  assert.match(partSource("NativeSelectOption"), /"bg-ground text-ink"/);
 });
 
 test("the ink of a row reaches AAA on the ground in both themes, so the list reads", () => {
@@ -159,34 +166,23 @@ test("nothing in the native select types a color, a shadow or an icon library", 
 });
 
 test("the chevron stands one unit of space nearer the edge than the letters start, and the letters stop short of it", () => {
-  const [, block = ""] = /size: \{([^}]+)\}/.exec(source) ?? [];
-  const [, ends = ""] = /chevronEnds = \{([^}]+)\}/.exec(source) ?? [];
-  for (const [size, start] of Object.entries(inputMeasures.paddingX)) {
-    const pixelsOf = (text: string, prefix: string) => {
-      const [, step = ""] =
-        new RegExp(`${size}: "${prefix}-(\\d+)"`).exec(text) ?? [];
-      return Number(step) * inputMeasures.unit;
-    };
-    const end = pixelsOf(ends, "right");
-    assert.equal(end, start - inputMeasures.unit, size);
-    // The start room is measured inside the line of the select, and the chevron from the edge
-    // of the wrapper, which has no line. So the chevron keeps the width of the line too.
-    assert.match(source, /absolute inset-y-0 mr-px /);
-    // The letters stop at least 8 pixels short of the chevron's box.
-    assert.ok(
-      pixelsOf(block, "pr") - end - own.icon >= 2 * inputMeasures.unit,
-      size,
-    );
-  }
+  const end = pixelsOf([chevronText], "right");
+  assert.equal(end, inputMeasures.paddingX - inputMeasures.unit);
+  // The start room is measured inside the line of the select, and the chevron from the edge
+  // of the wrapper, which has no line. So the chevron keeps the width of the line too.
+  assert.match(source, /absolute inset-y-0 mr-px /);
+  // The letters stop at least 8 pixels short of the chevron's box.
+  assert.ok(
+    pixelsOf(nativeOwn, "pr") - end - own.icon >= 2 * inputMeasures.unit,
+  );
 });
 
 test("the motion is the measure, the field's: the select draws no duration of its own", () => {
   // The select sets no duration in its own classes, so the one it draws is the input's.
   assert.doesNotMatch(source, /\bduration-/);
-  assert.match(select, /inputVariants\(\{ size \}\)/);
+  assert.match(select, /inputVariants\(\)/);
   assert.equal(own.motion, inputMeasures.motion);
-  const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(inputSource) ?? [];
-  assert.ok(inputBase.split(" ").includes(`duration-${own.motion}`));
+  assert.ok(inputBase.includes(`duration-${own.motion}`));
 });
 
 test("every exported part has an exported type of its props", () => {

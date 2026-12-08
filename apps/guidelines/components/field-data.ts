@@ -14,12 +14,12 @@ const { name, search } = projectStory;
 export const anatomyPartsForField = [
   { key: "label", name: "Label", code: "label" },
   { key: "control", name: "Control", code: "children" },
-  { key: "hint", name: "Hint", code: "hint" },
+  { key: "description", name: "Description", code: "description" },
   { key: "message", name: "Message", code: "message" },
 ] as const;
 
 export type StatusForField = {
-  key: StatusKey | "hint";
+  key: StatusKey | "description";
   name: string;
   code: string;
   description: string;
@@ -51,16 +51,17 @@ export const statusesForField: readonly StatusForField[] = [
     key: "success",
     name: "Success",
     code: 'status="success"',
-    description: "The same, in the ink of a success.",
+    description:
+      "The line turns to the ink of a success, and the message tells the person that the answer works.",
     value: name.value,
     message: "This name is free to use.",
   },
   {
-    key: "hint",
-    name: "Hint only",
-    code: "hint",
+    key: "description",
+    name: "Description only",
+    code: "description",
     description:
-      "No status. When a check of the browser fails, the field takes the look of an error by itself.",
+      "With no status set, the field shows only its description. When a check of the browser fails, it takes the look of an error by itself.",
     value: "",
     message: "",
   },
@@ -74,17 +75,19 @@ export const layoutsForField: readonly {
   {
     key: "stacked",
     name: "Stacked",
-    description: "The default, for a field a person types or picks in.",
+    description:
+      "The default, for a field a person types or picks in. The label stands over the control, and the description and the message under it,",
   },
   {
     key: "inline",
     name: "Inline",
     description:
-      "The control at the start, on the first line of the label. For a check box or a radio.",
+      "For a check box or a radio. The control stands at the start, centered on the first line of the label,",
   },
   {
     key: "inline-end",
     name: "Inline end",
-    description: "The control at the end of the row, for a switch.",
+    description:
+      "For a switch in a row of settings. The control stands at the end of the row, across from its label,",
   },
 ];

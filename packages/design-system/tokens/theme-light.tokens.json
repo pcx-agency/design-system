@@ -76,6 +76,16 @@
         "alpha": 0.1
       }
     },
+    "scrim": {
+      "$description": "The wash over the page, behind a layer that takes the page over.",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": {
+          "$ref": "#/slate/950/$value/components"
+        },
+        "alpha": 0.4
+      }
+    },
     "focus": {
       "$description": "The focus outline.",
       "$value": "{electric-blue.600}"

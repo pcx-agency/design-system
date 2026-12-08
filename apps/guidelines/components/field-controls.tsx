@@ -20,6 +20,7 @@ import { Slider } from "@pcx-agency/design-system/components/slider";
 import { useState } from "react";
 
 import { projectStory } from "./project-story";
+import { Row } from "./row";
 import { Section } from "./section";
 
 const { brief, type, length } = projectStory;
@@ -64,8 +65,13 @@ export const SelectForType = function SelectForType(props: PropsForType) {
 // that isn't a native one, as it does around the select itself.
 SelectForType.nativeLabel = false;
 
-// The controls the layouts don't show, each inside a field. The field names each one, and a
-// press on the label reaches it. Each control has its own page for the rest.
+// What a field says under the project type, in the select and in the browser's own select.
+const typeDescription = "It sets the pages the team starts from.";
+
+// The controls the layouts don't show, each inside a field, in the rows every list of the
+// pages uses: the field, then its name and what it means, with the code under them. The field
+// names each control, and a press on the label reaches it. Each control has its own page for
+// the rest.
 export const ControlsForField = function ControlsForField() {
   const [weeks, setWeeks] = useState<number>(length.value);
   return (
@@ -73,45 +79,83 @@ export const ControlsForField = function ControlsForField() {
       id="controls"
       title="Controls"
       text="A multi-line input, a select, the browser's own select and a slider, each in a field. An input, a check box, a radio and a switch stand in the sections around this one.">
-      <div className="grid max-w-[24rem] gap-8">
-        <Field label={brief.label} hint={brief.hint}>
-          <MultiLineInput
-            name="controls-brief"
-            placeholder={brief.placeholder}
-          />
-        </Field>
-        <Field label={type.label}>
-          <SelectForType name="controls-type" />
-        </Field>
-        <Field label={type.label} hint="The browser's own list.">
-          <NativeSelect name="controls-native-type" defaultValue="">
-            <NativeSelectOption value="" disabled>
-              {type.placeholder}
-            </NativeSelectOption>
-            {type.groups.map((group) => (
-              <NativeSelectOptionGroup key={group.name} label={group.name}>
-                {group.choices.map((choice) => (
-                  <NativeSelectOption key={choice.value} value={choice.value}>
-                    {choice.label}
-                  </NativeSelectOption>
+      <ul className="dash-between">
+        <Row
+          width="field"
+          name="Multi-line input"
+          description="The field ties its label and its description to the multi-line input, which grows with the brief."
+          code="<MultiLineInput>">
+          <div className="w-full">
+            <Field label={brief.label} description={brief.description}>
+              <MultiLineInput
+                name="controls-brief"
+                placeholder={brief.placeholder}
+              />
+            </Field>
+          </div>
+        </Row>
+        <Row
+          width="field"
+          name="Select"
+          description="The label of the field names the button that opens the list, so a screen reader reads the two together."
+          code="<Select>">
+          <div className="w-full">
+            <Field label={type.label} description={typeDescription}>
+              <SelectForType name="controls-type" />
+            </Field>
+          </div>
+        </Row>
+        <Row
+          width="field"
+          name="Native select"
+          description="The browser's own select takes the label like an input, and a phone opens its own list."
+          code="<NativeSelect>">
+          <div className="w-full">
+            <Field label={type.label} description={typeDescription}>
+              <NativeSelect name="controls-native-type" defaultValue="">
+                <NativeSelectOption value="" disabled>
+                  {type.placeholder}
+                </NativeSelectOption>
+                {type.groups.map((group) => (
+                  <NativeSelectOptionGroup key={group.name} label={group.name}>
+                    {group.choices.map((choice) => (
+                      <NativeSelectOption
+                        key={choice.value}
+                        value={choice.value}>
+                        {choice.label}
+                      </NativeSelectOption>
+                    ))}
+                  </NativeSelectOptionGroup>
                 ))}
-              </NativeSelectOptionGroup>
-            ))}
-          </NativeSelect>
-        </Field>
-        <Field label={length.label} hint={`${weeks} ${length.unit}`}>
-          <Slider
-            name="controls-length"
-            min={length.least}
-            max={length.most}
-            step={length.step}
-            value={weeks}
-            onValueChange={(next) =>
-              setWeeks(Array.isArray(next) ? (next[0] ?? length.least) : next)
-            }
-          />
-        </Field>
-      </div>
+              </NativeSelect>
+            </Field>
+          </div>
+        </Row>
+        <Row
+          width="field"
+          name="Slider"
+          description="The description under the slider says its value, and it changes as the thumb moves."
+          code="<Slider>">
+          <div className="w-full">
+            <Field
+              label={length.label}
+              description={`${weeks} ${length.unit}, from the first meeting to the launch.`}>
+              <Slider
+                name="controls-length"
+                min={length.least}
+                max={length.most}
+                step={length.step}
+                value={weeks}
+                onValueChange={(next) =>
+                  setWeeks(
+                    Array.isArray(next) ? (next[0] ?? length.least) : next,
+                  )
+                }
+              />
+            </Field>
+          </div>
+        </Row>
+      </ul>
     </Section>
   );
 };

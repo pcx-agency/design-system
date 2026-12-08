@@ -6,11 +6,11 @@ export const measuresForField = {
   // The unit of space, which the classes of the field count in.
   unit: 4,
   gaps: {
-    // Between the label, the control, the hint and the message of a stacked field.
+    // Between the label, the control, the description and the message of a stacked field.
     stacked: 8,
     // Between the control and the label of an inline field.
     inline: 12,
-    // Between the label, the hint and the message beside an inline control.
+    // Between the label, the description and the message beside an inline control.
     beside: 4,
     // Between the fields of a fieldset.
     fieldset: 24,
@@ -19,7 +19,7 @@ export const measuresForField = {
     // Between the choices of a group in a row, which wraps: across, then down.
     choiceRow: 24,
     choiceWrap: 12,
-    // Between the legend and its hint, and between that head and the fields under it.
+    // Between the legend and its description, and between that head and the fields under it.
     legend: 4,
     head: 16,
     // Between the mark at the start of a message and the words.

@@ -6,8 +6,9 @@ import { test } from "node:test";
 // day it is added. The comments are cut away first, so a note about a rule is not a breach.
 const folder = new URL("../source/components/", import.meta.url);
 
+// The classes that the layers share stand in `layer.ts`, and are held to the same rules.
 const files = readdirSync(folder)
-  .filter((name) => name.endsWith(".tsx"))
+  .filter((name) => name.endsWith(".tsx") || name === "layer.ts")
   .map((name) => ({
     name,
     code: readFileSync(new URL(name, folder), "utf8")

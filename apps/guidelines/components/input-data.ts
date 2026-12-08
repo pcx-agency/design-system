@@ -1,19 +1,11 @@
 // What the Input page says about the input. The classes themselves live with the part, in
-// the design system. The heights are the button's, so they are read from its data and never
-// typed twice.
+// the design system.
 
 import { inputMeasures } from "@pcx-agency/design-system/measures/input";
 
-import { buttonSizes } from "./button-data";
 import { focusHeld } from "./focus-held";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
-
-// The sizes of the button, with the height the input measures for each.
-export const inputSizes = buttonSizes.map((size) => ({
-  ...size,
-  height: inputMeasures.heights[size.key],
-}));
 
 export { inputMeasures };
 
@@ -68,7 +60,7 @@ export const inputStates: readonly InputState[] = [
   {
     key: "rest",
     name: "Rest",
-    description: `A line in Slate, the color of quiet lines, which reaches ${inWords(inputMeasures.lineContrast).toLowerCase()} to one against the ground in both themes. The hint is the muted ink.`,
+    description: `A line in Slate, the color of quiet lines, which reaches ${inWords(inputMeasures.lineContrast).toLowerCase()} to one against the ground in both themes. The placeholder takes the muted ink.`,
     code: "--role-field-line",
     held: "",
     isDisabled: false,
@@ -85,7 +77,8 @@ export const inputStates: readonly InputState[] = [
   {
     key: "disabled",
     name: "Disabled",
-    description: "Half as strong, and it takes no press and no focus.",
+    description:
+      "It turns half as strong, takes no press and no focus, and its words can't be changed.",
     code: "disabled",
     held: "",
     isDisabled: true,
@@ -95,7 +88,7 @@ export const inputStates: readonly InputState[] = [
 export type InputType = {
   key: string;
   name: string;
-  // What a phone shows for it.
+  // What a phone shows for it, as a full sentence.
   phone: string;
   label: string;
   placeholder: string;
@@ -107,35 +100,37 @@ export const inputTypes: readonly InputType[] = [
   {
     key: "text",
     name: "Text",
-    phone: "The letter keyboard.",
+    phone: "A phone shows its letter keyboard, the one for any words.",
     label: name.label,
     placeholder: name.placeholder,
   },
   {
     key: "email",
     name: "Email",
-    phone: "A keyboard with the at sign and the dot within reach.",
+    phone:
+      "A phone shows the at sign and the dot beside the space bar, with no need to switch.",
     label: contact.label,
     placeholder: contact.placeholder,
   },
   {
     key: "url",
     name: "Address",
-    phone: "A keyboard with the slash and the dot within reach.",
+    phone: "A phone shows the slash, the dot and a key that adds .com.",
     label: address.label,
     placeholder: `${address.before}${address.value}${address.after}`,
   },
   {
     key: "number",
     name: "Number",
-    phone: "A number pad with no letters.",
+    phone: "A phone shows a pad of digits, with no letters to tap by mistake.",
     label: team.label,
     placeholder: String(team.value),
   },
   {
     key: "search",
     name: "Search",
-    phone: "The letter keyboard, with a search key in place of the return key.",
+    phone:
+      "A phone shows the letter keyboard, with a search key in place of the return key.",
     label: search.label,
     placeholder: search.placeholder,
   },

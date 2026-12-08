@@ -30,6 +30,7 @@ export const color = {
     "frame-ink",
     "field-line",
     "ring",
+    "scrim",
     "focus",
     "focus-on-dark",
     "focus-on-light",

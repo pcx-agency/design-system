@@ -47,7 +47,7 @@ export const InputGroupKinds = function InputGroupKinds() {
         <Row
           width="field-large"
           name="A mark"
-          description="A mark at the start, in the quiet ink."
+          description="A mark at the start says what the field is for before a word is typed. It takes the muted ink, so the words stay the first thing a person reads."
           code="<InputGroupAddon>"
           above={<Label for="input-group-search">{search.label}</Label>}>
           <InputGroup>
@@ -64,7 +64,7 @@ export const InputGroupKinds = function InputGroupKinds() {
         <Row
           width="field-large"
           name="Words before and after"
-          description="A few words on either side. What is typed stands between them."
+          description="A few fixed words on either side, such as the start and the end of an address. What is typed stands between them, so a person types only the part that changes."
           code="<InputGroupText>"
           above={<Label for="input-group-address">{address.label}</Label>}>
           <InputGroup>
@@ -84,7 +84,7 @@ export const InputGroupKinds = function InputGroupKinds() {
         <Row
           width="field-large"
           name="A button"
-          description={`A button inside the line, ${inputGroupMeasures.buttonInset} pixels from its edge.`}
+          description={`A button inside the line acts on what the field holds, such as a copy of a link. It stands ${inputGroupMeasures.buttonInset} pixels from the edge of the line.`}
           code="<InputGroupButton>"
           above={<Label for="input-group-invite">{invite.label}</Label>}>
           <InputGroup>

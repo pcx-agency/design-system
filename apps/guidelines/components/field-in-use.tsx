@@ -17,6 +17,7 @@ import { useState } from "react";
 
 import { SelectForType, typeChoices } from "./field-controls";
 import { projectStory } from "./project-story";
+import { ScreenHead } from "./screen";
 import { Section } from "./section";
 
 const { name, type, brief, access, send } = projectStory;
@@ -53,9 +54,13 @@ export const InUseForField = function InUseForField() {
       id="in-use"
       title="In use"
       text="Send it empty: the checks of the browser show under each field, and the focus moves to the first one that is wrong.">
-      <div className="grid grid-cols-[minmax(0,26rem)_minmax(0,1fr)] gap-x-14 gap-y-12 max-tablet:grid-cols-1">
+      <ScreenHead
+        title="New project"
+        text="Start a project for a client. The team sees it as soon as it is saved."
+      />
+      <div className="grid grid-cols-2 gap-x-14 gap-y-12 dash-top pt-8 max-tablet:grid-cols-1">
         <Form className="gap-8" onFormSubmit={() => setSent(true)}>
-          <Field label={name.label} hint={name.hint}>
+          <Field label={name.label} description={name.description}>
             <Input
               name="name"
               required
@@ -72,7 +77,7 @@ export const InUseForField = function InUseForField() {
               onValueChange={(next) => setKind(next)}
             />
           </Field>
-          <Field label={brief.label} hint={brief.hint}>
+          <Field label={brief.label} description={brief.description}>
             <MultiLineInput
               name="brief"
               required
@@ -97,14 +102,16 @@ export const InUseForField = function InUseForField() {
               </Choice>
             ))}
           </Fieldset>
-          <div className="flex flex-wrap items-center gap-5">
+          {/* The action stands further from the last field than the fields stand apart, so
+              it reads as the end of the form. */}
+          <div className="mt-4 flex flex-wrap items-center gap-5">
             <Button type="submit">{send}</Button>
             <p className="text-small text-muted-ink" aria-live="polite">
-              {sent ? "Saved on this page only." : ""}
+              {sent ? "Saved on this page, and sent nowhere else." : ""}
             </p>
           </div>
         </Form>
-        <div className="min-w-0">
+        <div className="min-w-0 border-l border-line pl-14 max-tablet:border-t max-tablet:border-l-0 max-tablet:pt-9 max-tablet:pl-0">
           <p className="label">What would be sent</p>
           <dl className="mt-4 dash-between">
             {toSend.map((entry) => (
@@ -112,8 +119,10 @@ export const InUseForField = function InUseForField() {
                 key={entry.term}
                 className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-4 py-3 first:pt-0 last:pb-0">
                 <dt className="text-code text-muted-ink">{entry.term}</dt>
-                <dd className="truncate text-heading text-ink">
-                  {entry.detail || "Empty"}
+                {/* An answer not given yet is quiet, so the given ones stand out. */}
+                <dd
+                  className={`truncate text-heading ${entry.detail === "" ? "text-muted-ink" : "text-ink"}`}>
+                  {entry.detail || "Nothing yet"}
                 </dd>
               </div>
             ))}

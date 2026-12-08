@@ -6,17 +6,17 @@ import { inputMeasures } from "./input-measures.ts";
 
 export const nativeSelectMeasures = {
   unit: inputMeasures.unit,
-  // The heights of the select, which are the button's and the input's.
-  heights: inputMeasures.heights,
+  // The height of the select, which is the input's.
+  height: inputMeasures.height,
   // The chevron.
   icon: 16,
   // Where the chevron stands from the end of the select.
-  chevronEnd: { small: 8, default: 12, large: 16 },
+  chevronEnd: 12,
   padding: {
     // The room at the start of the select, which is the field's.
     start: inputMeasures.paddingX,
     // The room at the end of the select for the chevron.
-    end: { small: 32, default: 40, large: 44 },
+    end: 40,
   },
   // The role of the line at rest, which is the field's.
   lineRole: inputMeasures.lineRole,

@@ -12,7 +12,7 @@ import type { ButtonProps } from "./button.tsx";
 import { Input, inputVariants } from "./input.tsx";
 import type { InputProps } from "./input.tsx";
 
-// What the group takes from `inputVariants`: the line, the corner, the heights, the letters, the
+// What the group takes from `inputVariants`: the line, the corner, the height, the letters, the
 // status lines and the motion of a field. It also takes the classes that belong to a control
 // itself, which do nothing on a `div`: the placeholder, the focus-visible and invalid looks of
 // the control, and its side padding. The side padding is set to nothing here, because the
@@ -26,32 +26,20 @@ import type { InputProps } from "./input.tsx";
 //   sets where a field marks it, or from the `aria-invalid` a caller sets, as for an input. A
 //   warning or a success comes from a `data-status` around the group, as it does for a field.
 // - Half opacity, and no pointer events, when the control is disabled.
+//
+// The room at the side of the group and the size of a mark are variables, which the add-ons
+// read, so each is written once: the side room is the padding of the field, and a mark is 16
+// pixels. A project that draws a taller group sets them again in its own classes.
 const groupLook =
-  "group/input-group relative flex items-center px-0 has-[>[data-align=inline-start]]:[&>[data-slot=input-group-control]]:pl-2 has-[>[data-align=inline-end]]:[&>[data-slot=input-group-control]]:pr-2 has-[:focus-visible]:outline-(length:--line-strong) has-[:focus-visible]:outline-offset-3 has-[[data-slot=input-group-control][aria-invalid=true]]:border-error-ink has-[[data-slot=input-group-control][data-invalid]]:border-error-ink has-[[data-slot=input-group-control]:disabled]:pointer-events-none has-[[data-slot=input-group-control]:disabled]:opacity-50 has-[[data-slot=input-group-control][data-disabled]]:pointer-events-none has-[[data-slot=input-group-control][data-disabled]]:opacity-50";
+  "group/input-group relative flex items-center px-0 [--input-group-mark:--spacing(4)] [--input-group-padding:--spacing(4)] has-[>[data-align=inline-start]]:[&>[data-slot=input-group-control]]:pl-2 has-[>[data-align=inline-end]]:[&>[data-slot=input-group-control]]:pr-2 has-[:focus-visible]:outline-(length:--line-strong) has-[:focus-visible]:outline-offset-3 has-[[data-slot=input-group-control][aria-invalid=true]]:border-error-ink has-[[data-slot=input-group-control][data-invalid]]:border-error-ink has-[[data-slot=input-group-control]:disabled]:pointer-events-none has-[[data-slot=input-group-control]:disabled]:opacity-50 has-[[data-slot=input-group-control][data-disabled]]:pointer-events-none has-[[data-slot=input-group-control][data-disabled]]:opacity-50";
 
-// The room at the side of the group, and the size of a mark, for each size. The add-ons read
-// them, so each one is written once. The side room is the padding of the field, and a mark is 16
-// pixels, and 20 in the large group.
-const inputGroupSizes = {
-  small:
-    "[--input-group-mark:--spacing(4)] [--input-group-padding:--spacing(3)]",
-  default:
-    "[--input-group-mark:--spacing(4)] [--input-group-padding:--spacing(4)]",
-  large:
-    "[--input-group-mark:--spacing(5)] [--input-group-padding:--spacing(5)]",
-} as const;
-
-type InputGroupSize = keyof typeof inputGroupSizes;
-
-// What the group hands to its parts: its size, and whether it is disabled, so the control, the
-// buttons and the add-ons read one value.
-const InputGroupContext = createContext<{
-  size: InputGroupSize;
-  isDisabled: boolean;
-}>({ size: "default", isDisabled: false });
+// What the group hands to its parts: whether it is disabled, so the control and the buttons
+// read one value.
+const InputGroupContext = createContext<{ isDisabled: boolean }>({
+  isDisabled: false,
+});
 
 export type InputGroupProps = Omit<ComponentProps<"div">, "className"> & {
-  size?: InputGroupSize;
   // Disables the group: it dims, it takes no press, and the input and every button inside are
   // disabled with it, so the keyboard doesn't reach them.
   disabled?: boolean;
@@ -71,22 +59,15 @@ export type InputGroupProps = Omit<ComponentProps<"div">, "className"> & {
 // so without it the button would still take the Tab key in a group that is dimmed.
 export const InputGroup = function InputGroup({
   className,
-  size = "default",
   disabled = false,
   ...props
 }: InputGroupProps) {
   return (
-    <InputGroupContext.Provider value={{ size, isDisabled: disabled }}>
+    <InputGroupContext.Provider value={{ isDisabled: disabled }}>
       <div
         data-slot="input-group"
-        data-size={size}
         data-disabled={disabled ? "" : undefined}
-        className={classNames(
-          inputVariants({ size }),
-          groupLook,
-          inputGroupSizes[size],
-          className,
-        )}
+        className={classNames(inputVariants(), groupLook, className)}
         {...props}
       />
     </InputGroupContext.Provider>
@@ -157,24 +138,13 @@ export const InputGroupAddon = function InputGroupAddon({
   );
 };
 
-// What a button inside the group measures at each size of the group. The button is the
-// button of the design system at a size that leaves room inside the line: 4 pixels from the edge
-// of the line on each side. So it is 8 pixels shorter than the group, which is the size of the
-// button one step down. The group is 32 pixels tall in the small size, and the smallest button
-// is 32, so its button is cut to 24.
+// The size of the button that a button inside the group takes, with words or with a mark alone.
+// It is the button of the design system at a size that leaves room inside the line: 4 pixels
+// from the edge of the line on each side. So it is 8 pixels shorter than the group, which is the
+// small button.
 const inputGroupButtonSizes = {
-  small: {
-    text: { size: "small", className: "h-6 px-2" },
-    icon: { size: "icon-small", className: "size-6" },
-  },
-  default: {
-    text: { size: "small", className: "" },
-    icon: { size: "icon-small", className: "" },
-  },
-  large: {
-    text: { size: "default", className: "" },
-    icon: { size: "icon", className: "" },
-  },
+  text: "small",
+  icon: "icon-small",
 } as const;
 
 export type InputGroupButtonProps = Omit<ButtonProps, "size"> & {
@@ -200,20 +170,18 @@ export const InputGroupButton = function InputGroupButton({
   disabled = false,
   ...props
 }: InputGroupButtonProps) {
-  const { size: groupSize, isDisabled } = useContext(InputGroupContext);
-  const measure = inputGroupButtonSizes[groupSize][size];
+  const { isDisabled } = useContext(InputGroupContext);
   return (
     <Button
       data-slot="input-group-button"
       type={type}
       variant={variant}
-      size={measure.size}
+      size={inputGroupButtonSizes[size]}
       disabled={isDisabled || disabled}
       className={classNames(
         "rounded-control-in-1! outline-current! focus-visible:-outline-offset-2!",
         // The group dims everything inside it at once, so its own buttons don't dim again.
         isDisabled && "[&[data-slot][data-disabled]]:opacity-100",
-        measure.className,
         className,
       )}
       {...props}
@@ -252,8 +220,7 @@ export const InputGroupText = function InputGroupText({
 const classesForControl =
   "h-full min-w-0 rounded-none border-0 bg-transparent outline-none disabled:opacity-100 [&[data-slot][data-disabled]]:opacity-100";
 
-// The group gives the input its size, so the input takes none of its own.
-export type InputGroupInputProps = Omit<InputProps, "size">;
+export type InputGroupInputProps = InputProps;
 
 // The input of the group. It is the `Input` of the design system, inside the line of the group.
 // It needs a label, like any input: a `Label` with `for`, or an `aria-label`.
@@ -262,12 +229,11 @@ export const InputGroupInput = function InputGroupInput({
   disabled = false,
   ...props
 }: InputGroupInputProps) {
-  const { size, isDisabled } = useContext(InputGroupContext);
+  const { isDisabled } = useContext(InputGroupContext);
   return (
     <Input
       disabled={isDisabled || disabled}
       data-slot="input-group-control"
-      size={size}
       className={classNames(classesForControl, className)}
       {...props}
     />

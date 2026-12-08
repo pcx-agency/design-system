@@ -26,12 +26,12 @@ export const parts = [
   {
     id: "field",
     name: "Field",
-    note: "A control with its label, its hint and its status.",
+    note: "A control with its label, its description and its status.",
   },
   {
     id: "input",
     name: "Input",
-    note: "One line of text, in three sizes.",
+    note: "A field for one line of text, such as a name.",
   },
   {
     id: "input-group",
@@ -41,7 +41,7 @@ export const parts = [
   {
     id: "label",
     name: "Label",
-    note: "The name of a control.",
+    note: "The name of a control, tied to it for a press.",
   },
   {
     id: "menu",
@@ -51,7 +51,7 @@ export const parts = [
   {
     id: "multi-line-input",
     name: "Multi-line input",
-    note: "More than one line of text.",
+    note: "A field for several lines of text, such as a brief.",
   },
   {
     id: "native-select",

@@ -14,7 +14,8 @@ import { StateRow } from "./state-row";
 // aria-invalid on a radio, so the error is set on the group. In the part, the message is drawn
 // by the Field. Here it stands under the group, so the status can be seen on its own. Each row
 // is the shared row of a state, which centers the circle on the first line of its name. In the
-// error, the two circles of the group stand side by side, so both are on that line.
+// error, the two circles of the group stand side by side, off and then chosen, in the order
+// of the check box and the switch, so both are on that line.
 export const RadioGroupStates = function RadioGroupStates() {
   return (
     <StateLists
@@ -51,7 +52,7 @@ export const RadioGroupStates = function RadioGroupStates() {
               orientation="horizontal"
               aria-label={projectStory.access.label}
               aria-describedby={messageId}
-              defaultValue={projectStory.access.choices[0].value}
+              defaultValue={projectStory.access.choices[1].value}
               aria-invalid>
               <RadioGroupItem
                 value={projectStory.access.choices[0].value}

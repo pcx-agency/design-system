@@ -24,6 +24,17 @@ const columnsForLooks = {
   5: "grid-cols-[repeat(5,auto)]",
 } as const;
 
+// The looks of a row on a narrow window. Up to four looks fit on one line and wrap as they
+// come. Five looks stay a grid: where the row has less than 440 pixels of room, a wrap would
+// leave the last look alone on a line of its own, so they stand in three columns there, three
+// on the first line and two under them, on shared edges. The row is the container asked.
+const looksOnNarrow = {
+  2: "max-narrow:flex max-narrow:flex-wrap",
+  3: "max-narrow:flex max-narrow:flex-wrap",
+  4: "max-narrow:flex max-narrow:flex-wrap",
+  5: "max-narrow:justify-items-start @max-[440px]:grid-cols-[repeat(3,auto)]",
+} as const satisfies Record<keyof typeof columnsForLooks, string>;
+
 type ColorEntry = { key: string; name: string; field?: string };
 
 // What the head reads out: the color, or the look, that is pointed at or that the keyboard is on.
@@ -97,12 +108,12 @@ export const ColorRows = function ColorRows<Entry extends ColorEntry>({
           ) : (
             <li
               key={entry.key}
-              className={`grid grow grid-cols-[88px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 ${entry.field ?? ""}`}>
+              className={`@container grid grow grid-cols-[88px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 ${entry.field ?? ""}`}>
               {name}
               <div
                 role="group"
                 aria-labelledby={nameId}
-                className={`grid ${columnsForLooks[looks]} items-center justify-between gap-x-2 max-narrow:flex max-narrow:flex-wrap max-narrow:justify-start max-narrow:gap-2`}>
+                className={`grid ${columnsForLooks[looks]} items-center justify-between gap-x-2 ${looksOnNarrow[looks]} max-narrow:justify-start max-narrow:gap-2`}>
                 {children(entry)}
               </div>
             </li>

@@ -1,7 +1,7 @@
 import { Input } from "@pcx-agency/design-system/components/input";
 
 import {
-  inputSizes,
+  inputMeasures,
   inputStates,
   inputStatuses,
   inputTypes,
@@ -13,7 +13,7 @@ import { projectStory } from "./project-story";
 const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Sizes", detail: inWords(inputSizes.length) },
+  { term: "Height", detail: `${inputMeasures.height}px` },
   { term: "Statuses", detail: inWords(inputStatuses.length) },
   { term: "States", detail: inWords(inputStates.length) },
   { term: "Types", detail: inWords(inputTypes.length) },
@@ -29,7 +29,6 @@ export const InputOpening = function InputOpening() {
         <PartFigure caption="The input on its guides">
           <div className="w-64 max-phone:w-52">
             <Input
-              size="large"
               aria-label={projectStory.name.label}
               placeholder={projectStory.name.placeholder}
             />

@@ -55,12 +55,12 @@ test("the multi-line input has no size", () => {
 });
 
 // The input centers its letters in its height. The line of its letters is the line height of
-// its default size, which a test of the input holds to the type tokens, and the multi-line input
+// its text style, which a test of the input holds to the type tokens, and the multi-line input
 // must start its first line within 2 pixels of where the input does: the line around it and the
 // room above the first line.
 test("the first line starts where the input's letters do", () => {
-  const line = inputMeasures.lineHeights.default;
-  const inputStart = (inputMeasures.heights.default - line) / 2;
+  const line = inputMeasures.lineHeight;
+  const inputStart = (inputMeasures.height - line) / 2;
   const start = inputMeasures.line + measures.paddingY;
   assert.ok(
     Math.abs(start - inputStart) <= 2,
@@ -69,7 +69,8 @@ test("the first line starts where the input's letters do", () => {
 });
 
 test("the multi-line input takes the text style of the input's letters", () => {
-  assert.match(input, /default: "h-10 px-4 text-body/);
+  const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(input) ?? [];
+  assert.ok(inputBase.split(" ").includes("text-body"));
 });
 
 test("the motion is the measure, the field's: the multi-line input draws no duration of its own", () => {

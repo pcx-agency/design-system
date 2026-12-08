@@ -1,8 +1,7 @@
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { cva } from "class-variance-authority";
-import type { VariantProps } from "class-variance-authority";
 
 import { classNames } from "../class-names.ts";
+import type { ClassNamed } from "../class-names.ts";
 
 import { IconCheck, IconChevron } from "./icons.tsx";
 import { inputVariants } from "./input.tsx";
@@ -41,33 +40,18 @@ const columnMark = "flex size-4 shrink-0 items-center justify-center";
 // What a select trigger adds to the look of a field. It is a button, so it takes the pointer
 // cursor and the touch target of the button: an unseen box, never smaller than 44 pixels high.
 // The value stands at the start and the chevron at the end. A chevron carries air inside its
-// own box, so beside one the padding at the end is smaller than at the start, as in a button.
+// own box, so beside one the padding at the end is smaller than at the start, as in a button:
+// 12 pixels, one unit of space less than the 16 at the start.
 //
-// A select is pressed like a button, so its letters take the weight of a button, semi-bold, at
-// every size: the value in the trigger and the rows of its list have one weight. The size and
-// the spacing of the letters stay the field's.
+// A select is pressed like a button, so its letters take the weight of a button, semi-bold: the
+// value in the trigger and the rows of its list have one weight. The size and the spacing of
+// the letters stay the field's.
 //
 // Without a value, the placeholder is in the muted ink. An error from a `Field` reaches the
 // trigger as `data-invalid`, and as `aria-invalid` after it has been checked. The look of the
 // field turns the line to the error ink for both, as it does for an input.
-const triggerVariants = cva(
-  "relative font-semi-bold pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 flex cursor-pointer items-center justify-between gap-2 text-left whitespace-nowrap select-none data-placeholder:text-muted-ink",
-  {
-    variants: {
-      size: {
-        small: "pr-2",
-        default: "pr-3",
-        large: "pr-4",
-      },
-    },
-    defaultVariants: {
-      size: "default",
-    },
-  },
-);
-
-// Classes from outside win over the part's own.
-type ClassNamed<Props> = Omit<Props, "className"> & { className?: string };
+const triggerOwn =
+  "relative font-semi-bold pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 flex cursor-pointer items-center justify-between gap-2 pr-3 text-left whitespace-nowrap select-none data-placeholder:text-muted-ink";
 
 export type SelectProps<
   Value,
@@ -107,26 +91,20 @@ export const SelectLabel = function SelectLabel({
   );
 };
 
-export type SelectTriggerProps = ClassNamed<SelectPrimitive.Trigger.Props> &
-  VariantProps<typeof triggerVariants>;
+export type SelectTriggerProps = ClassNamed<SelectPrimitive.Trigger.Props>;
 
 // The field that opens the select, with a chevron at its end. It is a button, so it needs a
 // name: a `SelectLabel` inside the `Select`, or an `aria-label`. Inside a `Field`, the field
 // names it. Put a `SelectValue` inside it. An error outside a `Field` is shown with `aria-invalid`.
 export const SelectTrigger = function SelectTrigger({
   className,
-  size,
   children,
   ...props
 }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
-      className={classNames(
-        inputVariants({ size }),
-        triggerVariants({ size }),
-        className,
-      )}
+      className={classNames(inputVariants(), triggerOwn, className)}
       {...props}>
       {children}
       <SelectPrimitive.Icon
@@ -158,8 +136,9 @@ export const SelectValue = function SelectValue({
 export type SelectContentProps = ClassNamed<SelectPrimitive.Popup.Props> &
   Pick<
     SelectPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
-  >;
+    "align" | "alignOffset" | "side" | "sideOffset" | "collisionAvoidance"
+  > &
+  Pick<SelectPrimitive.Portal.Props, "container">;
 
 // The arrows that scroll a long list while the pointer rests on them. They stand over the
 // first and the last row, at the corner of a row, and only while there is more to reach.
@@ -191,17 +170,22 @@ const SelectArrowDown = function SelectArrowDown() {
 // in the strong line, and the ground at 82 percent with a blur. It opens under its trigger and
 // never over it, 8 pixels away, and keeps 8 pixels from the edge of the window. It has no
 // shadow. A list taller than the room scrolls, and an arrow at each end scrolls it too.
+// `container` moves it from the end of the page into another element, which must stand at a
+// position of its own. `collisionAvoidance` says what the panel does where the window has no
+// room: by default it turns to the other side, and a caller can hold it in place.
 export const SelectContent = function SelectContent({
   align = "start",
   alignOffset = 0,
   side = "bottom",
   sideOffset = 8,
+  collisionAvoidance,
+  container,
   className,
   children,
   ...props
 }: SelectContentProps) {
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal container={container}>
       <SelectPrimitive.Positioner
         data-slot="select-positioner"
         className="isolate z-50 outline-none"
@@ -210,6 +194,7 @@ export const SelectContent = function SelectContent({
         alignItemWithTrigger={false}
         side={side}
         sideOffset={sideOffset}
+        collisionAvoidance={collisionAvoidance}
         collisionPadding={8}>
         <SelectPrimitive.Popup
           data-slot="select-content"
@@ -262,7 +247,8 @@ export type SelectItemProps = ClassNamed<SelectPrimitive.Item.Props>;
 
 // A row of the select. Where the Menu's check box row shows its check, the chosen row shows a
 // check, in a column at the start, so the words of every row line up. Its `value` is what the
-// select holds. A disabled row is half as strong and takes no pointer, and the keyboard skips it.
+// select holds. A disabled row is half as strong and takes no pointer. The arrow keys still
+// reach it, as Base UI moves them, and it can't be chosen.
 export const SelectItem = function SelectItem({
   className,
   children,

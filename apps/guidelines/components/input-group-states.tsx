@@ -12,6 +12,7 @@ import type { InputGroupRow } from "./input-group-data";
 import { projectStory } from "./project-story";
 import { Row } from "./row";
 import { StateLists } from "./state-lists";
+import { StatusMessage } from "./status-message";
 
 const { address } = projectStory;
 
@@ -20,6 +21,9 @@ type ExampleProps = {
   className?: string;
   isInvalid?: boolean;
   isDisabled?: boolean;
+  // The ID of the message that describes the input, in a status.
+  messageId?: string;
+  value?: string;
 };
 
 // The address of the project, with words before and after, in one state or status.
@@ -28,6 +32,8 @@ const Example = function Example({
   className,
   isInvalid = false,
   isDisabled = false,
+  messageId,
+  value = address.value,
 }: ExampleProps) {
   return (
     <InputGroup className={className} disabled={isDisabled}>
@@ -37,8 +43,9 @@ const Example = function Example({
       <InputGroupInput
         id={id}
         inputMode="url"
-        defaultValue={address.value}
+        defaultValue={value}
         aria-invalid={isInvalid}
+        aria-describedby={messageId}
       />
       <InputGroupAddon align="inline-end">
         <InputGroupText>{address.after}</InputGroupText>
@@ -55,12 +62,15 @@ const exampleLabel = function exampleLabel(id: string) {
 // One row of the list: the group in the state or status, under its label.
 const renderRow = function renderRow(row: InputGroupRow) {
   const id = `input-group-${row.key}`;
+  const messageId = row.message === undefined ? undefined : `${id}-message`;
   const example = (
     <Example
       id={id}
       className={row.isHeld ? focusHeld : undefined}
       isInvalid={row.isInvalid}
       isDisabled={row.isDisabled}
+      messageId={messageId}
+      value={row.value}
     />
   );
   return (
@@ -71,7 +81,14 @@ const renderRow = function renderRow(row: InputGroupRow) {
       name={row.name}
       description={row.description}
       code={row.code}
-      above={exampleLabel(id)}>
+      above={exampleLabel(id)}
+      belowControl={
+        messageId === undefined ? null : (
+          <StatusMessage id={messageId} status={row.status ?? "error"}>
+            {row.message}
+          </StatusMessage>
+        )
+      }>
       {row.status === undefined ? (
         example
       ) : (
@@ -83,13 +100,13 @@ const renderRow = function renderRow(row: InputGroupRow) {
   );
 };
 
-// The states and the statuses of the group, in two lists. A state is what the group shows
-// from the keyboard and when it can't be used. A status is the line of an error, a warning or
-// a success.
+// The states and the statuses of the group, in two lists, as the input page shows its own. A
+// state is what the group shows at rest, from the keyboard and when it can't be used. A status
+// is the line of an error, a warning or a success.
 export const InputGroupStates = function InputGroupStates() {
   return (
     <StateLists
-      text="The states are the focus and disabled. The statuses are an error, a warning and a success."
+      text="What the group shows at rest, from the keyboard and when it can't be used, and what it shows when its content is wrong, doubtful or right."
       states={inputGroupStates.map(renderRow)}
       statuses={inputGroupStatuses.map(renderRow)}
     />

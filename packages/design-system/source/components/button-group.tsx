@@ -157,16 +157,32 @@ export const ButtonGroupSeparator = function ButtonGroupSeparator({
   );
 };
 
+// The sizes of the cell of words, which are the sizes of the button beside it. A field has one
+// size, the default one, so the cell takes it from `inputVariants` and names the other two
+// here, on top of it: the height, the side room and the letters a field had at those sizes.
+const buttonGroupTextVariants = cva("", {
+  variants: {
+    size: {
+      small: "h-8 px-3 text-small pointer-coarse:text-body",
+      default: "",
+      large: "h-12 px-5 text-sub-heading/7 font-medium tracking-normal",
+    },
+  },
+  defaultVariants: {
+    size: "default",
+  },
+});
+
 export type ButtonGroupTextProps = Omit<ComponentProps<"div">, "className"> &
-  Pick<VariantProps<typeof inputVariants>, "size"> & {
+  VariantProps<typeof buttonGroupTextVariants> & {
     // Classes from outside win over the cell's own.
     className?: string;
   };
 
 // A quiet cell of words in the group. It is built from `inputVariants`, so it has the line, the
-// corner, the heights and the padding of a field, and it takes the muted ink. Use it for a unit
+// corner, the height and the padding of a field, and it takes the muted ink. Use it for a unit
 // or the start of an address beside an input. It does nothing when it is pressed. It takes the
-// size of the button or the input beside it, so the two stand on one line.
+// size of the button beside it, so the two stand on one line.
 export const ButtonGroupText = function ButtonGroupText({
   className,
   size,
@@ -176,7 +192,8 @@ export const ButtonGroupText = function ButtonGroupText({
     <div
       data-slot="button-group-text"
       className={classNames(
-        inputVariants({ size }),
+        inputVariants(),
+        buttonGroupTextVariants({ size }),
         "flex w-auto shrink-0 items-center gap-2 text-muted-ink [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}

@@ -20,11 +20,11 @@ export type MultiLineInputProps = Omit<
   className?: string;
 };
 
-// A multi-line input on Base UI, for more than one line of text. It has one size, because a part
-// has sizes only when it can stand on one line with a button. It is the control of Base UI
-// drawn as the element of HTML for many lines, so inside a `Field` it takes the label, the hint
-// and the message of the field by itself, as an input does. Outside a field it needs a `Label`
-// with `for`, or an `aria-label`.
+// A multi-line input on Base UI, for more than one line of text. It has one size, as every
+// field does: a project that needs another builds it on top of this part, with classes of its
+// own. It is the control of Base UI drawn as the element of HTML for many lines, so inside a
+// `Field` it takes the label, the description and the message of the field by itself, as an
+// input does. Outside a field it needs a `Label` with `for`, or an `aria-label`.
 export const MultiLineInput = function MultiLineInput({
   className,
   ...props

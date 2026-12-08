@@ -53,8 +53,8 @@ const layouts = {
   { root: string; label: string; control: string; under: string }
 >;
 
-// The hint under a control. A disabled field dims it with the label.
-const hintClasses =
+// The description under a control. A disabled field dims it with the label.
+const descriptionClasses =
   "text-small text-muted-ink data-disabled:pointer-events-none data-disabled:opacity-50";
 
 // A message: the mark at its start, centered on the first line, then the words.
@@ -152,7 +152,7 @@ export type PropsForField = Omit<
   label: ReactNode;
   hiddenLabel?: boolean;
   // A line under the control that helps to fill it in. It is shown at all times.
-  hint?: ReactNode;
+  description?: ReactNode;
   status?: StatusKey;
   message?: ReactNode;
   layout?: LayoutForField;
@@ -162,15 +162,15 @@ export type PropsForField = Omit<
   className?: string;
 };
 
-// One control with its label, its hint and its message, on Base UI's field. The control is
-// the child, and the field ties the three to it by itself: a press on the label reaches the
+// One control with its label, its description and its message, on Base UI's field. The control
+// is the child, and the field ties the three to it by itself: a press on the label reaches the
 // control, and a screen reader reads them with it. A caller must not forget the `label`, even
 // where it is hidden, and sets a status with `status` and `message`, never with classes. An
 // error makes the field invalid. A warning and a success only describe it.
 export const Field = function Field({
   label,
   hiddenLabel = false,
-  hint,
+  description,
   status,
   message,
   layout = "stacked",
@@ -215,11 +215,11 @@ export const Field = function Field({
           {children}
         </div>
       )}
-      {hint ? (
+      {description ? (
         <PrimitiveField.Description
-          data-slot="field-hint"
-          className={classNames(hintClasses, place.under)}>
-          {hint}
+          data-slot="field-description"
+          className={classNames(descriptionClasses, place.under)}>
+          {description}
         </PrimitiveField.Description>
       ) : null}
       <Messages status={status} message={message} placement={place.under} />
@@ -232,7 +232,7 @@ export type FieldsetProps = Omit<
   "className" | "children" | "render"
 > & {
   legend: ReactNode;
-  hint?: ReactNode;
+  description?: ReactNode;
   status?: StatusKey;
   message?: ReactNode;
   disabled?: boolean;
@@ -245,25 +245,25 @@ export type FieldsetProps = Omit<
 };
 
 // Fields that belong together under one legend, on Base UI's fieldset, or the choices of one
-// group. A screen reader reads the legend as the name of the group and the hint as its
-// description. A status and a message stand for the whole group: the message is tied to every
+// group. A screen reader reads the legend as the name of the group, and its description with
+// it. A status and a message stand for the whole group: the message is tied to every
 // control in it. A group of radios passes its `RadioGroup` as `group`, so the group is the
 // fieldset and is named once. A group of check boxes needs nothing more than its choices.
 export const Fieldset = function Fieldset({
   legend,
-  hint,
+  description,
   status,
   message,
   disabled,
   group,
   className,
   children,
-  "aria-describedby": descriptions,
+  "aria-describedby": fromOutside,
   ...props
 }: FieldsetProps) {
-  const hintId = useId();
-  // A description from outside joins the hint, and never takes its place.
-  const described = [hint ? hintId : undefined, descriptions]
+  const descriptionId = useId();
+  // A description from outside joins the fieldset's own, and never takes its place.
+  const described = [description ? descriptionId : undefined, fromOutside]
     .filter(Boolean)
     .join(" ");
   // The layout of the choices is read from the props of the group, never from a class of it,
@@ -300,12 +300,12 @@ export const Fieldset = function Fieldset({
             className="text-sub-heading text-ink data-disabled:pointer-events-none data-disabled:opacity-50">
             {legend}
           </FieldsetPrimitive.Legend>
-          {hint ? (
+          {description ? (
             <p
-              id={hintId}
-              data-slot="fieldset-hint"
+              id={descriptionId}
+              data-slot="fieldset-description"
               className="text-small text-muted-ink in-data-disabled:pointer-events-none in-data-disabled:opacity-50">
-              {hint}
+              {description}
             </p>
           ) : null}
         </div>
@@ -323,20 +323,20 @@ export type ChoiceProps = Omit<
   "className" | "children" | "render"
 > & {
   label: ReactNode;
-  hint?: ReactNode;
+  description?: ReactNode;
   // The control: a `RadioGroupItem`, or a check box drawn by `Check`.
   children: ReactNode;
   // Classes from outside win over the choice's own.
   className?: string;
 };
 
-// One choice of a group, a radio or a check box, with its label and hint beside it, on Base
-// UI's field item. A press on the label reaches the control, and a screen reader reads the
-// label and the hint with it, then the message of the group. A caller puts it in a
+// One choice of a group, a radio or a check box, with its label and description beside it, on
+// Base UI's field item. A press on the label reaches the control, and a screen reader reads the
+// label and the description with it, then the message of the group. A caller puts it in a
 // `Fieldset`, whose legend names the group.
 export const Choice = function Choice({
   label,
-  hint,
+  description,
   className,
   children,
   ...props
@@ -355,11 +355,11 @@ export const Choice = function Choice({
       <div data-slot="choice-control" className={place.control}>
         {children}
       </div>
-      {hint ? (
+      {description ? (
         <PrimitiveField.Description
-          data-slot="choice-hint"
-          className={classNames(hintClasses, place.under)}>
-          {hint}
+          data-slot="choice-description"
+          className={classNames(descriptionClasses, place.under)}>
+          {description}
         </PrimitiveField.Description>
       ) : null}
     </PrimitiveField.Item>

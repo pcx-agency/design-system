@@ -15,6 +15,8 @@ import { StatusMessage } from "./status-message";
 
 type SpecimenProps = {
   name: string;
+  // The chosen row. An empty value leaves the first row, which asks for a choice.
+  value?: string;
   isDisabled?: boolean;
   isInvalid?: boolean;
   // The ID of the message that describes the select, for a status.
@@ -28,6 +30,7 @@ type SpecimenProps = {
 // the outline follows.
 const Specimen = function Specimen({
   name,
+  value = typeValue,
   isDisabled = false,
   isInvalid = false,
   messageId,
@@ -37,7 +40,7 @@ const Specimen = function Specimen({
     <NativeSelect
       aria-label={`${projectStory.type.label}, ${name.toLowerCase()}`}
       aria-describedby={messageId}
-      defaultValue={typeValue}
+      defaultValue={value}
       disabled={isDisabled}
       aria-invalid={isInvalid || undefined}
       tabIndex={held ? -1 : undefined}
@@ -69,7 +72,7 @@ export const NativeSelectStates = function NativeSelectStates() {
       states={nativeSelectStates.map((state) => (
         <Row
           key={state.key}
-          width="field-small"
+          width="field"
           level={4}
           name={state.name}
           description={state.description}
@@ -83,7 +86,7 @@ export const NativeSelectStates = function NativeSelectStates() {
         return (
           <Row
             key={status.key}
-            width="field-small"
+            width="field"
             level={4}
             name={status.name}
             description={status.description}
@@ -96,8 +99,10 @@ export const NativeSelectStates = function NativeSelectStates() {
             <div
               className="w-full"
               data-status={status.key === "error" ? undefined : status.key}>
+              {/* An error asks for a choice, so its select shows none yet, as its message says. */}
               <Specimen
                 name={status.name}
+                value={status.key === "error" ? "" : typeValue}
                 isInvalid={status.key === "error"}
                 messageId={messageId}
               />
