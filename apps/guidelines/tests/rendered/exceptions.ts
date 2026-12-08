@@ -1,0 +1,163 @@
+// The breaches the pages keep today, each with its page, a piece of the breach as the check
+// words it, and the reason it stands. A check lets a breach through only when its page and that
+// piece match, so an exception never covers more than it names. "Open point" marks a breach to
+// fix in a task of its own, not a decision.
+type ExceptionOnRecord = {
+  check: "room" | "text sizes" | "touch" | "wording";
+  // A path, or every page for what stands in the frame of every page.
+  page: string;
+  // A piece of the breach, such as its section and the element.
+  match: string;
+  reason: string;
+};
+
+const fieldsByDecision =
+  "Fields are 40 pixels high by decision (Input, Input group, Select, Native select).";
+
+export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
+  {
+    check: "text sizes",
+    page: "/components/trail",
+    match: 'long: the sentence "Drag the handle to change the room."',
+    reason:
+      "The long trail example and its room slider stand in their structure, by decision.",
+  },
+  {
+    check: "wording",
+    page: "/layout",
+    match: 'corners: the sentence "Buttons and small controls."',
+    reason:
+      "Open point: the words come from the layout tokens, to reword there.",
+  },
+  {
+    check: "wording",
+    page: "/layout",
+    match: 'corners: the sentence "Color fields and large shapes."',
+    reason:
+      "Open point: the words come from the layout tokens, to reword there.",
+  },
+  {
+    check: "room",
+    page: "/typography",
+    match: 'weights: <div> "Gilroy"',
+    reason:
+      "A specimen of type stands on the start guide of its stage, as type is set.",
+  },
+  {
+    check: "touch",
+    page: "every page",
+    match: "<input input>",
+    reason: fieldsByDecision,
+  },
+  {
+    check: "touch",
+    page: "every page",
+    match: "<input input-group-control>",
+    reason: fieldsByDecision,
+  },
+  {
+    check: "touch",
+    page: "every page",
+    match: "<select native-select>",
+    reason: fieldsByDecision,
+  },
+  {
+    check: "touch",
+    page: "every page",
+    match: 'the page: <a> "PCX"',
+    reason: "Open point: the logo link of the top bar is 22 pixels high.",
+  },
+  {
+    check: "touch",
+    page: "every page",
+    match: 'the page: <button> "Light"',
+    reason: "Open point: the theme switch of the top bar is 26 pixels high.",
+  },
+  {
+    check: "touch",
+    page: "every page",
+    match: 'the page: <button> "Dark"',
+    reason: "Open point: the theme switch of the top bar is 26 pixels high.",
+  },
+  {
+    check: "touch",
+    page: "/components/tabs",
+    match: "<button tabs-trigger>",
+    reason:
+      "Upright tabs stand stacked and do not grow. Open point: a flat tab is 40 pixels high.",
+  },
+  {
+    check: "touch",
+    page: "/color",
+    match: "shade-scales: <button>",
+    reason: "Open point: a step of a shade scale is 26 pixels wide.",
+  },
+  {
+    check: "touch",
+    page: "/components/check",
+    match: "<span check>",
+    reason:
+      "Open point: check boxes side by side take part of each other's area.",
+  },
+  {
+    check: "touch",
+    page: "/components/radio-group",
+    match: "<span radio-group-item>",
+    reason: "Open point: radios side by side take part of each other's area.",
+  },
+  {
+    check: "touch",
+    page: "/components/field",
+    match: "<span ",
+    reason: "Choices that stand stacked do not grow, as rows of a menu do not.",
+  },
+  {
+    check: "touch",
+    page: "/components/hover-card",
+    match: "<a hover-card-trigger>",
+    reason: "Open point: a link in a line of words is as high as its line.",
+  },
+  {
+    check: "touch",
+    page: "/components/toggle-group",
+    match: "choice: <button toggle-group-item>",
+    reason: "Open point: the items of the small group are 24 pixels high.",
+  },
+  {
+    check: "touch",
+    page: "/components/button",
+    match: "colors: <button button>",
+    reason:
+      "Open point: buttons of two rows of colors take part of each other's area.",
+  },
+  {
+    check: "touch",
+    page: "/components/button-group",
+    match: "<button ",
+    reason:
+      "The buttons of a group are joined, so none takes room from its neighbor.",
+  },
+  {
+    check: "touch",
+    page: "/layout",
+    match: "frame: <button button>",
+    reason: "Open point: the copy buttons of the frame are 36 pixels high.",
+  },
+];
+
+// The breaches of a page that no recorded exception covers.
+export const unrecorded = function unrecorded(
+  check: ExceptionOnRecord["check"],
+  page: string,
+  breaches: readonly string[],
+) {
+  return breaches.filter(
+    (breach) =>
+      !exceptionsOnRecord.some(
+        (exception) =>
+          exception.check === check &&
+          (exception.page === page || exception.page === "every page") &&
+          breach.includes(exception.match),
+      ),
+  );
+};

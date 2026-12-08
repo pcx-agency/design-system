@@ -18,7 +18,8 @@
     "format:lock": "prettier --write pnpm-lock.yaml",
     "test": "pnpm --recursive run test",
     "build": "pnpm --recursive run build",
-    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build",
+    "check:pages": "pnpm --filter @pcx-agency/guidelines run check:pages",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:pages",
     "postinstall": "prettier --write pnpm-lock.yaml"
   },
   "devDependencies": {

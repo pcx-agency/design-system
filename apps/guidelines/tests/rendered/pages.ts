@@ -1,0 +1,133 @@
+import { existsSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import type { BrowserContext, Page } from "playwright-core";
+
+export { openBrowser } from "./chrome.ts";
+
+// The folder of the website, two levels above this file.
+const website = fileURLToPath(new URL("../../", import.meta.url));
+
+// A folder whose name starts with one of these makes no page of its own address: a private
+// folder, a parameter or a slot of Next.
+const foldersWithoutAddress = ["_", "[", "@"];
+
+const addressesUnder = function addressesUnder(
+  folder: string,
+  address: string,
+): string[] {
+  const found = existsSync(path.join(folder, "page.tsx"))
+    ? [address === "" ? "/" : address]
+    : [];
+  const folders = readdirSync(folder, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .filter(
+      (entry) =>
+        !foldersWithoutAddress.some((start) => entry.name.startsWith(start)),
+    )
+    .map((entry) => entry.name)
+    .sort();
+  for (const name of folders) {
+    // A group in round brackets orders the folders and adds nothing to the address.
+    const step = name.startsWith("(") ? "" : `/${name}`;
+    found.push(...addressesUnder(path.join(folder, name), address + step));
+  }
+  return found;
+};
+
+// Every page of the website, read from the folders of `app`, so a new page is checked with no
+// new code. The address `/` only sends a person on to the first page, so it has no folder.
+export const pagePaths = addressesUnder(path.join(website, "app"), "");
+
+// Gilroy is a commercial typeface, kept out of git, so a machine of the checks may not have it.
+export const hasGilroyFiles = existsSync(
+  path.join(website, "public", "fonts", "gilroy"),
+);
+
+const address = process.env.PAGES_URL;
+if (address === undefined || address === "") {
+  throw new Error(
+    "The checks of the pages need the address of the website in PAGES_URL. Run them with pnpm run check:pages.",
+  );
+}
+
+// The address of the website, without a slash at its end.
+export const pagesAddress = address.replace(/\/$/, "");
+
+// The time a page takes to settle once React holds it: the parts that measure themselves, such
+// as a trail, place what they hold.
+const settleTime = 400;
+
+// React has taken over every control of the page: each holds the props React gives it. Until
+// then a press opens nothing and a label may not name its control yet. A development server
+// takes longer to get there than a built website.
+export const isHydrated = function isHydrated() {
+  return [
+    ...document.querySelectorAll(
+      "button, [role=checkbox], [role=radio], [role=switch], [role=combobox]",
+    ),
+  ].every((control) =>
+    Object.keys(control).some((key) => key.startsWith("__reactProps")),
+  );
+};
+
+// Waits for the fonts of a page, so no line is measured in a fallback font, and says whether
+// the page is taken with a finger.
+export const waitForFonts = async function waitForFonts() {
+  await document.fonts.ready;
+  return matchMedia("(pointer: coarse)").matches;
+};
+
+type PageOptions = {
+  // True to take the page with a finger: the page then matches `(pointer: coarse)`, which a
+  // phone context of Playwright alone does not make Chrome do.
+  isCoarse?: boolean;
+};
+
+// Opens a page and waits until React holds its controls, its fonts are in and it stands still.
+// A page that does not answer with 200 fails here, so no check measures an error page.
+export const openPage = async function openPage(
+  context: BrowserContext,
+  pagePath: string,
+  { isCoarse = false }: PageOptions = {},
+): Promise<Page> {
+  const page = await context.newPage();
+  if (isCoarse) {
+    const session = await context.newCDPSession(page);
+    await session.send("Emulation.setEmitTouchEventsForMouse", {
+      enabled: true,
+      configuration: "mobile",
+    });
+  }
+  const response = await page.goto(pagesAddress + pagePath, {
+    waitUntil: "load",
+  });
+  const status = response?.status();
+  if (status !== 200) {
+    await page.close();
+    throw new Error(`${pagePath} answers with ${String(status)}, not 200.`);
+  }
+  await page.waitForFunction(isHydrated, undefined, { timeout: 30_000 });
+  const isPointerCoarse = await page.evaluate(waitForFonts);
+  if (isCoarse && !isPointerCoarse) {
+    throw new Error(
+      `${pagePath} is not taken with a finger: (pointer: coarse) does not match.`,
+    );
+  }
+  await page.waitForTimeout(settleTime);
+  return page;
+};
+
+// Fails a test with every breach on a line of its own, so one run names them all.
+export const assertNoBreaches = function assertNoBreaches(
+  breaches: readonly string[],
+  what: string,
+) {
+  const unique = [...new Set(breaches)];
+  if (unique.length > 0) {
+    throw new Error(
+      `${what}:\n${unique.map((breach) => `  - ${breach}`).join("\n")}`,
+    );
+  }
+};
