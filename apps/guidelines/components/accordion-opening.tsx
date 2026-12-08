@@ -1,0 +1,51 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@pcx-agency/design-system/components/accordion";
+import { accordionMeasures as measures } from "@pcx-agency/design-system/measures/accordion";
+
+import { figureAnswer, headingOrdinal, questions } from "./accordion-data";
+import { Opening, PartFigure } from "./opening";
+import { inWords } from "./opening-facts";
+
+const { parts, trigger, motion } = measures;
+
+const capitalized = function capitalized(word: string) {
+  return word.charAt(0).toUpperCase() + word.slice(1);
+};
+
+const facts = [
+  { term: "Parts", detail: inWords(parts) },
+  { term: "Source", detail: "ShadCN" },
+  { term: "Primitives", detail: "Base UI" },
+  { term: "Trigger", detail: `${trigger.height}px` },
+  { term: "Heading", detail: `${capitalized(headingOrdinal)} level` },
+  { term: "Motion", detail: `${motion}ms` },
+];
+
+export const AccordionOpening = function AccordionOpening() {
+  return (
+    <Opening
+      title="Accordion"
+      lead="A list of questions that open to their answers. Each question is a real heading, and the words of a closed answer stay in the page."
+      facts={facts}
+      figure={
+        <PartFigure caption="The accordion, with one item open">
+          {/* The figure is a picture: inert, so its headings leave the outline of the page. */}
+          <div inert className="w-md max-w-full">
+            <Accordion defaultValue={["copy"]}>
+              {questions.slice(0, 2).map((entry) => (
+                <AccordionItem key={entry.value} value={entry.value}>
+                  <AccordionTrigger>{entry.question}</AccordionTrigger>
+                  <AccordionContent>{figureAnswer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </PartFigure>
+      }
+    />
+  );
+};

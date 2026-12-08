@@ -4,6 +4,11 @@ import { inWords } from "./opening-facts";
 // last part of the path of the page of a part.
 export const parts = [
   {
+    id: "accordion",
+    name: "Accordion",
+    note: "Questions that open to their answers, one at a time or many.",
+  },
+  {
     id: "alert-dialog",
     name: "Alert dialog",
     note: "A dialog for a choice a person must make.",
