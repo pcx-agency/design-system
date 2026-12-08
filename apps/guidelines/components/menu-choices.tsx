@@ -1,36 +1,44 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
 import {
-  Menu,
   MenuCheck,
-  MenuContent,
   MenuGroup,
   MenuLabel,
   MenuRadioGroup,
   MenuRadioItem,
-  MenuSeparator,
-  MenuTrigger,
 } from "@pcx-agency/design-system/components/menu";
-import { menuMeasures as measures } from "@pcx-agency/design-system/measures/menu";
 import { useState } from "react";
 
-import { MenuSpecimen } from "./menu-specimen";
+import { densities, menuChoices, viewChecks } from "./menu-data";
+import { MenuShown } from "./menu-shown";
 import { Readouts } from "./readout";
+import { Row } from "./row";
 import { Section } from "./section";
 
-const densities = ["Compact", "Comfortable", "Spacious"];
+type Density = (typeof densities)[number];
 
-// Rows that are on or off, and rows of which one is on. The menu stays open when a row is
-// chosen, so several can be changed in one visit. The state is read out beside the menu.
+// The size of each box: the trigger, 8 pixels, and a panel of a label of 32 pixels, rows of
+// 40, and 10 of padding and line.
+const boxes = {
+  checks: "h-[162px] w-56",
+  dots: "h-[202px] w-56",
+};
+
+// Rows that are on or off, and rows of which one is on, each menu shown open under its
+// trigger. The menu stays open when a row is chosen, so several can be changed in one visit.
+// The picture shows the state too, and the state is read out beside the rows.
 export const MenuChoices = function MenuChoices() {
-  const [showGrid, setShowGrid] = useState(true);
-  const [showRulers, setShowRulers] = useState(false);
-  const [density, setDensity] = useState("Comfortable");
+  const [checks, setChecks] = useState<Record<string, boolean>>({
+    [viewChecks[0]]: true,
+    [viewChecks[1]]: false,
+  });
+  const [density, setDensity] = useState<Density>(densities[1]);
 
   const readout = [
-    { label: "Show grid", value: showGrid ? "On" : "Off" },
-    { label: "Show rulers", value: showRulers ? "On" : "Off" },
+    ...viewChecks.map((name) => ({
+      label: name,
+      value: checks[name] ? "On" : "Off",
+    })),
     { label: "Density", value: density },
   ];
 
@@ -38,41 +46,59 @@ export const MenuChoices = function MenuChoices() {
     <Section
       id="choices"
       title="Choices"
-      text="Rows with a check, for what is on or off, and rows with a dot, for one of several."
-      isFlush
+      text="A row with a check turns one thing on or off, and rows with a dot choose one of several. Open a menu and change its rows."
       head={<Readouts items={readout} layout="beside" className="mt-7" />}>
-      <MenuSpecimen
-        note={`A check or a dot stands in a column of ${measures.icon} pixels at the start of the row, so the words of every row line up.`}>
-        <Menu>
-          <MenuTrigger render={<Button variant="secondary" />}>
-            View
-          </MenuTrigger>
-          <MenuContent>
-            <MenuGroup>
-              <MenuLabel>Show</MenuLabel>
-              <MenuCheck checked={showGrid} onCheckedChange={setShowGrid}>
-                Show grid
-              </MenuCheck>
-              <MenuCheck checked={showRulers} onCheckedChange={setShowRulers}>
-                Show rulers
-              </MenuCheck>
-            </MenuGroup>
-            <MenuSeparator />
-            <MenuGroup>
-              <MenuLabel>Density</MenuLabel>
-              <MenuRadioGroup
-                value={density}
-                onValueChange={(value) => setDensity(String(value))}>
-                {densities.map((entry) => (
-                  <MenuRadioItem key={entry} value={entry}>
-                    {entry}
-                  </MenuRadioItem>
-                ))}
-              </MenuRadioGroup>
-            </MenuGroup>
-          </MenuContent>
-        </Menu>
-      </MenuSpecimen>
+      <ul className="dash-between">
+        {menuChoices.map((example) => (
+          <Row
+            key={example.key}
+            width="panel"
+            name={example.name}
+            description={example.description}
+            code={example.code}>
+            {example.key === "checks" ? (
+              <MenuShown trigger="View" box={boxes.checks}>
+                {() => (
+                  <MenuGroup>
+                    <MenuLabel>Show</MenuLabel>
+                    {viewChecks.map((name) => (
+                      <MenuCheck
+                        key={name}
+                        checked={checks[name] ?? false}
+                        onCheckedChange={(isOn) =>
+                          setChecks((current) => ({ ...current, [name]: isOn }))
+                        }>
+                        {name}
+                      </MenuCheck>
+                    ))}
+                  </MenuGroup>
+                )}
+              </MenuShown>
+            ) : (
+              <MenuShown trigger="Layout" box={boxes.dots}>
+                {() => (
+                  <MenuGroup>
+                    <MenuLabel>Density</MenuLabel>
+                    <MenuRadioGroup
+                      value={density}
+                      onValueChange={(value) =>
+                        setDensity(
+                          densities.find((entry) => entry === value) ?? density,
+                        )
+                      }>
+                      {densities.map((entry) => (
+                        <MenuRadioItem key={entry} value={entry}>
+                          {entry}
+                        </MenuRadioItem>
+                      ))}
+                    </MenuRadioGroup>
+                  </MenuGroup>
+                )}
+              </MenuShown>
+            )}
+          </Row>
+        ))}
+      </ul>
     </Section>
   );
 };

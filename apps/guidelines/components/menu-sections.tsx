@@ -1,70 +1,81 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
 import {
-  Menu,
-  MenuContent,
   MenuGroup,
   MenuItem,
   MenuLabel,
   MenuSeparator,
   MenuShortcut,
-  MenuTrigger,
 } from "@pcx-agency/design-system/components/menu";
-import { Copy, LogOut, Pencil, Settings, Share2 } from "lucide-react";
+import { Copy, Pencil, Share2 } from "lucide-react";
+import { Fragment } from "react";
+import type { ReactNode } from "react";
 
-import { MenuSpecimen } from "./menu-specimen";
+import { menuSections, pageGroups, pageIconRows } from "./menu-data";
+import { MenuShown } from "./menu-shown";
+import { Row } from "./row";
 import { Section } from "./section";
 
-// Rows in groups, each group under a label and divided by a line. Icons stand before the text
-// and shortcuts at the end. The icons only decorate, so assistive technology skips them.
+// The icon of each row. The icons only decorate, so assistive technology skips them.
+const icons: Record<(typeof pageIconRows)[number]["key"], ReactNode> = {
+  edit: <Pencil aria-hidden="true" />,
+  duplicate: <Copy aria-hidden="true" />,
+  share: <Share2 aria-hidden="true" />,
+};
+
+// The size of each box: the trigger, 8 pixels, and a panel of two labels of 32 pixels, four
+// rows of 40, a line of nine and 10 of padding and line, or of three rows.
+const boxes: Record<string, string> = {
+  groups: "h-[283px] w-56",
+  icons: "h-[170px] w-56",
+};
+
+// The rows of each menu.
+const rows: Record<string, ReactNode> = {
+  groups: pageGroups.map((group, index) => (
+    <Fragment key={group.label}>
+      {index === 0 ? null : <MenuSeparator />}
+      <MenuGroup>
+        <MenuLabel>{group.label}</MenuLabel>
+        {group.rows.map((row) => (
+          <MenuItem key={row}>{row}</MenuItem>
+        ))}
+      </MenuGroup>
+    </Fragment>
+  )),
+  icons: pageIconRows.map((row) => (
+    <MenuItem
+      key={row.key}
+      aria-keyshortcuts={"keysNamed" in row ? row.keysNamed : undefined}>
+      {icons[row.key]}
+      {row.name}
+      {"keys" in row ? <MenuShortcut>{row.keys}</MenuShortcut> : null}
+    </MenuItem>
+  )),
+};
+
+// Rows in groups, and rows with an icon and keys. Each menu stands open under its trigger, as
+// the Context menu page shows its panels, and its trigger opens it for real.
 export const MenuSections = function MenuSections() {
   return (
     <Section
       id="sections"
       title="Sections"
-      text="Groups with a label, icons before the text and shortcuts at the end of a row."
-      isFlush>
-      <MenuSpecimen note="A label names its group, and a line divides one group from the next. An icon takes the muted ink, and the shortcut stands in the code type.">
-        <Menu>
-          <MenuTrigger render={<Button variant="outline" />}>
-            Project
-          </MenuTrigger>
-          <MenuContent>
-            <MenuGroup>
-              <MenuLabel>Project</MenuLabel>
-              <MenuItem aria-keyshortcuts="Meta+R">
-                <Pencil aria-hidden="true" />
-                Rename
-                <MenuShortcut>⌘R</MenuShortcut>
-              </MenuItem>
-              <MenuItem aria-keyshortcuts="Meta+D">
-                <Copy aria-hidden="true" />
-                Duplicate
-                <MenuShortcut>⌘D</MenuShortcut>
-              </MenuItem>
-              <MenuItem>
-                <Share2 aria-hidden="true" />
-                Share
-              </MenuItem>
-            </MenuGroup>
-            <MenuSeparator />
-            <MenuGroup>
-              <MenuLabel>Account</MenuLabel>
-              <MenuItem aria-keyshortcuts="Meta+,">
-                <Settings aria-hidden="true" />
-                Settings
-                <MenuShortcut>⌘,</MenuShortcut>
-              </MenuItem>
-              <MenuItem aria-keyshortcuts="Shift+Meta+Q">
-                <LogOut aria-hidden="true" />
-                Sign out
-                <MenuShortcut>⇧⌘Q</MenuShortcut>
-              </MenuItem>
-            </MenuGroup>
-          </MenuContent>
-        </Menu>
-      </MenuSpecimen>
+      text="Rows that belong together stand in a group under a label, and a row can carry an icon and its keys. Each menu is shown open, and its button opens it.">
+      <ul className="dash-between">
+        {menuSections.map((example) => (
+          <Row
+            key={example.key}
+            width="panel"
+            name={example.name}
+            description={example.description}
+            code={example.code}>
+            <MenuShown trigger="Page" box={boxes[example.key] ?? ""}>
+              {() => rows[example.key]}
+            </MenuShown>
+          </Row>
+        ))}
+      </ul>
     </Section>
   );
 };
