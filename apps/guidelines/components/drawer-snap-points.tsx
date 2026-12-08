@@ -101,7 +101,7 @@ const SnapDrawer = function SnapDrawer({
           />
         </div>
         {shown.length === 0 ? (
-          <p className="text-small text-muted-ink">{words.empty}</p>
+          <p className="text-body text-pretty text-muted-ink">{words.empty}</p>
         ) : null}
         <ul className="dash-between">
           {shown.map((project) => (

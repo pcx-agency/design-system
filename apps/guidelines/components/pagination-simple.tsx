@@ -10,6 +10,7 @@ import {
 import { useState } from "react";
 import type { MouseEvent } from "react";
 
+import { inWords } from "./opening-facts";
 import { readoutForPagination } from "./pagination-data";
 import { Readouts } from "./readout";
 import { sampleAddress, stayOnPage } from "./sample-link";
@@ -17,8 +18,16 @@ import { Section } from "./section";
 
 const total = 6;
 
+// The page a link leads to, in words, or that it leads nowhere at an end of the list.
+const pageInWords = function pageInWords(target: number) {
+  return target >= 1 && target <= total
+    ? `Page ${inWords(target).toLowerCase()}`
+    : "None";
+};
+
 // Previous and next only, for a list with no page numbers to show. Below the phone width the
-// word hides, and the link keeps its name from its label.
+// word hides, and the link keeps its name from its label. The read-out says where the person
+// is and where each link leads, so the ends of the list show: there a link leads nowhere.
 export const PaginationSimple = function PaginationSimple() {
   const [page, setPage] = useState(4);
   const addressOf = (target: number) =>
@@ -55,6 +64,8 @@ export const PaginationSimple = function PaginationSimple() {
         className="mt-10"
         items={[
           { label: "Current page", value: readoutForPagination(page, total) },
+          { label: "Previous leads to", value: pageInWords(page - 1) },
+          { label: "Next leads to", value: pageInWords(page + 1) },
         ]}
       />
     </Section>

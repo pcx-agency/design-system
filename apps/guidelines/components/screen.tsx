@@ -31,7 +31,7 @@ export const ScreenHead = function ScreenHead({
       <div className="min-w-0">
         <h3 className="text-heading text-ink">{title}</h3>
         <p
-          className="mt-1 text-small text-pretty text-muted-ink"
+          className="mt-1 text-body text-pretty text-muted-ink"
           aria-live={isLive ? "polite" : undefined}>
           {text}
         </p>

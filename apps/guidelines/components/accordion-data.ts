@@ -36,6 +36,12 @@ export const questions: readonly AccordionQuestion[] = [
     answer:
       "Yes. An archived project leaves the list and stays safe, and you can bring it back at any time.",
   },
+  {
+    value: "archived",
+    question: "Where do I find an archived project?",
+    answer:
+      "In the list of projects, under Archived. Open the project there, and choose Restore project to bring it back.",
+  },
 ];
 
 // The first question, which the examples of one item use.

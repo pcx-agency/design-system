@@ -7,14 +7,28 @@ import {
 } from "@pcx-agency/design-system/components/tabs";
 import { useState } from "react";
 
+import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { Section } from "./section";
 import { tabsFirst, tabsLong } from "./tabs-data";
+import type { TabsLine } from "./tabs-data";
 import { TabsPanels } from "./tabs-panels";
 
-const panels = tabsLong.filter((panel) =>
-  ["overview", "team", "billing"].includes(panel.value),
-);
+// One more line in each panel a person can open here, so the example is as tall as the words
+// beside it: the size of the team in the overview, and the total in the billing.
+const oneMore: Partial<Record<string, TabsLine>> = {
+  overview: { start: projectStory.team.label, end: projectStory.team.people },
+  billing: { start: "Total", end: "$12,000, in three parts" },
+};
+
+const panels = tabsLong
+  .filter((panel) => ["overview", "team", "billing"].includes(panel.value))
+  .map((panel) => {
+    const line = oneMore[panel.value];
+    return line === undefined
+      ? panel
+      : { ...panel, lines: [...panel.lines, line] };
+  });
 
 // A tab that can't be chosen. It is half as strong and takes no press, and the arrow keys still
 // stop on it, as Base UI does, so a person using the keyboard learns that it is there.

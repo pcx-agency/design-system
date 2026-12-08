@@ -11,7 +11,7 @@ type AccordionQuestionsProps = {
   headingLevel?: 3 | 4;
 };
 
-// The four items of the questions, as the examples with a full list show them.
+// The items of the questions, as the examples with a full list show them.
 export const AccordionQuestions = function AccordionQuestions({
   headingLevel = 3,
 }: AccordionQuestionsProps) {

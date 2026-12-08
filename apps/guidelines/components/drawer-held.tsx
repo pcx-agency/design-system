@@ -25,14 +25,14 @@ import { SheetWindow } from "./sheet-window";
 // opens its actions and its facts. On a phone the head of the screen wraps, and a dragged
 // drawer would cut through the first fact, so there the screen shows its head only. In a window
 // narrower than 480 pixels the button would move under the name, where the edge of the drawer
-// would cut through it, so the head leaves it out. In a window narrower than 272 pixels, on the
-// smallest phones, the drawer stands so high that its edge would cut through the quiet line
-// too: there the head shows the name alone.
+// would cut through it, so the head leaves it out. In a window narrower than 320 pixels, on the
+// smaller phones, the quiet line takes two lines and the edge of the drawer would cut through
+// the second: there the head shows the name alone.
 const page = (
   <Fragment>
     <ScreenHead
       title={projectStory.name.value}
-      text={<span className="@max-[17rem]:hidden">{screenWords.quiet}</span>}>
+      text={<span className="@max-[20rem]:hidden">{screenWords.quiet}</span>}>
       <Button variant="outline" color="ink" className="@max-[30rem]:hidden">
         {screenWords.trigger}
       </Button>

@@ -16,7 +16,7 @@ import { useState } from "react";
 import {
   drawerActionWords as words,
   drawerActions,
-  drawerFacts,
+  drawerFactsInUse,
 } from "./drawer-data";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
@@ -78,7 +78,7 @@ export const DrawerInUse = function DrawerInUse() {
           </DrawerContent>
         </Drawer>
       </ScreenHead>
-      <Facts items={drawerFacts} hasLineAbove />
+      <Facts items={drawerFactsInUse} hasLineAbove />
     </Section>
   );
 };

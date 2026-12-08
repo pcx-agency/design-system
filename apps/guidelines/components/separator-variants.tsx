@@ -56,7 +56,7 @@ export const SeparatorVariants = function SeparatorVariants() {
             <div className="mt-1 flex">
               <CopyButton code={`variant="${look.key}"`} align="start" />
             </div>
-            <p className="mt-4 text-small text-pretty text-muted-ink">
+            <p className="mt-4 text-body text-pretty text-muted-ink">
               {look.description}
             </p>
             <p className="mt-2 text-small text-muted-ink">Role: {look.role}</p>

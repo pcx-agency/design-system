@@ -4,9 +4,13 @@ import { CopyButton } from "./copy-button";
 import { Section } from "./section";
 
 // The text under a name keeps the room of its longest wording, so the block never changes
-// its height when another part is chosen.
-const note =
-  "mt-3 min-h-[3lh] text-small text-muted-ink max-tablet:min-h-[2lh]";
+// its height when another part is chosen. The room is counted in lines of the column beside
+// the rows, and in one line less where the block stacks and the words run wider.
+const note = "mt-3 text-body text-pretty text-muted-ink";
+const noteRoom = {
+  3: "min-h-[3lh] max-tablet:min-h-[2lh]",
+  4: "min-h-[4lh] max-tablet:min-h-[3lh]",
+} as const;
 
 // An ink that stays the same in every theme stands on its field, and so does its name.
 const nameOn: Partial<Record<string, string>> = {
@@ -51,6 +55,8 @@ type ColorRowsProps<Entry extends ColorEntry> = {
   // the name, and the parts follow in a group the name labels. Without it, the parts are small,
   // such as check boxes, and they come first, with the name after them.
   looks?: keyof typeof columnsForLooks;
+  // How many lines the longest note of the page takes beside the rows.
+  noteLines?: keyof typeof noteRoom;
   // The parts of one row, in the color of the row.
   children: (entry: Entry) => ReactNode;
 };
@@ -65,6 +71,7 @@ export const ColorRows = function ColorRows<Entry extends ColorEntry>({
   colors,
   readouts,
   looks,
+  noteLines = 3,
   children,
 }: ColorRowsProps<Entry>) {
   return (
@@ -82,7 +89,7 @@ export const ColorRows = function ColorRows<Entry extends ColorEntry>({
                 <h3 className="text-heading text-ink">{readout.name}</h3>
                 <CopyButton code={readout.code} align="start" />
               </div>
-              <p className={note}>{readout.note}</p>
+              <p className={`${note} ${noteRoom[noteLines]}`}>{readout.note}</p>
             </div>
           ))}
         </div>

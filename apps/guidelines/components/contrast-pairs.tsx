@@ -39,7 +39,7 @@ export const ContrastPairs = function ContrastPairs() {
           </ul>
         </div>
       ))}
-      <p className="mt-10 dash-top pt-4 text-small text-muted-ink">
+      <p className="mt-10 dash-top pt-4 text-body text-pretty text-muted-ink">
         <strong className="font-semi-bold text-ink">
           Deep Tech Purple never carries text on Slate 950.
         </strong>{" "}

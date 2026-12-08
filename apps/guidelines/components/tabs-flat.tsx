@@ -29,7 +29,7 @@ export const TabsFlat = function TabsFlat() {
         </Readout>
       }>
       <Subheading>Three tabs</Subheading>
-      <p className="mt-3 text-small text-pretty text-muted-ink">
+      <p className="mt-3 text-body text-pretty text-muted-ink">
         Each tab opens one part of the project, and every tab is in view.
       </p>
       <div className="mt-6">
@@ -45,7 +45,7 @@ export const TabsFlat = function TabsFlat() {
         </Tabs>
       </div>
       <Subheading>A long list</Subheading>
-      <p className="mt-3 text-small text-pretty text-muted-ink">
+      <p className="mt-3 text-body text-pretty text-muted-ink">
         On a narrow screen only the list scrolls, never the page.
       </p>
       <div className="mt-6">

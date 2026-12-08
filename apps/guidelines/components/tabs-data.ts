@@ -61,6 +61,16 @@ export const tabsProject: readonly WordsForTabsPanel[] = [
 export const tabsLong: readonly WordsForTabsPanel[] = [
   ...tabsProject,
   {
+    value: "pages",
+    name: "Pages",
+    kind: "list",
+    lines: [
+      { start: "Home", end: "In review" },
+      { start: "About", end: "Draft" },
+      { start: "Contact", end: "Live" },
+    ],
+  },
+  {
     value: "activity",
     name: "Activity",
     kind: "list",

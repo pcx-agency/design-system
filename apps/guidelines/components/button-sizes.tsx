@@ -33,7 +33,9 @@ export const ButtonSizes = function ButtonSizes() {
             <div className="mt-1 flex">
               <CopyButton code={`size="${size.key}"`} align="start" />
             </div>
-            <p className="mt-4 text-small text-muted-ink">{size.description}</p>
+            <p className="mt-4 text-body text-pretty text-muted-ink">
+              {size.description}
+            </p>
           </article>
         ))}
       </div>
