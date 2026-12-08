@@ -1,10 +1,10 @@
 import { Input } from "@pcx-agency/design-system/components/input";
 import { Label } from "@pcx-agency/design-system/components/label";
 
-import { CopyButton } from "./copy-button";
 import { factsForLabel } from "./label-data";
 import { projectStory } from "./project-story";
-import { Section, Subheading } from "./section";
+import { Row } from "./row";
+import { Section } from "./section";
 
 // The label by itself, then with its control, then dimmed. The label that stands inside
 // something disabled dims with it, so the pair reads as one.
@@ -22,34 +22,32 @@ export const LooksForLabel = function LooksForLabel() {
           </li>
         ))}
       </ul>
-      <Subheading>With its control</Subheading>
-      <p className="mt-1 max-w-[34em] text-small text-muted-ink">
-        The label takes the ID of its control in for. Press the label, and the
-        control takes the focus.
-      </p>
-      <div className="mt-6 grid max-w-md gap-2">
-        <Label for="project-name">{projectStory.name.label}</Label>
-        <Input id="project-name" defaultValue={projectStory.name.value} />
-      </div>
-      <div className="mt-3 flex">
-        <CopyButton code='for="project-name"' align="start" />
-      </div>
-      <Subheading>When its control is disabled</Subheading>
-      <p className="mt-1 max-w-[34em] text-small text-muted-ink">
-        The label dims to half opacity and takes no press inside something that
-        is disabled. The wrapper takes data-disabled, and the label follows it.
-      </p>
-      <div data-disabled="" className="mt-6 grid max-w-md gap-2">
-        <Label for="label-disabled-input">{projectStory.name.label}</Label>
-        <Input
-          id="label-disabled-input"
-          defaultValue={projectStory.name.value}
-          disabled
-        />
-      </div>
-      <div className="mt-3 flex">
-        <CopyButton code="data-disabled" align="start" />
-      </div>
+      <ul className="mt-14 border-t border-line dash-between pt-10">
+        <Row
+          width="field-large"
+          name="With its control"
+          description="The label points to its control by ID, with for. A press on the label gives the control the focus."
+          code='for="project-name"'>
+          <div className="grid w-full gap-2">
+            <Label for="project-name">{projectStory.name.label}</Label>
+            <Input id="project-name" defaultValue={projectStory.name.value} />
+          </div>
+        </Row>
+        <Row
+          width="field-large"
+          name="When its control is disabled"
+          description="The label dims to half opacity and takes no press inside something that is disabled. The wrapper takes data-disabled, and the label follows it."
+          code="data-disabled">
+          <div data-disabled="" className="grid w-full gap-2">
+            <Label for="label-disabled-input">{projectStory.name.label}</Label>
+            <Input
+              id="label-disabled-input"
+              defaultValue={projectStory.name.value}
+              disabled
+            />
+          </div>
+        </Row>
+      </ul>
     </Section>
   );
 };
