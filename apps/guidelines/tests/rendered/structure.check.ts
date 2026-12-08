@@ -63,8 +63,22 @@ const nodesWithoutName = async function nodesWithoutName(page: Page) {
   return found;
 };
 
-// One h1, headings that never skip a level, a link that skips to the content first, the
-// landmarks of the frame, and no ID twice.
+// The skip link is the first thing a keyboard reaches, and it leads to the content. Tab is
+// pressed for real, so a link the keyboard never reaches does not count.
+const firstStopSkips = async function firstStopSkips(page: Page) {
+  await page.keyboard.press("Tab");
+  return page.evaluate(() => {
+    const stop = document.activeElement;
+    const target = stop?.getAttribute("href")?.slice(1) ?? "";
+    return (
+      stop?.tagName === "A" &&
+      stop.getAttribute("href")?.startsWith("#") === true &&
+      document.getElementById(target)?.tagName === "MAIN"
+    );
+  });
+};
+
+// One h1, headings that never skip a level, the landmarks of the frame, and no ID twice.
 const measureStructure = function measureStructure() {
   const found: string[] = [];
   const isShown = (element: Element) =>
@@ -87,18 +101,6 @@ const measureStructure = function measureStructure() {
       );
     }
     previous = level;
-  }
-  // The skip link is the first thing a keyboard reaches, and it leads to the content.
-  const first = document.querySelector(
-    "a[href], button, input, select, textarea, [tabindex]",
-  );
-  const target = first?.getAttribute("href")?.slice(1) ?? "";
-  if (
-    first?.tagName !== "A" ||
-    first.getAttribute("href")?.startsWith("#") !== true ||
-    document.getElementById(target)?.tagName !== "MAIN"
-  ) {
-    found.push("the first link of the page does not skip to the content");
   }
   const landmarks = {
     "the top bar (header)": "body > header, [role=banner]",
@@ -141,6 +143,11 @@ describe("the structure of a page holds", { concurrency: 4 }, () => {
       const page = await openPage(context, pagePath);
       const breaches = await page.evaluate(measureStructure);
       breaches.push(...(await nodesWithoutName(page)));
+      if (!(await firstStopSkips(page))) {
+        breaches.push(
+          "the first stop of the keyboard does not skip to the content",
+        );
+      }
       await context.close();
       assertNoBreaches(breaches, pagePath);
     });

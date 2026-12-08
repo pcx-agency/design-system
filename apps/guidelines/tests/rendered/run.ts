@@ -45,15 +45,24 @@ const freePort = function freePort() {
   });
 };
 
-// Waits until the website answers, for a minute at the most.
+// A process that ended by a signal has no exit code, so both are read.
+const hasEnded = function hasEnded(server: ChildProcess) {
+  return server.exitCode !== null || server.signalCode !== null;
+};
+
+// Waits until the website answers, for a minute at the most. A request that hangs ends with
+// the minute too.
 const waitForWebsite = async function waitForWebsite(
   address: string,
   server: ChildProcess,
 ) {
-  for (let tries = 0; tries < 120; tries += 1) {
-    if (server.exitCode !== null) return false;
+  const deadline = Date.now() + 60_000;
+  while (Date.now() < deadline) {
+    if (hasEnded(server)) return false;
     try {
-      const response = await fetch(`${address}/color`);
+      const response = await fetch(`${address}/color`, {
+        signal: AbortSignal.timeout(Math.max(1, deadline - Date.now())),
+      });
       if (response.ok) return true;
     } catch {
       // The server is still starting.
@@ -82,7 +91,7 @@ const runChecks = function runChecks(address: string) {
 
 const stop = function stop(server: ChildProcess) {
   return new Promise<void>((resolve) => {
-    if (server.exitCode !== null) {
+    if (hasEnded(server)) {
       resolve();
       return;
     }

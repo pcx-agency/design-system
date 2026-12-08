@@ -38,13 +38,26 @@ const exactNames = ["ID", "ShadCN", "PNPM"];
 const sampleDomain = "@studio.example";
 
 // The text a person sees, piece by piece, with its section, and the placeholders of fields.
-// Code is left out: it is written as the code is.
+// Code is left out: it is written as the code is. The pieces of one block of text are also
+// read as one line, so a phrase is found where a part of it stands in bold or in a link.
 const collectText = function collectText() {
   const found: { section: string; text: string }[] = [];
+  const lines = new Map<Element, { pieces: number; text: string }>();
+  const nearestBlock = (element: Element) => {
+    let block = element;
+    while (
+      block.parentElement !== null &&
+      getComputedStyle(block).display.startsWith("inline")
+    ) {
+      block = block.parentElement;
+    }
+    return block;
+  };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
     const element = node.parentElement;
-    const text = (node.textContent ?? "").replace(/\s+/g, " ").trim();
+    const raw = node.textContent ?? "";
+    const text = raw.replace(/\s+/g, " ").trim();
     if (element === null || text === "") continue;
     if (
       element.closest("script, style, noscript, code, pre, kbd, samp") !== null
@@ -54,6 +67,16 @@ const collectText = function collectText() {
     found.push({
       section: element.closest("section[id]")?.id ?? "the page",
       text,
+    });
+    const block = nearestBlock(element);
+    const line = lines.get(block) ?? { pieces: 0, text: "" };
+    lines.set(block, { pieces: line.pieces + 1, text: line.text + raw });
+  }
+  for (const [block, line] of lines) {
+    if (line.pieces < 2) continue;
+    found.push({
+      section: block.closest("section[id]")?.id ?? "the page",
+      text: line.text.replace(/\s+/g, " ").trim(),
     });
   }
   for (const field of document.querySelectorAll("[placeholder]")) {
@@ -83,13 +106,23 @@ describe("the words of a page follow the bar", { concurrency: 4 }, () => {
       const page = await openPage(context, pagePath);
       const pieces = await page.evaluate(collectText);
       await context.close();
+      // A breach found in a piece and again in the line of its block is said once.
       const breaches: string[] = [];
+      const said = new Set<string>();
+      const say = (key: string, breach: string) => {
+        if (said.has(key)) return;
+        said.add(key);
+        breaches.push(breach);
+      };
       for (const { section, text } of pieces) {
         const quote = `"${text.slice(0, 60)}"`;
         for (const [word, instead] of wordsRefused) {
           const match = word.exec(text);
           if (match !== null) {
-            breaches.push(`${section}: "${match[0]}" in ${quote}, ${instead}`);
+            say(
+              `${section} ${match[0]} ${instead}`,
+              `${section}: "${match[0]}" in ${quote}, ${instead}`,
+            );
           }
         }
         for (const name of exactNames) {
@@ -97,7 +130,8 @@ describe("the words of a page follow the bar", { concurrency: 4 }, () => {
             new RegExp(`\\b${name}s?\\b`, "gi"),
           )) {
             if (!match[0].startsWith(name)) {
-              breaches.push(
+              say(
+                `${section} ${match[0]} ${name}`,
                 `${section}: "${match[0]}" in ${quote} is written ${name}`,
               );
             }
@@ -105,7 +139,8 @@ describe("the words of a page follow the bar", { concurrency: 4 }, () => {
         }
         for (const match of text.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) {
           if (!match[0].endsWith(sampleDomain)) {
-            breaches.push(
+            say(
+              `${section} ${match[0]}`,
               `${section}: the address ${match[0]} is not of ${sampleDomain}`,
             );
           }

@@ -88,7 +88,10 @@ const measurePlaces = function measurePlaces() {
       if (drawn.isText || drawn.left === Infinity) continue;
       const roomBefore = drawn.left - start;
       const roomAfter = end - drawn.right;
-      if (roomAfter > room * 0.15 && Math.abs(roomBefore - roomAfter) > 12) {
+      if (
+        Math.max(roomBefore, roomAfter) > room * 0.15 &&
+        Math.abs(roomBefore - roomAfter) > 12
+      ) {
         found.push(
           `${section.id}: ${nameOf(block)} has ${Math.round(roomBefore)} pixels of room before it and ${Math.round(roomAfter)} after it`,
         );

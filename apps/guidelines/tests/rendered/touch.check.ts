@@ -28,10 +28,9 @@ const measureTouch = function measureTouch() {
     if (control.closest("[inert], [aria-hidden=true]") !== null) continue;
     if (control.matches(":disabled, [aria-disabled=true], [data-disabled]"))
       continue;
-    // A control inside another is pressed through the outer one, such as the input of a
-    // check box inside its label.
-    if (control.parentElement?.closest("button, a[href], label") !== null)
-      continue;
+    // A control inside a button or a link is pressed through the outer one. A control inside
+    // a label is measured itself, and its label counts as part of its area.
+    if (control.parentElement?.closest("button, a[href]") !== null) continue;
     if (
       !control.checkVisibility({
         opacityProperty: true,
