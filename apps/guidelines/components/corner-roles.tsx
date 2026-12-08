@@ -57,7 +57,8 @@ export const CornerRoles = function CornerRoles() {
         ))}
       </div>
       <article className="grid grow grid-cols-3 border-t border-line max-narrow:grid-cols-1">
-        {/* The room between the two shapes is the measured space, so it takes the highlight hatch. */}
+        {/* The room between the two shapes is the measured space, so it takes the highlight
+            hatch. */}
         <div className={`col-span-2 max-narrow:col-span-1 ${cell}`}>
           <div
             className="h-44 rounded-field hatch-highlight p-4 inner-ring max-phone:h-36"

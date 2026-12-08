@@ -62,7 +62,8 @@ export const FrameWidths = function FrameWidths() {
         <div className="mt-7 grid gap-4 dash-top pt-6">
           <div className="grid justify-items-start gap-1">
             <h3 className="text-heading text-ink">{current.name}</h3>
-            {/* The key gives each variant its own button, so a copy result never moves to the next one. */}
+            {/* The key gives each variant its own button, so a copy result never moves to the
+                next one. */}
             <CopyButton
               key={current.variant}
               code={current.variant}
@@ -74,7 +75,8 @@ export const FrameWidths = function FrameWidths() {
               <div
                 key={measure.key}
                 className="flex min-h-9 items-center justify-between gap-3">
-                {/* The padding of the button hangs out, so the dot and the code keep their room. */}
+                {/* The padding of the button hangs out, so the dot and the code keep their
+                    room. */}
                 <dt className="flex items-center gap-0.5">
                   <i
                     className={`size-1.5 flex-none rounded-full ${dots[measure.key]}`}

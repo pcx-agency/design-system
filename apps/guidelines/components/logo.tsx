@@ -41,7 +41,8 @@ const guideStyle = {
   "--guide-inline": `${(space / (logo.width + space * 2)) * 100}%`,
 } as CSSProperties;
 
-// The mark, flat, in one color, inside its dashed guides, with a point where each pair of guides meets.
+// The mark, flat, in one color, inside its dashed guides, with a point where each pair of guides
+// meets.
 export const FlatMark = function FlatMark() {
   return (
     <div

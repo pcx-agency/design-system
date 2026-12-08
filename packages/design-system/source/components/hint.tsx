@@ -47,10 +47,10 @@ export type HintContentProps = ClassNamed<TooltipPrimitive.Popup.Props> &
 // The hint: the ink as a flat field with the ground as its letters, in the small style. It
 // is 32 pixels tall for one line, at most 320 pixels wide, and sits 8 pixels from its trigger.
 // In a window narrower than that it is as wide as the room the window leaves, so it never
-// runs past the edge. It has no arrow and no line. Keep it to a few words. `container` moves it from the end of the
-// page into another element, which must stand at a position of its own. `collisionAvoidance`
-// says what the hint does where the window has no room: by default it turns to the other
-// side, and a caller can hold it in place.
+// runs past the edge. It has no arrow and no line. Keep it to a few words. `container` moves it
+// from the end of the page into another element, which must stand at a position of its own.
+// `collisionAvoidance` says what the hint does where the window has no room: by default it
+// turns to the other side, and a caller can hold it in place.
 export const HintContent = function HintContent({
   align = "center",
   alignOffset = 0,

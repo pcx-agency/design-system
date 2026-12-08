@@ -152,7 +152,8 @@ export const sizeCss = function sizeCss(style: TextStyle): string {
     : `clamp(${style.smallest}px, ${style.rate}, ${style.size}px)`;
 };
 
-// A fixed style sets its line in whole pixels, so lines sit on the pixel grid. A fluid one keeps the ratio.
+// A fixed style sets its line in whole pixels, so lines sit on the pixel grid. A fluid one keeps
+// the ratio.
 export const lineHeightPixels = function lineHeightPixels(
   style: TextStyle,
 ): number | null {

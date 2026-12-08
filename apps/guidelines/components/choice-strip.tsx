@@ -3,7 +3,8 @@ export type StripItem = {
   // The small figure above the name, such as a weight, a size or a utility.
   figure: string;
   name: string;
-  // The weight the name is set in, as a CSS value. Without it, the name keeps the weight of its style.
+  // The weight the name is set in, as a CSS value. Without it, the name keeps the weight of
+  // its style.
   weight?: string;
 };
 
