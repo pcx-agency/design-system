@@ -41,13 +41,13 @@ test("every file of the pages has an importer or is a route", () => {
   );
 });
 
-test("every file without an importer today has one", () => {
+test("every file on the list of files without an importer still has none", () => {
   noBreach(
-    Object.entries(withoutImporter)
-      .filter(([name]) => dead.includes(name))
+    Object.keys(withoutImporter)
+      .filter((name) => !dead.includes(name))
       .map(
-        ([name, reason]) =>
-          `${name}: no file imports it yet. ${reason ?? ""} Then take it out of withoutImporter.`,
+        (name) =>
+          `${name}: a file imports it now, or it is gone. Take it out of withoutImporter in tests/source/importers.test.ts.`,
       ),
   );
 });

@@ -56,9 +56,13 @@ const commentsInCode = function commentsInCode(name: string, text: string) {
     name.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
   );
   const ranges = new Map<number, number>();
+  // The text between tags is not code, so a pair of slashes in it is not a comment: not when
+  // the text itself is read, and not when the scan after the tag before it runs into the text.
+  const words: { start: number; end: number }[] = [];
   const visit = function visit(node: ts.Node) {
-    // The text between tags is not code, so a pair of slashes in it is not a comment.
-    if (node.kind !== ts.SyntaxKind.JsxText) {
+    if (node.kind === ts.SyntaxKind.JsxText) {
+      words.push({ start: node.pos, end: node.end });
+    } else {
       for (const range of [
         ...(ts.getLeadingCommentRanges(text, node.pos) ?? []),
         ...(ts.getTrailingCommentRanges(text, node.end) ?? []),
@@ -71,7 +75,14 @@ const commentsInCode = function commentsInCode(name: string, text: string) {
     }
   };
   visit(tree);
-  return [...ranges].map(([start, end]) => ({ start, end }));
+  return [...ranges]
+    .map(([start, end]) => ({ start, end }))
+    .filter(
+      (comment) =>
+        !words.some(
+          (span) => comment.start >= span.start && comment.start < span.end,
+        ),
+    );
 };
 
 const commentsInStyles = function commentsInStyles(text: string) {
