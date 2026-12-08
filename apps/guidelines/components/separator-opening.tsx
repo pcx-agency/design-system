@@ -7,7 +7,10 @@ import { inWords } from "./opening-facts";
 import { separatorLooks } from "./separator-data";
 
 const facts = [
-  { term: "Weight", detail: `${measures.line} pixel` },
+  {
+    term: "Weight",
+    detail: `${inWords(measures.line)} ${measures.line === 1 ? "pixel" : "pixels"}`,
+  },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Looks", detail: inWords(separatorLooks.length) },
@@ -15,6 +18,14 @@ const facts = [
   { term: "Dash", detail: `${measures.dash} pixels` },
 ];
 
+// The pages of the project that wait for a review, under the head of the figure.
+const pages = [
+  { name: "Home", state: "Ready" },
+  { name: "Pricing", state: "In review" },
+];
+
+// The figure is a small piece of the project tool: a head, then a strong separator under it and
+// a quiet one between the two pages of the list, so both weights read in one place.
 export const SeparatorOpening = function SeparatorOpening() {
   return (
     <Opening
@@ -29,10 +40,23 @@ export const SeparatorOpening = function SeparatorOpening() {
       facts={facts}
       figure={
         <PartFigure caption="The separator on its guides">
-          <div className="flex w-56 flex-col gap-4 text-ink">
-            <p className="text-sub-heading">Save changes</p>
-            <Separator variant="strong" />
-            <p className="text-sub-heading">Share a link</p>
+          <div className="w-72 max-w-full">
+            <p className="text-sub-heading text-ink">Studio website</p>
+            <p className="mt-1 text-small text-muted-ink">
+              Two pages wait for a review this week.
+            </p>
+            <Separator variant="strong" className="mt-4" />
+            {pages.map((page, index) => (
+              <Fragment key={page.name}>
+                {index > 0 && <Separator />}
+                <div className="flex items-baseline justify-between gap-4 py-3 last:pb-0">
+                  <span className="text-body text-ink">{page.name}</span>
+                  <span className="text-small text-muted-ink">
+                    {page.state}
+                  </span>
+                </div>
+              </Fragment>
+            ))}
           </div>
         </PartFigure>
       }
