@@ -6,21 +6,21 @@ import { inWords } from "./opening-facts";
 import { Section } from "./section";
 import { bordersBetween, cell, threeCells } from "./three-cells";
 
-// The button at each size, one cell for each. Every button stands on the same line, so the
-// heights can be compared.
+// The button at each size, one cell for each. Every button is centered on the same line, so
+// its words stand on one line across the cells and the heights can be compared.
 export const ButtonSizes = function ButtonSizes() {
   return (
     <Section
       id="sizes"
       title="Sizes"
-      text={`${inWords(buttonSizes.length)} sizes. Each height is a multiple of the unit of space.`}
+      text={`${inWords(buttonSizes.length)} sizes, and each height is a multiple of the unit of space.`}
       isFlush>
       <div className={`grow ${threeCells}`}>
         {buttonSizes.map((size, index) => (
           <article
             key={size.key}
             className={`${cell} ${bordersBetween[index] ?? ""}`}>
-            <div className="flex h-12 items-end">
+            <div className="flex h-12 items-center">
               <Button size={size.key}>Get started</Button>
             </div>
             {/* The name and the height share a line, like a name and its share. */}

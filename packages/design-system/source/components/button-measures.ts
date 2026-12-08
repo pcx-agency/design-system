@@ -5,8 +5,8 @@
 export const buttonMeasures = {
   // The unit of space, which the classes of the button count in.
   unit: 4,
-  // The heights of each size, which a field and a toggle take too. A button with only an icon
-  // is a square of the same height.
+  // The heights of each size, which a toggle takes too, and a field takes the default one. A
+  // button with only an icon is a square of the same height.
   heights: { small: 32, default: 40, large: 48 },
   // The room at each side of the words.
   padding: { small: 12, default: 20, large: 24 },
