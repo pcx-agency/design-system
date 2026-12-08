@@ -39,8 +39,7 @@ const states: readonly State[] = [
   {
     key: "pressed",
     name: "Pressed",
-    description:
-      "On. The toggle is its fill, with the letters of that fill. Base UI marks it with data-pressed.",
+    description: "On. The toggle is its fill, with the letters of that fill.",
     code: "data-pressed",
     held: "",
     isPressed: true,

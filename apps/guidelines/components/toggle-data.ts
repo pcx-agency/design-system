@@ -20,14 +20,24 @@ export const toggleLooks: readonly ToggleLook[] = [
     key: "ghost",
     name: "Ghost",
     description:
-      "No line. Quiet letters, with a soft wash of its color under the pointer. Pressed, it is its fill.",
+      "Quiet letters with no line, and a soft wash of its color under the pointer. Pressed, the toggle takes its fill.",
   },
   {
     key: "outline",
     name: "Outline",
     description:
-      "A hairline in its own color around it. Pressed, it is its fill inside the ring.",
+      "A hairline in its own color around it. Pressed, the toggle takes its fill inside the ring.",
   },
 ];
 
-export const toggleSizes = buttonSizes;
+// What each size is for, said for a toggle: it stands beside the buttons of its size.
+const toggleUses: Record<(typeof buttonSizes)[number]["key"], string> = {
+  small: "In a toolbar or a tight row, beside other small controls.",
+  default: "The size for every other place, beside a field or a button.",
+  large: "Beside a large button, so the two stand at one height.",
+};
+
+export const toggleSizes = buttonSizes.map((size) => ({
+  ...size,
+  description: toggleUses[size.key],
+}));
