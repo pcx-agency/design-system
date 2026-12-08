@@ -3,6 +3,7 @@
 
 import { measuresForSwitch as measures } from "@pcx-agency/design-system/measures/switch";
 
+import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
 import { partColors } from "./part-colors";
 import { editorName, nextEditorName } from "./project-people";
@@ -55,23 +56,8 @@ export const statesForSwitch: readonly StateForSwitch[] = [
     code: "outline-focus",
     held: focusHeld,
   },
-  {
-    ...none,
-    key: "disabled-off",
-    name: "Disabled, off",
-    description: "Half as strong, and it takes no press.",
-    code: "disabled",
-    isDisabled: true,
-  },
-  {
-    ...none,
-    key: "disabled-on",
-    name: "Disabled, on",
-    description: "The same half strength, with its fill and its thumb.",
-    code: "disabled",
-    isDisabled: true,
-    isOn: true,
-  },
+  { ...none, ...statesWhenDisabled.off },
+  { ...none, ...statesWhenDisabled.on("thumb"), isOn: true },
 ];
 
 // A status never leans on color alone: the line, a mark and words carry it together.

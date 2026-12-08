@@ -9,9 +9,8 @@ import type { ReactNode } from "react";
 import { focusHeld } from "./focus-held";
 import { wordsForHoverCard, statesForHoverCard } from "./hover-card-data";
 import { SampleForHoverCard } from "./hover-card-sample";
-import { Row } from "./row";
 import { stayOnPage } from "./sample-link";
-import { Section } from "./section";
+import { StatesSection } from "./states-section";
 
 type PropsForSpecimen = {
   // The classes that hold the link in a state, so it shows without a pointer.
@@ -45,23 +44,12 @@ const controls: Record<string, ReactNode> = {
 // the examples, as a panel beside its link is never held open in a list.
 export const StatesForHoverCard = function StatesForHoverCard() {
   return (
-    <Section
-      id="states"
-      title="States"
-      text="What the link shows at rest, while its card is open and from the keyboard. A hover card has no statuses: it only previews.">
-      <ul className="dash-between">
-        {statesForHoverCard.map((state) => (
-          <Row
-            key={state.key}
-            width="large"
-            name={state.name}
-            description={state.description}
-            code={state.code}
-            isPicture={state.key !== "rest"}>
-            {controls[state.key]}
-          </Row>
-        ))}
-      </ul>
-    </Section>
+    <StatesSection
+      text="What the link shows at rest, while its card is open and from the keyboard. A hover card has no statuses: it only previews."
+      width="large"
+      states={statesForHoverCard}
+      live="rest">
+      {(state) => controls[state.key]}
+    </StatesSection>
   );
 };
