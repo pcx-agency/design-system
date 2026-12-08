@@ -34,6 +34,11 @@ export const parts = [
     note: "A surface that takes the page over, for one task.",
   },
   {
+    id: "drawer",
+    name: "Drawer",
+    note: "A surface from an edge of the window that follows the finger.",
+  },
+  {
     id: "field",
     name: "Field",
     note: "A control with its label, its description and its status.",
