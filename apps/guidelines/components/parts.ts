@@ -74,6 +74,11 @@ export const parts = [
     note: "The browser's own list of choices, in the look of a field.",
   },
   {
+    id: "pop-up",
+    name: "Pop-up",
+    note: "A panel that opens beside any element.",
+  },
+  {
     id: "radio-group",
     name: "Radio group",
     note: "One choice out of a few, in seven colors.",
