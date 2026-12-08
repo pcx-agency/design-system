@@ -44,6 +44,11 @@ export const parts = [
     note: "A control with its label, its description and its status.",
   },
   {
+    id: "hint",
+    name: "Hint",
+    note: "A few words for a pointer or a keyboard.",
+  },
+  {
     id: "input",
     name: "Input",
     note: "A field for one line of text, such as a name.",
