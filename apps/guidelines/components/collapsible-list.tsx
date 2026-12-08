@@ -15,7 +15,7 @@ import type { CollapsibleProject } from "./collapsible-data";
 import { CollapsibleTriggerButton } from "./collapsible-trigger-button";
 import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
 // The columns of a row: the name takes the room, the state and the date keep a width of their
@@ -70,17 +70,17 @@ export const CollapsibleList = function CollapsibleList() {
         <span className="text-end max-phone:hidden">Changed</span>
       </div>
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-        <ul className="dash-between dash-top">
+        <ScreenList>
           {projectsShown.map((project) => (
             <ProjectLine key={project.name} project={project} />
           ))}
-        </ul>
+        </ScreenList>
         <CollapsibleContent>
-          <ul className="dash-between dash-top">
+          <ScreenList>
             {projectsHeld.map((project) => (
               <ProjectLine key={project.name} project={project} />
             ))}
-          </ul>
+          </ScreenList>
         </CollapsibleContent>
         <div className="dash-top pt-4">
           <CollapsibleTriggerButton

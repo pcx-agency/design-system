@@ -11,7 +11,7 @@ import { useState } from "react";
 
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { TypeChoices } from "./select-choices";
 import { typeProjects, typeItems } from "./select-data";
@@ -46,11 +46,9 @@ export const SelectInUse = function SelectInUse() {
             {projectStory.change.save}
           </Button>
         </ScreenHead>
-        <ul className="dash-between dash-top">
+        <ScreenList>
           {typeProjects.map((project) => (
-            <li
-              key={project.name}
-              className="flex items-center justify-between gap-8 py-4 max-narrow:flex-col max-narrow:items-stretch max-narrow:gap-3">
+            <ScreenRow key={project.name} gap={8} isWideEnd>
               <div className="grid min-w-0 gap-1">
                 <p className="text-body text-ink">{project.name}</p>
                 <p className="text-small text-pretty text-muted-ink">
@@ -76,9 +74,9 @@ export const SelectInUse = function SelectInUse() {
                   </SelectContent>
                 </Select>
               </div>
-            </li>
+            </ScreenRow>
           ))}
-        </ul>
+        </ScreenList>
       </form>
     </Section>
   );

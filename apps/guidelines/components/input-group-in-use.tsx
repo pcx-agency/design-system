@@ -13,7 +13,7 @@ import { useRef, useState } from "react";
 import { teamProjects } from "./input-group-data";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // A search bar over a list of projects. The mark says what the field is for, and a button
@@ -76,11 +76,9 @@ export const InputGroupInUse = function InputGroupInUse() {
           </InputGroup>
         </div>
       </ScreenHead>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {shown.map((project) => (
-          <li
-            key={project.name}
-            className="flex items-center justify-between gap-6 py-4">
+          <ScreenRow key={project.name}>
             <span className="grid min-w-0 gap-1">
               <span className="text-body text-ink">{project.name}</span>
               <span className="text-small text-muted-ink">
@@ -90,7 +88,7 @@ export const InputGroupInUse = function InputGroupInUse() {
             <span className="shrink-0 text-small text-muted-ink tabular-nums">
               {`Updated ${project.updated}`}
             </span>
-          </li>
+          </ScreenRow>
         ))}
         {shown.length === 0 ? (
           <li className="py-4">
@@ -103,7 +101,7 @@ export const InputGroupInUse = function InputGroupInUse() {
             </p>
           </li>
         ) : null}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

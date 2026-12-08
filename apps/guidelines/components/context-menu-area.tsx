@@ -12,7 +12,7 @@ import { pageActions, pageListWords, projectPages } from "./context-menu-data";
 import { PageRow } from "./context-menu-page-row";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
 // The pages of a project, as a list in the sample tool. A right-click on a row, or a press and
@@ -41,7 +41,7 @@ export const ContextMenuArea = function ContextMenuArea() {
           {pageListWords.action}
         </Button>
       </ScreenHead>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {projectPages.map((page) => (
           <li key={page.name} className="py-2">
             <ContextMenu>
@@ -58,7 +58,7 @@ export const ContextMenuArea = function ContextMenuArea() {
             </ContextMenu>
           </li>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

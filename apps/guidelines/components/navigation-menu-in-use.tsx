@@ -6,7 +6,7 @@ import {
   navigationMenuWebsite,
 } from "./navigation-menu-data";
 import { NavigationMenuExample } from "./navigation-menu-example";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // A small screen of the sample tool for projects: its header, with the name of the tool at the
@@ -40,18 +40,16 @@ export const NavigationMenuInUse = function NavigationMenuInUse() {
           <Button size="small">{activity.action}</Button>
         </ScreenHead>
       </div>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {activity.events.map((event) => (
-          <li
-            key={event.key}
-            className="flex items-baseline justify-between gap-6 py-4">
+          <ScreenRow key={event.key} align="baseline">
             <span className="text-body text-ink">{event.what}</span>
             <span className="shrink-0 text-small text-muted-ink tabular-nums">
               {event.when}
             </span>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

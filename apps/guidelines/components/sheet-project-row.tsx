@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { ScreenRow } from "./screen";
+
 type ProjectRowProps = {
   // The project of the row: its name, its kind and the day of its last change.
   project: { name: string; type: string; changed: string };
@@ -16,7 +18,7 @@ export const ProjectRow = function ProjectRow({
   children,
 }: ProjectRowProps) {
   return (
-    <li className="flex items-center justify-between gap-6 py-4">
+    <ScreenRow>
       <div className="min-w-0">
         <p className="text-body font-semi-bold text-ink">{project.name}</p>
         <p className="text-small text-muted-ink">
@@ -24,6 +26,6 @@ export const ProjectRow = function ProjectRow({
         </p>
       </div>
       {children}
-    </li>
+    </ScreenRow>
   );
 };

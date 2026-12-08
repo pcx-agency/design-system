@@ -7,7 +7,7 @@ import { useState } from "react";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 import { settingsForSwitch as settings } from "./switch-data";
 
@@ -39,7 +39,7 @@ export const InUseForSwitch = function InUseForSwitch() {
         title="Settings"
         text={`A change to ${projectStory.name.value} takes hold the moment you make it.`}
       />
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {settings.map((setting) => (
           <li key={setting.value} className="py-4 last:pb-0">
             <Field
@@ -55,7 +55,7 @@ export const InUseForSwitch = function InUseForSwitch() {
             </Field>
           </li>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

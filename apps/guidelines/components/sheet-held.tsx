@@ -12,7 +12,7 @@ import {
 import { Fragment } from "react";
 
 import { focusHeld } from "./focus-held";
-import { Facts, ScreenHead } from "./screen";
+import { Facts, ScreenHead, ScreenList } from "./screen";
 import {
   sheetFactsHeld,
   sheetInUseWords as listWords,
@@ -29,7 +29,7 @@ import { SheetWindow } from "./sheet-window";
 const page = (
   <Fragment>
     <ScreenHead title={listWords.heading} text={listWords.quiet} />
-    <ul className="flex min-h-0 flex-1 flex-col flex-wrap content-start overflow-clip dash-between dash-top *:w-full">
+    <ScreenList className="flex min-h-0 flex-1 flex-col flex-wrap content-start overflow-clip *:w-full">
       {sheetProjects.map((project) => (
         <ProjectRow key={project.name} project={project}>
           <Button size="small" variant="outline" color="ink">
@@ -37,7 +37,7 @@ const page = (
           </Button>
         </ProjectRow>
       ))}
-    </ul>
+    </ScreenList>
   </Fragment>
 );
 

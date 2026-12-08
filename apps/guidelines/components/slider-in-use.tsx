@@ -7,7 +7,7 @@ import type { FormEvent, ReactNode } from "react";
 
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 import { dollarsRange, weeks, widestBudget, widestWeeks } from "./slider-data";
 import { SliderValue } from "./slider-readout";
@@ -81,7 +81,7 @@ export const SliderInUse = function SliderInUse() {
             {projectStory.change.save}
           </Button>
         </ScreenHead>
-        <ul className="dash-between dash-top">
+        <ScreenList>
           <PlanRow
             name={length.label}
             description="The weeks the team works on it, two at a time."
@@ -111,7 +111,7 @@ export const SliderInUse = function SliderInUse() {
               accessibleNames={[budget.lowest, budget.highest]}
             />
           </PlanRow>
-        </ul>
+        </ScreenList>
       </form>
     </Section>
   );
