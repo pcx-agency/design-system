@@ -49,7 +49,8 @@ export const SpaceSteps = function SpaceSteps() {
           </p>
           <div className="grid justify-items-start gap-1">
             <h3 className="text-heading text-ink">{unitsOf(current)}</h3>
-            {/* The key gives each utility its own button, so a copy result never moves to the next one. */}
+            {/* The key gives each utility its own button, so a copy result never moves to the
+                next one. */}
             <CopyButton key={current.gap} code={current.gap} align="start" />
           </div>
           <p className="text-body text-pretty text-muted-ink">

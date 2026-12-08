@@ -60,7 +60,7 @@ export const inputGroupStatuses: readonly InputGroupRow[] = [
     code: "aria-invalid",
     isInvalid: true,
     message: "Use a dash in the place of the space.",
-    value: "studio site",
+    value: "studio website",
   },
   {
     key: "warning",

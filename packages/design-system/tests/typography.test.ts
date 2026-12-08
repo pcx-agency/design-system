@@ -13,7 +13,8 @@ import {
 } from "../source/typography.ts";
 
 // The owner's rule for every number a person reads: an integer is even or 5, and a decimal is
-// judged by its decimal part the same way. So 0.84 and 1.5 pass. The first test lists some that fail.
+// judged by its decimal part the same way. So 0.84 and 1.5 pass. The first test lists some that
+// fail.
 const keepsTheRule = function keepsTheRule(value: number): boolean {
   const [whole = "", decimal] = String(Math.abs(value)).split(".");
   const judged = Number(decimal ?? whole);

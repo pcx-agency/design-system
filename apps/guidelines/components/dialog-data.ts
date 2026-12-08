@@ -186,7 +186,7 @@ export const inviteWords = {
   title: "Invite a person",
   description: `They get an email with a link to ${dialogName}.`,
   email: "Email",
-  placeholder: "name@studio.example",
+  placeholder: projectStory.contact.placeholder,
   role: "Role",
   cancel: "Cancel",
   send: "Send invite",

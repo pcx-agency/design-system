@@ -132,7 +132,8 @@ export const colorTokens = function colorTokens(): Group {
   return document;
 };
 
-// Tailwind writes OKLCH with lightness in percent. This returns lightness from zero to one, chroma and hue.
+// Tailwind writes OKLCH with lightness in percent. This returns lightness from zero to one, chroma
+// and hue.
 const parseOklch = function parseOklch(text: string): Channels {
   const match = /^oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)\)$/.exec(text.trim());
   if (!match) {
@@ -322,7 +323,8 @@ const typographyCss = function typographyCss(): string[] {
     );
   }
   lines.push("}");
-  // Tailwind gives a text utility no family, so a style in another family than the page adds it here.
+  // Tailwind gives a text utility no family, so a style in another family than the page adds it
+  // here.
   for (const style of textStyles(document)) {
     if (style.family !== pageFamily?.key) {
       lines.push(
@@ -763,7 +765,8 @@ export const layoutData = function layoutData() {
     radii: radii(document).map((radius) => ({
       ...radius,
       utility: `rounded-${radius.key}`,
-      // The utility for a corner inside this one. It takes the room between the two as a step of space.
+      // The utility for a corner inside this one. It takes the room between the two as a step of
+      // space.
       nested: radius.isContinuous ? `rounded-${radius.key}-in` : null,
       css: `var(--radius-${radius.key})`,
     })),

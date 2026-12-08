@@ -9,7 +9,8 @@ import { inWords } from "./opening-facts";
 import { Section } from "./section";
 import { TypeStage } from "./type-stage";
 
-// The weights the system uses. The display weight points at one of them, so it has no cell of its own.
+// The weights the system uses. The display weight points at one of them, so it has no cell of
+// its own.
 const ownWeights = typography.weights.filter((weight) => weight.alias === null);
 
 const displayWeight = typography.weights.find(
@@ -54,7 +55,8 @@ export const TypeWeights = function TypeWeights() {
           </p>
           <div className="grid justify-items-start gap-1">
             <h3 className="text-heading text-ink">{current.name}</h3>
-            {/* The key gives each utility its own button, so a copy result never moves to the next one. */}
+            {/* The key gives each utility its own button, so a copy result never moves to the
+                next one. */}
             <CopyButton
               key={current.utility}
               code={current.utility}
