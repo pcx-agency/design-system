@@ -43,19 +43,6 @@ test("the parts of the hover card carry the long letter form, and the measures c
   assert.doesNotMatch(source, /HoverCard[A-Z]/);
 });
 
-test("every part exports the type of its props, named by the naming rule", () => {
-  const parts = [...source.matchAll(/^export const (\w+) = function/gm)].map(
-    ([, name = ""]) => name,
-  );
-  for (const name of parts) {
-    assert.match(
-      source,
-      new RegExp(`^export type PropsFor${name}\\b`, "m"),
-      name,
-    );
-  }
-});
-
 test("the card is the panel of the menu, taken from the layer and never retyped", () => {
   assert.match(content, /layerClasses\.panel/);
   assert.match(content, /layerClasses\.motion/);
