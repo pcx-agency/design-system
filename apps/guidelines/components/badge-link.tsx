@@ -20,7 +20,7 @@ export const BadgeLink = function BadgeLink() {
           <article
             key={look.key}
             className={`${cell} ${bordersBetween[index] ?? ""}`}>
-            <div className="flex h-12 flex-wrap items-end gap-3">
+            <div className="flex h-12 flex-wrap items-center gap-3">
               <Badge
                 color="electric-blue"
                 variant={look.key}
@@ -42,10 +42,11 @@ export const BadgeLink = function BadgeLink() {
             </div>
             <p className="mt-4 text-small text-muted-ink">
               {look.key === "outline" &&
-                `A field of the ink at ${measures.washes.quiet} percent.`}
+                `Under the pointer, a field of the ink at ${measures.washes.quiet} percent fills the line.`}
               {look.key === "soft" &&
-                `A field of the ink at ${measures.washes.strong} percent.`}
-              {look.key === "solid" && "The strong fill of the color."}
+                `Under the pointer, the field grows to the ink at ${measures.washes.strong} percent.`}
+              {look.key === "solid" &&
+                "Under the pointer, the fill moves to the strong shade of its color."}
             </p>
           </article>
         ))}

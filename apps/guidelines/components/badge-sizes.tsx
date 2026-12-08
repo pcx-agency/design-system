@@ -27,7 +27,7 @@ const SizeCell = function SizeCell({
   const { height, setHeight } = useHeightReading();
   return (
     <article className={`${cell} ${border}`}>
-      <div className="flex h-12 items-end gap-3">
+      <div className="flex h-12 items-center gap-3">
         <ReadingBadge size={size} text="Published" onMeasure={setHeight} />
         <ReadingBadge
           size={size}
@@ -51,14 +51,14 @@ const SizeCell = function SizeCell({
   );
 };
 
-// The badge at each size, one cell for each, without a point and with one. Every badge stands
-// on the same line, so the heights can be compared.
+// The badge at each size, one cell for each, without a point and with one. Every badge is
+// centered on the same line, so the heights can be compared.
 export const BadgeSizes = function BadgeSizes() {
   return (
     <Section
       id="sizes"
       title="Sizes"
-      text={`${inWords(badgeSizes.length)} sizes. Each height is a multiple of the unit of space, and it is read from the page.`}
+      text={`${inWords(badgeSizes.length)} sizes, and each height is a multiple of the unit of space. The heights are read from the page.`}
       isFlush>
       <div className="grid grow grid-cols-2 max-narrow:grid-cols-1">
         {badgeSizes.map((size, index) => (
