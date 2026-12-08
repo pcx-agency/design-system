@@ -139,6 +139,11 @@ export const parts = [
     note: "A setting that is on or off, at once.",
   },
   {
+    id: "tabs",
+    name: "Tabs",
+    note: "A row of tabs that shows one panel at a time.",
+  },
+  {
     id: "toggle",
     name: "Toggle",
     note: "A button with two states, on and off.",

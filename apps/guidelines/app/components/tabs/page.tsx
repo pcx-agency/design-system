@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+
+import { PageFrame } from "../../../components/page-frame";
+import { Band } from "../../../components/section";
+import { TabsDisabled } from "../../../components/tabs-disabled";
+import { TabsFlat } from "../../../components/tabs-flat";
+import { TabsInUse } from "../../../components/tabs-in-use";
+import { TabsOpening } from "../../../components/tabs-opening";
+import { TabsRules } from "../../../components/tabs-rules";
+import { TabsStates } from "../../../components/tabs-states";
+import { TabsUpright } from "../../../components/tabs-upright";
+
+export const metadata: Metadata = {
+  title: "Tabs: PCX brand guidelines",
+};
+
+const links = [
+  { id: "flat", name: "Flat" },
+  { id: "upright", name: "Upright" },
+  { id: "disabled", name: "Disabled" },
+  { id: "states", name: "States" },
+  { id: "in-use", name: "In use" },
+  { id: "rules", name: "Rules" },
+];
+
+const TabsPage = function TabsPage() {
+  return (
+    <PageFrame current="/components" links={links}>
+      <TabsOpening />
+      <Band />
+      <TabsFlat />
+      <TabsUpright />
+      <TabsDisabled />
+      <TabsStates />
+      <TabsInUse />
+      <TabsRules />
+    </PageFrame>
+  );
+};
+
+export default TabsPage;
