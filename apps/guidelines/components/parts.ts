@@ -84,6 +84,11 @@ export const parts = [
     note: "A hairline between two things, solid or dashed.",
   },
   {
+    id: "sheet",
+    name: "Sheet",
+    note: "A dialog at an edge of the window.",
+  },
+  {
     id: "slider",
     name: "Slider",
     note: "A value on a track, with one thumb or two.",
