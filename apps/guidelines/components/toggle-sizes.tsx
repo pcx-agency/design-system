@@ -6,8 +6,9 @@ import { Section } from "./section";
 import { bordersBetween, cell, threeCells } from "./three-cells";
 import { toggleSizes } from "./toggle-data";
 
-// The toggle at each size, one cell for each. Every toggle stands on the same line, so the
-// heights can be compared. They are the heights of the button.
+// The toggle at each size, one cell for each. Every toggle is centered on the same line, so
+// its words stand on one line across the cells and the heights can be compared. They are the
+// heights of the button.
 export const ToggleSizes = function ToggleSizes() {
   return (
     <Section
@@ -20,7 +21,7 @@ export const ToggleSizes = function ToggleSizes() {
           <article
             key={size.key}
             className={`${cell} ${bordersBetween[index] ?? ""}`}>
-            <div className="flex h-12 items-end">
+            <div className="flex h-12 items-center">
               <Toggle size={size.key} defaultPressed>
                 Show grid
               </Toggle>
