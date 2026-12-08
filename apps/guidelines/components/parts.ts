@@ -29,6 +29,11 @@ export const parts = [
     note: "A box for a choice that is on or off, in seven colors.",
   },
   {
+    id: "context-menu",
+    name: "Context menu",
+    note: "The menu of a pointer, opened by a right-click or a long press.",
+  },
+  {
     id: "dialog",
     name: "Dialog",
     note: "A surface that takes the page over, for one task.",
