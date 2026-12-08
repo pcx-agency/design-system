@@ -49,6 +49,11 @@ export const parts = [
     note: "A few words for a pointer or a keyboard.",
   },
   {
+    id: "hover-card",
+    name: "Hover card",
+    note: "A preview of where a link leads.",
+  },
+  {
     id: "input",
     name: "Input",
     note: "A field for one line of text, such as a name.",
