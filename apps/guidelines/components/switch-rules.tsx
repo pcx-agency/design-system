@@ -5,7 +5,7 @@ import { Section, Tag } from "./section";
 
 // Only rules the switch already follows. The owner sets the rules.
 const rules = [
-  `The track is ${measures.width} pixels wide and ${measures.height} high, a pill. The thumb is ${measures.thumb} pixels.`,
+  `The track is ${measures.width} pixels wide and ${measures.height} high, a pill, with a thumb of ${measures.thumb} pixels.`,
   `The line and the thumb are the ink of its color when it is off, so the switch is found on any ground. Under the pointer the ground takes that ink at ${measures.wash} percent.`,
   `On, the track is its fill, with a line in the ink of its color. The thumb takes the ink of the fill and moves ${measures.travel} pixels to the end.`,
   `The thumb slides in ${measures.motion} milliseconds, and does not slide for a person who asked for reduced motion.`,
