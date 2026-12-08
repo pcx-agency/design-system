@@ -101,7 +101,9 @@ export const CollapsibleInUse = function CollapsibleInUse() {
           ]}
         />
       }>
-      <form onSubmit={save}>
+      {/* The form is as tall as the block, so its action stands at the foot of the screen and no
+          room is left under it. */}
+      <form onSubmit={save} className="flex h-full flex-col">
         <ScreenHead
           title="Project settings"
           text="Your team sees each change as soon as you save it."
@@ -170,7 +172,7 @@ export const CollapsibleInUse = function CollapsibleInUse() {
             </div>
           </CollapsibleContent>
         </Collapsible>
-        <div className="flex justify-end dash-top pt-8">
+        <div className="flex grow items-end justify-end dash-top pt-8">
           <Button type="submit">{projectStory.send}</Button>
         </div>
       </form>

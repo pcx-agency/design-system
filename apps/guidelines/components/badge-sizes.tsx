@@ -46,7 +46,7 @@ const SizeCell = function SizeCell({
       <div className="mt-1 flex">
         <CopyButton code={`size="${size}"`} align="start" />
       </div>
-      <p className="mt-4 text-small text-muted-ink">{description}</p>
+      <p className="mt-4 text-body text-pretty text-muted-ink">{description}</p>
     </article>
   );
 };

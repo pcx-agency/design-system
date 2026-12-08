@@ -10,9 +10,10 @@ import { bordersBetween, cell } from "./three-cells";
 import { toggleGroupLooks, toggleGroupSizes } from "./toggle-group-data";
 
 // Both looks in the three sizes, one cell for each look, side by side as the cells of the choice
-// below. Each cell is built the same way, so its name, its code, its words and its three groups
-// stand on the lines of the cell beside it, and the groups of one size share a middle line. The
-// groups are real, so they answer the pointer and the keyboard.
+// below. Each cell is built the same way and takes its rows from the list, so its name, its
+// code, its words and its three groups stand on the lines of the cell beside it, however many
+// lines the words of one cell take, and the groups of one size share a middle line. The groups
+// are real, so they answer the pointer and the keyboard.
 export const ToggleGroupLooks = function ToggleGroupLooks() {
   return (
     <Section
@@ -21,18 +22,17 @@ export const ToggleGroupLooks = function ToggleGroupLooks() {
       text={`${inWords(toggleGroupLooks.length)} looks, each in ${inWords(toggleGroupSizes.length).toLowerCase()} sizes. The height of a group is the height of a button.`}
       isFlush>
       <ul
-        className="grid grow grid-cols-2 max-narrow:grid-cols-1"
+        className="grid grow grid-cols-2 grid-rows-[auto_auto_auto_1fr] max-narrow:grid-cols-1 max-narrow:grid-rows-none"
         aria-label="Looks">
         {toggleGroupLooks.map((look, index) => (
           <li
             key={look.key}
-            className={`${cell} ${bordersBetween[index] ?? ""}`}>
+            className={`${cell} row-span-4 grid grid-rows-subgrid ${bordersBetween[index] ?? ""}`}>
             <h3 className="text-heading text-ink">{look.name}</h3>
             <div className="mt-1 flex">
               <CopyButton code={`variant="${look.key}"`} align="start" />
             </div>
-            {/* Two lines of room, so the groups of both cells start on one line. */}
-            <p className="mt-4 min-h-[2lh] text-small text-muted-ink">
+            <p className="mt-4 text-body text-pretty text-muted-ink">
               {look.description}
             </p>
             <div className="mt-8 grid gap-y-6">

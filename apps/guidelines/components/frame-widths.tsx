@@ -88,7 +88,11 @@ export const FrameWidths = function FrameWidths() {
               </div>
             ))}
           </dl>
-          <p className="text-small text-muted-ink">{current.description}</p>
+          {/* Beside the stage, the words keep the room of the longest of them, five lines, so the
+              block never changes its height while a person points along the widths. */}
+          <p className="text-body text-pretty text-muted-ink tablet:min-h-[5lh]">
+            {current.description}
+          </p>
         </div>
       }>
       <div className="@container relative flex min-h-[440px] grow items-center justify-center overflow-clip px-frame-padding max-tablet:min-h-[360px] max-phone:min-h-[300px]">

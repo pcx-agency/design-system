@@ -48,7 +48,7 @@ export const Section = function Section({
           <h2 id={`${id}-title`} className="text-title text-ink">
             {title}
           </h2>
-          <p className="mt-3.5 text-small text-pretty text-muted-ink max-tablet:max-w-[34em]">
+          <p className="mt-3.5 text-body text-pretty text-muted-ink max-tablet:max-w-[34em]">
             {text}
           </p>
           {head}

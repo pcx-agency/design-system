@@ -61,7 +61,7 @@ export const MultiLineInputGrows = function MultiLineInputGrows() {
             className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 gap-y-4 py-7 first:pt-0 last:pb-0 max-narrow:grid-cols-1">
             <div>
               <h3 className="text-heading text-ink">{note.name}</h3>
-              <p className="mt-1 text-small text-muted-ink">
+              <p className="mt-1 text-body text-pretty text-muted-ink">
                 {note.description}
               </p>
             </div>

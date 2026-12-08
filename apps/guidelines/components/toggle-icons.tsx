@@ -68,7 +68,9 @@ export const ToggleIcons = function ToggleIcons() {
             className={`${cell} ${bordersBetween[index] ?? ""}`}>
             <div className="flex">{form.specimen}</div>
             <h3 className="mt-8 text-heading text-ink">{form.name}</h3>
-            <p className="mt-1 text-small text-muted-ink">{form.description}</p>
+            <p className="mt-1 text-body text-pretty text-muted-ink">
+              {form.description}
+            </p>
           </article>
         ))}
       </div>

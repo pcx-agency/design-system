@@ -61,7 +61,7 @@ export const TypeWeights = function TypeWeights() {
               align="start"
             />
           </div>
-          <p className="text-small text-muted-ink">
+          <p className="text-body text-pretty text-muted-ink">
             {current.description}
             {isDisplay ? " This is the display weight." : ""}
           </p>

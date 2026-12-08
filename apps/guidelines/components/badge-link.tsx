@@ -40,7 +40,7 @@ export const BadgeLink = function BadgeLink() {
             <div className="mt-1 flex">
               <CopyButton code={`variant="${look.key}"`} align="start" />
             </div>
-            <p className="mt-4 text-small text-muted-ink">
+            <p className="mt-4 text-body text-pretty text-muted-ink">
               {look.key === "outline" &&
                 `Under the pointer, a field of the ink at ${measures.washes.quiet} percent fills the line.`}
               {look.key === "soft" &&

@@ -130,7 +130,7 @@ export const AlertDialogInUse = function AlertDialogInUse() {
       </ScreenHead>
       <div ref={list} tabIndex={-1} className="outline-none">
         {projects.length === 0 ? (
-          <p className="dash-top py-6 text-small text-muted-ink">
+          <p className="dash-top py-6 text-body text-pretty text-muted-ink">
             {inUseWords.empty}
           </p>
         ) : (

@@ -101,11 +101,15 @@ export const TypeScale = function TypeScale() {
               </div>
             ))}
           </dl>
-          <p className="text-small text-muted-ink">{current.description}</p>
+          {/* Beside the stage, the words keep the room of the longest of them, three lines, so
+              the block never changes its height while a person points along the styles. */}
+          <p className="text-body text-pretty text-muted-ink tablet:min-h-[3lh]">
+            {current.description}
+          </p>
         </div>
       }>
       <TypeStage
-        height="h-[400px] max-tablet:h-[340px] max-phone:h-[280px]"
+        height="h-[400px] grow max-tablet:h-[340px] max-phone:h-[280px]"
         isTight={current.isFluid}
         specimen={specimenOf(current)}>
         {specimens[current.key]}

@@ -122,7 +122,7 @@ export const Row = function Row({
           <Heading className="text-heading text-ink">{name}</Heading>
         )}
         <p
-          className={`text-small text-pretty text-muted-ink ${name === undefined ? "" : "mt-1"}`}>
+          className={`text-body text-pretty text-muted-ink ${name === undefined ? "" : "mt-1"}`}>
           {description}
         </p>
         {belowDescription}

@@ -140,11 +140,21 @@ export const drawerActionWords = {
   cancel: projectStory.change.cancel,
 };
 
-// The facts of the project on the screen of the example in use.
+// The facts of the project on the screen behind a held drawer.
 export const drawerFacts: readonly Fact[] = [
   { term: projectStory.team.label, value: projectStory.team.people },
   { term: projectStory.contact.label, value: projectStory.contact.value },
   { term: projectStory.length.label, value: "Eight weeks" },
+];
+
+// The facts on the screen of the example in use, which has the room for one more: the kind of
+// the project comes first.
+export const drawerFactsInUse: readonly Fact[] = [
+  {
+    term: projectStory.type.label,
+    value: projectStory.type.groups[0].choices[0].label,
+  },
+  ...drawerFacts,
 ];
 
 // The words of the example with snap points.

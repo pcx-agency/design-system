@@ -26,7 +26,7 @@ export const StatusColors = function StatusColors() {
               </span>
               {status.name}
             </div>
-            <p className="mt-3.5 text-small text-muted-ink">
+            <p className="mt-3.5 text-body text-pretty text-muted-ink">
               <strong className="block font-semi-bold text-ink">
                 {status.color.name}
               </strong>
@@ -36,7 +36,7 @@ export const StatusColors = function StatusColors() {
           </li>
         ))}
       </ul>
-      <p className="mt-10 dash-top pt-4 text-small text-muted-ink">
+      <p className="mt-10 dash-top pt-4 text-body text-pretty text-muted-ink">
         <strong className="font-semi-bold text-ink">
           The field behind a status is its ink at 10 percent, in every theme.
         </strong>{" "}

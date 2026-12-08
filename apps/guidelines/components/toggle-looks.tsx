@@ -59,6 +59,7 @@ export const ToggleLooks = function ToggleLooks() {
       text={`${inWords(toggleColors.length)} colors, each in ${inWords(toggleLooks.length).toLowerCase()} looks, pressed and not. Point at a toggle to read its color and its look. Press one to turn it on or off.`}
       colors={toggleColors}
       looks={4}
+      noteLines={4}
       readouts={[
         {
           name: color.nameInFull,

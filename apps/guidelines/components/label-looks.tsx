@@ -18,7 +18,9 @@ export const LooksForLabel = function LooksForLabel() {
         {factsForLabel.map((fact) => (
           <li key={fact.key} className="dash-top pt-5">
             <h3 className="text-heading text-ink">{fact.name}</h3>
-            <p className="mt-1 text-small text-muted-ink">{fact.detail}</p>
+            <p className="mt-1 text-body text-pretty text-muted-ink">
+              {fact.detail}
+            </p>
           </li>
         ))}
       </ul>

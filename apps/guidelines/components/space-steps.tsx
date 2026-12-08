@@ -52,7 +52,9 @@ export const SpaceSteps = function SpaceSteps() {
             {/* The key gives each utility its own button, so a copy result never moves to the next one. */}
             <CopyButton key={current.gap} code={current.gap} align="start" />
           </div>
-          <p className="text-small text-muted-ink">{current.description}</p>
+          <p className="text-body text-pretty text-muted-ink">
+            {current.description}
+          </p>
         </div>
       }>
       <div className="relative flex min-h-[400px] grow items-center overflow-clip max-tablet:min-h-[340px] max-phone:min-h-[280px]">
