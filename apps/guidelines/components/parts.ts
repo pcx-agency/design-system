@@ -144,6 +144,11 @@ export const parts = [
     note: "A list of actions that opens from a button.",
   },
   {
+    id: "menu-bar",
+    name: "Menu bar",
+    note: "A row of menus at the top of a tool, as in a desktop application.",
+  },
+  {
     id: "multi-line-input",
     name: "Multi-line input",
     note: "A field for several lines of text, such as a brief.",
