@@ -8,7 +8,8 @@ import { dialogMeasures } from "./dialog-measures.ts";
 export const alertDialogMeasures = {
   // The unit of space, which the classes count in.
   unit: dialogMeasures.unit,
-  width: dialogMeasures.width,
+  // A question is short, so the Alert dialog has the default width of the Dialog and no other.
+  width: dialogMeasures.widths.default,
   windowRoom: dialogMeasures.windowRoom,
   padding: dialogMeasures.padding,
   gap: dialogMeasures.gap,

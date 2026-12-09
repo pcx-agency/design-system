@@ -2,6 +2,9 @@
 // from the measures of the part, which the rules read themselves. The words of an example are
 // plain words about an imaginary project.
 
+import type { DialogWidth } from "@pcx-agency/design-system/components/dialog";
+import { dialogMeasures } from "@pcx-agency/design-system/measures/dialog";
+
 import {
   editorName,
   nextEditorName,
@@ -216,4 +219,75 @@ export const dialogStates: readonly DialogRow[] = [
       "The first focus lands on the first thing a person can reach, here the field, so they can type at once. From the keyboard, the strong line stands around it.",
     code: "outline-focus",
   },
+];
+
+export type RowForWidth = {
+  key: DialogWidth;
+  name: string;
+  trigger: string;
+  description: string;
+  measure: string;
+  code: string;
+};
+
+// The three widths, in the order of the page: the smallest first. Each opens the dialog that
+// suits it, and its description says what the width is for.
+export const dialogWidths: readonly RowForWidth[] = [
+  {
+    key: "small",
+    name: "Small",
+    trigger: "Edit contact",
+    description:
+      "For one short choice or one field, which a person answers in a moment with the page still in view behind it.",
+    measure: `${dialogMeasures.widths.small}px`,
+    code: 'width="small"',
+  },
+  {
+    key: "default",
+    name: "Default",
+    trigger: inviteWords.trigger,
+    description:
+      "For a form of a few fields. It is the width a dialog has when none is given, and the one the alert dialog keeps.",
+    measure: `${dialogMeasures.widths.default}px`,
+    code: 'width="default"',
+  },
+  {
+    key: "large",
+    name: "Large",
+    trigger: "Review pages",
+    description:
+      "For a list or fields in two columns, where every row needs room to read at a glance. It is as wide as a sheet from the top.",
+    measure: `${dialogMeasures.widths.large}px`,
+    code: 'width="large"',
+  },
+];
+
+// The small dialog: one field, for the address the updates of the project go to. Its
+// description fills two lines of the dialog.
+export const contactWords = {
+  title: "Edit contact",
+  description: projectStory.contact.description,
+  label: projectStory.contact.label,
+  value: projectStory.contact.value,
+  cancel: projectStory.change.cancel,
+  save: projectStory.change.save,
+};
+
+// The large dialog: the pages of the website, with who changed each one last and when, in three
+// columns, ready for a review.
+export const reviewWords = {
+  title: "Review pages",
+  description: `Every page of ${dialogName}, with who changed it last and when.`,
+  columns: { page: "Page", person: "Edited by", day: "Edited" },
+  cancel: "Not now",
+  start: "Start review",
+};
+
+export type ReviewRow = { page: string; person: string; day: string };
+
+export const reviewRows: readonly ReviewRow[] = [
+  { page: "Home", person: ownerName, day: "Today" },
+  { page: "About", person: editorName, day: "Yesterday" },
+  { page: "Work", person: ownerName, day: "Monday" },
+  { page: "Contact", person: nextEditorName, day: "Last week" },
 ];

@@ -73,6 +73,7 @@ export const AlertDialogContent = function AlertDialogContent({
         className={classNames(
           layerClasses.surface,
           classesForDialog.popup,
+          classesForDialog.widths.default,
           classesForDialog.motion,
           className,
         )}

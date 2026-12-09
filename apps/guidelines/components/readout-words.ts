@@ -9,6 +9,7 @@ export const readoutWords = {
   // The labels of a read-out that names the last thing a person did.
   row: "Last row chosen",
   side: "Last side opened",
+  width: "Last width opened",
   edge: "Last edge opened",
   alignment: "Last alignment opened",
 } as const;

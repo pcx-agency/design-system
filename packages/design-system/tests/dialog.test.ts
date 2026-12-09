@@ -6,6 +6,7 @@ import { contrastRatio } from "../source/color-math.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
 import { dialogMeasures as measures } from "../source/components/dialog-measures.ts";
 import { closeButtonLook, layerClasses } from "../source/components/layer.ts";
+import { sheetMeasures } from "../source/components/sheet-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
@@ -131,14 +132,60 @@ test("the popup stands in the middle without a transform, so the motion owns the
   assert.ok(popup.includes("border"));
 });
 
-test("the popup is as wide as the window less the room, at most 448 pixels, and as tall", () => {
+// The three width classes of the dialog, read from the map beside the popup.
+const classesForWidths = function classesForWidths() {
+  const [, block = ""] = /widths:\s*\{([^}]+)\}/.exec(source) ?? [];
+  return Object.fromEntries<string>(
+    [...block.matchAll(/(\w+):\s*"([^"]+)"/g)].map((found) => [
+      found[1] ?? "",
+      found[2] ?? "",
+    ]),
+  );
+};
+
+test("the popup is as wide as the window less the room, and as tall", () => {
   const room = measures.windowRoom / 16;
   assert.ok(popup.includes(`w-[calc(100%-${room * 2}rem)]`));
   assert.ok(popup.includes(`max-h-[calc(100dvh-${room * 2}rem)]`));
-  // `max-w-md` is 28 rem in Tailwind, which is 448 pixels.
-  assert.ok(popup.includes("max-w-md"));
-  assert.equal(28 * 16, measures.width);
   assert.ok(popup.includes("overflow-y-auto"));
+  // The popup names no width: the three widths stand in a map beside it.
+  assert.ok(!popup.some((name) => name.startsWith("max-w-")));
+});
+
+test("each width of the dialog draws its measure, and the default is 448 pixels", () => {
+  const classes = classesForWidths();
+  assert.deepEqual(Object.keys(classes), ["small", "default", "large"]);
+  assert.deepEqual(Object.keys(measures.widths), Object.keys(classes));
+  // `max-w-sm` is 24 rem and `max-w-md` 28 rem in Tailwind. `max-w-160` is 160 units of the
+  // space, which is 640 pixels, as a surface of the Sheet from the top or the bottom takes.
+  assert.equal(classes.small, "max-w-sm");
+  assert.equal(24 * 16, measures.widths.small);
+  assert.equal(classes.default, "max-w-md");
+  assert.equal(28 * 16, measures.widths.default);
+  assert.equal(measures.widths.default, 448);
+  assert.equal(classes.large, "max-w-160");
+  assert.equal(160 * measures.unit, measures.widths.large);
+  assert.equal(measures.widths.large, sheetMeasures.span);
+  assert.ok(
+    measures.widths.small < measures.widths.default &&
+      measures.widths.default < measures.widths.large,
+  );
+  assert.ok(Object.values(classes).every((name) => name.startsWith("max-w-")));
+});
+
+test("the content takes a width, the default when none is given, and puts its class on the popup", () => {
+  const content = partSource("DialogContent");
+  assert.match(content, /width = "default"/);
+  assert.match(content, /classesForDialog\.widths\[width\]/);
+  assert.match(
+    source,
+    /export type DialogWidth = keyof typeof classesForDialog\.widths/,
+  );
+  // A caller's class still comes last, so it wins.
+  assert.ok(
+    content.indexOf("classesForDialog.widths[width]") <
+      content.lastIndexOf("className,\n"),
+  );
 });
 
 test("the padding and the gap are the measures", () => {
