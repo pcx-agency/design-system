@@ -26,7 +26,7 @@ export const toggleLooks: readonly ToggleLook[] = [
     key: "outline",
     name: "Outline",
     description:
-      "A hairline in its own color around it. Pressed, the toggle takes its fill inside the ring.",
+      "A hairline and letters in its own color, as in the outline button. Pressed, it takes its fill inside the ring.",
   },
 ];
 
