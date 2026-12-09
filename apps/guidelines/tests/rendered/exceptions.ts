@@ -84,7 +84,7 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
     page: "/components/tabs",
     match: "<button tabs-trigger>",
     reason:
-      "Upright tabs stand stacked and do not grow. Open point: a flat tab is 40 pixels high.",
+      "Vertical tabs stand stacked and do not grow. Open point: a flat tab is 40 pixels high.",
   },
   {
     check: "touch",

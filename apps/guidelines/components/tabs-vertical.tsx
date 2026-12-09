@@ -14,14 +14,14 @@ import { TabsPanels } from "./tabs-panels";
 
 // The tabs in a column, beside their panels, with the line at their end. The arrow keys that
 // move are up and down here.
-export const TabsUpright = function TabsUpright() {
+export const TabsVertical = function TabsVertical() {
   const [current, setCurrent] = useState<string>("activity");
   const name = tabsLong.find((panel) => panel.value === current)?.name;
 
   return (
     <Section
-      id="upright"
-      title="Upright"
+      id="vertical"
+      title="Vertical"
       text="With the orientation set to vertical, the tabs stand in a column, and the line stands at their end. The up and down arrow keys move the focus."
       head={
         <Readout label="Current tab" className="mt-7">
