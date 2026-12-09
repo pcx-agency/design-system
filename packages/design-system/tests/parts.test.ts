@@ -685,6 +685,8 @@ const valuesApart: Record<string, string> = {
   "sheet.tsx max-h-[calc(100dvh-(--spacing(16)))]": sheetEdge,
   "sheet.tsx pb-[calc(--spacing(6)+env(safe-area-inset-bottom))]": sheetEdge,
   "sheet.tsx pt-[calc(--spacing(6)+env(safe-area-inset-top))]": sheetEdge,
+  "progress.tsx [--progress-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
+    reasonForTrack,
   "slider.tsx [--slider-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
     reasonForTrack,
   "toggle.tsx [--toggle-line:color-mix(in_srgb,var(--role-*)_40%,transparent)]":

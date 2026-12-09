@@ -129,6 +129,11 @@ export const parts = [
     note: "A panel that opens beside any element.",
   },
   {
+    id: "progress",
+    name: "Progress",
+    note: "A line that fills as a task moves forward, in seven colors.",
+  },
+  {
     id: "radio-group",
     name: "Radio group",
     note: "One choice out of a few, in seven colors.",
