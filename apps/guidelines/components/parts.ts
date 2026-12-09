@@ -194,6 +194,11 @@ export const parts = [
     note: "Panels side by side, with a line between them that a person drags.",
   },
   {
+    id: "scroll-area",
+    name: "Scroll area",
+    note: "Content that scrolls inside its own room, with a quiet bar.",
+  },
+  {
     id: "select",
     name: "Select",
     note: "One choice from a list that opens.",
