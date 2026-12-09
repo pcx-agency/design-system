@@ -24,6 +24,11 @@ export const parts = [
     note: "A box that keeps its shape at every width.",
   },
   {
+    id: "avatar",
+    name: "Avatar",
+    note: "The picture of a person, or the first letter of the name, in three sizes.",
+  },
+  {
     id: "badge",
     name: "Badge",
     note: "A small label for a state or a kind. Three looks in seven colors.",
