@@ -1,6 +1,9 @@
 "use client";
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
+import { createContext, useContext } from "react";
 
 import { classNames } from "../class-names.ts";
 import type { ClassNamed } from "../class-names.ts";
@@ -17,38 +20,107 @@ import { buttonClasses } from "./button-classes.ts";
 const classesForTabs =
   "flex min-w-0 flex-col gap-4 data-[orientation=vertical]:flex-row data-[orientation=vertical]:gap-6";
 
-// The list stands on a hairline in the quiet line, at its end when the tabs are upright. A
-// list that is longer than its room scrolls inside itself, so the page never scrolls sideways.
+// What every list has, in either look. A list that is longer than its room scrolls inside
+// itself, so the page never scrolls sideways. Upright, the tabs stand in a column.
 const classesForList =
-  "relative flex min-w-0 shrink-0 data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden data-[orientation=horizontal]:border-b data-[orientation=horizontal]:border-line data-[orientation=vertical]:flex-col data-[orientation=vertical]:border-r data-[orientation=vertical]:border-line [scrollbar-width:thin]";
+  "relative flex min-w-0 shrink-0 data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden data-[orientation=vertical]:flex-col [scrollbar-width:thin]";
 
-// The line of the current tab, drawn by Base UI's indicator piece: 2 pixels, in Electric Blue,
-// with round ends, as every line of the package that ends in the open has: the handle of the
-// drawer and the track of the slider. It slides to the current tab by the position and the
-// size that Base UI sets in its variables. A line over the hairline would be clipped by the
-// scrolling list, so it stands on the hairline, inside the list.
+// The line look: the list stands on a hairline in the quiet line, at its end when the tabs are
+// upright.
+const classesForListLine =
+  "data-[orientation=horizontal]:border-b data-[orientation=horizontal]:border-line data-[orientation=vertical]:border-r data-[orientation=vertical]:border-line";
+
+// The pill look is the one of the Toggle group, at the height of the button. It is a hairline
+// in the quiet line around tabs that are pills, with three pixels of room inside and 2 pixels
+// between the tabs. A row is 40 pixels tall, the height of the button. The corner is half that
+// height, in a row and in a column alike, so a row is a pill, and a column is a rounded
+// rectangle whose corners sit around the pill of its first and last tab. The list is as wide as
+// its tabs, and never wider than its room, and it starts at the top of a column instead of
+// stretching down beside its panel.
+//
+// The list is a layer of its own, so the pill of the current tab can stand behind the tabs
+// and still in front of what is behind the list.
+const classesForListPill =
+  "isolate w-fit max-w-full self-start gap-0.5 rounded-[--spacing(5)] border border-line p-0.75 data-[orientation=horizontal]:h-10";
+
+const tabsListVariants = cva(classesForList, {
+  variants: {
+    variant: { line: classesForListLine, pill: classesForListPill },
+  },
+  defaultVariants: { variant: "line" },
+});
+
+// The mark of the current tab, drawn by Base UI's indicator piece. It slides to the current
+// tab by the position and the size that Base UI sets in its variables, and with reduced motion
+// it only appears in its new place.
 const classesForIndicator =
-  "pointer-events-none absolute rounded-pill bg-electric-blue-ink transition-[translate,width,height] duration-140 motion-reduce:transition-none";
+  "pointer-events-none absolute rounded-pill transition-[translate,width,height] duration-140 motion-reduce:transition-none";
+
+// The line look: a line of 2 pixels, in Electric Blue, with round ends, as every line of the
+// package that ends in the open has: the handle of the drawer and the track of the slider. A
+// line over the hairline would be clipped by the scrolling list, so it stands on the hairline,
+// inside the list.
+const classesForIndicatorLine = "bg-electric-blue-ink";
 const classesForIndicatorFlat =
   "data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:w-(--active-tab-width) data-[orientation=horizontal]:translate-x-(--active-tab-left)";
 const classesForIndicatorUpright =
   "data-[orientation=vertical]:top-0 data-[orientation=vertical]:right-0 data-[orientation=vertical]:h-(--active-tab-height) data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:translate-y-(--active-tab-top)";
 
-// A tab is 40 pixels tall and set in the small style at the semi-bold weight, as a button is.
-// It is quiet in the muted ink, and takes the ink when it is current or under the pointer. On a
-// touch screen it takes a press within 44 pixels, with the unseen box of the button, except
-// in a column: tabs that stand stacked don't grow, so the boxes never overlap. The flat list
-// scrolls, so it clips the box to the height of the tab.
-//
-// The focus outline stands inside the tab, because the scrolling list would clip one outside
-// it. It keeps clear of the line of the current tab. The touch box, the outline and the look
-// of a disabled tab are the button's own; only the offset of the outline is the tab's.
+// The pill look: a pill of the size of the current tab, in the fill of Electric Blue, with the
+// ring around the fill, as a pressed toggle has. It stands behind the tabs, so their letters
+// stay in front of it, and it takes no room, so it never moves them.
+const classesForIndicatorPill =
+  "top-0 left-0 -z-10 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) border border-ring bg-electric-blue-fill";
+
+const tabsIndicatorVariants = cva(classesForIndicator, {
+  variants: {
+    variant: {
+      line: `${classesForIndicatorLine} ${classesForIndicatorFlat} ${classesForIndicatorUpright}`,
+      pill: classesForIndicatorPill,
+    },
+  },
+  defaultVariants: { variant: "line" },
+});
+
+// A tab is set in the small style at the semi-bold weight, as a button is. It is quiet in the
+// muted ink, and takes the ink under the pointer. On a touch screen it takes a press within 44
+// pixels, with the unseen box of the button, except in a column: tabs that stand stacked
+// don't grow, so the boxes never overlap. The list scrolls, so in a row it clips the box to
+// its own height. The touch box, the outline and the look of a disabled tab are the button's
+// own; only the offset of the outline is the tab's.
 const classesForTrigger = classNames(
   buttonClasses.touch,
   buttonClasses.focus,
   buttonClasses.disabled,
-  "data-[orientation=vertical]:pointer-coarse:after:min-h-0 inline-flex h-10 shrink-0 items-center gap-2 rounded-control px-4 text-small font-semi-bold whitespace-nowrap text-muted-ink transition-colors duration-140 select-none hover:text-ink data-active:text-ink data-[orientation=vertical]:justify-start data-[orientation=horizontal]:justify-center focus-visible:-outline-offset-4 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "data-[orientation=vertical]:pointer-coarse:after:min-h-0 inline-flex shrink-0 items-center gap-2 px-4 text-small font-semi-bold whitespace-nowrap text-muted-ink transition-colors duration-140 select-none hover:text-ink data-[orientation=vertical]:justify-start data-[orientation=horizontal]:justify-center motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 );
+
+// The line look: a tab is 40 pixels tall, and takes the ink when it is current. The focus
+// outline stands inside the tab, because the scrolling list would clip one outside it, and it
+// keeps clear of the line of the current tab.
+const classesForTriggerLine =
+  "h-10 rounded-control data-active:text-ink focus-visible:-outline-offset-4";
+
+// The pill look: a tab is a pill, 32 pixels tall, 8 pixels under its list, as an item of the
+// Toggle group is. The current tab takes the letters of the fill behind it, under the pointer
+// too. The focus outline stands in the room around the tab, inside the list, which would clip
+// it further out. It keeps 1 pixel off the tab, where the item of the Toggle group keeps none,
+// because the focus color is Electric Blue too: an outline right on the pill of the current
+// tab would melt into it. The pixel and the strong line together fill the room exactly.
+const classesForTriggerPill =
+  "h-8 rounded-pill data-active:text-electric-blue-fill-ink data-active:hover:text-electric-blue-fill-ink focus-visible:outline-offset-1";
+
+const tabsTriggerVariants = cva(classesForTrigger, {
+  variants: {
+    variant: { line: classesForTriggerLine, pill: classesForTriggerPill },
+  },
+  defaultVariants: { variant: "line" },
+});
+
+// The look a list hands to its tabs. A list draws its own indicator, so only the tabs need it.
+type TabsLook = NonNullable<VariantProps<typeof tabsListVariants>["variant"]>;
+
+const ContextForTabsLook = createContext<TabsLook>("line");
 
 // A panel can take focus, because Base UI puts it in the tab order while it shows, so it
 // has the focus outline of the button.
@@ -71,29 +143,34 @@ export const Tabs = function Tabs({ className, ...props }: TabsProps) {
   );
 };
 
-export type TabsListProps = ClassNamed<TabsPrimitive.List.Props>;
+export type TabsListProps = ClassNamed<TabsPrimitive.List.Props> &
+  VariantProps<typeof tabsListVariants>;
 
 // The row of tabs, or the column of them when the tabs are upright. The arrow keys move the
 // focus between the tabs, Home and End jump to the first and the last, and Enter or Space
-// choose. `activateOnFocus` chooses on the arrow keys too. It draws the line of the current tab.
+// choose. `activateOnFocus` chooses on the arrow keys too. It draws the mark of the current
+// tab: a line under it, or with `variant="pill"` a pill behind it.
+//
+// The list hands its look to its tabs through context, as the Toggle group does, so the
+// look is set once, and every piece carries the classes of its own look and none of the other.
 export const TabsList = function TabsList({
   className,
+  variant,
   children,
   ...props
 }: TabsListProps) {
+  const look = variant ?? "line";
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={classNames(classesForList, className)}
+      className={classNames(tabsListVariants({ variant: look }), className)}
       {...props}>
-      {children}
+      <ContextForTabsLook.Provider value={look}>
+        {children}
+      </ContextForTabsLook.Provider>
       <TabsPrimitive.Indicator
         data-slot="tabs-indicator"
-        className={classNames(
-          classesForIndicator,
-          classesForIndicatorFlat,
-          classesForIndicatorUpright,
-        )}
+        className={classNames(tabsIndicatorVariants({ variant: look }))}
       />
     </TabsPrimitive.List>
   );
@@ -102,15 +179,17 @@ export const TabsList = function TabsList({
 export type TabsTriggerProps = ClassNamed<TabsPrimitive.Tab.Props>;
 
 // One tab. It needs a `value`, the one of its panel. A tab with only an icon needs an
-// `aria-label`. A disabled tab is half as strong and takes no press.
+// `aria-label`. A disabled tab is half as strong and takes no press. It takes its look from
+// its list.
 export const TabsTrigger = function TabsTrigger({
   className,
   ...props
 }: TabsTriggerProps) {
+  const look = useContext(ContextForTabsLook);
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
-      className={classNames(classesForTrigger, className)}
+      className={classNames(tabsTriggerVariants({ variant: look }), className)}
       {...props}
     />
   );

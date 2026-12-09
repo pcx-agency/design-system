@@ -5,6 +5,7 @@ import { Band } from "../../../components/section";
 import { TabsDisabled } from "../../../components/tabs-disabled";
 import { TabsFlat } from "../../../components/tabs-flat";
 import { TabsInUse } from "../../../components/tabs-in-use";
+import { TabsLooks } from "../../../components/tabs-looks";
 import { TabsOpening } from "../../../components/tabs-opening";
 import { TabsRules } from "../../../components/tabs-rules";
 import { TabsStates } from "../../../components/tabs-states";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 const links = [
+  { id: "looks", name: "Looks" },
   { id: "flat", name: "Flat" },
   { id: "upright", name: "Upright" },
   { id: "disabled", name: "Disabled" },
@@ -28,6 +30,7 @@ const TabsPage = function TabsPage() {
     <PageFrame current="/components" links={links}>
       <TabsOpening />
       <Band />
+      <TabsLooks />
       <TabsFlat />
       <TabsUpright />
       <TabsDisabled />

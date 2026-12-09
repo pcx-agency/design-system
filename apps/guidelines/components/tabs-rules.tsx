@@ -11,6 +11,7 @@ export const TabsRules = function TabsRules() {
     (weight) => weight.key === "semi-bold",
   );
   const rules = [
+    `Choose the look by what the tabs carry. The pill look is for a few short tabs that switch the view of one thing, as the overview, the files and the team of a project do, with tabs of ${measures.pill.tab} pixels in a list of ${measures.pill.height}, as in the Toggle group. The line look carries the sections of a page and a list longer than its room. Where a rule below names a size or a mark, it is the one of the line look.`,
     `A tab is ${measures.tab.height} pixels tall, with ${measures.tab.padding} pixels of room at each side of its words and ${measures.tab.gap} pixels between an icon and the words. It doesn't grow on a touch screen, but it takes a press within ${measures.touch} pixels, except in a column, where the boxes of stacked tabs would overlap.`,
     `A tab is set in the small style at the semi-bold weight, ${semiBold?.value}, as a button is. It is quiet in the muted ink, and takes the ink when it is current or under the pointer, with no fill in any state.`,
     `The current tab stands on a line of ${measures.indicator} pixels in Electric Blue with round ends, drawn by Base UI's indicator. It slides to the next tab in ${measures.motion} milliseconds, and with reduced motion it only jumps.`,
