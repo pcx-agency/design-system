@@ -134,7 +134,7 @@ export const navigationMenuStates: readonly NavigationMenuState[] = [
     key: "rest",
     name: "Rest",
     description:
-      "The words stand in the ink, and the chevron points down in the muted ink, so a person sees that the item opens a panel.",
+      "The words stand in the ink, and the chevron points down in the same ink, so a person sees that the item opens a panel.",
     code: "NavigationMenuTrigger",
   },
   {

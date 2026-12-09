@@ -170,7 +170,8 @@ export type NavigationMenuTriggerProps =
   ClassNamed<NavigationMenuPrimitive.Trigger.Props>;
 
 // The button that opens the panel of its item. Its chevron points down, and up while the panel
-// is open. Its words name the panel, so they are a noun, such as "Product".
+// is open, and it names no color: it takes the color of the words, as an icon is as strong as
+// the letters beside it. Its words name the panel, so they are a noun, such as "Product".
 export const NavigationMenuTrigger = function NavigationMenuTrigger({
   className,
   children,
@@ -186,7 +187,7 @@ export const NavigationMenuTrigger = function NavigationMenuTrigger({
       )}
       {...props}>
       {children}
-      <IconChevron className="rotate-90 text-muted-ink group-data-popup-open/navigation-menu-trigger:-rotate-90" />
+      <IconChevron className="rotate-90 group-data-popup-open/navigation-menu-trigger:-rotate-90" />
     </NavigationMenuPrimitive.Trigger>
   );
 };
