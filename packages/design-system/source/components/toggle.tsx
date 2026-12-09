@@ -18,13 +18,20 @@ import { classNames } from "../class-names.ts";
 export const toggleBase =
   "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) outline-focus active:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
-// What a toggle looks like in each state, apart from the color of its line and the wash under
-// the pointer: the letters are quiet and take the ink of the color under the pointer, and a
-// pressed toggle is its fill with the letters of its fill. The pressed look holds under the
+// What a toggle that is pressed looks like: its fill with the letters of its fill, under the
 // pointer too. The line around a fill is the ring, so the fill holds its shape on any ground,
-// as in the button.
+// as in the button. Each look names the letters of a toggle that is off itself.
 export const toggleField =
-  "text-(color:--toggle-quiet-ink) hover:text-(color:--toggle-ink) data-pressed:bg-(color:--toggle-fill) data-pressed:text-(color:--toggle-fill-ink) data-pressed:hover:text-(color:--toggle-fill-ink)";
+  "data-pressed:bg-(color:--toggle-fill) data-pressed:text-(color:--toggle-fill-ink) data-pressed:hover:text-(color:--toggle-fill-ink)";
+
+// The letters of a quiet look when it is off: the quiet ink, and the ink of the color under
+// the pointer. The ghost look of the toggle and the pill look of the group take it.
+export const toggleQuiet =
+  "text-(color:--toggle-quiet-ink) hover:text-(color:--toggle-ink)";
+
+// The letters of the outline look when it is off: the ink of its color, as in the outline
+// button, so the letters and the line around them show the same color.
+export const toggleInk = "text-(color:--toggle-ink)";
 
 // The wash of the ink of the color under the pointer, which a pressed toggle doesn't take.
 export const toggleWash =
@@ -34,12 +41,13 @@ export const toggleWash =
 const quietOnGround = "[--toggle-quiet-ink:var(--role-muted-ink)]";
 
 // A color gives the toggle five values, each one a role: its fill when pressed and the
-// letters on that fill, then the ink, which is the color of its letters under the pointer and
-// the base of the wash, the quiet ink of its letters at rest, and the line of the outline look.
+// letters on that fill, then the ink, which is the color of the letters of the outline look
+// and of a quiet look under the pointer, and the base of the wash, the quiet ink of the letters
+// of a quiet look at rest, and the line of the outline look.
 //
 // The ink is the ink of the color, as in the button, and the line is that ink at 40 percent,
-// as in the outline button. So a toggle that is off stays quiet in its letters and shows its
-// color in its line. No toggle takes the strong line of the theme.
+// as in the outline button. So an outline toggle that is off shows its color in its letters
+// and in its line. No toggle takes the strong line of the theme.
 //
 // They come from the color, not from the theme, so a toggle on a field that stays dark or
 // light keeps its letters and its line in reach of that field.
@@ -68,9 +76,9 @@ export const toggleVariants = cva(
     variants: {
       color: toggleColors,
       variant: {
-        ghost: `border-transparent data-pressed:border-ring ${toggleField} ${toggleWash}`,
+        ghost: `border-transparent data-pressed:border-ring ${toggleQuiet} ${toggleField} ${toggleWash}`,
         // Pressed, the line turns to the ring around the fill.
-        outline: `border-(color:--toggle-line) data-pressed:border-ring ${toggleField} ${toggleWash}`,
+        outline: `border-(color:--toggle-line) data-pressed:border-ring ${toggleInk} ${toggleField} ${toggleWash}`,
       },
       size: {
         "small":

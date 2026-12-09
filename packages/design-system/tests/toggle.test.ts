@@ -95,6 +95,25 @@ test("a pressed toggle has the ring around its fill, as the button does", () => 
   }
 });
 
+// The fault this names: an outline toggle that was off had the muted letters of the ghost look,
+// and only its line showed the color. Its letters take the ink of the color now, as the
+// outline button's do. The ghost look keeps its quiet letters.
+test("an outline toggle that is off takes the ink of its color, and a ghost toggle the quiet ink", () => {
+  const outline = entry(toggle, "outline").split(" ");
+  const ghost = entry(toggle, "ghost").split(" ");
+  const buttonOutline = entry(button, "outline").split(" ");
+  assert.ok(buttonOutline.includes("text-(color:--button-ink)"));
+  assert.ok(outline.includes("text-(color:--toggle-ink)"));
+  assert.ok(!outline.includes("text-(color:--toggle-quiet-ink)"));
+  assert.ok(ghost.includes("text-(color:--toggle-quiet-ink)"));
+  assert.ok(ghost.includes("hover:text-(color:--toggle-ink)"));
+  // Pressed, both looks are the fill with the letters of the fill.
+  for (const look of [outline, ghost]) {
+    assert.ok(look.includes("data-pressed:bg-(color:--toggle-fill)"));
+    assert.ok(look.includes("data-pressed:text-(color:--toggle-fill-ink)"));
+  }
+});
+
 // What the toggle and the items share with the button.
 const shared = [
   // The focus outline: its line on focus, and its color at all times.
@@ -263,6 +282,7 @@ const measures = function* measures() {
       const rest = mixOnto(quiet, field, color.quietInk.strength);
       yield {
         label: `${theme} ${color.key}`,
+        ink: contrastRatio(ink, field),
         quiet: contrastRatio(rest, field),
         wash: contrastRatio(ink, mixOnto(ink, field, wash)),
         pressed: contrastRatio(lettersOnFill, fill),
@@ -271,11 +291,12 @@ const measures = function* measures() {
   }
 };
 
-test("the letters of every color reach AA at rest, on the wash and when pressed, in each theme, on the field the page shows", () => {
+// The ink is the letters of the outline look at rest, and the quiet ink those of the ghost look.
+test("the letters of every color reach AA at rest in both looks, on the wash and when pressed, in each theme, on the field the page shows", () => {
   let count = 0;
   for (const measure of measures()) {
     count += 1;
-    for (const key of ["quiet", "wash", "pressed"] as const) {
+    for (const key of ["ink", "quiet", "wash", "pressed"] as const) {
       assert.ok(
         measure[key] >= floor,
         `${measure.label} ${key}: ${measure[key].toFixed(2)}`,
