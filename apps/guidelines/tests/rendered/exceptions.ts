@@ -121,7 +121,14 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
     check: "touch",
     page: "/components/toggle-group",
     match: "choice: <button toggle-group-item>",
-    reason: "Open point: the items of the small group are 24 pixels high.",
+    reason: "Open point: the stacked items of a column are 32 pixels high.",
+  },
+  {
+    check: "touch",
+    page: "/components/toggle-group",
+    match: "looks: <button toggle-group-item>",
+    reason:
+      "Open point: the stacked items of a column are 32 or 40 pixels high.",
   },
   {
     check: "touch",

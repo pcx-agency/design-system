@@ -262,7 +262,7 @@ test("the pill look draws the numbers of the measures: the list, the tab, the ro
   assert.ok(triggerPill.includes("rounded-pill"));
 });
 
-test("the pill look is the pill look of the Toggle group at its default size", () => {
+test("the pill look is the pill look of the Toggle group", () => {
   const toggleGroup = readFileSync(
     new URL("../source/components/toggle-group.tsx", import.meta.url),
     "utf8",
@@ -272,7 +272,7 @@ test("the pill look is the pill look of the Toggle group at its default size", (
     "p-0.75",
     `rounded-[--spacing(${measures.pill.corner / measures.unit})]`,
     `data-[orientation=horizontal]:h-${measures.pill.height / measures.unit}`,
-    `className: "h-${measures.pill.tab / measures.unit}"`,
+    `pill: \`h-${measures.pill.tab / measures.unit} rounded-pill`,
     "data-pressed:border-ring",
   ]) {
     assert.ok(toggleGroup.includes(name), name);

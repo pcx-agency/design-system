@@ -25,13 +25,13 @@ export const tabsMeasures = {
   // The press a touch screen takes, each way, from the button's unseen box. In a column the
   // box doesn't grow past the tab, so the boxes of stacked tabs never overlap.
   touch: 44,
-  // The pill look is the pill look of the Toggle group at its default size, so its numbers are
+  // The pill look is the pill look of the Toggle group, so its numbers are
   // read from there: the height of a row, the height of a tab, the corner of the list, which is
   // half its height, the room inside its hairline and the gap between the tabs.
   pill: {
-    height: toggleGroupMeasures.heights.default,
-    tab: toggleGroupMeasures.pills.default,
-    corner: toggleGroupMeasures.corners.default,
+    height: toggleGroupMeasures.height,
+    tab: toggleGroupMeasures.pill,
+    corner: toggleGroupMeasures.corner,
     room: toggleGroupMeasures.room,
     gap: toggleGroupMeasures.gap,
     // How far the focus outline of a pill tab stands off it, so the outline reads apart from

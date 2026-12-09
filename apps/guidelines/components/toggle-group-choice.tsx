@@ -44,7 +44,7 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
       isFlush>
       <div className={`grow ${threeCells}`}>
         <article className={`${cell} ${bordersBetween[0]}`}>
-          <div className="flex h-24 items-center">
+          <div className="flex h-28 items-center">
             <ToggleGroup
               color="electric-blue"
               value={one}
@@ -64,7 +64,7 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
           </Readout>
         </article>
         <article className={`${cell} ${bordersBetween[1]}`}>
-          <div className="flex h-24 items-center">
+          <div className="flex h-28 items-center">
             <ToggleGroup
               multiple
               variant="outline"
@@ -92,10 +92,9 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
           </Readout>
         </article>
         <article className={`${cell} ${bordersBetween[2]}`}>
-          <div className="flex h-24 items-center">
+          <div className="flex h-28 items-center">
             <ToggleGroup
               orientation="vertical"
-              size="small"
               value={column}
               onValueChange={keepLast(setColumn)}
               aria-label="Layout">
