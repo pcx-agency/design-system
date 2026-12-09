@@ -189,6 +189,11 @@ export const parts = [
     note: "One choice out of a few, in seven colors.",
   },
   {
+    id: "resizable",
+    name: "Resizable",
+    note: "Panels side by side, with a line between them that a person drags.",
+  },
+  {
     id: "select",
     name: "Select",
     note: "One choice from a list that opens.",
