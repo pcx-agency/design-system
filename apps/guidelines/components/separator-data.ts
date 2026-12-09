@@ -6,7 +6,7 @@ import type { SeparatorProps } from "@pcx-agency/design-system/components/separa
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { storyProjects } from "./project-story";
 
-const { studio, coffee } = storyProjects;
+const { studio, coffee, clinic } = storyProjects;
 
 export type SeparatorLook = {
   key: NonNullable<SeparatorProps["variant"]>;
@@ -38,10 +38,11 @@ export const separatorLooks: readonly SeparatorLook[] = [
   },
 ];
 
-// The two projects of the list in each cell of the variants, with the date each is due.
+// The projects of the list in each row of the variants, with the date each is due.
 export const separatorProjects = [
   { name: studio.name, due: studio.due },
   { name: coffee.name, due: coffee.due },
+  { name: clinic.name, due: clinic.due },
 ] as const;
 
 // The actions of the small toolbar under the list, parted by vertical separators.
