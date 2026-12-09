@@ -47,7 +47,7 @@ export const MenuChoices = function MenuChoices() {
       id="choices"
       title="Choices"
       text="A row with a check turns one thing on or off, and rows with a dot choose one of several. Open a menu and change its rows."
-      head={<Readouts items={readout} layout="beside" className="mt-7" />}>
+      head={<Readouts items={readout} className="mt-7" />}>
       <ul className="dash-between">
         {menuChoices.map((example) => (
           <Row
