@@ -104,6 +104,11 @@ export const parts = [
     note: "One line around an input and what stands beside it.",
   },
   {
+    id: "item",
+    name: "Item",
+    note: "A row for one thing: a mark, its words and an action.",
+  },
+  {
     id: "label",
     name: "Label",
     note: "The name of a control, tied to it for a press.",
