@@ -19,6 +19,7 @@ const numberWords: Record<number, string> = {
   14: "Fourteen",
   15: "Fifteen",
   16: "Sixteen",
+  17: "Seventeen",
   22: "Twenty-two",
 };
 
