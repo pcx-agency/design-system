@@ -64,7 +64,7 @@ export const SizeCell = function SizeCell({
       <div className="mt-8 flex items-baseline justify-between gap-3">
         <h3 className="text-heading text-ink">{name}</h3>
         <p
-          className="text-heading text-ink tabular-nums"
+          className="text-heading numeral text-ink"
           aria-live={isLive ? "polite" : undefined}>
           {height}
         </p>
