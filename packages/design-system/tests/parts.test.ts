@@ -178,6 +178,8 @@ const notParts: Record<string, string> = {
   "layer.ts": "the classes that every layer shares",
   "pagination-state.ts":
     "the decision of a link of the Pagination, in a file a test can run",
+  "status-marks.tsx": "the ink, the mark and the word of each status",
+  "status-tile.tsx": "the tile that the Alert and the Toast draw a status in",
 };
 
 // Every file of the folder, with its comments cut away.
