@@ -209,6 +209,11 @@ export const parts = [
     note: "A dialog at an edge of the window.",
   },
   {
+    id: "side-bar",
+    name: "Side bar",
+    note: "The navigation of a tool at the side of the window.",
+  },
+  {
     id: "slider",
     name: "Slider",
     note: "A value on a track, with one thumb or two.",
