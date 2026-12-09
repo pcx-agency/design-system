@@ -1,6 +1,8 @@
 "use client";
 
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 
 import { classNames } from "../class-names.ts";
@@ -10,8 +12,8 @@ import { IconCheck, IconChevron } from "./icons.tsx";
 
 // A menu of actions on Base UI, in parts: the menu holds the state, the trigger opens it, and
 // the content is its panel, with rows inside. Any element can be the trigger, through
-// `render`, such as a Button. A row that deletes looks like any other: the tokens have the
-// roles of an error, but the Menu has no look for such a row yet.
+// `render`, such as a Button. A row that deletes says so with `variant="deleting"` and takes the
+// error roles of the theme, which is Digital Pink; every other row is the default one.
 //
 // The panel has 4 pixels of padding, so the corner of a row is the corner of the panel less
 // those 4 pixels (`rounded-control-in-1`). If the padding of the panel changes, so must that
@@ -22,11 +24,36 @@ import { IconCheck, IconChevron } from "./icons.tsx";
 const rowHighlighted =
   "data-highlighted:bg-electric-blue-fill data-highlighted:text-electric-blue-fill-ink data-highlighted:[&_svg]:text-electric-blue-fill-ink";
 
+// A row that deletes has the same field, in the error roles: at rest its words and icon take
+// the error ink, and under the pointer or the keyboard it is a solid field in the error fill,
+// with the letters of that fill. It never shows Electric Blue.
+const rowDeletingHighlighted =
+  "data-highlighted:bg-error-fill data-highlighted:text-error-fill-ink data-highlighted:[&_svg]:text-error-fill-ink";
+
 // A row is 40 pixels tall on every screen, and has no press nudge. It doesn't grow on a touch
 // screen, because rows stand stacked with no room between them, so a taller target would cover
 // the row beside it. An icon in it is 16 pixels. Its words are in the small style at the
-// semi-bold weight, as a button is. Every part that is a row takes these classes.
-const rowBase = `group/menu-item relative flex h-10 cursor-default items-center gap-2 rounded-control-in-1 px-3 text-small font-semi-bold text-ink outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-ink ${rowHighlighted}`;
+// semi-bold weight, as a button is. Every part that is a row takes these classes. The colors
+// are not here: they are the look of the row, below.
+const rowBase =
+  "group/menu-item relative flex h-10 cursor-default items-center gap-2 rounded-control-in-1 px-3 text-small font-semi-bold outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+
+// The colors of an ordinary row: ink words, an icon in the muted ink, and the Electric Blue
+// field.
+const rowDefault = `text-ink [&_svg]:text-muted-ink ${rowHighlighted}`;
+
+// The colors of a row that deletes. Its keys stay in the muted ink at rest, as the keys of
+// every row do.
+const rowDeleting = `text-error-ink [&_svg]:text-error-ink ${rowDeletingHighlighted}`;
+
+// A row carries one highlighted look and never two, so the look is picked here, once, and
+// never laid over the other. Every row part takes the default, and `MenuItem` takes the pick.
+const rowLook = cva(rowBase, {
+  variants: {
+    variant: { default: rowDefault, deleting: rowDeleting },
+  },
+  defaultVariants: { variant: "default" },
+});
 
 // The panel moves in from the side of its trigger, and fades. With reduced motion it only appears.
 const motionPanel =
@@ -122,17 +149,23 @@ export const MenuLabel = function MenuLabel({
   );
 };
 
-export type MenuItemProps = ClassNamed<MenuPrimitive.Item.Props>;
+export type MenuItemProps = ClassNamed<MenuPrimitive.Item.Props> &
+  VariantProps<typeof rowLook>;
 
-// A row that does something. Disabled rows are half as strong and take no pointer.
+// A row that does something. Disabled rows are half as strong and take no pointer. A row that
+// deletes takes `variant="deleting"`: it stands last, under a line, and the caller asks before
+// it deletes. The row says its variant in `data-variant`, so its keys read it through the
+// group.
 export const MenuItem = function MenuItem({
+  variant = "default",
   className,
   ...props
 }: MenuItemProps) {
   return (
     <MenuPrimitive.Item
       data-slot="menu-item"
-      className={classNames(rowBase, className)}
+      data-variant={variant}
+      className={classNames(rowLook({ variant }), className)}
       {...props}
     />
   );
@@ -151,7 +184,7 @@ export const MenuItemLink = function MenuItemLink({
     <MenuPrimitive.LinkItem
       data-slot="menu-link-item"
       closeOnClick={closeOnClick}
-      className={classNames(rowBase, className)}
+      className={classNames(rowLook(), className)}
       {...props}
     />
   );
@@ -178,7 +211,7 @@ export const MenuInnerTrigger = function MenuInnerTrigger({
     <MenuPrimitive.SubmenuTrigger
       data-slot="menu-inner-trigger"
       className={classNames(
-        rowBase,
+        rowLook(),
         "data-popup-open:not-data-highlighted:bg-ink/10",
         className,
       )}
@@ -227,7 +260,7 @@ export const MenuCheck = function MenuCheck({
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="menu-check-item"
-      className={classNames(rowBase, className)}
+      className={classNames(rowLook(), className)}
       {...props}>
       <span className={columnMark} data-slot="menu-check-mark">
         <MenuPrimitive.CheckboxItemIndicator>
@@ -260,7 +293,7 @@ export const MenuRadioItem = function MenuRadioItem({
   return (
     <MenuPrimitive.RadioItem
       data-slot="menu-radio-item"
-      className={classNames(rowBase, className)}
+      className={classNames(rowLook(), className)}
       {...props}>
       <span className={columnMark} data-slot="menu-radio-mark">
         <MenuPrimitive.RadioItemIndicator>
@@ -293,9 +326,11 @@ export const MenuSeparator = function MenuSeparator({
 
 export type MenuShortcutProps = ComponentProps<"span">;
 
-// The keys of a row, in the code type, at the end of the row. It stands inside a row. It is
-// hidden from screen readers, so the keys don't become part of the name of the row: the caller
-// names the keys on the row with `aria-keyshortcuts`.
+// The keys of a row, in the code type, at the end of the row. They are muted at rest, and take
+// the letters of the field under the pointer: those of Electric Blue, or those of the error
+// fill on a row that deletes. It stands inside a row. It is hidden from screen readers, so the
+// keys don't become part of the name of the row: the caller names the keys on the row with
+// `aria-keyshortcuts`.
 export const MenuShortcut = function MenuShortcut({
   className,
   ...props
@@ -305,7 +340,7 @@ export const MenuShortcut = function MenuShortcut({
       aria-hidden="true"
       data-slot="menu-shortcut"
       className={classNames(
-        "ml-auto font-mono text-code text-muted-ink group-data-highlighted/menu-item:text-electric-blue-fill-ink",
+        "ml-auto font-mono text-code text-muted-ink group-data-highlighted/menu-item:not-group-data-[variant=deleting]/menu-item:text-electric-blue-fill-ink group-data-[variant=deleting]/menu-item:group-data-highlighted/menu-item:text-error-fill-ink",
         className,
       )}
       {...props}

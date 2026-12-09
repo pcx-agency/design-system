@@ -19,7 +19,7 @@ export const MenuRules = function MenuRules() {
     `An icon in a row is ${measures.icon} pixels, in the muted ink. A check or a dot stands in a column of ${measures.icon} pixels at the start, and the dot is ${measures.dot} pixels.`,
     "The row under the pointer or the keyboard is a solid field in Electric Blue, and its text, icon and shortcut take the letters of that field.",
     `A disabled row is half as strong and takes no pointer. The panel moves and fades in ${measures.motion} milliseconds, and it only appears with reduced motion.`,
-    "There is no destructive look yet: a row that deletes looks like any other row.",
+    "A row that deletes stands last, under a line, in the error ink, and it asks before it deletes.",
   ];
 
   return (

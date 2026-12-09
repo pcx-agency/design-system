@@ -47,7 +47,11 @@ const pixelsOf = function pixelsOf(classes: string[], prefix: string) {
 };
 
 const row = classesOf(source, "rowBase");
-const menuRow = classesOf(menu, "rowBase");
+// The row of the Menu is its layout and the colors of its default look.
+const menuRow = [
+  ...classesOf(menu, "rowBase"),
+  ...classesOf(menu, "rowDefault"),
+];
 const panel = partSource("SelectContent");
 const trigger = partSource("SelectTrigger");
 
