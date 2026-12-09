@@ -29,6 +29,7 @@ const wordsRefused: readonly (readonly [RegExp, string])[] = [
   [/\be\.g\./i, "write it out in full words"],
   [/\betc\./i, "write it out in full words"],
   [/\binfo\b/i, 'write "information"'],
+  [/\buprights?\b/i, 'write "vertical"'],
 ];
 
 // Names the bar writes in one way only.

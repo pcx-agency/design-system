@@ -102,7 +102,7 @@
       }
     },
     "narrow": {
-      "$description": "Large phones, and small tablets held upright.",
+      "$description": "Large phones, and small tablets in portrait.",
       "$value": {
         "value": 760,
         "unit": "px"

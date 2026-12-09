@@ -212,7 +212,7 @@
   letter-spacing: 0.02em;
 }
 
-/* Dash, upright: a dashed hairline along the left edge, the vertical twin of dash-top. */
+/* Dash, vertical: a dashed hairline along the left edge, the twin of dash-top. */
 @utility dash-left {
   background-image: linear-gradient(
     to bottom,
