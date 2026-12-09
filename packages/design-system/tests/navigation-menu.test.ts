@@ -139,10 +139,10 @@ test("an item of the bar takes a press of 44 pixels on a touch screen, as the Bu
   assert.ok(item.includes(`pointer-coarse:after:min-w-${size}`));
 });
 
-test("the chevron points down, and up while the panel is open", () => {
+test("the chevron points down, and up while the panel is open, and has no color of its own", () => {
   assert.match(
     trigger,
-    /<IconChevron className="rotate-90 text-muted-ink group-data-popup-open\/navigation-menu-trigger:-rotate-90" \/>/,
+    /<IconChevron className="rotate-90 group-data-popup-open\/navigation-menu-trigger:-rotate-90" \/>/,
   );
   assert.match(trigger, /group\/navigation-menu-trigger/);
 });
