@@ -234,6 +234,11 @@ export const parts = [
     note: "A setting that is on or off, at once.",
   },
   {
+    id: "table",
+    name: "Table",
+    note: "Rows and columns of facts, with headings that can sort.",
+  },
+  {
     id: "tabs",
     name: "Tabs",
     note: "A row of tabs that shows one panel at a time.",
