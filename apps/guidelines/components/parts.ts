@@ -114,6 +114,11 @@ export const parts = [
     note: "A row for one thing: a mark, its words and an action.",
   },
   {
+    id: "key",
+    name: "Key",
+    note: "A key of the keyboard, to show a shortcut in words.",
+  },
+  {
     id: "label",
     name: "Label",
     note: "The name of a control, tied to it for a press.",
