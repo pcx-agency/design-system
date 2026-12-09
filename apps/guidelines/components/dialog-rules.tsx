@@ -6,7 +6,8 @@ import { Section, Tag } from "./section";
 // Only rules the dialog already follows, with the numbers read from its measures. The owner
 // sets the rules.
 const rules = [
-  `The dialog stands in the middle of the window, as wide as the window less ${measures.windowRoom} pixels at each side, and never wider than ${measures.width} pixels.`,
+  `The dialog stands in the middle of the window, as wide as the window less ${measures.windowRoom} pixels at each side, and never wider than its width: ${measures.widths.small}, ${measures.widths.default} or ${measures.widths.large} pixels.`,
+  `The default width is ${measures.widths.default} pixels, for a form. Take small for one short choice or one field, and large for a list or fields in two columns. A dialog has one width, and never a width in between. The alert dialog has the default only.`,
   `It is never taller than the window less ${measures.windowRoom} pixels at the top and the bottom. What is longer scrolls in its body, between the head and the actions, which keep their place. The body takes the keyboard, and the page behind stays where it is.`,
   `It has ${measures.padding} pixels of padding and ${measures.gap} pixels between its blocks. It is the solid ground with the strong line, on a flat scrim with no blur.`,
   "A dialog needs a title: it is the name a screen reader says when the dialog opens. A dialog without one has no name.",

@@ -17,9 +17,15 @@ import { closeButtonLook, layerClasses } from "./layer.ts";
 //
 // The popup stands in the middle of the window with no transform (`inset-0 m-auto h-fit`), so
 // the motion owns the translate. It is as wide as the window less 16 pixels each side and at
-// most 448 pixels, and never taller than the window less 16 pixels each side. Its words scroll
-// inside it when they are longer: in its body where it has one, and as a whole where it has
-// none. It has 24 pixels of padding and 16 between its blocks.
+// most as wide as its width says, and never taller than the window less 16 pixels each side.
+// Its words scroll inside it when they are longer: in its body where it has one, and as a whole
+// where it has none. It has 24 pixels of padding and 16 between its blocks.
+//
+// The width is no part of the popup, so a dialog picks one of three: 384 pixels for one short
+// choice or one field, 448 for a form, and 640 for a list or content in two columns, the same
+// measure a surface from the top or the bottom takes in the Sheet. The Alert dialog takes the
+// default and no other, because a question is short. Each class stands written out in full, so
+// Tailwind finds it.
 //
 // Its blocks stand in a column of a flex box, never in a grid: Safari on a phone stretches a
 // grid that is placed this way to its tallest, whatever `h-fit` says, and leaves the dialog as
@@ -28,7 +34,12 @@ import { closeButtonLook, layerClasses } from "./layer.ts";
 // It fades and rises 4 pixels. With reduced motion it only appears.
 export const classesForDialog = {
   popup:
-    "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md flex-col gap-4 overflow-y-auto overscroll-contain rounded-control border p-6",
+    "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-4 overflow-y-auto overscroll-contain rounded-control border p-6",
+  widths: {
+    small: "max-w-sm",
+    default: "max-w-md",
+    large: "max-w-160",
+  },
   motion:
     "transition-[opacity,translate] duration-140 motion-reduce:transition-none data-starting-style:translate-y-1 data-starting-style:opacity-0 data-ending-style:translate-y-1 data-ending-style:opacity-0",
   // The body keeps the height of what it holds, and may get smaller than that where the dialog
@@ -74,7 +85,13 @@ export const DialogTrigger = function DialogTrigger(props: DialogTriggerProps) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 };
 
+// The widths of a dialog, named as the sizes of the Button are.
+export type DialogWidth = keyof typeof classesForDialog.widths;
+
 export type DialogContentProps = ClassNamed<DialogPrimitive.Popup.Props> & {
+  // How wide the dialog stands at most: `"small"` for one short choice or one field, `"default"`
+  // for a form, and `"large"` for a list or content that needs room.
+  width?: DialogWidth;
   // The button that closes the dialog, in the corner. On by default.
   hasCloseButton?: boolean;
   // The name of that button for a screen reader.
@@ -86,12 +103,13 @@ export type DialogContentProps = ClassNamed<DialogPrimitive.Popup.Props> & {
 // The surface that takes the page over, on the scrim: the solid ground and the strong line,
 // in the middle of the window, with its head, its words and its actions inside. A dialog needs
 // a `DialogTitle`, which is its name: without one it has no name for a screen reader. It is
-// 448 pixels wide, or the window less 16 pixels each side when the window is narrower, and it
-// scrolls inside itself when it is taller than the window. Its first focus is the first thing a
-// person can reach in it.
+// 448 pixels wide, or 384 or 640 where `width` says so, or the window less 16 pixels each side
+// when the window is narrower, and it scrolls inside itself when it is taller than the window.
+// Its first focus is the first thing a person can reach in it.
 export const DialogContent = function DialogContent({
   className,
   children,
+  width = "default",
   hasCloseButton = true,
   closeLabel = "Close",
   container,
@@ -112,6 +130,7 @@ export const DialogContent = function DialogContent({
         className={classNames(
           layerClasses.surface,
           classesForDialog.popup,
+          classesForDialog.widths[width],
           classesForDialog.motion,
           className,
         )}

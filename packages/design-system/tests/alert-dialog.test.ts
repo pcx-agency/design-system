@@ -60,7 +60,6 @@ test("no part of the alert dialog has a size prop", () => {
 test("its numbers are the Dialog's, and it takes the surface of the Dialog without retyping it", () => {
   for (const key of [
     "unit",
-    "width",
     "windowRoom",
     "padding",
     "gap",
@@ -71,6 +70,15 @@ test("its numbers are the Dialog's, and it takes the surface of the Dialog witho
   ] as const) {
     assert.equal(measures[key], dialogMeasures[key], key);
   }
+  // A question is short: it keeps the default width of the Dialog, 448 pixels, and takes no
+  // `width` prop.
+  assert.equal(measures.width, dialogMeasures.widths.default);
+  assert.equal(measures.width, 448);
+  assert.match(
+    partSource("AlertDialogContent"),
+    /classesForDialog\.widths\.default/,
+  );
+  assert.doesNotMatch(source, /width\?:|widths\[/);
   assert.match(
     source,
     /import \{ classesForDialog, DialogModality \} from "\.\/dialog\.tsx"/,

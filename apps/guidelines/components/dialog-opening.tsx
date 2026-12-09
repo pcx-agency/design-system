@@ -8,7 +8,10 @@ const facts = [
   { term: "Parts", detail: inWords(measures.parts) },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Width", detail: `${measures.width}px` },
+  {
+    term: "Widths",
+    detail: `${measures.widths.small}, ${measures.widths.default} or ${measures.widths.large}px`,
+  },
   { term: "Padding", detail: `${measures.padding}px` },
   { term: "Above actions", detail: `${measures.footerRoom}px` },
 ];

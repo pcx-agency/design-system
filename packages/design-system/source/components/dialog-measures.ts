@@ -8,8 +8,9 @@ import { menuMeasures } from "./menu-measures.ts";
 export const dialogMeasures = {
   // The unit of space, which the classes of the dialog count in.
   unit: menuMeasures.unit,
-  // The widest the dialog stands.
-  width: 448,
+  // The widest the dialog stands, by width: one short choice or one field, a form, and a list
+  // or content in two columns. The large one is the span of a Sheet from the top or the bottom.
+  widths: { small: 384, default: 448, large: 640 },
   // The room between the dialog and each edge of the window, which is also the least room it
   // keeps there on a phone.
   windowRoom: 16,
