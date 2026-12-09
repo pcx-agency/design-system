@@ -50,7 +50,7 @@ export const sliderStatuses: readonly SliderStatus[] = [
     name: "Error",
     code: "aria-invalid",
     description:
-      "The filled part and the thumb take the error color, and the empty part stays Slate, so the value still reads. A mark and words say it too, because a color is never the only sign.",
+      "The filled part and the thumb take the error color, and the empty part stays the quiet line, so the value still reads. A mark and words say it too, because a color is never the only sign.",
     message: "The client asked for six weeks at the most.",
   },
 ];
