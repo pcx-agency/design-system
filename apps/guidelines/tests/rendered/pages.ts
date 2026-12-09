@@ -3,7 +3,7 @@ import path from "node:path";
 import type { TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import type { BrowserContext, Page } from "playwright-core";
+import type { Browser, BrowserContext, Page } from "playwright-core";
 
 export { openBrowser } from "./chrome.ts";
 
@@ -84,12 +84,13 @@ const isGilroyLoaded = function isGilroyLoaded() {
 // are wider or narrower, so a line breaks elsewhere and a page that holds may fail, or one that
 // fails may hold. On a machine without the files of Gilroy such a check says so and is skipped,
 // and it runs on a machine of the team, which has them. Returns true when the check is skipped.
-export const skipsWithoutGilroy = async function skipsWithoutGilroy(
-  page: Page,
+// `isServed` is what `servesGilroy` said for the run, so a skipped check opens no page.
+export const skipsWithoutGilroy = function skipsWithoutGilroy(
+  isServed: boolean,
   testContext: TestContext,
   measure: string,
 ) {
-  if (await page.evaluate(isGilroyLoaded)) return false;
+  if (isServed) return false;
   testContext.skip(`Gilroy is not loaded, so ${measure} is not measured`);
   return true;
 };
@@ -139,6 +140,19 @@ export const openPage = async function openPage(
   }
   await page.waitForTimeout(settleTime);
   return page;
+};
+
+// Says whether the website serves Gilroy, read from its first page. Every page takes its fonts
+// from the same layout, so a check that is only true in Gilroy asks once, before its pages, and
+// a machine without the files opens no page it would not measure.
+export const servesGilroy = async function servesGilroy(browser: Browser) {
+  const [firstPath] = pagePaths;
+  if (firstPath === undefined) return false;
+  const context = await browser.newContext();
+  const page = await openPage(context, firstPath);
+  const isServed = await page.evaluate(isGilroyLoaded);
+  await context.close();
+  return isServed;
 };
 
 // Fails a test with every breach on a line of its own, so one run names them all.
