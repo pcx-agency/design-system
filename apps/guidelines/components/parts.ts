@@ -9,6 +9,11 @@ export const parts = [
     note: "Questions that open to their answers, one at a time or many.",
   },
   {
+    id: "alert",
+    name: "Alert",
+    note: "A message in the page about how something went, in four statuses.",
+  },
+  {
     id: "alert-dialog",
     name: "Alert dialog",
     note: "A dialog for a choice a person must make.",

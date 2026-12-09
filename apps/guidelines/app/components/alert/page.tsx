@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+
+import { AlertActions } from "../../../components/alert-actions";
+import { AlertForm } from "../../../components/alert-form";
+import { AlertInUse } from "../../../components/alert-in-use";
+import { AlertOpening } from "../../../components/alert-opening";
+import { AlertRules } from "../../../components/alert-rules";
+import { AlertStatuses } from "../../../components/alert-statuses";
+import { AlertUrgent } from "../../../components/alert-urgent";
+import { PageFrame } from "../../../components/page-frame";
+import { Band } from "../../../components/section";
+
+export const metadata: Metadata = {
+  title: "Alert: PCX brand guidelines",
+};
+
+const links = [
+  { id: "statuses", name: "Statuses" },
+  { id: "actions", name: "Actions" },
+  { id: "urgent", name: "Urgent" },
+  { id: "with-a-form", name: "With a form" },
+  { id: "in-use", name: "In use" },
+  { id: "rules", name: "Rules" },
+];
+
+const AlertPage = function AlertPage() {
+  return (
+    <PageFrame current="/components" links={links}>
+      <AlertOpening />
+      <Band />
+      <AlertStatuses />
+      <AlertActions />
+      <AlertUrgent />
+      <AlertForm />
+      <AlertInUse />
+      <AlertRules />
+    </PageFrame>
+  );
+};
+
+export default AlertPage;
