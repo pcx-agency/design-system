@@ -139,6 +139,11 @@ export const parts = [
     note: "A value on a track, with one thumb or two.",
   },
   {
+    id: "spinner",
+    name: "Spinner",
+    note: "A small turning mark that says a short wait is on.",
+  },
+  {
     id: "switch",
     name: "Switch",
     note: "A setting that is on or off, at once.",
