@@ -280,6 +280,24 @@ test("the focus outline, the line, the motion, the nudge and the disabled look a
   assert.ok(base.includes("active:not-aria-[haspopup]:translate-y-px"));
 });
 
+test("a button that waits keeps its full strength and the focus, takes no press and says it is busy", () => {
+  // The fade of a button that can't be used stays, and the waiting button wins over it by
+  // naming both states, so the order of the two rules never matters.
+  assert.ok(base.includes("data-disabled:opacity-50"));
+  assert.ok(base.includes("data-waiting:data-disabled:opacity-100"));
+  assert.ok(base.includes("data-disabled:pointer-events-none"));
+  assert.match(source, /isWaiting = false,/);
+  assert.match(source, /data-waiting=\{isWaiting \? "" : undefined\}/);
+  assert.match(source, /aria-busy=\{isWaiting \? true : undefined\}/);
+  assert.match(source, /disabled=\{isWaiting \? true : disabled\}/);
+  assert.match(
+    source,
+    /focusableWhenDisabled=\{isWaiting \? true : focusableWhenDisabled\}/,
+  );
+  // The button draws no spinner itself: the caller puts one in the place of the mark.
+  assert.doesNotMatch(source, /spinner\.tsx/);
+});
+
 test("an icon takes no pointer and never shrinks, and says where it stands beside the words", () => {
   assert.ok(base.includes("[&_svg]:pointer-events-none"));
   assert.ok(base.includes("[&_svg]:shrink-0"));

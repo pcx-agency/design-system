@@ -20,8 +20,13 @@ import { classNames } from "../class-names.ts";
 // The color of the focus outline is named at all times, and only its line waits for the
 // focus. The button animates its colors, and the color of an outline is one of them: named
 // only on focus, it would start as the ink of the letters and fade to the focus color.
+//
+// A button that can't be used is half as strong. A button that waits is not one of those: it
+// says "working on it", so it keeps its full strength, and the spinner inside it stays as
+// clear as its word. It names both of its states, so it wins over the fade whatever the order
+// of the two rules.
 export const buttonVariants = cva(
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-control border font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus active:not-aria-[haspopup]:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-control border font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus active:not-aria-[haspopup]:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 data-waiting:data-disabled:opacity-100 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       color: {
@@ -85,6 +90,9 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
   VariantProps<typeof buttonVariants> & {
     // Classes from outside win over the button's own.
     className?: string;
+    // True while the work its press started is under way. The button keeps its color and the
+    // focus, takes no further press and says that it is busy.
+    isWaiting?: boolean;
   };
 
 // A button on Base UI, for an action. It keeps the meaning of a button, so a link is never
@@ -92,16 +100,29 @@ export type ButtonProps = Omit<ButtonPrimitive.Props, "className" | "color"> &
 // itself. A button that sends a form needs `type="submit"`. A button with only an icon needs
 // an `aria-label`. An icon beside text takes `data-icon="inline-start"` or
 // `data-icon="inline-end"`.
+//
+// While the work of a press is under way, the caller sets `isWaiting`, puts a Spinner in the
+// place of the mark and changes the word, so nothing is said by the ring alone. The button
+// then takes no press, so a form is never sent twice. It is disabled the way Base UI keeps a
+// button in the order of the keyboard, so the focus stays on it and a person on the keyboard
+// is not dropped to the top of the page. A screen reader hears that it is busy.
 export const Button = function Button({
   className,
   color,
   variant,
   size,
+  isWaiting = false,
+  disabled,
+  focusableWhenDisabled,
   ...props
 }: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-waiting={isWaiting ? "" : undefined}
+      aria-busy={isWaiting ? true : undefined}
+      disabled={isWaiting ? true : disabled}
+      focusableWhenDisabled={isWaiting ? true : focusableWhenDisabled}
       className={classNames(
         buttonVariants({ color, variant, size }),
         className,
