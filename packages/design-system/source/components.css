@@ -3,6 +3,71 @@
    every class they use is kept. */
 @source "./components";
 
+/* The bars of the browser take the look of the bar of the Scroll area, on every element that
+   scrolls and on the page itself, with no class on any part: a lane of 12 pixels with no track,
+   no corner and no arrows, and in it a thumb 4 pixels thick with round ends, held 4 pixels
+   clear of the sides and the ends of its lane, in the quiet line (Slate) and in the ink under
+   the pointer and while it is pressed. The numbers are those of `measuresForScroll`, and a test
+   holds the two together. Only the look changes: how a part scrolls stays the browser's own.
+
+   The rules stand in the base layer, so a utility on a part still wins, such as a class that
+   hides the bar of a list. The colors are the roles of the theme, so a bar follows the theme of
+   the element that scrolls.
+
+   Two ways, which never meet in one browser: where a thumb can be styled (Chrome, Edge and
+   Safari), the pieces of `::-webkit-scrollbar` draw it. Every other browser (Firefox) takes the
+   thin bar of the system in the same colors, as close as it gets. A browser that draws the
+   standard properties turns those pieces off on any element where they are set, so they are
+   set only where the pieces can't be styled. A thumb that can't be styled (Safari on a phone)
+   stays the bar of the system. */
+@layer base {
+  @supports selector(::-webkit-scrollbar-thumb) {
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+      background: transparent;
+    }
+
+    /* The lane of the page itself has nothing behind it, and Safari leaves it unpainted, so it
+       takes the ground of the page. Every other lane shows the surface of its own part. */
+    :root::-webkit-scrollbar {
+      background: var(--role-ground);
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-track-piece,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-button {
+      display: none;
+    }
+
+    /* The thumb fills its lane, and a clear border of 4 pixels holds the line 4 pixels thick
+       and 16 pixels long at the least, as the thumb of the Scroll area is. */
+    ::-webkit-scrollbar-thumb {
+      min-width: calc(16px + 2 * 4px);
+      min-height: calc(16px + 2 * 4px);
+      border: 4px solid transparent;
+      border-radius: calc(infinity * 1px);
+      background: var(--role-field-line) padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover,
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--role-ink);
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar-thumb) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--role-field-line) transparent;
+    }
+  }
+}
+
 /* The Toast, on Sonner. Sonner adds its own styles to the page, outside every layer, so they
    win over the classes of the toast, which stand in the layer of utilities. Two of them would
    undo the system: the font of the system interface on the list of toasts, and no outline on a
