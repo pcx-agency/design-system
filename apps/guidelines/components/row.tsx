@@ -135,7 +135,7 @@ export const Row = function Row({
       {value === undefined ? null : (
         <div
           className={`grid justify-items-end gap-1 max-narrow:justify-items-start ${end}`}>
-          <p className="text-heading text-ink tabular-nums">{value}</p>
+          <p className="text-heading numeral text-ink">{value}</p>
           {code === undefined ? null : (
             <div className="flex max-narrow:-ml-2">
               <CopyButton code={code} align="right" />

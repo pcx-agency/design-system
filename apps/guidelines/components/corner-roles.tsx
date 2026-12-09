@@ -43,9 +43,7 @@ export const CornerRoles = function CornerRoles() {
             {/* The name and the size of the corner share a line, like a name and its share. */}
             <div className="mt-6 flex items-baseline justify-between gap-3">
               <h3 className="text-heading text-ink">{radius.name}</h3>
-              <p className="text-heading text-ink tabular-nums">
-                {sizeOf(radius)}
-              </p>
+              <p className="text-heading numeral text-ink">{sizeOf(radius)}</p>
             </div>
             <div className="mt-1 flex">
               <CopyButton code={radius.utility} align="start" />

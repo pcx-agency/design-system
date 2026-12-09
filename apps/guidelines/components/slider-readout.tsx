@@ -22,7 +22,7 @@ export const SliderValue = function SliderValue({
 }: PropsForSliderValue) {
   return (
     <p
-      className={`grid text-heading whitespace-nowrap text-ink tabular-nums ${align === "end" ? "text-end" : "text-start"}`}>
+      className={`grid text-heading numeral whitespace-nowrap text-ink ${align === "end" ? "text-end" : "text-start"}`}>
       <span className="col-start-1 row-start-1" aria-live="polite">
         {value}
       </span>

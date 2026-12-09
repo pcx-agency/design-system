@@ -39,7 +39,7 @@ export const UsageRatio = function UsageRatio() {
             <strong className="text-small font-medium text-ink">
               {entry.name}
             </strong>
-            <span className="text-right text-heading text-ink tabular-nums">
+            <span className="text-right text-heading numeral text-ink">
               {entry.share}%
             </span>
           </li>

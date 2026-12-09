@@ -36,7 +36,7 @@ export const MultiLineInputGrows = function MultiLineInputGrows() {
       text="Type a few lines in the multi-line input, and watch its height follow."
       head={
         <p
-          className="mt-7 dash-top pt-6 text-title text-ink tabular-nums"
+          className="mt-7 dash-top pt-6 text-title numeral text-ink"
           aria-live="polite">
           {lines}
           <span className="ml-3 text-small text-muted-ink">
