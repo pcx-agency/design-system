@@ -1,5 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
+import type { TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import type { BrowserContext, Page } from "playwright-core";
@@ -70,6 +71,27 @@ export const isHydrated = function isHydrated() {
   ].every((control) =>
     Object.keys(control).some((key) => key.startsWith("__reactProps")),
   );
+};
+
+const isGilroyLoaded = function isGilroyLoaded() {
+  return [...document.fonts].some(
+    (font) =>
+      font.family.replace(/["']/g, "") === "Gilroy" && font.status === "loaded",
+  );
+};
+
+// A measure of width is true only in Gilroy. In the typeface that stands in for it the words
+// are wider or narrower, so a line breaks elsewhere and a page that holds may fail, or one that
+// fails may hold. On a machine without the files of Gilroy such a check says so and is skipped,
+// and it runs on a machine of the team, which has them. Returns true when the check is skipped.
+export const skipsWithoutGilroy = async function skipsWithoutGilroy(
+  page: Page,
+  testContext: TestContext,
+  measure: string,
+) {
+  if (await page.evaluate(isGilroyLoaded)) return false;
+  testContext.skip(`Gilroy is not loaded, so ${measure} is not measured`);
+  return true;
 };
 
 // Waits for the fonts of a page, so no line is measured in a fallback font, and says whether

@@ -3,7 +3,13 @@ import { after, before, describe, test } from "node:test";
 import type { Browser, Page } from "playwright-core";
 
 import { unrecorded } from "./exceptions.ts";
-import { assertNoBreaches, openBrowser, openPage, pagePaths } from "./pages.ts";
+import {
+  assertNoBreaches,
+  openBrowser,
+  openPage,
+  pagePaths,
+  skipsWithoutGilroy,
+} from "./pages.ts";
 
 // The examples of a section and the rows of its lists: where they stand in their room.
 const measurePlaces = function measurePlaces() {
@@ -206,16 +212,24 @@ after(async () => {
   await browser.close();
 });
 
+// Where an example stands and how high a section is depend on the width of its words, so the
+// room is only measured in Gilroy.
 describe(
   "the examples of a page stand well in their room",
   { concurrency: 4 },
   () => {
     for (const pagePath of pagePaths) {
-      test(pagePath, async () => {
+      test(pagePath, async (testContext) => {
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
         });
         const page = await openPage(context, pagePath);
+        if (
+          await skipsWithoutGilroy(page, testContext, "the room of an example")
+        ) {
+          await context.close();
+          return;
+        }
         const breaches = await page.evaluate(measurePlaces);
         breaches.push(...(await measureSteadySections(page)));
         await context.close();

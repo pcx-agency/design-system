@@ -2,7 +2,13 @@ import { after, before, describe, test } from "node:test";
 
 import type { Browser } from "playwright-core";
 
-import { assertNoBreaches, openBrowser, openPage, pagePaths } from "./pages.ts";
+import {
+  assertNoBreaches,
+  openBrowser,
+  openPage,
+  pagePaths,
+  skipsWithoutGilroy,
+} from "./pages.ts";
 
 // The page scrolls sideways, or something reaches past the window outside a box that scrolls
 // or clips by itself.
@@ -49,14 +55,15 @@ after(async () => {
   await browser.close();
 });
 
-// The width of a broad screen, of two phones and of the narrowest phone still in use.
+// The width of a broad screen, of two phones and of the narrowest phone still in use. How wide
+// a word is depends on its letters, so the widths are only measured in Gilroy.
 for (const width of [1440, 390, 360, 320]) {
   describe(
     `no page scrolls sideways at ${width} pixels`,
     { concurrency: 4 },
     () => {
       for (const pagePath of pagePaths) {
-        test(pagePath, async () => {
+        test(pagePath, async (testContext) => {
           const isPhone = width < 768;
           const context = await browser.newContext({
             viewport: { width, height: 800 },
@@ -64,6 +71,12 @@ for (const width of [1440, 390, 360, 320]) {
             hasTouch: isPhone,
           });
           const page = await openPage(context, pagePath);
+          if (
+            await skipsWithoutGilroy(page, testContext, "the width of a page")
+          ) {
+            await context.close();
+            return;
+          }
           const breaches = await page.evaluate(measureSideways);
           await context.close();
           assertNoBreaches(breaches, `${pagePath} at ${width} pixels`);

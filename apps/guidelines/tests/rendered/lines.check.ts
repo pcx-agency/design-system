@@ -2,14 +2,13 @@ import { after, before, describe, test } from "node:test";
 
 import type { Browser } from "playwright-core";
 
-import { assertNoBreaches, openBrowser, openPage, pagePaths } from "./pages.ts";
-
-const isGilroyLoaded = function isGilroyLoaded() {
-  return [...document.fonts].some(
-    (font) =>
-      font.family.replace(/["']/g, "") === "Gilroy" && font.status === "loaded",
-  );
-};
+import {
+  assertNoBreaches,
+  openBrowser,
+  openPage,
+  pagePaths,
+  skipsWithoutGilroy,
+} from "./pages.ts";
 
 // The lines of the quiet sentences: the lead of a section, the description of a row, the
 // words beside an example and the description of a field, in the muted ink of the body or the
@@ -120,11 +119,10 @@ describe(
           viewport: { width: 1440, height: 900 },
         });
         const page = await openPage(context, pagePath);
-        if (!(await page.evaluate(isGilroyLoaded))) {
+        if (
+          await skipsWithoutGilroy(page, testContext, "where a line breaks")
+        ) {
           await context.close();
-          testContext.skip(
-            "Gilroy is not loaded, so the lines are not measured",
-          );
           return;
         }
         const breaches = await page.evaluate(measureLines);
