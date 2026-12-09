@@ -1,0 +1,38 @@
+import { Key, KeyGroup } from "@pcx-agency/design-system/components/key";
+import { keyMeasures as measures } from "@pcx-agency/design-system/measures/key";
+
+import { Opening, PartFigure } from "./opening";
+import { inWords } from "./opening-facts";
+
+const facts = [
+  { term: "Parts", detail: inWords(measures.parts) },
+  { term: "Source", detail: "ShadCN" },
+  { term: "Primitives", detail: "None" },
+  { term: "Height", detail: `${measures.height}px` },
+  { term: "Room", detail: `${measures.padding}px` },
+  { term: "Gap", detail: `${measures.gap}px` },
+];
+
+// The figure holds three keys of the keyboard, live, in the middle of its guides: a group, a
+// word and a letter.
+export const KeyOpening = function KeyOpening() {
+  return (
+    <Opening
+      title="Key"
+      lead="A key of the keyboard, drawn as a real kbd element. It shows a shortcut in the flow of a sentence, in a hint or at the end of a row of a menu."
+      facts={facts}
+      figure={
+        <PartFigure caption="Three keys, on their guides">
+          <div className="flex items-center gap-6">
+            <KeyGroup>
+              <Key sign="command" />
+              <Key>K</Key>
+            </KeyGroup>
+            <Key>Enter</Key>
+            <Key>S</Key>
+          </div>
+        </PartFigure>
+      }
+    />
+  );
+};
