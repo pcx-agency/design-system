@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { MenuChoices } from "../../../components/menu-choices";
+import { MenuDeleting } from "../../../components/menu-deleting";
 import { MenuDisabled } from "../../../components/menu-disabled";
 import { MenuInnerMenu } from "../../../components/menu-inner-menu";
 import { MenuLooks } from "../../../components/menu-looks";
@@ -19,6 +20,7 @@ const links = [
   { id: "sections", name: "Sections" },
   { id: "choices", name: "Choices" },
   { id: "inner-menu", name: "Inner menu" },
+  { id: "deleting", name: "Deleting" },
   { id: "disabled", name: "Disabled" },
   { id: "rules", name: "Rules" },
 ];
@@ -32,6 +34,7 @@ const MenuPage = function MenuPage() {
       <MenuSections />
       <MenuChoices />
       <MenuInnerMenu />
+      <MenuDeleting />
       <MenuDisabled />
       <MenuRules />
     </PageFrame>

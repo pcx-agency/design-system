@@ -134,6 +134,33 @@ export const menuInners: readonly MenuExample[] = [
   },
 ];
 
+// The rows of the menu of a project in the section on a row that deletes: rows of work, a line,
+// and the row that deletes, last. Each has an icon, so the words of every row line up.
+export const deletingRows = [
+  { key: "open", name: "Open project", keys: "⌘O", keysNamed: "Meta+O" },
+  { key: "share", name: "Share project" },
+  {
+    key: "duplicate",
+    name: "Duplicate project",
+    keys: "⌘D",
+    keysNamed: "Meta+D",
+  },
+] as const;
+export const deletingLast = {
+  name: "Delete project",
+  keys: "⌘⌫",
+  keysNamed: "Meta+Backspace",
+};
+
+// The one row of the section on a row that deletes.
+export const menuDeleting: MenuExample = {
+  key: "deleting",
+  name: "Delete row",
+  description:
+    "The row that deletes stands last, under a line. Its words and its icon are Digital Pink, and a solid Digital Pink field stands under the pointer, never Electric Blue.",
+  code: 'variant="deleting"',
+};
+
 // The two rows of the disabled section.
 export const menuDisabled: readonly MenuExample[] = [
   {

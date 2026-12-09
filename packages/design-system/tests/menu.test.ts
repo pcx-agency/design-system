@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { contrastRatio } from "../source/color-math.ts";
 import { menuMeasures as measures } from "../source/components/menu-measures.ts";
+import { themeDocument, themes } from "../source/outputs.ts";
+import { resolveColor } from "../source/tokens.ts";
 
 // The classes of the menu, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
@@ -61,8 +64,10 @@ test("the measures hold the row: its height, padding, gap and icon", () => {
   );
   assert.ok(row.includes("text-small"));
   assert.ok(row.includes("font-semi-bold"));
-  assert.ok(row.includes("text-ink"));
-  assert.ok(row.includes("[&_svg]:text-muted-ink"));
+  // The colors are not in the layout: they are the look of the row, in the next tests.
+  assert.ok(
+    !row.some((name) => /^text-(?:ink|muted-ink|error-ink)$/.test(name)),
+  );
 });
 
 test("the measures hold the panel: width, padding, offsets, blur and wash", () => {
@@ -114,7 +119,7 @@ test("the measures count the exported parts", () => {
 
 test("every row part takes the same row classes, and a row has no press nudge or touch growth", () => {
   for (const name of rowParts) {
-    assert.match(partSource(name), /\browBase\b/, name);
+    assert.match(partSource(name), /\browLook\(/, name);
   }
   assert.ok(!row.some((name) => name.startsWith("pointer-coarse")));
   assert.ok(!row.some((name) => name.includes("active:")));
@@ -122,17 +127,104 @@ test("every row part takes the same row classes, and a row has no press nudge or
   assert.ok(row.includes("data-disabled:pointer-events-none"));
 });
 
-test("the highlighted row names the Electric Blue field and its letters, for text, icon and shortcut", () => {
+// The classes of a look of a row, with the highlighted look that stands in it written out.
+const classesInLook = function classesInLook(
+  name: string,
+  highlighted: string,
+) {
+  return classesOf(name).flatMap((className) =>
+    className === "${" + highlighted + "}"
+      ? classesOf(highlighted)
+      : [className],
+  );
+};
+const defaultLook = classesInLook("rowDefault", "rowHighlighted");
+const deletingLook = classesInLook("rowDeleting", "rowDeletingHighlighted");
+
+test("the default row names the Electric Blue field and its letters, for text, icon and shortcut", () => {
   const highlighted = classesOf("rowHighlighted");
   assert.deepEqual(highlighted.toSorted(), [
     "data-highlighted:[&_svg]:text-electric-blue-fill-ink",
     "data-highlighted:bg-electric-blue-fill",
     "data-highlighted:text-electric-blue-fill-ink",
   ]);
+  assert.ok(defaultLook.includes("text-ink"));
+  assert.ok(defaultLook.includes("[&_svg]:text-muted-ink"));
   assert.match(
     partSource("MenuShortcut"),
-    /group-data-highlighted\/menu-item:text-electric-blue-fill-ink/,
+    /group-data-highlighted\/menu-item:not-group-data-\[variant=deleting\]\/menu-item:text-electric-blue-fill-ink/,
   );
+});
+
+test("a default row names no role of an error", () => {
+  assert.ok(defaultLook.length > 3);
+  assert.ok(!defaultLook.some((name) => /error/.test(name)));
+  assert.ok(!row.some((name) => /error/.test(name)));
+});
+
+test("a row that deletes names only roles of an error, at rest and under the pointer", () => {
+  assert.deepEqual(deletingLook.toSorted(), [
+    "[&_svg]:text-error-ink",
+    "data-highlighted:[&_svg]:text-error-fill-ink",
+    "data-highlighted:bg-error-fill",
+    "data-highlighted:text-error-fill-ink",
+    "text-error-ink",
+  ]);
+  assert.ok(!deletingLook.some((name) => /electric-blue|muted-ink/.test(name)));
+  assert.ok(!deletingLook.includes("text-ink"));
+});
+
+test("a row carries one highlighted look, never two", () => {
+  for (const look of [defaultLook, deletingLook]) {
+    const fields = look.filter((name) =>
+      name.startsWith("data-highlighted:bg-"),
+    );
+    assert.equal(fields.length, 1);
+  }
+  // The look is picked once, by the variant, and the base holds no highlighted class.
+  assert.ok(!row.some((name) => name.includes("data-highlighted")));
+  assert.match(
+    source,
+    /variant: \{ default: rowDefault, deleting: rowDeleting \}/,
+  );
+  assert.match(partSource("MenuItem"), /variant = "default"/);
+  assert.match(partSource("MenuItem"), /data-variant=\{variant\}/);
+  assert.match(partSource("MenuItem"), /rowLook\(\{ variant \}\)/);
+});
+
+test("the keys of a row that deletes are muted at rest and take the letters of the error fill under the pointer", () => {
+  const shortcut = partSource("MenuShortcut");
+  assert.match(shortcut, /font-mono text-code text-muted-ink/);
+  assert.match(
+    shortcut,
+    /group-data-\[variant=deleting\]\/menu-item:group-data-highlighted\/menu-item:text-error-fill-ink/,
+  );
+});
+
+test("a disabled row that deletes is half as strong, as every row is", () => {
+  assert.ok(row.includes("data-disabled:opacity-50"));
+  assert.ok(row.includes("data-disabled:pointer-events-none"));
+});
+
+// The words of a row that deletes stand on the ground of the panel, and on the field in the
+// error fill under the pointer. The panel is the ground at 82 percent, so the ground is what
+// the words are held against.
+test("the error ink reads at AA on the ground, and the letters of the error fill read at AA on the fill, in both themes", () => {
+  for (const name of themes) {
+    const document = themeDocument(name);
+    const ground = resolveColor(document, "role.ground").hex;
+    const ink = resolveColor(document, "role.error-ink").hex;
+    assert.ok(
+      contrastRatio(ink, ground) >= 4.5,
+      `${name}: error ink on ground`,
+    );
+    const letters = resolveColor(document, "role.error-fill-ink").hex;
+    const fill = resolveColor(document, "role.error-fill").hex;
+    assert.ok(
+      contrastRatio(letters, fill) >= 4.5,
+      `${name}: error fill ink on error fill`,
+    );
+  }
 });
 
 test("a link row closes the menu by default, and the shortcut is hidden from screen readers", () => {
@@ -212,9 +304,4 @@ test("every exported part has an exported type of its props, named by the naming
     assert.match(source, new RegExp(`^export type ${type}\\b`, "m"), name);
     assert.match(partSource(name), new RegExp(`\\b${type}\\b`), name);
   }
-});
-
-test("a row that deletes looks like any other: the menu draws no color of a status", () => {
-  assert.doesNotMatch(source, /\b(?:error|warning|success)-(?:ink|fill)/);
-  assert.doesNotMatch(source, /destructive|variant/);
 });
