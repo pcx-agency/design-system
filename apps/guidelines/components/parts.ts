@@ -44,6 +44,11 @@ export const parts = [
     note: "Buttons that belong together, joined into one shape.",
   },
   {
+    id: "card",
+    name: "Card",
+    note: "A quiet frame around one thing, alone or in a group that shares lines.",
+  },
+  {
     id: "check",
     name: "Check box",
     note: "A box for a choice that is on or off, in seven colors.",
