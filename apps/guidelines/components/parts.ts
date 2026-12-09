@@ -59,6 +59,11 @@ export const parts = [
     note: "Slides that move one at a time, by button, key or finger.",
   },
   {
+    id: "chart",
+    name: "Chart",
+    note: "Figures drawn as bars, lines or areas, in the colors of the brand.",
+  },
+  {
     id: "check",
     name: "Check box",
     note: "A box for a choice that is on or off, in seven colors.",
