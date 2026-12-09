@@ -8,6 +8,7 @@ import {
   openBrowser,
   openPage,
   pagePaths,
+  servesGilroy,
   skipsWithoutGilroy,
 } from "./pages.ts";
 
@@ -205,8 +206,10 @@ const measureSteadySections = async function measureSteadySections(page: Page) {
 };
 
 let browser: Browser;
+let isGilroyServed = false;
 before(async () => {
   browser = await openBrowser();
+  isGilroyServed = await servesGilroy(browser);
 });
 after(async () => {
   await browser.close();
@@ -220,16 +223,19 @@ describe(
   () => {
     for (const pagePath of pagePaths) {
       test(pagePath, async (testContext) => {
+        if (
+          skipsWithoutGilroy(
+            isGilroyServed,
+            testContext,
+            "the room of an example",
+          )
+        ) {
+          return;
+        }
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
         });
         const page = await openPage(context, pagePath);
-        if (
-          await skipsWithoutGilroy(page, testContext, "the room of an example")
-        ) {
-          await context.close();
-          return;
-        }
         const breaches = await page.evaluate(measurePlaces);
         breaches.push(...(await measureSteadySections(page)));
         await context.close();

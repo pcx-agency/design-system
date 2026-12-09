@@ -7,6 +7,7 @@ import {
   openBrowser,
   openPage,
   pagePaths,
+  servesGilroy,
   skipsWithoutGilroy,
 } from "./pages.ts";
 
@@ -48,8 +49,10 @@ const measureSideways = function measureSideways() {
 };
 
 let browser: Browser;
+let isGilroyServed = false;
 before(async () => {
   browser = await openBrowser();
+  isGilroyServed = await servesGilroy(browser);
 });
 after(async () => {
   await browser.close();
@@ -64,6 +67,15 @@ for (const width of [1440, 390, 360, 320]) {
     () => {
       for (const pagePath of pagePaths) {
         test(pagePath, async (testContext) => {
+          if (
+            skipsWithoutGilroy(
+              isGilroyServed,
+              testContext,
+              "the width of a page",
+            )
+          ) {
+            return;
+          }
           const isPhone = width < 768;
           const context = await browser.newContext({
             viewport: { width, height: 800 },
@@ -71,12 +83,6 @@ for (const width of [1440, 390, 360, 320]) {
             hasTouch: isPhone,
           });
           const page = await openPage(context, pagePath);
-          if (
-            await skipsWithoutGilroy(page, testContext, "the width of a page")
-          ) {
-            await context.close();
-            return;
-          }
           const breaches = await page.evaluate(measureSideways);
           await context.close();
           assertNoBreaches(breaches, `${pagePath} at ${width} pixels`);

@@ -7,6 +7,7 @@ import {
   openBrowser,
   openPage,
   pagePaths,
+  servesGilroy,
   skipsWithoutGilroy,
 } from "./pages.ts";
 
@@ -100,8 +101,10 @@ const measureLines = function measureLines() {
 };
 
 let browser: Browser;
+let isGilroyServed = false;
 before(async () => {
   browser = await openBrowser();
+  isGilroyServed = await servesGilroy(browser);
 });
 after(async () => {
   await browser.close();
@@ -115,16 +118,15 @@ describe(
   () => {
     for (const pagePath of pagePaths) {
       test(pagePath, async (testContext) => {
+        if (
+          skipsWithoutGilroy(isGilroyServed, testContext, "where a line breaks")
+        ) {
+          return;
+        }
         const context = await browser.newContext({
           viewport: { width: 1440, height: 900 },
         });
         const page = await openPage(context, pagePath);
-        if (
-          await skipsWithoutGilroy(page, testContext, "where a line breaks")
-        ) {
-          await context.close();
-          return;
-        }
         const breaches = await page.evaluate(measureLines);
         await context.close();
         assertNoBreaches(breaches, pagePath);
