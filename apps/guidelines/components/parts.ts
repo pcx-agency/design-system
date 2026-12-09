@@ -214,6 +214,11 @@ export const parts = [
     note: "The navigation of a tool at the side of the window.",
   },
   {
+    id: "skeleton",
+    name: "Skeleton",
+    note: "The shape of content that is still loading, drawn in quiet fields.",
+  },
+  {
     id: "slider",
     name: "Slider",
     note: "A value on a track, with one thumb or two.",

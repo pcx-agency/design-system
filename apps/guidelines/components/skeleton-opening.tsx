@@ -1,0 +1,55 @@
+import { SkeletonGroup } from "@pcx-agency/design-system/components/skeleton";
+import { skeletonMeasures } from "@pcx-agency/design-system/measures/skeleton";
+
+import { Opening, PartFigure } from "./opening";
+import { inWords } from "./opening-facts";
+import { figureLines } from "./skeleton-data";
+import { ProjectRow, ProjectRowWaiting } from "./skeleton-rows";
+
+const facts = [
+  { term: "Source", detail: "ShadCN" },
+  { term: "Primitives", detail: "None" },
+  { term: "Color", detail: "Ink" },
+  { term: "Wash", detail: `${skeletonMeasures.wash}%` },
+  { term: "Pieces", detail: inWords(skeletonMeasures.parts) },
+  { term: "Motion", detail: "Pulse" },
+];
+
+// The figure is a picture: its rows wait on one side and have arrived on the other, so a screen
+// reader skips it, and the group of the waiting rows says nothing on a page that is not loading.
+export const SkeletonOpening = function SkeletonOpening() {
+  return (
+    <Opening
+      title="Skeleton"
+      lead="A flat field in the place of something that is still on its way. It has the size of what it stands for, so nothing moves when the words arrive."
+      facts={facts}
+      figure={
+        <PartFigure
+          caption="Rows loading beside the same rows loaded"
+          size="min-h-70"
+          phoneSize="max-phone:min-h-60">
+          <div
+            className="flex flex-wrap justify-center gap-x-8 gap-y-8"
+            aria-hidden="true">
+            <div className="grid content-start gap-4">
+              <p className="label">Loading</p>
+              <SkeletonGroup className="grid gap-4">
+                {figureLines.map((line) => (
+                  <ProjectRowWaiting key={line.key} />
+                ))}
+              </SkeletonGroup>
+            </div>
+            <div className="grid content-start gap-4">
+              <p className="label">Loaded</p>
+              <div className="grid gap-4">
+                {figureLines.map((line) => (
+                  <ProjectRow key={line.key} line={line} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </PartFigure>
+      }
+    />
+  );
+};
