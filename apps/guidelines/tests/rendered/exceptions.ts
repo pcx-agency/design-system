@@ -158,6 +158,20 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
     reason: "Open point: the copy buttons of the frame are 36 pixels high.",
   },
   {
+    check: "room",
+    page: "/components/combo-box",
+    match: 'many: <div> "Projects in the weekly report',
+    reason:
+      "The hidden input of the form, from Base UI, is fixed at the corner of the window and clipped to nothing, so the measure reads it.",
+  },
+  {
+    check: "touch",
+    page: "/components/combo-box",
+    match: "many: <input combo-box-chips-input>",
+    reason:
+      "The field of chips takes a press anywhere and moves the focus to its input.",
+  },
+  {
     check: "touch",
     page: "/components/calendar",
     match: "<button calendar-day>",

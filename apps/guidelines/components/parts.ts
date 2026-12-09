@@ -69,6 +69,11 @@ export const parts = [
     note: "A panel that opens and closes, with no look of its own.",
   },
   {
+    id: "combo-box",
+    name: "Combo box",
+    note: "A field that filters a list as a person types, for one choice or many.",
+  },
+  {
     id: "context-menu",
     name: "Context menu",
     note: "The menu of a pointer, opened by a right-click or a long press.",
