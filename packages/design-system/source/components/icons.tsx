@@ -54,9 +54,127 @@ export const IconMore = function IconMore(props: IconProps) {
   );
 };
 
+// A lens, for a field that searches.
+export const IconSearch = function IconSearch(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <circle cx="7" cy="7" r="4.25" />
+      <path d="m10.25 10.25 3 3" />
+    </svg>
+  );
+};
+
+// A window with a bar at its side, for the button that opens and closes a side bar.
+export const IconPanel = function IconPanel(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <rect x="2.25" y="3.25" width="11.5" height="9.5" rx="1.5" />
+      <path d="M6.25 3.25v9.5" />
+    </svg>
+  );
+};
+
+// A sheet of a calendar, for the button that opens a date picker.
+export const IconCalendar = function IconCalendar(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <rect x="2.25" y="3.25" width="11.5" height="10.5" rx="1.5" />
+      <path d="M2.25 6.75h11.5M5.5 1.75v3M10.5 1.75v3" />
+    </svg>
+  );
+};
+
+// A page with a folded corner and a plus on it, for the action that adds a page.
+export const IconNewPage = function IconNewPage(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M9.25 1.75h-4.5a1.5 1.5 0 0 0-1.5 1.5v9.5a1.5 1.5 0 0 0 1.5 1.5h6.5a1.5 1.5 0 0 0 1.5-1.5v-7.5zM9.25 1.75v3.5h3.5M8 7.5v4M6 9.5h4" />
+    </svg>
+  );
+};
+
+// An arrow that rises out of an open box, for the action that shares a thing with others.
+export const IconShare = function IconShare(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M8 1.75v7.5M5.25 4.5 8 1.75l2.75 2.75M5.5 6.75h-1.25a1.5 1.5 0 0 0-1.5 1.5v4a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5v-4a1.5 1.5 0 0 0-1.5-1.5h-1.25" />
+    </svg>
+  );
+};
+
+// An arrow that comes down into a tray, for the action that exports files to the computer.
+export const IconExport = function IconExport(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M8 2.25v7.5M5.25 7 8 9.75 10.75 7M2.75 10.25v1.75a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5v-1.75" />
+    </svg>
+  );
+};
+
+// A person with a plus beside the head, for the action that invites a person to the team.
+export const IconInvite = function IconInvite(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <circle cx="6" cy="5.25" r="2.5" />
+      <path d="M1.75 13.5a4.25 4.25 0 0 1 8.5 0M12.5 3.75v3.5M10.75 5.5h3.5" />
+    </svg>
+  );
+};
+
+// Two sliders, each with its knob, for the action that opens the settings.
+export const IconSettings = function IconSettings(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M2.25 5H8M12 5h1.75M2.25 11H4M8 11h5.75" />
+      <circle cx="10" cy="5" r="2" />
+      <circle cx="6" cy="11" r="2" />
+    </svg>
+  );
+};
+
+// A globe with its lines, for a website, such as a project of the team that is a website.
+export const IconGlobe = function IconGlobe(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <circle cx="8" cy="8" r="6.25" />
+      <path d="M1.75 8h12.5M8 1.75c-1.6 1.7-2.4 3.78-2.4 6.25s.8 4.55 2.4 6.25M8 1.75c1.6 1.7 2.4 3.78 2.4 6.25s-.8 4.55-2.4 6.25" />
+    </svg>
+  );
+};
+
+// A shopping bag with its handle, for an online store, such as a project that sells online.
+export const IconBag = function IconBag(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <rect x="2.75" y="5.25" width="10.5" height="8.5" rx="1.5" />
+      <path d="M5.5 7.5V4.75a2.5 2.5 0 0 1 5 0V7.5" />
+    </svg>
+  );
+};
+
+// A page with a folded corner and two lines of words, for a document or a page of a website.
+export const IconFile = function IconFile(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M9.25 1.75h-4.5a1.5 1.5 0 0 0-1.5 1.5v9.5a1.5 1.5 0 0 0 1.5 1.5h6.5a1.5 1.5 0 0 0 1.5-1.5v-7.5zM9.25 1.75v3.5h3.5M6 8.5h4M6 11h2.5" />
+    </svg>
+  );
+};
+
+// A frame with a sun and a hill, for a picture, such as a layout of a page saved as a picture.
+export const IconPicture = function IconPicture(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="1.5" />
+      <circle cx="5.75" cy="6.25" r="1.25" />
+      <path d="m13.75 10.25-2.47-2.47a1 1 0 0 0-1.41 0L4.25 13.25" />
+    </svg>
+  );
+};
+
 // The marks of a status are one circle with a sign inside, and the sign is what tells them
 // apart, so a status never leans on color alone: a cross for an error, a mark of exclamation
-// for a warning and a check for a success.
+// for a warning, a check for a success and the letter of a note for a note.
 
 // A circle with a cross, for the message of an error.
 export const IconError = function IconError(props: IconProps) {
@@ -84,6 +202,57 @@ export const IconSuccess = function IconSuccess(props: IconProps) {
     <svg {...propsMark} {...props}>
       <circle cx="8" cy="8" r="6.25" />
       <path d="M5.25 8.25 7.25 10.25 10.75 6" />
+    </svg>
+  );
+};
+
+// A circle with the letter of a note, for the message of a note.
+export const IconNote = function IconNote(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <circle cx="8" cy="8" r="6.25" />
+      <path d="M8 7.5V11M8 5h.01" />
+    </svg>
+  );
+};
+
+// The sign of a status alone, without the circle, for a part that draws the status in a tile:
+// the tile is the shape, so a circle in it would be a shape inside a shape. The line is heavier
+// than a mark's, because the sign stands alone on a field of color.
+const propsSign = { ...propsMark, strokeWidth: 2 } as const;
+
+// A cross, for the tile of an error.
+export const IconSignError = function IconSignError(props: IconProps) {
+  return (
+    <svg {...propsSign} {...props}>
+      <path d="m4.25 4.25 7.5 7.5M11.75 4.25l-7.5 7.5" />
+    </svg>
+  );
+};
+
+// A mark of exclamation, for the tile of a warning.
+export const IconSignWarning = function IconSignWarning(props: IconProps) {
+  return (
+    <svg {...propsSign} {...props}>
+      <path d="M8 3.25v5.5M8 12.5h.01" />
+    </svg>
+  );
+};
+
+// A check, for the tile of a success.
+export const IconSignSuccess = function IconSignSuccess(props: IconProps) {
+  return (
+    <svg {...propsSign} {...props}>
+      <path d="M3.25 8.5 6.5 11.75 12.75 4.5" />
+    </svg>
+  );
+};
+
+// The letter of a note, for the tile of a note.
+export const IconSignNote = function IconSignNote(props: IconProps) {
+  return (
+    <svg {...propsSign} {...props}>
+      <path d="M8 7.25v5.5M8 3.5h.01" />
     </svg>
   );
 };
