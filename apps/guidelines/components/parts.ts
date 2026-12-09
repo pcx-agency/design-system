@@ -19,6 +19,11 @@ export const parts = [
     note: "A dialog for a choice a person must make.",
   },
   {
+    id: "aspect-ratio",
+    name: "Aspect ratio",
+    note: "A box that keeps its shape at every width.",
+  },
+  {
     id: "badge",
     name: "Badge",
     note: "A small label for a state or a kind. Three looks in seven colors.",
