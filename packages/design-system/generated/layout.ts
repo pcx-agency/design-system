@@ -112,7 +112,7 @@ export const layout = {
     {
       "key": "narrow",
       "name": "Narrow",
-      "description": "Large phones, and small tablets held upright.",
+      "description": "Large phones, and small tablets in portrait.",
       "upTo": 760,
       "variant": "max-narrow",
       "frame": {

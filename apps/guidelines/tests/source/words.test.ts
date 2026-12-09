@@ -58,6 +58,7 @@ const wordsRefused: readonly { word: RegExp; instead: string }[] = [
   { word: /e\.g\./i, instead: 'write "for example"' },
   { word: /etc\./i, instead: "name the things, or reword" },
   { word: /info/i, instead: 'write "information", or reword' },
+  { word: /uprights?/i, instead: 'write "vertical"' },
 ];
 
 // Refused words that stand today, each with its file, its word and its reason. Each is an open
