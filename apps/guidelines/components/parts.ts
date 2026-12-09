@@ -164,6 +164,11 @@ export const parts = [
     note: "A bar of links and triggers for the main pages of a website.",
   },
   {
+    id: "one-time-code",
+    name: "One-time code",
+    note: "A code typed one character at a time, in boxes that share lines.",
+  },
+  {
     id: "pagination",
     name: "Pagination",
     note: "Links to the pages of a long list.",

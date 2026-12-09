@@ -402,6 +402,7 @@ const piecesThatTakeFocus = [
   /^tabs\.(?:Tab|Panel)$/,
   /^slider\.Thumb$/,
   /^(?:checkbox|radio|switch)\.Root$/,
+  /^otp-field\.Input$/,
   /^(?:button|input|toggle)$/,
 ];
 
@@ -517,6 +518,8 @@ const withoutBoxForTouch: Record<string, string> = {
     "No reason in its comment, so a fault to fix or to explain there: the Input, inside the line of the group.",
   "native-select.tsx NativeSelect":
     "No reason in its comment, so a fault to fix or to explain there: a field 40 pixels tall, with no box.",
+  "one-time-code.tsx OneTimeCodeInput":
+    "Characters stand edge on edge with no room between them, so a taller target would cover the next one.",
 };
 
 // The touch target is the button's: on a touch screen an unseen box, centered on the part, never
