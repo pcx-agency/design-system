@@ -44,6 +44,15 @@ const colorKeys = [
 const [, colorBlock = ""] =
   /color: \{([^]+?)\n\s{6}\},\n\s{4}\},/.exec(source) ?? [];
 
+// The classes of one color. The key is read at the start of its line, so `ink` never reads the
+// end of `digital-pink`.
+const classesOf = function classesOf(key: string) {
+  const [, classes = ""] =
+    new RegExp(`^\\s*"?${key}"?:\\s*\\n?\\s*"([^"]+)"`, "m").exec(colorBlock) ??
+    [];
+  return classes;
+};
+
 // The first argument of the `cva` call: what every color shares, which is the error theme.
 const [, base = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
 const baseClasses = base.split(" ");
@@ -58,8 +67,7 @@ test("the slider has the seven colors of the button, and electric blue is the de
 
 test("every color gives the fill and the strong fill, from the same roles as the button", () => {
   for (const key of colorKeys) {
-    const [, block = ""] =
-      new RegExp(`"?${key}"?:\\s*\\n?\\s*"([^"]+)"`).exec(colorBlock) ?? [];
+    const block = classesOf(key);
     assert.match(block, /\[--slider-fill:var\(--role-[a-z-]+\)\]/, key);
     assert.match(block, /\[--slider-fill-strong:var\(--role-[a-z-]+\)\]/, key);
     const roles = [
@@ -89,9 +97,8 @@ test("the track is 4 pixels thick, a pill, and its empty part is named by the co
 
 // The empty part of the track, as each color names it: a role, or a share of a role.
 const emptyPartOf = function emptyPartOf(key: string) {
-  const [, block = ""] =
-    new RegExp(`"?${key}"?:\\s*\\n?\\s*"([^"]+)"`).exec(colorBlock) ?? [];
-  const [, value = ""] = /\[--slider-track:([^\]]+)\]/.exec(block) ?? [];
+  const [, value = ""] =
+    /\[--slider-track:([^\]]+)\]/.exec(classesOf(key)) ?? [];
   const [, mixed = "", share = ""] =
     /^color-mix\(in_srgb,var\(--role-([a-z-]+)\)_(\d+)%,transparent\)$/.exec(
       value,
@@ -100,7 +107,7 @@ const emptyPartOf = function emptyPartOf(key: string) {
   return { role, share: share === "" ? 100 : Number(share) };
 };
 
-test("a color of the theme takes the line of a field for the empty part, and a fixed ink takes itself", () => {
+test("a color of the theme takes the quiet line for the empty part, and a fixed ink takes a wash of itself", () => {
   for (const key of colorKeys.slice(0, 5)) {
     assert.deepEqual(emptyPartOf(key), {
       role: measures.track.role,
@@ -115,32 +122,45 @@ test("a color of the theme takes the line of a field for the empty part, and a f
   }
 });
 
-// The fault this names: the empty part was the ink of the frame of the theme at 30 percent on
-// every slider. A slider in the light ink stands on a dark field in both themes, and in the
-// light theme the dark purple of the frame was lost on it, close to one to one. The same held
-// for the dark ink on a light field in the dark theme.
-test("the empty part of the track reaches three to one against the ground it stands on, in both themes", () => {
+// The owner's note of 2026-12-09: in the light theme the filled part was hard to tell from the
+// empty part. The empty part was the line of a field, held at three to one against the ground,
+// and the filled part the ink of its color, held at AA against it, so both were dark and only
+// their hue told them apart. The empty part is now the quiet line, and the filled part reaches
+// three to one against it, in an error too. The numbers are read from the tokens, so a change
+// of a color that brings the two close again fails here.
+test("the filled part reaches three to one against the empty part, in every color, in an error, and in both themes", () => {
   // The field a fixed ink is made for is the other fixed ink.
   const fields: Record<string, string> = {
     "dark-ink": "light-ink",
     "light-ink": "dark-ink",
   };
+  const roleForRange = function roleForRange(key: string) {
+    return (
+      /\[--slider-ink:var\(--role-([a-z-]+)\)\]/.exec(classesOf(key))?.[1] ?? ""
+    );
+  };
   for (const theme of themes) {
     const document = themeDocument(theme);
-    const role = (name: string) => resolveColor(document, `role.${name}`).hex;
+    const role = (name: string) => resolveColor(document, `role.${name}`);
     for (const key of colorKeys) {
-      const ground = role(fields[key] ?? "ground");
+      const ground = role(fields[key] ?? "ground").hex;
       const { role: name, share } = emptyPartOf(key);
-      const empty = mixOnto(role(name), ground, share / 100);
-      const ratio = contrastRatio(empty, ground);
+      // A role may be a wash itself, as the quiet line is, so its own strength counts too.
+      const { hex, alpha } = role(name);
+      const empty = mixOnto(hex, ground, alpha * (share / 100));
+      const filled = contrastRatio(role(roleForRange(key)).hex, empty);
       assert.ok(
-        ratio >= measures.track.contrast,
-        `${theme} ${key}: ${ratio.toFixed(2)}`,
+        filled >= measures.track.contrast,
+        `${theme} ${key}: ${filled.toFixed(2)}`,
       );
-      // On a field of its own, the filled part is still told from the empty part.
-      if (key in fields) {
-        const filled = contrastRatio(role(key), empty);
-        assert.ok(filled >= 3, `${theme} ${key} filled: ${filled.toFixed(2)}`);
+      // An error keeps the empty part and turns the filled part to the error ink. The fixed
+      // inks stand on a color field, where an error is never shown.
+      if (!(key in fields)) {
+        const error = contrastRatio(role("error-ink").hex, empty);
+        assert.ok(
+          error >= measures.track.contrast,
+          `${theme} ${key} in an error: ${error.toFixed(2)}`,
+        );
       }
     }
   }

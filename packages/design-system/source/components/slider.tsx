@@ -12,17 +12,19 @@ import { classNames } from "../class-names.ts";
 // the ground, so the thumb and the filled part are found on any ground, in both themes. The
 // first three are the button's roles, so a slider and a button of one color stand in one fill.
 //
-// The empty part of the track shows how far the thumb can go, so it reaches three to one against
-// the ground it stands on. A color of the theme stands on the ground of the theme, and takes
-// the line of a field: Slate, the color of quiet lines. An ink that stays the same in every
-// theme stands on a field of its own, where a role of the theme can be lost, so it draws the
-// empty part from itself, at half strength.
+// The empty part of the track is quiet, so the filled part reaches three to one against it, in
+// both themes and in every color: where the two meet is the value, and a person must see it.
+// The empty part needs no three to one against the ground, because the thumb shows the value
+// and how far it can go. A color of the theme stands on the ground of the theme, and takes the
+// quiet line of the system. An ink that stays the same in every theme stands on a field of its
+// own, where a role of the theme can be lost, so it draws the empty part from itself, as a wash
+// of a fifth.
 //
 // In an error the value turns to the error color: the filled part, the line of the thumb, its
 // fill and its fill under the pointer take the roles of an error. The empty part stays the
 // quiet line it is at rest. The owner's rule of 2026-12-07: a red filled part over a red track
-// is poor, so the track never takes the error color, and the filled part reads against it as
-// it does at rest.
+// is poor, so the track never takes the error color, and the filled part reads against it, at
+// three to one or more, as it does at rest.
 //
 // The look answers `data-invalid` on the root, which Base UI sets where a field marks the
 // slider. Outside a field a caller sets `aria-invalid` on the slider, as on any control, and
@@ -34,22 +36,22 @@ export const sliderVariants = cva(
     variants: {
       color: {
         "deep-tech-purple":
-          "[--slider-fill:var(--role-deep-tech-purple-fill)] [--slider-fill-strong:var(--role-deep-tech-purple-fill-strong)] [--slider-ink:var(--role-deep-tech-purple-ink)] [--slider-track:var(--role-field-line)]",
+          "[--slider-fill:var(--role-deep-tech-purple-fill)] [--slider-fill-strong:var(--role-deep-tech-purple-fill-strong)] [--slider-ink:var(--role-deep-tech-purple-ink)] [--slider-track:var(--role-line)]",
         "electric-blue":
-          "[--slider-fill:var(--role-electric-blue-fill)] [--slider-fill-strong:var(--role-electric-blue-fill-strong)] [--slider-ink:var(--role-electric-blue-ink)] [--slider-track:var(--role-field-line)]",
+          "[--slider-fill:var(--role-electric-blue-fill)] [--slider-fill-strong:var(--role-electric-blue-fill-strong)] [--slider-ink:var(--role-electric-blue-ink)] [--slider-track:var(--role-line)]",
         "digital-pink":
-          "[--slider-fill:var(--role-digital-pink-fill)] [--slider-fill-strong:var(--role-digital-pink-fill-strong)] [--slider-ink:var(--role-digital-pink-ink)] [--slider-track:var(--role-field-line)]",
+          "[--slider-fill:var(--role-digital-pink-fill)] [--slider-fill-strong:var(--role-digital-pink-fill-strong)] [--slider-ink:var(--role-digital-pink-ink)] [--slider-track:var(--role-line)]",
         "innovation-yellow":
-          "[--slider-fill:var(--role-innovation-yellow-fill)] [--slider-fill-strong:var(--role-innovation-yellow-fill-strong)] [--slider-ink:var(--role-innovation-yellow-ink)] [--slider-track:var(--role-field-line)]",
+          "[--slider-fill:var(--role-innovation-yellow-fill)] [--slider-fill-strong:var(--role-innovation-yellow-fill-strong)] [--slider-ink:var(--role-innovation-yellow-ink)] [--slider-track:var(--role-line)]",
         // The ink of the theme: light in the dark theme, dark in the light one.
         "ink":
-          "[--slider-fill:var(--role-ink)] [--slider-fill-strong:var(--role-ink-strong)] [--slider-ink:var(--role-ink)] [--slider-track:var(--role-field-line)]",
+          "[--slider-fill:var(--role-ink)] [--slider-fill-strong:var(--role-ink-strong)] [--slider-ink:var(--role-ink)] [--slider-track:var(--role-line)]",
         // The two inks that stay the same in every theme, for a slider on a color field. The
-        // empty part of their track is the ink itself at half strength, so it follows the field.
+        // empty part of their track is a wash of the ink itself, so it follows the field.
         "dark-ink":
-          "[--slider-fill:var(--role-dark-ink)] [--slider-fill-strong:var(--role-dark-ink-strong)] [--slider-ink:var(--role-dark-ink)] [--slider-track:color-mix(in_srgb,var(--role-dark-ink)_50%,transparent)]",
+          "[--slider-fill:var(--role-dark-ink)] [--slider-fill-strong:var(--role-dark-ink-strong)] [--slider-ink:var(--role-dark-ink)] [--slider-track:color-mix(in_srgb,var(--role-dark-ink)_20%,transparent)]",
         "light-ink":
-          "[--slider-fill:var(--role-light-ink)] [--slider-fill-strong:var(--role-light-ink-strong)] [--slider-ink:var(--role-light-ink)] [--slider-track:color-mix(in_srgb,var(--role-light-ink)_50%,transparent)]",
+          "[--slider-fill:var(--role-light-ink)] [--slider-fill-strong:var(--role-light-ink-strong)] [--slider-ink:var(--role-light-ink)] [--slider-track:color-mix(in_srgb,var(--role-light-ink)_20%,transparent)]",
       },
     },
     defaultVariants: {
@@ -96,9 +98,9 @@ export type SliderProps<Value extends SliderValue = SliderValue> = Omit<
 // `aria-invalid`, and the words that say what is wrong are tied to it with
 // `aria-describedby`. Both reach the input of every thumb, which is what a person moves.
 //
-// The track is 4 pixels thick, and its empty part is a quiet line that is found on the ground it
-// stands on. The thumb is a circle of 20 pixels with a hairline in the ink of its color,
-// and it takes the strong fill under the pointer and while it is dragged. It shows the focus
+// The track is 4 pixels thick, and its empty part is a quiet line, against which the filled
+// part stands out clearly. The thumb is a circle of 20 pixels with a hairline in the ink of its
+// color, and it takes the strong fill under the pointer and while it is dragged. It shows the focus
 // outline of the button, and on a touch screen it takes a press within 44 pixels each way.
 export const Slider = function Slider<Value extends SliderValue = SliderValue>({
   className,

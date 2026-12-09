@@ -15,12 +15,14 @@ export const sliderMeasures = {
   track: {
     // How thick the track is.
     thickness: 4,
-    // The empty part of a color of the theme: the line of a field, which is Slate.
-    role: "field-line",
+    // The empty part of a color of the theme: the quiet line of the system.
+    role: "line",
     // An ink that stays the same in every theme draws the empty part from itself, at this
     // share in percent.
-    share: 50,
-    // The least contrast of the empty part against the ground it stands on.
+    share: 20,
+    // The least contrast of the filled part against the empty part, in every color, in an
+    // error too, and in both themes. The empty part needs none against the ground: the thumb
+    // shows the value.
     contrast: 3,
   },
   // How long the thumb takes to change color.

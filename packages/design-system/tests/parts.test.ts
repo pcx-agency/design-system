@@ -644,6 +644,9 @@ const inlineControl =
 const sheetEdge =
   "The height is the window less 64 pixels, and the room keeps clear of the home bar and the notch.";
 
+const reasonForTrack =
+  "An ink that stays the same in every theme draws the empty track from itself, as a wash of 20 percent, so the filled part reaches three to one against it.";
+
 const valuesApart: Record<string, string> = {
   "check.tsx rounded-[calc(var(--radius-control)/2)]":
     "The corner is half the corner of a control: no utility draws half of it.",
@@ -678,8 +681,8 @@ const valuesApart: Record<string, string> = {
   "sheet.tsx max-h-[calc(100dvh-(--spacing(16)))]": sheetEdge,
   "sheet.tsx pb-[calc(--spacing(6)+env(safe-area-inset-bottom))]": sheetEdge,
   "sheet.tsx pt-[calc(--spacing(6)+env(safe-area-inset-top))]": sheetEdge,
-  "slider.tsx [--slider-track:color-mix(in_srgb,var(--role-*)_50%,transparent)]":
-    "An ink that stays the same in every theme draws the empty track from itself, at half strength.",
+  "slider.tsx [--slider-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
+    reasonForTrack,
   "toggle.tsx [--toggle-line:color-mix(in_srgb,var(--role-*)_40%,transparent)]":
     "The line is the ink at 40 percent, as in the outline button.",
   "toggle.tsx [--toggle-quiet-ink:color-mix(in_srgb,var(--role-*)_72%,transparent)]":

@@ -73,7 +73,7 @@ export const SliderValues = function SliderValues() {
         <Row
           width="field-large"
           name="Vertical"
-          description="It is the same part, turned upright. Its box sets the height, and the value grows upward."
+          description="It is the same part, set vertical. Its box sets the height, and the value grows upward."
           code='orientation="vertical"'>
           <div className="flex w-full items-stretch justify-center gap-6">
             <div
