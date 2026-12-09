@@ -39,9 +39,10 @@ export type ReadoutItem = {
 
 type ReadoutsProps = {
   items: readonly ReadoutItem[];
-  // The label stands over its value, or at the start of one line with the value at its end,
-  // for a list of short values. In columns, each value stands under the field it reads, in
-  // the two columns of a form with the same room between them.
+  // The label stands over its value, or at the start of one line with the value at its end.
+  // Beside is only for the wide column under an example: in the narrow column of a section a
+  // long value would break the label, so a read-out there is stacked. In columns, each value
+  // stands under the field it reads, in the two columns of a form with the same room between.
   layout?: "stacked" | "beside" | "columns";
   // The room above the read-out, as classes.
   className?: string;
@@ -70,9 +71,16 @@ export const Readouts = function Readouts({
               ? "flex items-baseline justify-between gap-4"
               : "grid gap-2"
           }>
-          <dt className="label">{item.label}</dt>
+          <dt
+            className={isBeside ? "shrink-0 label whitespace-nowrap" : "label"}>
+            {item.label}
+          </dt>
           <dd
-            className="text-heading text-ink"
+            className={
+              isBeside
+                ? "text-end text-heading text-ink"
+                : "text-heading text-ink"
+            }
             aria-live={item.isSilent ? undefined : "polite"}>
             {item.value}
           </dd>
