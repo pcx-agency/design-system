@@ -49,6 +49,11 @@ export const parts = [
     note: "A quiet frame around one thing, alone or in a group that shares lines.",
   },
   {
+    id: "carousel",
+    name: "Carousel",
+    note: "Slides that move one at a time, by button, key or finger.",
+  },
+  {
     id: "check",
     name: "Check box",
     note: "A box for a choice that is on or off, in seven colors.",
