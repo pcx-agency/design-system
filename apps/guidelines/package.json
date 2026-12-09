@@ -8,6 +8,7 @@
     "dev": "next dev --port 4260",
     "build": "next build",
     "start": "next start --port 4260",
+    "check:pages": "node tests/rendered/run.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test \"tests/source/**/*.test.ts\""
   },
@@ -23,6 +24,7 @@
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "playwright-core": "1.65.2",
     "postcss": "8.5.34",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"

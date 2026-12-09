@@ -31,9 +31,10 @@ export default [
     rules: { "import-x/extensions": ["error", "ignorePackages"] },
   },
   {
-    // Node runs the source tests of the website the same way, so they write the extension too.
+    // Node runs the tests of the website as they are, the tests of its source and the checks of
+    // its rendered pages alike, so their imports name the file with its extension too.
     name: "design-system/website-tests",
-    files: ["apps/guidelines/tests/source/**/*.ts"],
+    files: ["apps/guidelines/tests/**/*.ts"],
     rules: { "import-x/extensions": ["error", "ignorePackages"] },
   },
 ];
