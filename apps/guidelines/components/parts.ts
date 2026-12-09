@@ -74,6 +74,11 @@ export const parts = [
     note: "A field that filters a list as a person types, for one choice or many.",
   },
   {
+    id: "command",
+    name: "Command",
+    note: "A list of actions a person searches by typing, alone or in a dialog.",
+  },
+  {
     id: "context-menu",
     name: "Context menu",
     note: "The menu of a pointer, opened by a right-click or a long press.",
