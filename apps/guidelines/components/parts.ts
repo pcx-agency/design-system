@@ -79,6 +79,11 @@ export const parts = [
     note: "A surface from an edge of the window that follows the finger.",
   },
   {
+    id: "empty",
+    name: "Empty",
+    note: "What a place shows when it holds nothing yet, with a way forward.",
+  },
+  {
     id: "field",
     name: "Field",
     note: "A control with its label, its description and its status.",
