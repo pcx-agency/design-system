@@ -2,3 +2,24 @@
    Tailwind doesn't read the files of a package on its own, so this names the components:
    every class they use is kept. */
 @source "./components";
+
+/* The Toast, on Sonner. Sonner adds its own styles to the page, outside every layer, so they
+   win over the classes of the toast, which stand in the layer of utilities. Two of them would
+   undo the system: the font of the system interface on the list of toasts, and no outline on a
+   toast. These rules stand outside the layers too, and name more than Sonner does, so they win:
+   the list takes the font of the page, and a toast takes the outline its classes give it, the
+   focus outline of the button. Every other rule of Sonner's, the stack and its motion, stays. */
+section > [data-sonner-toaster] {
+  font-family: inherit;
+}
+
+[data-sonner-toaster] [data-sonner-toast] {
+  outline: revert-layer;
+}
+
+/* The close button of the toast is the part's own, after the words. A toast under way has none,
+   as in Sonner: its close button stands out of the page until the work ends, for the eye, a
+   screen reader and Tab alike. */
+[data-sonner-toast][data-type="loading"] [data-close-button] {
+  display: none;
+}

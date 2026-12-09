@@ -159,6 +159,11 @@ export const parts = [
     note: "A row of tabs that shows one panel at a time.",
   },
   {
+    id: "toast",
+    name: "Toast",
+    note: "A short message that appears at the edge and goes.",
+  },
+  {
     id: "toggle",
     name: "Toggle",
     note: "A button with two states, on and off.",
