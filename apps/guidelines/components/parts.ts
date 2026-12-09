@@ -44,6 +44,11 @@ export const parts = [
     note: "Buttons that belong together, joined into one shape.",
   },
   {
+    id: "calendar",
+    name: "Calendar",
+    note: "A month of days to pick one day or a range, with a date picker.",
+  },
+  {
     id: "card",
     name: "Card",
     note: "A quiet frame around one thing, alone or in a group that shares lines.",
