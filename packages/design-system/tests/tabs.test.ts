@@ -62,7 +62,7 @@ const triggerPill = classesOf("classesForTriggerPill");
 const indicator = classesOf("classesForIndicator");
 const indicatorLine = classesOf("classesForIndicatorLine");
 const flat = classesOf("classesForIndicatorFlat");
-const upright = classesOf("classesForIndicatorUpright");
+const vertical = classesOf("classesForIndicatorVertical");
 const indicatorPill = classesOf("classesForIndicatorPill");
 const list = classesOf("classesForList");
 const listLine = classesOf("classesForListLine");
@@ -107,7 +107,7 @@ test("the line of the current tab is Electric Blue with round ends, drawn by the
     measures.indicator,
   );
   assert.equal(
-    pixelsOf(upright, "data-[orientation=vertical]:w"),
+    pixelsOf(vertical, "data-[orientation=vertical]:w"),
     measures.indicator,
   );
   for (const name of [
@@ -116,7 +116,7 @@ test("the line of the current tab is Electric Blue with round ends, drawn by the
     "data-[orientation=vertical]:h-(--active-tab-height)",
     "data-[orientation=vertical]:translate-y-(--active-tab-top)",
   ]) {
-    assert.ok([...flat, ...upright].includes(name), name);
+    assert.ok([...flat, ...vertical].includes(name), name);
   }
 });
 
@@ -136,7 +136,7 @@ test("the room between the list and its panel is the measures", () => {
   assert.equal(pixelsOf(tabs, "gap"), measures.room.flat);
   assert.equal(
     pixelsOf(tabs, "data-[orientation=vertical]:gap"),
-    measures.room.upright,
+    measures.room.vertical,
   );
 });
 
@@ -316,7 +316,7 @@ test("the line look draws no class of the pill look, and the pill look none of t
     ...listLine,
     ...indicatorLine,
     ...flat,
-    ...upright,
+    ...vertical,
     ...triggerLine,
   ];
   const pill = [...listPill, ...indicatorPill, ...triggerPill];

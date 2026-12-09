@@ -9,7 +9,7 @@ import { TabsLooks } from "../../../components/tabs-looks";
 import { TabsOpening } from "../../../components/tabs-opening";
 import { TabsRules } from "../../../components/tabs-rules";
 import { TabsStates } from "../../../components/tabs-states";
-import { TabsUpright } from "../../../components/tabs-upright";
+import { TabsVertical } from "../../../components/tabs-vertical";
 
 export const metadata: Metadata = {
   title: "Tabs: PCX brand guidelines",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const links = [
   { id: "looks", name: "Looks" },
   { id: "flat", name: "Flat" },
-  { id: "upright", name: "Upright" },
+  { id: "vertical", name: "Vertical" },
   { id: "disabled", name: "Disabled" },
   { id: "states", name: "States" },
   { id: "in-use", name: "In use" },
@@ -32,7 +32,7 @@ const TabsPage = function TabsPage() {
       <Band />
       <TabsLooks />
       <TabsFlat />
-      <TabsUpright />
+      <TabsVertical />
       <TabsDisabled />
       <TabsStates />
       <TabsInUse />

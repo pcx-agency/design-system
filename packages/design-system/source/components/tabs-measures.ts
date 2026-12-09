@@ -16,8 +16,9 @@ export const tabsMeasures = {
   // of the current tab in the line look.
   hairline: 1,
   indicator: 2,
-  // The room between the list and its panel: above the panel, or beside it when upright.
-  room: { flat: 16, upright: 24 },
+  // The room between the list and its panel: above the panel, or beside it when the tabs are
+  // vertical.
+  room: { flat: 16, vertical: 24 },
   // How long the line takes to slide to the current tab.
   motion: menuMeasures.motion,
   // How far the focus outline of a tab stands inside it, so the scrolling list never clips it.

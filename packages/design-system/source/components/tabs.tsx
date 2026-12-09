@@ -21,12 +21,14 @@ const classesForTabs =
   "flex min-w-0 flex-col gap-4 data-[orientation=vertical]:flex-row data-[orientation=vertical]:gap-6";
 
 // What every list has, in either look. A list that is longer than its room scrolls inside
-// itself, so the page never scrolls sideways. Upright, the tabs stand in a column.
+// itself, so the page never scrolls sideways. Vertical tabs stand in a column. Its bar is
+// hidden in every browser: a thumb under the tabs would read as a second line of the current
+// tab. The arrow keys still bring every tab into view.
 const classesForList =
-  "relative flex min-w-0 shrink-0 data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden data-[orientation=vertical]:flex-col [scrollbar-width:thin]";
+  "relative flex min-w-0 shrink-0 data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden data-[orientation=vertical]:flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 // The line look: the list stands on a hairline in the quiet line, at its end when the tabs are
-// upright.
+// vertical.
 const classesForListLine =
   "data-[orientation=horizontal]:border-b data-[orientation=horizontal]:border-line data-[orientation=vertical]:border-r data-[orientation=vertical]:border-line";
 
@@ -63,7 +65,7 @@ const classesForIndicator =
 const classesForIndicatorLine = "bg-electric-blue-ink";
 const classesForIndicatorFlat =
   "data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:w-(--active-tab-width) data-[orientation=horizontal]:translate-x-(--active-tab-left)";
-const classesForIndicatorUpright =
+const classesForIndicatorVertical =
   "data-[orientation=vertical]:top-0 data-[orientation=vertical]:right-0 data-[orientation=vertical]:h-(--active-tab-height) data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:translate-y-(--active-tab-top)";
 
 // The pill look: a pill of the size of the current tab, in the fill of Electric Blue, with the
@@ -75,7 +77,7 @@ const classesForIndicatorPill =
 const tabsIndicatorVariants = cva(classesForIndicator, {
   variants: {
     variant: {
-      line: `${classesForIndicatorLine} ${classesForIndicatorFlat} ${classesForIndicatorUpright}`,
+      line: `${classesForIndicatorLine} ${classesForIndicatorFlat} ${classesForIndicatorVertical}`,
       pill: classesForIndicatorPill,
     },
   },
@@ -146,7 +148,7 @@ export const Tabs = function Tabs({ className, ...props }: TabsProps) {
 export type TabsListProps = ClassNamed<TabsPrimitive.List.Props> &
   VariantProps<typeof tabsListVariants>;
 
-// The row of tabs, or the column of them when the tabs are upright. The arrow keys move the
+// The row of tabs, or the column of them when the tabs are vertical. The arrow keys move the
 // focus between the tabs, Home and End jump to the first and the last, and Enter or Space
 // choose. `activateOnFocus` chooses on the arrow keys too. It draws the mark of the current
 // tab: a line under it, or with `variant="pill"` a pill behind it.

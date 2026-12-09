@@ -15,7 +15,7 @@ export const TabsRules = function TabsRules() {
     `A tab is ${measures.tab.height} pixels tall, with ${measures.tab.padding} pixels of room at each side of its words and ${measures.tab.gap} pixels between an icon and the words. It doesn't grow on a touch screen, but it takes a press within ${measures.touch} pixels, except in a column, where the boxes of stacked tabs would overlap.`,
     `A tab is set in the small style at the semi-bold weight, ${semiBold?.value}, as a button is. It is quiet in the muted ink, and takes the ink when it is current or under the pointer, with no fill in any state.`,
     `The current tab stands on a line of ${measures.indicator} pixels in Electric Blue with round ends, drawn by Base UI's indicator. It slides to the next tab in ${measures.motion} milliseconds, and with reduced motion it only jumps.`,
-    "The list stands on a hairline in the quiet line. Upright, the tabs stand in a column, and the line and the hairline stand at their end.",
+    "The list stands on a hairline in the quiet line. Vertical tabs stand in a column, and the line and the hairline stand at their end.",
     "A list that is longer than its room scrolls sideways inside itself, and the page around it never does.",
     "The arrow keys move the focus: left and right for a row, up and down for a column. Home and End go to the first and the last tab, and the focus wraps from the last to the first. Enter and Space choose the tab, and Tab leaves the list for the panel.",
     "A disabled tab is half as strong and takes no press. The arrow keys still stop on it, and Enter and Space do nothing there.",

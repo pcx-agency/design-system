@@ -42,9 +42,9 @@ export const tabsProject: readonly WordsForTabsPanel[] = [
     name: "Files",
     kind: "list",
     lines: [
-      { start: "Brief.pdf", end: `${ownerName}, May 4` },
-      { start: "Page list.pdf", end: `${editorName}, May 8` },
-      { start: "Home layout.png", end: `${nextEditorName}, May 12` },
+      { start: "brief.pdf", end: `${ownerName}, May 4` },
+      { start: "page-list.pdf", end: `${editorName}, May 8` },
+      { start: "home-layout.png", end: `${nextEditorName}, May 12` },
     ],
   },
   {
@@ -145,10 +145,10 @@ export const tabsLooks: readonly RowForTabsLook[] = [
     code: 'variant="pill"',
   },
   {
-    key: "pill-upright",
+    key: "pill-vertical",
     variant: "pill",
     orientation: "vertical",
-    name: "Pill, upright",
+    name: "Pill, vertical",
     description:
       "The pills stand in a column, in a rounded line that holds the first and the last tab. It fits the narrow side of a project screen, beside the panel it opens.",
     code: 'orientation="vertical"',
