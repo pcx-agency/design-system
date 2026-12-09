@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { contrastRatio } from "../source/color-math.ts";
 import { toggleGroupMeasures as measures } from "../source/components/toggle-group-measures.ts";
+import { themeDocument, themes } from "../source/outputs.ts";
+import { resolveColor } from "../source/tokens.ts";
 
 // The classes of the toggle group, read from its source and from the toggle's, whose constants
 // it takes: a test can't run the components themselves.
@@ -128,45 +131,51 @@ test("both looks of a group item hold the focus outline, the disabled look and t
 // The unit of space, in pixels.
 const unit = 4;
 
-test("the three heights of the toggle group are multiples of the unit of space", () => {
-  const heights = ["small", "default", "large"].map((size) => {
-    const classes = entry(group, size);
-    const [, number = ""] = /h-(\d+)\b/.exec(classes) ?? [];
-    return Number(number) * unit;
-  });
-  assert.deepEqual(heights, [32, 40, 48]);
-  for (const height of heights) {
+// The fault this names: the group had three sizes that no example needed. It has one now, and
+// no variant, compound variant or value of its context names a size.
+test("the toggle group has one size, and nothing names a size", () => {
+  assert.doesNotMatch(own, /\bsizes?\b(?!-)/);
+  assert.doesNotMatch(own, /compoundVariants/);
+  assert.doesNotMatch(own, /\b(small|large):/);
+});
+
+test("the measures hold the height of a row, of a pill item and of an item of a column", () => {
+  assert.equal(unit, measures.unit);
+  assert.equal(measures.height, 40);
+  assert.ok(
+    groupBase
+      .split(" ")
+      .includes(`data-[orientation=horizontal]:h-${measures.height / unit}`),
+  );
+  assert.ok(
+    entry(items, "pill")
+      .split(" ")
+      .includes(`h-${measures.pill / unit}`),
+  );
+  assert.ok(
+    entry(items, "outline")
+      .split(" ")
+      .includes(
+        `group-data-[orientation=vertical]/toggle-group:h-${measures.height / unit}`,
+      ),
+  );
+  // The line and the room inside take the rest, on each side.
+  assert.equal(
+    measures.height - measures.pill,
+    2 * (measures.line + measures.room),
+  );
+  for (const height of [measures.height, measures.pill]) {
     assert.equal(height % unit, 0);
   }
 });
 
-test("a pill item is 8 pixels shorter than its container", () => {
-  const pills = [
-    ["small", "h-6"],
-    ["default", "h-8"],
-    ["large", "h-10"],
-  ];
-  for (const [size, height] of pills) {
-    assert.match(
-      group,
-      new RegExp(`variant: "pill", size: "${size}", className: "${height}"`),
-    );
-  }
-});
-
-test("each size of the pill group names its corner, half the height, from the spacing scale", () => {
-  const corners = [
-    ["small", 16],
-    ["default", 20],
-    ["large", 24],
-  ] as const;
-  for (const [size, radius] of corners) {
-    const [, step = ""] =
-      new RegExp(
-        `variant: "pill", size: "${size}", className: "rounded-\\[--spacing\\((\\d+)\\)\\]"`,
-      ).exec(group) ?? [];
-    assert.equal(Number(step) * unit, radius, size);
-  }
+test("the measures hold the corner of a pill group, half its height, from the spacing scale", () => {
+  assert.ok(
+    entry(group, "pill")
+      .split(" ")
+      .includes(`rounded-[--spacing(${measures.corner / unit})]`),
+  );
+  assert.equal(measures.corner * 2, measures.height);
   assert.doesNotMatch(entry(group, "pill"), /rounded-pill/);
 });
 
@@ -183,60 +192,6 @@ test("every corner of an outline item that takes the container's radius takes it
   }
 });
 
-// The classes of one size of the items, from their block of sizes.
-const itemSize = function itemSize(name: string): string[] {
-  const block = items.slice(items.indexOf("size: {"));
-  return entry(block, name).split(" ");
-};
-
-const sizes = ["small", "default", "large"] as const;
-
-test("the measures hold the heights of a row, of a pill item and of an item of a column", () => {
-  assert.equal(unit, measures.unit);
-  for (const size of sizes) {
-    assert.ok(
-      entry(group, size)
-        .split(" ")
-        .includes(
-          `data-[orientation=horizontal]:h-${measures.heights[size] / unit}`,
-        ),
-      `row ${size}`,
-    );
-    assert.match(
-      group,
-      new RegExp(
-        `variant: "pill", size: "${size}", className: "h-${measures.pills[size] / unit}"`,
-      ),
-      `pill ${size}`,
-    );
-    assert.ok(
-      group.includes(
-        `group-data-[orientation=vertical]/toggle-group:h-${measures.heights[size] / unit}`,
-      ),
-      `column ${size}`,
-    );
-    // The line and the room inside take the rest, on each side.
-    assert.equal(
-      measures.heights[size] - measures.pills[size],
-      2 * (measures.line + measures.room),
-      size,
-    );
-  }
-});
-
-test("the measures hold the corner of a pill group, half its height", () => {
-  for (const size of sizes) {
-    assert.match(
-      group,
-      new RegExp(
-        `variant: "pill", size: "${size}", className: "rounded-\\[--spacing\\(${measures.corners[size] / unit}\\)\\]"`,
-      ),
-      size,
-    );
-    assert.equal(measures.corners[size] * 2, measures.heights[size], size);
-  }
-});
-
 test("the measures hold the room inside a pill group, the gap between its items and the line", () => {
   const pill = entry(group, "pill").split(" ");
   assert.ok(pill.includes(`p-${measures.room / unit}`));
@@ -245,17 +200,15 @@ test("the measures hold the room inside a pill group, the gap between its items 
   assert.equal(measures.line, 1, "a class `border` draws one pixel");
 });
 
-test("the measures hold the room at the sides of an item and its icon, at every size", () => {
-  for (const size of sizes) {
-    const classes = itemSize(size);
-    assert.ok(classes.includes(`px-${measures.padding[size] / unit}`), size);
-    assert.ok(
-      classes.includes(
-        `[&_svg:not([class*='size-'])]:size-${measures.icon[size] / unit}`,
-      ),
-      size,
-    );
-  }
+test("the measures hold the room at the sides of an item, its text and its icon", () => {
+  const classes = itemBase.split(" ");
+  assert.ok(classes.includes(`px-${measures.padding / unit}`));
+  assert.ok(classes.includes("text-small"));
+  assert.ok(
+    classes.includes(
+      `[&_svg:not([class*='size-'])]:size-${measures.icon / unit}`,
+    ),
+  );
 });
 
 test("the measures hold the inset of the focus outline, the motion and the touch target", () => {
@@ -293,16 +246,70 @@ test("the group exports its look, and its items keep theirs", () => {
 // The fault this names: the group named its look by default in its variants and again where it
 // handed the look to its items, so the two could drift apart.
 test("the look by default is written once, and the group and its items read it", () => {
-  assert.match(
-    own,
-    /const defaultLook = \{ variant: "pill", size: "default" \} as const;/,
-  );
+  assert.match(own, /const defaultLook = \{ variant: "pill" \} as const;/);
   assert.doesNotMatch(own, /\?\? "/);
   assert.doesNotMatch(own, /defaultVariants: \{[^}]*variant: "pill"/);
   assert.doesNotMatch(own, /createContext<ToggleGroupLook>\(\{/);
   assert.match(own, /variant: variant \?\? defaultLook\.variant/);
-  assert.match(own, /size: size \?\? defaultLook\.size/);
   assert.match(own, /defaultVariants: defaultLook/);
   assert.match(own, /\.\.\.defaultLook/);
   assert.match(own, /createContext<ToggleGroupLook>\(defaultLook\)/);
+});
+
+// The fault this names: an outline item that was off had the muted letters of the pill look,
+// and only its line showed the color. Its letters take the ink of the color now, as the
+// outline button's do. A pill item keeps its quiet letters.
+test("an outline item that is off takes the ink of its color, and a pill item the quiet ink", () => {
+  const outline = entry(items, "outline").split(" ");
+  const pill = entry(items, "pill").split(" ");
+  assert.ok(outline.includes("text-(color:--toggle-ink)"));
+  assert.ok(!outline.includes("text-(color:--toggle-quiet-ink)"));
+  assert.ok(pill.includes("text-(color:--toggle-quiet-ink)"));
+  assert.ok(pill.includes("hover:text-(color:--toggle-ink)"));
+  // Pressed, both looks are the fill with the letters of the fill.
+  for (const name of [
+    "data-pressed:bg-(color:--toggle-fill)",
+    "data-pressed:text-(color:--toggle-fill-ink)",
+  ]) {
+    assert.ok(itemBase.split(" ").includes(name), name);
+  }
+  assert.ok(!itemBase.split(" ").some((name) => /^text-\(color:/.test(name)));
+});
+
+// The group takes the colors of the toggle, so the inks the toggle test measures are its own.
+// They are measured here again, for the letters of an outline item that is off.
+test("the group takes the colors of the toggle", () => {
+  assert.match(own, /^\s*color: toggleColors,$/m);
+});
+
+const floor = 4.5;
+
+// The two inks that stay the same in every theme stand on their own field, not on the ground.
+const standingField: Record<string, string> = {
+  "dark-ink": "light-ink",
+  "light-ink": "dark-ink",
+};
+
+test("the letters of an outline item that is off reach AA in every color, in each theme", () => {
+  const toggleSource = read("toggle");
+  const [, block = ""] =
+    /toggleColors = \{([^]+?)\} as const/.exec(toggleSource) ?? [];
+  const inks = [
+    ...block.matchAll(
+      /^\s*"?([a-z-]+)"?:\s*\n?\s*[`"][^`"]*\[--toggle-ink:var\(--role-([a-z-]+)\)\]/gm,
+    ),
+  ].map(([, key = "", role = ""]) => ({ key, role }));
+  assert.equal(inks.length, 7);
+  for (const theme of themes) {
+    const document = themeDocument(theme);
+    for (const { key, role } of inks) {
+      const field = resolveColor(
+        document,
+        `role.${standingField[key] ?? "ground"}`,
+      ).hex;
+      const ink = resolveColor(document, `role.${role}`).hex;
+      const ratio = contrastRatio(ink, field);
+      assert.ok(ratio >= floor, `${theme} ${key}: ${ratio.toFixed(2)}`);
+    }
+  }
 });

@@ -2,21 +2,18 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@pcx-agency/design-system/components/toggle-group";
+import { toggleGroupMeasures as measures } from "@pcx-agency/design-system/measures/toggle-group";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
-import {
-  toggleGroupColors,
-  toggleGroupLooks,
-  toggleGroupSizes,
-} from "./toggle-group-data";
+import { toggleGroupColors, toggleGroupLooks } from "./toggle-group-data";
 
 const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: inWords(toggleGroupColors.length) },
   { term: "Looks", detail: inWords(toggleGroupLooks.length) },
-  { term: "Sizes", detail: inWords(toggleGroupSizes.length) },
+  { term: "Height", detail: `${measures.height}px` },
   { term: "Choice", detail: "One or many" },
 ];
 
@@ -28,7 +25,7 @@ export const ToggleGroupOpening = function ToggleGroupOpening() {
       facts={facts}
       figure={
         <PartFigure caption="The toggle group on its guides">
-          <ToggleGroup size="large" defaultValue={["week"]} aria-label="Range">
+          <ToggleGroup defaultValue={["week"]} aria-label="Range">
             <ToggleGroupItem value="day">Day</ToggleGroupItem>
             <ToggleGroupItem value="week">Week</ToggleGroupItem>
             <ToggleGroupItem value="month">Month</ToggleGroupItem>

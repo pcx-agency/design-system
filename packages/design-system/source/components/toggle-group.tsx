@@ -12,22 +12,25 @@ import {
   toggleBase,
   toggleColors,
   toggleField,
+  toggleInk,
+  toggleQuiet,
   toggleWash,
 } from "./toggle.tsx";
 
 // The look a group takes when it names none, for the group and for its items. It is written
-// once, because the variants of both and the values the group hands to its items read it.
-const defaultLook = { variant: "pill", size: "default" } as const;
+// once, because the variants of both and the value the group hands to its items read it.
+const defaultLook = { variant: "pill" } as const;
 
-// The container of a group. Its height is the button's, and the items stand inside its line.
-// It takes the color, so its line and the dividers between joined items read the variables of
-// that color, and the items inherit the same variables.
+// The container of a group. A row has the height of the default button, 40 pixels, and a
+// column the height of its items. The items stand inside its line. It takes the color, so its
+// line and the dividers between joined items read the variables of that color, and the items
+// inherit the same variables.
 //
 // The pill look is a hairline around items that are pills, with three pixels of room inside
-// and 2 pixels between the items. The corner of a pill group is half the height of the group,
-// in a row and in a column alike. A row is then a pill. A column is a rounded rectangle
-// whose corners sit around the pill of its first and last item. The three values come from
-// the spacing scale.
+// and 2 pixels between the items. The corner of a pill group is half the height of a row, 20
+// pixels, in a row and in a column alike. A row is then a pill. A column is a rounded
+// rectangle whose corners sit around the pill of its first and last item. The three values come
+// from the spacing scale.
 //
 // The outline look is joined: a hairline stands between the items, and the first and the
 // last item take the corners of the container themselves. Nothing cuts them off, so the touch
@@ -38,26 +41,15 @@ const defaultLook = { variant: "pill", size: "default" } as const;
 //
 // Every look names the color of its own line, and the base names none.
 export const toggleGroupVariants = cva(
-  "inline-flex border data-[orientation=vertical]:flex-col",
+  "inline-flex border data-[orientation=horizontal]:h-10 data-[orientation=vertical]:flex-col",
   {
     variants: {
       color: toggleColors,
       variant: {
-        pill: "gap-0.5 border-(color:--toggle-line) p-0.75",
+        pill: "gap-0.5 rounded-[--spacing(5)] border-(color:--toggle-line) p-0.75",
         outline: "rounded-control border-(color:--toggle-line)",
       },
-      // A column has the height of its items. A row has the height of the button.
-      size: {
-        small: "data-[orientation=horizontal]:h-8",
-        default: "data-[orientation=horizontal]:h-10",
-        large: "data-[orientation=horizontal]:h-12",
-      },
     },
-    compoundVariants: [
-      { variant: "pill", size: "small", className: "rounded-[--spacing(4)]" },
-      { variant: "pill", size: "default", className: "rounded-[--spacing(5)]" },
-      { variant: "pill", size: "large", className: "rounded-[--spacing(6)]" },
-    ],
     defaultVariants: {
       color: "ink",
       ...defaultLook,
@@ -65,11 +57,14 @@ export const toggleGroupVariants = cva(
   },
 );
 
-// The item of a group. A pill item changes only its letters under the pointer, as the switch
-// of the website does. A joined item takes the wash of ink too. In the pill look an item is
-// 8 pixels shorter than its container: the hairline and the room inside take 4 pixels on each
-// side. In the outline look a row of items fills the container, and an item of a column has
-// the height of the button. A pressed pill has the ring around its fill, as in the button.
+// The item of a group: 16 pixels at each side of its words, the small text and the icon of
+// the default button. A pill item that is off has quiet letters, and only they change under
+// the pointer, as the switch of the website does. A joined item that is off has the ink of its
+// color in its letters, as the outline button does, and the wash of that ink under the pointer.
+// In the pill look an item is 32 pixels high, 8 pixels shorter than its container: the
+// hairline and the room inside take 4 pixels on each side. In the outline look a row of items
+// fills the container, and an item of a column has the height of the button. A pressed pill
+// has the ring around its fill, as in the button.
 //
 // The focus outline stays inside the group. A pill takes no offset, so the outline stands in
 // the room around the item. A joined item sits against its neighbors and the corners of the
@@ -79,40 +74,14 @@ export const toggleGroupVariants = cva(
 // side by side. In a column it doesn't grow, because the items are stacked with 2 pixels or no
 // room between them, so a taller target would cover its neighbor.
 const toggleGroupItemVariants = cva(
-  `${toggleBase} ${toggleField} focus-visible:z-10 group-data-[orientation=vertical]/toggle-group:pointer-coarse:after:min-h-0`,
+  `${toggleBase} ${toggleField} px-4 text-small focus-visible:z-10 group-data-[orientation=vertical]/toggle-group:pointer-coarse:after:min-h-0 [&_svg:not([class*='size-'])]:size-4.5`,
   {
     variants: {
       variant: {
-        pill: "rounded-pill border border-transparent data-pressed:border-ring focus-visible:outline-offset-0",
-        outline: `rounded-none group-data-[orientation=horizontal]/toggle-group:first:rounded-l-[calc(var(--radius-control)-1px)] group-data-[orientation=horizontal]/toggle-group:first:[corner-shape:squircle] group-data-[orientation=horizontal]/toggle-group:last:rounded-r-[calc(var(--radius-control)-1px)] group-data-[orientation=horizontal]/toggle-group:last:[corner-shape:squircle] group-data-[orientation=vertical]/toggle-group:first:rounded-t-[calc(var(--radius-control)-1px)] group-data-[orientation=vertical]/toggle-group:first:[corner-shape:squircle] group-data-[orientation=vertical]/toggle-group:last:rounded-b-[calc(var(--radius-control)-1px)] group-data-[orientation=vertical]/toggle-group:last:[corner-shape:squircle] ${toggleWash} not-first:border-(color:--toggle-line) group-data-[orientation=horizontal]/toggle-group:not-first:border-l group-data-[orientation=vertical]/toggle-group:not-first:border-t focus-visible:-outline-offset-2`,
-      },
-      size: {
-        small:
-          "px-3 text-label tracking-normal [&_svg:not([class*='size-'])]:size-4",
-        default: "px-4 text-small [&_svg:not([class*='size-'])]:size-4.5",
-        large: "px-5 text-body [&_svg:not([class*='size-'])]:size-5",
+        pill: `h-8 rounded-pill border border-transparent data-pressed:border-ring ${toggleQuiet} focus-visible:outline-offset-0`,
+        outline: `rounded-none group-data-[orientation=horizontal]/toggle-group:first:rounded-l-[calc(var(--radius-control)-1px)] group-data-[orientation=horizontal]/toggle-group:first:[corner-shape:squircle] group-data-[orientation=horizontal]/toggle-group:last:rounded-r-[calc(var(--radius-control)-1px)] group-data-[orientation=horizontal]/toggle-group:last:[corner-shape:squircle] group-data-[orientation=vertical]/toggle-group:first:rounded-t-[calc(var(--radius-control)-1px)] group-data-[orientation=vertical]/toggle-group:first:[corner-shape:squircle] group-data-[orientation=vertical]/toggle-group:last:rounded-b-[calc(var(--radius-control)-1px)] group-data-[orientation=vertical]/toggle-group:last:[corner-shape:squircle] ${toggleInk} ${toggleWash} not-first:border-(color:--toggle-line) group-data-[orientation=horizontal]/toggle-group:not-first:border-l group-data-[orientation=vertical]/toggle-group:not-first:border-t group-data-[orientation=vertical]/toggle-group:h-10 focus-visible:-outline-offset-2`,
       },
     },
-    compoundVariants: [
-      { variant: "pill", size: "small", className: "h-6" },
-      { variant: "pill", size: "default", className: "h-8" },
-      { variant: "pill", size: "large", className: "h-10" },
-      {
-        variant: "outline",
-        size: "small",
-        className: "group-data-[orientation=vertical]/toggle-group:h-8",
-      },
-      {
-        variant: "outline",
-        size: "default",
-        className: "group-data-[orientation=vertical]/toggle-group:h-10",
-      },
-      {
-        variant: "outline",
-        size: "large",
-        className: "group-data-[orientation=vertical]/toggle-group:h-12",
-      },
-    ],
     defaultVariants: defaultLook,
   },
 );
@@ -133,9 +102,9 @@ export type ToggleGroupProps<Value extends string = string> = Omit<
   };
 
 // Toggles that belong together, on Base UI. One of them can be on at a time, or any number of
-// them with `multiple`. The group sets its `variant` and `size` for its items through context,
-// and its `color` through variables, so they are set once. Every item needs a `value`, and a
-// group of items with only icons needs an `aria-label` on each item, and a name on the group.
+// them with `multiple`. The group sets its `variant` for its items through context, and its
+// `color` through variables, so they are set once. Every item needs a `value`, and a group of
+// items with only icons needs an `aria-label` on each item, and a name on the group.
 //
 // With one choice, a second press on the item that is on turns it off, and the group ends with
 // nothing chosen. A caller who needs exactly one choice keeps the last one in `onValueChange`:
@@ -144,7 +113,6 @@ export const ToggleGroup = function ToggleGroup<Value extends string = string>({
   className,
   color,
   variant,
-  size,
   children,
   ...props
 }: ToggleGroupProps<Value>) {
@@ -153,15 +121,12 @@ export const ToggleGroup = function ToggleGroup<Value extends string = string>({
       data-slot="toggle-group"
       className={classNames(
         "group/toggle-group",
-        toggleGroupVariants({ color, variant, size }),
+        toggleGroupVariants({ color, variant }),
         className,
       )}
       {...props}>
       <ToggleGroupContext.Provider
-        value={{
-          variant: variant ?? defaultLook.variant,
-          size: size ?? defaultLook.size,
-        }}>
+        value={{ variant: variant ?? defaultLook.variant }}>
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
@@ -183,14 +148,11 @@ export const ToggleGroupItem = function ToggleGroupItem({
   className,
   ...props
 }: ToggleGroupItemProps) {
-  const { variant, size } = useContext(ToggleGroupContext);
+  const { variant } = useContext(ToggleGroupContext);
   return (
     <TogglePrimitive
       data-slot="toggle-group-item"
-      className={classNames(
-        toggleGroupItemVariants({ variant, size }),
-        className,
-      )}
+      className={classNames(toggleGroupItemVariants({ variant }), className)}
       {...props}
     />
   );

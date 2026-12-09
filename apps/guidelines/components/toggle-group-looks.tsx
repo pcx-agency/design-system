@@ -1,59 +1,81 @@
+"use client";
+
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@pcx-agency/design-system/components/toggle-group";
+import { useId, useState } from "react";
 
-import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
+import { Row } from "./row";
 import { Section } from "./section";
-import { bordersBetween, cell } from "./three-cells";
-import { toggleGroupLooks, toggleGroupSizes } from "./toggle-group-data";
+import { toggleGroupLooks } from "./toggle-group-data";
+import type { ToggleGroupLook, ToggleGroupMoment } from "./toggle-group-data";
 
-// Both looks in the three sizes, one cell for each look, side by side as the cells of the choice
-// below. Each cell is built the same way and takes its rows from the list, so its name, its
-// code, its words and its three groups stand on the lines of the cell beside it, however many
-// lines the words of one cell take, and the groups of one size share a middle line. The groups
-// are real, so they answer the pointer and the keyboard.
+type MomentProps = {
+  look: ToggleGroupLook["key"];
+  moment: ToggleGroupMoment;
+};
+
+// One group of the sample tool, under its label, which names it. It keeps one choice on: a
+// second press on the item that is on would leave nothing chosen, so it stores the next value
+// only when it isn't empty.
+const Moment = function Moment({ look, moment }: MomentProps) {
+  const [value, setValue] = useState<string[]>([moment.on]);
+  const groupName = useId();
+  return (
+    <div
+      className={`grid content-start justify-items-start gap-2 ${moment.orientation === "vertical" ? "phone:col-start-2 phone:row-span-2 phone:row-start-1" : ""}`}>
+      <p id={groupName} className="text-small text-muted-ink">
+        {moment.label}
+      </p>
+      <ToggleGroup
+        variant={look}
+        color={moment.color}
+        orientation={moment.orientation}
+        value={value}
+        onValueChange={(next) => {
+          if (next.length > 0) {
+            setValue(next);
+          }
+        }}
+        aria-labelledby={groupName}>
+        {moment.items.map((item) => (
+          <ToggleGroupItem key={item.value} value={item.value}>
+            {item.name}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  );
+};
+
+// Each look once, in a row of its own as wide as the block: the range and the view of a
+// project in rows, one over the other, and its phase in a column beside them, in the ink of
+// the theme and in brand colors. On a phone the three stand one under another. The groups are
+// real, so they answer the pointer and the keyboard.
 export const ToggleGroupLooks = function ToggleGroupLooks() {
   return (
     <Section
       id="looks"
       title="Looks"
-      text={`${inWords(toggleGroupLooks.length)} looks, each in ${inWords(toggleGroupSizes.length).toLowerCase()} sizes. The height of a group is the height of a button.`}
-      isFlush>
-      <ul
-        className="grid grow grid-cols-2 grid-rows-[auto_auto_auto_1fr] max-narrow:grid-cols-1 max-narrow:grid-rows-none"
-        aria-label="Looks">
-        {toggleGroupLooks.map((look, index) => (
-          <li
+      text={`${inWords(toggleGroupLooks.length)} looks, in the ink of the theme and in the brand colors. A row of items is as high as a button.`}>
+      <ul className="dash-between">
+        {toggleGroupLooks.map((look) => (
+          <Row
             key={look.key}
-            className={`${cell} row-span-4 grid grid-rows-subgrid ${bordersBetween[index] ?? ""}`}>
-            <h3 className="text-heading text-ink">{look.name}</h3>
-            <div className="mt-1 flex">
-              <CopyButton code={`variant="${look.key}"`} align="start" />
-            </div>
-            <p className="mt-4 text-body text-pretty text-muted-ink">
-              {look.description}
-            </p>
-            <div className="mt-8 grid gap-y-6">
-              {toggleGroupSizes.map((size) => (
-                <div key={size.key} className="grid justify-items-start gap-2">
-                  <p className="text-small text-muted-ink tabular-nums">
-                    {size.name}, {size.height}px
-                  </p>
-                  <ToggleGroup
-                    variant={look.key}
-                    size={size.key}
-                    defaultValue={["week"]}
-                    aria-label={`${look.name}, ${size.name}`}>
-                    <ToggleGroupItem value="day">Day</ToggleGroupItem>
-                    <ToggleGroupItem value="week">Week</ToggleGroupItem>
-                    <ToggleGroupItem value="month">Month</ToggleGroupItem>
-                  </ToggleGroup>
-                </div>
+            width="full"
+            name={look.name}
+            description={look.description}
+            code={`variant="${look.key}"`}>
+            {/* The columns have a width of their own, so each group starts on the line of the
+                same group in the other row, whatever the width of its items. */}
+            <div className="grid grid-cols-[16rem] justify-center gap-x-12 gap-y-6 phone:grid-cols-[16rem_7rem]">
+              {look.moments.map((moment) => (
+                <Moment key={moment.key} look={look.key} moment={moment} />
               ))}
             </div>
-          </li>
+          </Row>
         ))}
       </ul>
     </Section>
