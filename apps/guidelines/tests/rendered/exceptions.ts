@@ -178,6 +178,13 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
     reason:
       "Open point: a day of a calendar takes a press in its whole cell of 40 pixels, and the cells stand edge on edge, so a larger area would cover the day beside it.",
   },
+  {
+    check: "touch",
+    page: "/components/one-time-code",
+    match: "<input one-time-code-input>",
+    reason:
+      "A character of a code is a field, 40 pixels high by decision, and the characters stand edge on edge.",
+  },
 ];
 
 // The breaches of a page that no recorded exception covers.
