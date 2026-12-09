@@ -157,6 +157,13 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
     match: "frame: <button button>",
     reason: "Open point: the copy buttons of the frame are 36 pixels high.",
   },
+  {
+    check: "touch",
+    page: "/components/calendar",
+    match: "<button calendar-day>",
+    reason:
+      "Open point: a day of a calendar takes a press in its whole cell of 40 pixels, and the cells stand edge on edge, so a larger area would cover the day beside it.",
+  },
 ];
 
 // The breaches of a page that no recorded exception covers.
