@@ -23,3 +23,20 @@ section > [data-sonner-toaster] {
 [data-sonner-toast][data-type="loading"] [data-close-button] {
   display: none;
 }
+
+/* The one animation of the components that Tailwind does not bring: the block of a progress
+   whose end no one knows. It is a third of its track wide and slides from the start to the
+   end, again and again. The Progress stops it for reduced motion. */
+@theme {
+  --animate-progress: progress-slide 1600ms ease-in-out infinite;
+
+  @keyframes progress-slide {
+    from {
+      translate: -100% 0;
+    }
+
+    to {
+      translate: 300% 0;
+    }
+  }
+}
