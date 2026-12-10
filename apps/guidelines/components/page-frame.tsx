@@ -2,8 +2,8 @@ import { Fragment } from "react";
 import type { ReactNode } from "react";
 
 import { PageFoot } from "./page-foot";
+import type { PageLink, PagePath } from "./pages";
 import { TopBar } from "./top-bar";
-import type { PageLink, PagePath } from "./top-bar";
 
 type PageFrameProps = {
   // The page shown, marked as current in the bar.
