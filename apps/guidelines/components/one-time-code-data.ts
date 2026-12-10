@@ -66,7 +66,7 @@ export const oneTimeCodeStates: readonly OneTimeCodeState[] = [
     name: "Rest",
     description:
       "An empty character shows only its line, in Slate, the color of quiet lines, which reaches three to one against the ground in both themes.",
-    code: "--role-field-line",
+    code: "border-field-line",
     value: "",
     isDisabled: false,
   },
@@ -105,6 +105,6 @@ export const oneTimeCodeStatus = {
   name: "Error",
   description:
     "Inside a Field, an error marks every character, and each line turns to the ink of an error. Outside a Field, aria-invalid on the part does the same. A mark and words say it too.",
-  code: "status",
+  code: 'status="error"',
   message: "The code is not the one we sent. Check it and try again.",
 } as const;
