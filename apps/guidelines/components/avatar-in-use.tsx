@@ -12,6 +12,10 @@ import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
+// The words on the button of each row. Its name starts with them and adds whose role it is, so a
+// person who speaks to the computer says what they see, and a screen reader hears whose role.
+const changeRole = "Change role";
+
 // The team of the sample project in a small tool. Each avatar stands beside the name in words,
 // so it has no name of its own and a screen reader hears the person once. The name and the
 // line under it stand close, as one block as tall as the avatar, with 20 pixels of line each.
@@ -58,9 +62,9 @@ export const AvatarInUse = function AvatarInUse() {
               color="ink"
               size="small"
               className="-mr-3"
-              aria-label={`Change the role of ${person.name}`}
-              onClick={() => setChosen(`Change role: ${person.name}`)}>
-              Change role
+              aria-label={`${changeRole} for ${person.name}`}
+              onClick={() => setChosen(`${changeRole}: ${person.name}`)}>
+              {changeRole}
             </Button>
           </ScreenRow>
         ))}
