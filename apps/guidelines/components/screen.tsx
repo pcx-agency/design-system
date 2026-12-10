@@ -3,6 +3,9 @@ import type { ReactNode, Ref } from "react";
 type PropsForScreenHead = {
   // The name of the screen, in the heading style.
   title: string;
+  // The level of the heading of the name: one under the nearest heading of the page above the
+  // screen. Third by default, for a screen in a section; second in the figure of the opening.
+  headingLevel?: 2 | 3;
   // One quiet line under the name.
   text: ReactNode;
   // True where the line changes as a person uses the example, so a screen reader says it again.
@@ -21,15 +24,17 @@ type PropsForScreenHead = {
 // line up the same way. Where the head is too narrow for both, the end moves under the name.
 export const ScreenHead = function ScreenHead({
   title,
+  headingLevel = 3,
   text,
   isLive = false,
   isWideEnd = false,
   children,
 }: PropsForScreenHead) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 pb-6">
       <div className="min-w-0">
-        <h3 className="text-heading text-ink">{title}</h3>
+        <Heading className="text-heading text-ink">{title}</Heading>
         <p
           className="mt-1 text-body text-pretty text-muted-ink"
           aria-live={isLive ? "polite" : undefined}>

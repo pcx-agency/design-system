@@ -27,19 +27,22 @@ import { SheetWindow } from "./sheet-window";
 // narrower than 480 pixels the button would move under the name, where the edge of the drawer
 // would cut through it, so the head leaves it out. In a window narrower than 320 pixels, on the
 // smaller phones, the quiet line takes two lines and the edge of the drawer would cut through
-// the second: there the head shows the name alone.
-const page = (
-  <Fragment>
-    <ScreenHead
-      title={projectStory.name.value}
-      text={<span className="@max-[20rem]:hidden">{screenWords.quiet}</span>}>
-      <Button variant="outline" color="ink" className="@max-[30rem]:hidden">
-        {screenWords.trigger}
-      </Button>
-    </ScreenHead>
-    <Facts items={drawerFacts} hasLineAbove className="max-phone:hidden" />
-  </Fragment>
-);
+// the second: there the head shows the name alone. Its name is a heading at the level given.
+const pageOf = function pageOf(headingLevel: 2 | 3) {
+  return (
+    <Fragment>
+      <ScreenHead
+        title={projectStory.name.value}
+        headingLevel={headingLevel}
+        text={<span className="@max-[20rem]:hidden">{screenWords.quiet}</span>}>
+        <Button variant="outline" color="ink" className="@max-[30rem]:hidden">
+          {screenWords.trigger}
+        </Button>
+      </ScreenHead>
+      <Facts items={drawerFacts} hasLineAbove className="max-phone:hidden" />
+    </Fragment>
+  );
+};
 
 type PropsForDrawerHeld = {
   // The size of the window the drawer stands in, and its line where no guides draw its edge,
@@ -53,6 +56,9 @@ type PropsForDrawerHeld = {
   // the movement of a real drag itself, so the picture moves the drawer with the translate of
   // its own, which adds to the transform of the part.
   isDragged?: boolean;
+  // The level of the heading of the screen in the window: one under the nearest heading of the
+  // page above it. Third in a section, second in the figure of the opening.
+  headingLevel?: 2 | 3;
 };
 
 // A drawer that shares a project, held open at the bottom of a window drawn in the page, over
@@ -64,9 +70,13 @@ export const DrawerHeld = function DrawerHeld({
   box,
   isFocused = false,
   isDragged = false,
+  headingLevel = 3,
 }: PropsForDrawerHeld) {
   return (
-    <SheetWindow box={box} page={page} scrim={isDragged ? "opacity-60" : ""}>
+    <SheetWindow
+      box={box}
+      page={pageOf(headingLevel)}
+      scrim={isDragged ? "opacity-60" : ""}>
       {(container) => (
         <Drawer open modal={false}>
           <DrawerContent
