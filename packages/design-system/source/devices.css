@@ -296,3 +296,14 @@
     var(--figure-grid-cell) var(--figure-grid-cell);
   background-position: center;
 }
+
+/* Underline: dashes under a few words of emphasis inside a sentence, close to the words, in
+   the highlight color. They take the strong weight: the owner found a hairline too thin under
+   words, on 2026-12-10. */
+@utility underline-dash {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: var(--line-strong);
+  text-decoration-color: var(--role-highlight);
+  text-underline-offset: 3px;
+}
