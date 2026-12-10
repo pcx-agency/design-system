@@ -17,22 +17,25 @@ import type { ChangeEvent } from "react";
 
 import { inWords } from "./opening-facts";
 import { storyProjects } from "./project-story";
-import { Row } from "./row";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
+import { SpinnerCase } from "./spinner-case";
 import { spinnerPlaces, spinnerSettings } from "./spinner-data";
 
 const { list, search, row } = spinnerPlaces;
 
 // The room a list of projects takes: the spinner stands in its middle, with its sentence under
-// it, until the rows arrive. It is a picture of that moment.
+// it, until the rows arrive. The room is only as tall as the spinner and its sentence need. It
+// is a picture of that moment.
 const LoadingList = function LoadingList() {
   return (
     <div className="w-full">
       <ScreenHead title={list.title} text={list.line} />
-      <div className="flex h-60 flex-col items-center justify-center gap-4 dash-top">
+      <div className="flex h-36 flex-col items-center justify-center gap-4 dash-top pt-6">
         <Spinner label="" className="size-6 text-ink" />
-        <p className="text-body text-muted-ink">{list.words}</p>
+        <p className="text-center text-body text-balance text-muted-ink">
+          {list.words}
+        </p>
       </div>
     </div>
   );
@@ -67,12 +70,14 @@ const countOf = function countOf(total: number) {
 
 // A search of the projects of the studio. Each letter typed asks the sample tool again, and
 // while it looks the spinner stands at the end of the field and the line under it says so.
-// Then the rows and the count change at once, and a screen reader hears the count.
+// Then the rows and the count change at once, and a screen reader hears the count. It opens
+// with a name typed and the tool still looking, so the spinner is seen at the end of the field
+// at once, with the rows of the answer before. The next letter typed asks again.
 const LookingSearch = function LookingSearch() {
   const id = `${useId()}-search`;
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState<string>(search.typed);
   const [shown, setShown] = useState(() => matchesOf(""));
-  const [isLooking, setIsLooking] = useState(false);
+  const [isLooking, setIsLooking] = useState(true);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // A search still under way when the page goes is dropped with it.
@@ -207,8 +212,8 @@ const SavingRow = function SavingRow() {
 };
 
 // Places of the sample tool that wait, each built from the parts of the design system: a list
-// that loads, a search that looks and a row that saves. Each has room of its own, as wide as the
-// column, with its name and its words under it.
+// that loads, a search that looks and a row that saves. Each is one case: its name, its code
+// and its sentence, then the place on a stage of its own under them.
 export const SpinnerPlaces = function SpinnerPlaces() {
   return (
     <Section
@@ -216,28 +221,26 @@ export const SpinnerPlaces = function SpinnerPlaces() {
       title="Places"
       text="Places of the sample tool that wait for an answer. The spinner stands where the answer will appear, and words say what is coming.">
       <ul className="dash-between">
-        <Row
-          width="full"
+        <SpinnerCase
           name={list.name}
           description={list.description}
           code={list.code}
           isPicture>
           <LoadingList />
-        </Row>
-        <Row
-          width="full"
+        </SpinnerCase>
+        <SpinnerCase
           name={search.name}
           description={search.description}
           code={search.code}>
           <LookingSearch />
-        </Row>
-        <Row
-          width="full"
+        </SpinnerCase>
+        <SpinnerCase
+          width="large"
           name={row.name}
           description={row.description}
           code={row.code}>
           <SavingRow />
-        </Row>
+        </SpinnerCase>
       </ul>
     </Section>
   );

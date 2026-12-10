@@ -3,8 +3,8 @@ import { Spinner } from "@pcx-agency/design-system/components/spinner";
 import type { FunctionComponent } from "react";
 
 import { inWords } from "./opening-facts";
-import { Row } from "./row";
 import { Section } from "./section";
+import { SpinnerCase } from "./spinner-case";
 import {
   moreProjectsWords,
   spinnerFiles,
@@ -87,10 +87,10 @@ const scenes: Record<SpinnerSize["key"], FunctionComponent> = {
   large: OpeningScene,
 };
 
-// The spinner at each size, one row for each, as wide as the column: each in the place it
-// suits, beside the style of words of that place, so the sizes are seen at work. The words say
-// what is under way, so each spinner has an empty label and a screen reader hears the words
-// once. Each scene is a picture.
+// The spinner at each size, one case for each: its name, its size and its sentence, then the
+// place it suits on a stage under them, beside the style of words of that place, so the sizes
+// are seen at work. The words say what is under way, so each spinner has an empty label and a
+// screen reader hears the words once. Each example is a picture.
 export const SpinnerSizes = function SpinnerSizes() {
   return (
     <Section
@@ -101,16 +101,15 @@ export const SpinnerSizes = function SpinnerSizes() {
         {spinnerSizes.map((size) => {
           const Scene = scenes[size.key];
           return (
-            <Row
+            <SpinnerCase
               key={size.key}
-              width="full"
               name={size.name}
               description={size.description}
               value={`${size.height}px`}
               code={`className="${size.className}"`}
               isPicture>
               <Scene />
-            </Row>
+            </SpinnerCase>
           );
         })}
       </ul>
