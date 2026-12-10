@@ -14,14 +14,14 @@ import { TabsPanels } from "./tabs-panels";
 
 // The tabs in a row, above their panels. The current tab is read out beside the example, and a
 // longer list shows that only the list scrolls when the tabs are wider than their room.
-export const TabsFlat = function TabsFlat() {
+export const TabsHorizontal = function TabsHorizontal() {
   const [current, setCurrent] = useState<string>(tabsFirst);
   const name = tabsProject.find((panel) => panel.value === current)?.name;
 
   return (
     <Section
-      id="flat"
-      title="Flat"
+      id="horizontal"
+      title="Horizontal"
       text="The tabs stand in a row on a hairline, above their panels. Pick a tab, or move with the arrow keys."
       head={
         <Readout label="Current tab" className="mt-7">
