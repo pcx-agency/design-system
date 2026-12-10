@@ -58,6 +58,15 @@
     ::-webkit-scrollbar-thumb:active {
       background-color: var(--role-ink);
     }
+
+    /* Forced colors take the color of the thumb away, so there it is the ink of the system. */
+    @media (forced-colors: active) {
+      ::-webkit-scrollbar-thumb,
+      ::-webkit-scrollbar-thumb:hover,
+      ::-webkit-scrollbar-thumb:active {
+        background-color: CanvasText;
+      }
+    }
   }
 
   @supports not selector(::-webkit-scrollbar-thumb) {
@@ -87,6 +96,305 @@ section > [data-sonner-toaster] {
    screen reader and Tab alike. */
 [data-sonner-toast][data-type="loading"] [data-close-button] {
   display: none;
+}
+
+/* Forced colors, such as the high contrast themes of Windows. The browser then paints every
+   background in the ground of the system, so a state drawn only by a fill would vanish. Here each
+   such shape takes a color of the system, which the browser keeps: Highlight for what is on,
+   chosen, current or under the keyboard, with HighlightText on it; CanvasText for a mark or a
+   line; GrayText for what can't be used. Nothing here applies outside forced colors.
+
+   The rules stand outside the layers, so they win over the utilities of the parts. The browser
+   draws the ground of the system behind every word, which would hide words on a Highlight, so a
+   shape with words on a Highlight turns that off with `forced-color-adjust` and names the color
+   of its children itself. Rows give up the outline that Tailwind's `outline-hidden` draws in
+   this mode around every row alike, since the Highlight marks the row under the keyboard.
+
+   Left as the browser draws them, on purpose: the tile of a status and the wash of an avatar,
+   whose sign and letter stay; the wash under the pointer; the open trigger of a menu, whose
+   panel stands beside it; and the dashes of a dashed Separator, which is a solid line here. */
+@media (forced-colors: active) {
+  /* The thumb of a switch, the dot of a radio, the dash of a check box and of a radio row. */
+  [data-slot="switch-thumb"],
+  [data-slot="radio-group-indicator"] > span,
+  [data-slot="check-indicator"] > span,
+  [data-slot="menu-radio-mark"] i {
+    background-color: CanvasText;
+  }
+
+  /* A control that is on, and a toggle that is pressed. */
+  [data-slot="switch"][data-checked],
+  [data-slot="radio-group-item"][data-checked],
+  [data-slot="check"][data-checked],
+  [data-slot="check"][data-indeterminate],
+  [data-slot="toggle"][data-pressed],
+  [data-slot="toggle-group-item"][data-pressed] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  [data-slot="switch"][data-checked] > [data-slot="switch-thumb"],
+  [data-slot="radio-group-item"][data-checked]
+    [data-slot="radio-group-indicator"]
+    > span,
+  [data-slot="check"][data-indeterminate] [data-slot="check-indicator"] > span {
+    background-color: HighlightText;
+  }
+
+  [data-slot="toggle"][data-pressed],
+  [data-slot="toggle-group-item"][data-pressed] {
+    forced-color-adjust: none;
+  }
+
+  [data-slot="check"][data-checked] *,
+  [data-slot="check"][data-indeterminate] *,
+  [data-slot="toggle"][data-pressed] *,
+  [data-slot="toggle-group-item"][data-pressed] * {
+    color: HighlightText;
+  }
+
+  /* The same controls when they can't be used. */
+  [data-slot="switch"][data-disabled],
+  [data-slot="radio-group-item"][data-disabled],
+  [data-slot="check"][data-disabled],
+  [data-slot="toggle"][data-disabled],
+  [data-slot="toggle-group-item"][data-disabled],
+  [data-slot="tabs-trigger"][data-disabled],
+  [data-slot="pagination-link"][aria-disabled="true"] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  [data-slot="switch"][data-disabled] > [data-slot="switch-thumb"],
+  [data-slot="radio-group-item"][data-disabled]
+    [data-slot="radio-group-indicator"]
+    > span,
+  [data-slot="check"][data-disabled] [data-slot="check-indicator"] > span {
+    background-color: GrayText;
+  }
+
+  [data-slot="switch"][data-disabled][data-checked],
+  [data-slot="radio-group-item"][data-disabled][data-checked],
+  [data-slot="check"][data-disabled][data-checked],
+  [data-slot="check"][data-disabled][data-indeterminate],
+  [data-slot="toggle"][data-disabled][data-pressed],
+  [data-slot="toggle-group-item"][data-disabled][data-pressed] {
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  [data-slot="switch"][data-disabled][data-checked]
+    > [data-slot="switch-thumb"],
+  [data-slot="radio-group-item"][data-disabled][data-checked]
+    [data-slot="radio-group-indicator"]
+    > span,
+  [data-slot="check"][data-disabled][data-indeterminate]
+    [data-slot="check-indicator"]
+    > span {
+    background-color: Canvas;
+  }
+
+  [data-slot="check"][data-disabled][data-checked] *,
+  [data-slot="toggle"][data-disabled][data-pressed] *,
+  [data-slot="toggle-group-item"][data-disabled][data-pressed] * {
+    color: Canvas;
+  }
+
+  /* The rows of a list: the Menu, its Context menu and Menu bar, the Select, the Combo box and
+     the Command. The row under the keyboard is the Highlight, and a row that can't be chosen is
+     in GrayText. */
+  [data-slot="menu-item"],
+  [data-slot="menu-check-item"],
+  [data-slot="menu-radio-item"],
+  [data-slot="menu-link-item"],
+  [data-slot="menu-inner-trigger"],
+  [data-slot="select-item"],
+  [data-slot="combo-box-item"],
+  [data-slot="command-item"] {
+    outline-style: none;
+  }
+
+  [data-slot="menu-item"][data-highlighted],
+  [data-slot="menu-check-item"][data-highlighted],
+  [data-slot="menu-radio-item"][data-highlighted],
+  [data-slot="menu-link-item"][data-highlighted],
+  [data-slot="menu-inner-trigger"][data-highlighted],
+  [data-slot="select-item"][data-highlighted],
+  [data-slot="combo-box-item"][data-highlighted],
+  [data-slot="command-item"][data-highlighted] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  [data-slot="menu-item"][data-highlighted] *,
+  [data-slot="menu-check-item"][data-highlighted] *,
+  [data-slot="menu-radio-item"][data-highlighted] *,
+  [data-slot="menu-link-item"][data-highlighted] *,
+  [data-slot="menu-inner-trigger"][data-highlighted] *,
+  [data-slot="select-item"][data-highlighted] *,
+  [data-slot="combo-box-item"][data-highlighted] *,
+  [data-slot="command-item"][data-highlighted] * {
+    border-color: HighlightText;
+    color: HighlightText;
+  }
+
+  [data-slot="menu-radio-item"][data-highlighted]
+    [data-slot="menu-radio-mark"]
+    i {
+    background-color: HighlightText;
+  }
+
+  [data-slot="menu-item"][data-disabled],
+  [data-slot="menu-check-item"][data-disabled],
+  [data-slot="menu-radio-item"][data-disabled],
+  [data-slot="menu-link-item"][data-disabled],
+  [data-slot="menu-inner-trigger"][data-disabled],
+  [data-slot="select-item"][data-disabled],
+  [data-slot="combo-box-item"][data-disabled],
+  [data-slot="command-item"][data-disabled],
+  [data-slot="menu-item"][data-disabled] *,
+  [data-slot="menu-check-item"][data-disabled] *,
+  [data-slot="menu-radio-item"][data-disabled] *,
+  [data-slot="menu-link-item"][data-disabled] *,
+  [data-slot="menu-inner-trigger"][data-disabled] *,
+  [data-slot="select-item"][data-disabled] *,
+  [data-slot="combo-box-item"][data-disabled] *,
+  [data-slot="command-item"][data-disabled] * {
+    color: GrayText;
+  }
+
+  /* The current page of the Side bar and of the Pagination, the chosen days of the Calendar and
+     the character of the One-time code under the keyboard. A range of days is one bar of
+     Highlight from its first day to its last. */
+  [data-slot="side-bar-link"][aria-current="page"],
+  [data-slot="side-bar-button"][aria-current="page"],
+  [data-slot="pagination-link"][aria-current="page"],
+  [data-slot="calendar-day"][data-look="chosen"] > button,
+  [data-slot="one-time-code-input"]:focus-visible {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  [data-slot="side-bar-link"][aria-current="page"] *,
+  [data-slot="side-bar-button"][aria-current="page"] *,
+  [data-slot="pagination-link"][aria-current="page"] * {
+    color: HighlightText;
+  }
+
+  [data-slot="calendar-day"][data-look="between"]::before,
+  [data-slot="calendar-day"][data-edge]::before {
+    background-color: Highlight;
+  }
+
+  [data-slot="calendar-day"][data-look="between"] > button {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  /* Today is the line under its number, in the letters of the Highlight on a chosen day. */
+  [data-slot="calendar-day"][data-today] > button::after {
+    background-color: CanvasText;
+  }
+
+  [data-slot="calendar-day"][data-today][data-look="chosen"] > button::after,
+  [data-slot="calendar-day"][data-today][data-look="between"] > button::after {
+    background-color: HighlightText;
+  }
+
+  /* A selected row of the Table keeps its words and its check box, and the Highlight stands
+     around it. */
+  [data-slot="table-row"][data-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* The current tab: the line under it, or the ring of its pill, in the Highlight. */
+  [data-slot="tabs-indicator"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  /* A track is a line around its room, and the part that is done or chosen is the Highlight. */
+  [data-slot="progress-track"],
+  [data-slot="slider-track"] {
+    outline: 1px solid CanvasText;
+  }
+
+  [data-slot="progress-indicator"],
+  [data-slot="slider-range"] {
+    background-color: Highlight;
+  }
+
+  [data-slot="slider-track"][data-disabled] {
+    outline-color: GrayText;
+  }
+
+  [data-slot="slider-range"][data-disabled] {
+    background-color: GrayText;
+  }
+
+  [data-slot="slider-thumb"][data-disabled] {
+    border-color: GrayText;
+  }
+
+  /* Lines and marks drawn as a fill: every separator, the thumb of the Scroll area, the line
+     and the grip of the Resizable, the handle of the Drawer, and the lines at the edge of a
+     Table that hides columns. The thumb of the bars of the browser takes CanvasText in the base
+     layer above, beside the rest of the bars. A Skeleton is a block of GrayText: it holds
+     nothing yet. */
+  [data-slot="separator"],
+  [data-slot="menu-separator"],
+  [data-slot="select-separator"],
+  [data-slot="combo-box-separator"],
+  [data-slot="command-separator"],
+  [data-slot="button-group-separator"],
+  [data-slot="one-time-code-separator"],
+  [data-slot="scroll-area-thumb"],
+  [data-slot="resizable-handle"],
+  [data-slot="resizable-grip"],
+  [data-slot="drawer-handle"] > span,
+  [data-slot="table-frame"][data-hidden-end]::after,
+  [data-slot="table-frame"][data-hidden-start] tr > :first-child::after {
+    background-color: CanvasText;
+  }
+
+  [data-slot="resizable-handle"][data-disabled],
+  [data-slot="resizable-handle"][data-disabled] [data-slot="resizable-grip"],
+  [data-slot="skeleton"] {
+    background-color: GrayText;
+  }
+
+  /* The dashed lines between the items of an Accordion and of a group of Items, and along the
+     edges of the body of a Dialog, are drawn as pictures, which the browser takes away too. */
+  [data-slot="accordion"] > :not(:first-child),
+  [data-slot="item-group"] > :not(:first-child) {
+    border-top: var(--line-hairline) dashed CanvasText;
+  }
+
+  [data-slot="dialog-body"] {
+    border-block: var(--line-hairline) dashed CanvasText;
+  }
+
+  /* The Hint is a field with no line around it, so it takes one. */
+  [data-slot="hint-content"] {
+    outline: 1px solid CanvasText;
+  }
+
+  /* The link of an Item draws its focus on its box, so the link itself keeps no outline. */
+  [data-slot="item-link"] {
+    outline-style: none;
+  }
+
+  /* The mark of a series in the legend and the hint of a Chart keeps the color of its series,
+     as the lines and bars of the chart do in this mode. */
+  [data-slot="chart-legend"] [aria-hidden="true"],
+  [data-slot="chart-hint"] [aria-hidden="true"] {
+    forced-color-adjust: none;
+  }
 }
 
 /* The one animation of the components that Tailwind does not bring: the block of a progress
