@@ -7,7 +7,16 @@ import type { ToggleProps } from "@pcx-agency/design-system/components/toggle";
 import { buttonSizes } from "./button-data";
 import { partColors } from "./part-colors";
 
-export const toggleColors = partColors;
+// The colors of the toggle. Pressed, a toggle of the ink takes a field of the ink, so its note
+// says so in the place of the note of the button.
+export const toggleColors = partColors.map((entry) =>
+  entry.key === "ink"
+    ? {
+        ...entry,
+        note: "Pressed, a field of the ink with letters in the ground. This is the pressed look of the theme switch.",
+      }
+    : entry,
+);
 
 export type ToggleLook = {
   key: NonNullable<ToggleProps["variant"]>;

@@ -3,10 +3,7 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 
 import { buttonColors, buttonLooks } from "./button-data";
-import { ColorRowsForLooks } from "./color-rows-for-looks";
-
-// Below the wide width a row is tight, so its buttons take the small size.
-const tight = "max-wide:h-8 max-wide:gap-1.5 max-wide:px-3 max-wide:text-small";
+import { ColorRowsForLooks, tightInRow } from "./color-rows-for-looks";
 
 // Every color in every look, one row for each color. The buttons are real, so they answer the
 // pointer and the keyboard. The one that is pointed at, or that the keyboard is on, is read
@@ -14,6 +11,8 @@ const tight = "max-wide:h-8 max-wide:gap-1.5 max-wide:px-3 max-wide:text-small";
 export const ButtonColors = function ButtonColors() {
   return (
     <ColorRowsForLooks
+      id="colors"
+      title="Colors"
       partName="button"
       colors={buttonColors}
       looks={buttonLooks}
@@ -22,7 +21,7 @@ export const ButtonColors = function ButtonColors() {
         <Button
           color={color.key}
           variant={look.key}
-          className={tight}
+          className={tightInRow}
           onPointerEnter={choose}
           onFocus={choose}
           onClick={choose}>
