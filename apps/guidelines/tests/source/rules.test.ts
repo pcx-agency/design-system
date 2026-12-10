@@ -32,25 +32,11 @@ const partText = function partText(name: string): string {
 // A number of pixels, milliseconds or percent typed in the words of a rule.
 const measureTyped = /(?<![\w$])\d[\d,]* (?:pixels?|milliseconds|percent)\b/g;
 
-// Typed measures that are no measure of a part, each with its file and its reason.
+// Typed measures that are no measure of a part, each with its file and its reason. The fields
+// read the size of their letters, which keeps a phone from zooming the page, from the typography
+// of the design system, so it is typed in no rule.
 const knownMeasures: readonly { file: string; text: string; reason: string }[] =
-  [
-    {
-      file: "components/input-rules.tsx",
-      text: "16 pixels",
-      reason: "the size under which a phone zooms the page, a rule of phones",
-    },
-    {
-      file: "components/multi-line-input-rules.tsx",
-      text: "16 pixels",
-      reason: "the size under which a phone zooms the page, a rule of phones",
-    },
-    {
-      file: "components/one-time-code-rules.tsx",
-      text: "16 pixels",
-      reason: "the size under which a phone zooms the page, a rule of phones",
-    },
-  ];
+  [];
 
 test("the folder holds rules to check", () => {
   noBreach(
@@ -101,9 +87,9 @@ test("the rules of the Menu and the Menu bar say what a row that deletes does", 
         ]
       : []),
     ...(menu.includes("the caller asks before") &&
-    !menuRules.includes("The tool puts it last")
+    !menuRules.includes("The caller puts it last")
       ? [
-          "components/menu-rules.tsx: the place, the line and the question of a row that deletes are the tool's, not the Menu's.",
+          "components/menu-rules.tsx: the place, the line and the question of a row that deletes are the caller's, not the Menu's.",
         ]
       : []),
   ]);

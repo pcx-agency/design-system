@@ -1,11 +1,11 @@
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";
 
-// Only rules the Color and Typography pages already follow. The owner sets the rules.
+// Only rules the type of these guidelines already follows. The owner sets the rules.
 const rules = [
   "A page title is set in a display style, in the display weight.",
-  "Section titles and the names of things are bold. Running text is medium.",
-  "Labels are small, set in capitals, with open letter spacing.",
+  "Section titles and names set as headings are bold. In a part, the name of a row and a link are semi-bold. Running text is medium.",
+  "The label style is small, set in capitals, with open letter spacing. The Label of a field is another thing: small and semi-bold, with no capitals.",
   "Codes and token names are set in the mono family.",
   "Numbers are set in tabular figures, so they line up in a column.",
   "A large number is set a little open, so its figures never touch.",

@@ -13,13 +13,17 @@ export const MenuRules = function MenuRules() {
   const rules = [
     `The panel is at least ${measures.panel.minimumWidth} pixels wide, with ${measures.panel.padding} pixels of padding, and sits ${measures.panel.offset} pixels from its trigger and ${measures.windowRoom} pixels inside the window.`,
     `The panel takes the field of the top bar: the ground at ${measures.panel.wash} percent, with a blur of ${measures.panel.blur} pixels, inside a hairline in the strong line. It has no shadow.`,
-    `A row is ${measures.row.height} pixels tall, with ${measures.row.padding} pixels of padding at each side and a gap of ${measures.row.gap} pixels. It doesn't grow on a touch screen.`,
-    `A row is set in the small style at the semi-bold weight, ${semiBold?.value}, as a button is.`,
+    `A row is ${measures.row.height} pixels tall, with ${measures.row.padding} pixels of padding at each side and a gap of ${measures.row.gap} pixels.`,
+    `A row is set in the small style at the semi-bold weight, ${semiBold?.value}, as the Button is.`,
     `The corner of a row is the corner of the panel less the ${measures.panel.padding} pixels of padding.`,
     `An icon in a row is ${measures.icon} pixels, in the muted ink. A check or a dot stands in a column of ${measures.icon} pixels at the start, and the dot is ${measures.dot} pixels.`,
     "The row under the pointer or the keyboard is a solid field in Electric Blue, and its text, icon and shortcut take the letters of that field.",
-    `A disabled row is half as strong and takes no pointer. The panel moves and fades in ${measures.motion} milliseconds, and it only appears with reduced motion.`,
-    "A row that deletes takes the error ink. The tool puts it last, under a line, and asks first.",
+    "A disabled row is half as strong and takes no press.",
+    "A row that deletes takes the error ink. The caller puts it last, under a line, and asks first.",
+    `The panel moves and fades in ${measures.motion} milliseconds. With reduced motion it only appears.`,
+    "The arrow keys move between the rows, and Home and End go to the first and the last. A letter goes to the row that starts with it.",
+    "Escape closes the menu and returns the focus to its trigger.",
+    `On a touch screen a row takes a press within its own ${measures.row.height} pixels: the rows stand with no room between them, so a taller target would cover the row beside it.`,
   ];
 
   return (
