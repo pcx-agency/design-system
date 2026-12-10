@@ -9,7 +9,7 @@ import { Row } from "./row";
 import { Section } from "./section";
 
 // One place a panel opens at, such as a side or an alignment: its key is the value of the
-// attribute, its name stands on the trigger and is read out.
+// attribute, and its name heads its row and is read out.
 type Placement = {
   key: string;
   name: string;
@@ -25,8 +25,9 @@ type PlacementSectionProps<Choice extends Placement> = {
   // The attribute of the part that each row sets, written in its code.
   attribute: "side" | "align";
   placements: readonly Choice[];
-  // The part of one row, open at its place. It calls `onOpenChange` as it opens and closes, so
-  // the read-out names the place of the last panel opened.
+  // The part of one row, its panel held open at its place beside the words. Its trigger is live
+  // and calls `onOpenChange` as it opens and closes, so the read-out names the place of the
+  // last panel opened.
   children: (
     placement: Choice,
     onOpenChange: (isOpen: boolean) => void,
@@ -34,9 +35,10 @@ type PlacementSectionProps<Choice extends Placement> = {
 };
 
 // The section of the places a panel opens at beside its trigger, one row for each, with the
-// place of the last panel opened read out beside the rows. The body is flush, so the rows stand
-// in the middle of the height of the head. The pages of the hover card and the pop-up show their
-// sides with this, and the pop-up its alignments too.
+// panel held open at its place in the middle of the first column, as a panel is shown beside
+// its words, and the place of the last panel opened read out beside the rows. The body is
+// flush, so the rows stand in the middle of the height of the head. The pages of the hover
+// card, the hint and the pop-up show their sides with this, and the pop-up its alignments too.
 export const PlacementSection = function PlacementSection<
   Choice extends Placement,
 >({
@@ -66,7 +68,8 @@ export const PlacementSection = function PlacementSection<
         {placements.map((placement) => (
           <Row
             key={placement.key}
-            width="large"
+            width="panel"
+            name={placement.name}
             description={placement.description}
             code={`${attribute}="${placement.key}"`}>
             {children(placement, (isOpen) => {

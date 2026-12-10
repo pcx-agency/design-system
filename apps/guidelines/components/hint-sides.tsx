@@ -1,52 +1,30 @@
-import { Button } from "@pcx-agency/design-system/components/button";
-import {
-  Hint,
-  HintContent,
-  HintProvider,
-  HintTrigger,
-} from "@pcx-agency/design-system/components/hint";
-import { IconCheck } from "@pcx-agency/design-system/components/icons";
+"use client";
 
-import { hintSides, hintWords } from "./hint-data";
+import { HintProvider } from "@pcx-agency/design-system/components/hint";
+
+import { HintBeside } from "./hint-beside";
+import { hintSides } from "./hint-data";
 import { inWords } from "./opening-facts";
-import { Row } from "./row";
-import { Section } from "./section";
+import { PlacementSection } from "./placement-section";
+import { readoutWords } from "./readout-words";
 
-// The four sides, each on a button with only an icon, as a hint is for. A hint that has no
-// room on its side opens on the other one.
+// The four sides, each on a button with only an icon, as a hint is for, with the hint held open
+// beside its words. Each button is live and opens the same hint. The side of the last hint
+// opened is read out beside the rows. A hint that has no room on its side opens on the other one.
 export const HintSides = function HintSides() {
   return (
-    <Section
-      id="sides"
-      title="Sides"
-      text={`The hint stands on any of ${inWords(hintSides.length).toLowerCase()} sides of its trigger. With no room on its side, it opens on the other one.`}>
-      <HintProvider>
-        <ul className="dash-between">
-          {hintSides.map((side) => (
-            <Row
-              key={side.key}
-              width="small"
-              name={side.name}
-              description={side.description}
-              code={`side="${side.key}"`}>
-              <Hint>
-                <HintTrigger
-                  render={
-                    <Button
-                      variant="outline"
-                      color="ink"
-                      size="icon"
-                      aria-label={hintWords.label}
-                    />
-                  }>
-                  <IconCheck />
-                </HintTrigger>
-                <HintContent side={side.key}>{hintWords.label}</HintContent>
-              </Hint>
-            </Row>
-          ))}
-        </ul>
-      </HintProvider>
-    </Section>
+    <HintProvider>
+      <PlacementSection
+        id="sides"
+        title="Sides"
+        text={`The hint stands on any of ${inWords(hintSides.length).toLowerCase()} sides of its trigger. Each stands open here, and the pointer at rest on its button opens it for real.`}
+        label={readoutWords.side}
+        attribute="side"
+        placements={hintSides}>
+        {(side, onOpenChange) => (
+          <HintBeside side={side.key} onOpenChange={onOpenChange} />
+        )}
+      </PlacementSection>
+    </HintProvider>
   );
 };
