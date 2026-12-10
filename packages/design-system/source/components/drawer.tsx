@@ -8,7 +8,7 @@ import { classNames } from "../class-names.ts";
 import type { ClassNamed } from "../class-names.ts";
 
 import { layerClasses } from "./layer.ts";
-import { sheetClasses } from "./sheet.tsx";
+import { sheetClasses } from "./sheet-classes.ts";
 
 // A drawer is a surface that comes in from an edge of the window and follows the finger, on
 // Base UI's drawer: the drawer holds the state, the trigger opens it, and the content is the

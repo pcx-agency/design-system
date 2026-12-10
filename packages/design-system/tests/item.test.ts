@@ -9,11 +9,16 @@ import { menuMeasures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-// The classes of the item, read from its source: a test can't run the component itself.
-const source = readFileSync(
-  new URL("../source/components/item.tsx", import.meta.url),
+// The classes of the item, read from its source: a test can't run the component itself. Its
+// classes stand in a file of their own, which a server can call, and are read first.
+const itemClasses = readFileSync(
+  new URL("../source/components/item-classes.ts", import.meta.url),
   "utf8",
 );
+const source = `${itemClasses}\n${readFileSync(
+  new URL("../source/components/item.tsx", import.meta.url),
+  "utf8",
+)}`;
 const avatarSource = readFileSync(
   new URL("../source/components/avatar.tsx", import.meta.url),
   "utf8",

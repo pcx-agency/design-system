@@ -40,9 +40,9 @@ const partSource = function partSource(name: string) {
   return source.slice(start, next === -1 ? undefined : next);
 };
 
-// What `sheetClasses` holds, by name, read from the Sheet's source.
+// What `sheetClasses` holds, by name, read from the file of the Sheet's classes.
 const sheetSource = readFileSync(
-  new URL("../source/components/sheet.tsx", import.meta.url),
+  new URL("../source/components/sheet-classes.ts", import.meta.url),
   "utf8",
 );
 const [, sizesText = ""] =
@@ -308,7 +308,10 @@ test("the measures are the Sheet's, and the classes read the Sheet's sizes", () 
   assert.equal(measures.room, sheetMeasures.room);
   assert.equal(measures.padding, sheetMeasures.padding);
   assert.equal(measures.gap, sheetMeasures.gap);
-  assert.match(source, /import \{ sheetClasses \} from "\.\/sheet\.tsx"/);
+  assert.match(
+    source,
+    /import \{ sheetClasses \} from "\.\/sheet-classes\.ts"/,
+  );
   assert.match(source, /sheetClasses\.width/);
   assert.match(source, /sheetClasses\.height\b/);
   assert.doesNotMatch(source, /max-w-96|calc\(100dvh/);

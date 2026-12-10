@@ -17,7 +17,9 @@ const read = function read(name: string) {
     "utf8",
   );
 };
-const source = read("sheet.tsx");
+// The sizes of the Sheet stand in a file of their own, which a server can use, and are read
+// first.
+const source = `${read("sheet-classes.ts")}\n${read("sheet.tsx")}`;
 const button = read("button.tsx");
 
 // The classes of a named constant in the source.

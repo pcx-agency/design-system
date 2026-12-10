@@ -185,11 +185,14 @@ const notParts: Record<string, string> = {
   "dialog-classes.ts":
     "the classes of the Dialog and the Alert dialog, which a server can use",
   "icons.tsx": "the marks the parts draw, which no part names as its own",
+  "item-classes.ts": "the classes of the Item, which a server can call",
   "layer.ts": "the classes that every layer shares",
   "one-time-code-classes.ts":
     "the classes of the One-time code, which a server can use",
   "pagination-state.ts":
     "the decision of a link of the Pagination, in a file a test can run",
+  "sheet-classes.ts":
+    "the sizes of the Sheet, shared with the Drawer, which a server can use",
   "slider-classes.ts": "the classes of the Slider, which a server can call",
   "toggle-classes.ts":
     "the classes of the Toggle and of the items of its group, which a server can call",
@@ -705,10 +708,12 @@ const valuesApart: Record<string, string> = {
     "The links never reach past the room Base UI measures, less the line of the popup.",
   "select.tsx min-w-[max(var(--anchor-width),--spacing(48))]":
     "At least as wide as its trigger, and never narrower than the panel of the Menu, 192 pixels.",
-  "sheet.tsx h-[calc(100dvh-(--spacing(16)))]": sheetEdge,
-  "sheet.tsx max-h-[calc(100dvh-(--spacing(16)))]": sheetEdge,
-  "sheet.tsx pb-[calc(--spacing(6)+env(safe-area-inset-bottom))]": sheetEdge,
-  "sheet.tsx pt-[calc(--spacing(6)+env(safe-area-inset-top))]": sheetEdge,
+  "sheet-classes.ts h-[calc(100dvh-(--spacing(16)))]": sheetEdge,
+  "sheet-classes.ts max-h-[calc(100dvh-(--spacing(16)))]": sheetEdge,
+  "sheet-classes.ts pb-[calc(--spacing(6)+env(safe-area-inset-bottom))]":
+    sheetEdge,
+  "sheet-classes.ts pt-[calc(--spacing(6)+env(safe-area-inset-top))]":
+    sheetEdge,
   "progress.tsx [--progress-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
     reasonForTrack,
   "slider-classes.ts [--slider-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
