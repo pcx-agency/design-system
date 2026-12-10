@@ -1,6 +1,6 @@
 import { color } from "@pcx-agency/design-system/color";
-import type { ReactNode } from "react";
 
+import { ChipFact, chipValue } from "./chip-fact";
 import { CopyButton } from "./copy-button";
 
 // Lines between the chips: four columns, then two below the narrow width.
@@ -10,20 +10,6 @@ const chipBorders = [
   "border-l max-narrow:border-l-0 max-narrow:border-t",
   "border-l max-narrow:border-t",
 ];
-
-type FactProps = { term: string; children: ReactNode };
-
-const Fact = function Fact({ term, children }: FactProps) {
-  return (
-    <div className="flex min-h-[38px] items-center justify-between gap-3 max-wide:grid max-wide:gap-0.5 max-wide:py-[9px]">
-      <dt className="label">{term}</dt>
-      {children}
-    </div>
-  );
-};
-
-const valueText =
-  "text-right text-small font-medium text-soft-ink max-wide:text-left";
 
 // The four brand colors as chips, each with its codes, under a strip that names them.
 export const ColorsForBrand = function ColorsForBrand() {
@@ -51,22 +37,22 @@ export const ColorsForBrand = function ColorsForBrand() {
               {brand.name}
             </h3>
             <dl className="mt-2 dash-between">
-              <Fact term="Hex">
-                <dd className={valueText}>
+              <ChipFact term="Hex">
+                <dd className={chipValue}>
                   <CopyButton code={brand.code} />
                 </dd>
-              </Fact>
-              <Fact term="Token">
+              </ChipFact>
+              <ChipFact term="Token">
                 <dd className="text-right text-code text-soft-ink max-wide:text-left max-wide:text-label/5 max-wide:font-medium max-wide:tracking-normal max-wide:whitespace-nowrap max-phone:tracking-[-0.02em] max-compact:wrap-anywhere max-compact:whitespace-normal">
                   {brand.token}
                 </dd>
-              </Fact>
-              <Fact term="Rank">
-                <dd className={valueText}>{brand.rank}</dd>
-              </Fact>
-              <Fact term="Role">
-                <dd className={valueText}>{brand.role}</dd>
-              </Fact>
+              </ChipFact>
+              <ChipFact term="Rank">
+                <dd className={chipValue}>{brand.rank}</dd>
+              </ChipFact>
+              <ChipFact term="Role">
+                <dd className={chipValue}>{brand.role}</dd>
+              </ChipFact>
             </dl>
           </article>
         ))}
