@@ -249,7 +249,7 @@ export const layout = {
     {
       "key": "strong",
       "name": "Strong",
-      "description": "The ring of a point, and the focus outline.",
+      "description": "The ring of a point, the focus outline, and the underline of emphasis.",
       "pixels": 2,
       "css": "var(--line-strong)"
     },

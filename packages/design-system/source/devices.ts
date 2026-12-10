@@ -1,7 +1,7 @@
-// The devices of the fingerprint look: the six things a page of PCX is drawn with. The owner
-// accepted the six, each with its job and its rule, on a sample screen on 2026-12-05. Each is a
-// utility of devices.css, so a page draws a device by naming its class. The job and the rule of
-// a device are the owner's words, kept as he accepted them.
+// The devices of the fingerprint look: the six things a page of PCX is drawn with, and the
+// underline of emphasis. The owner accepted the six, each with its job and its rule, on a sample
+// screen on 2026-12-05. Each is a utility of devices.css, so a page draws a device by naming
+// its class. The job and the rule of a device are the owner's words, kept as he accepted them.
 
 export type Device = {
   key: string;
@@ -72,6 +72,16 @@ export const devices = [
 // The key of a device, such as "hatch".
 export type DeviceName = (typeof devices)[number]["key"];
 
+// The underline of emphasis is no device of its own: it is the dash, under a few words.
+export const underline = {
+  name: "Underline",
+  utility: "underline-dash",
+  // The role whose color it takes.
+  role: "highlight",
+  // The line of the layout tokens whose weight it takes.
+  weight: "strong",
+} as const;
+
 // The measures of the devices, as devices.css draws them. A test holds the two together.
 export const deviceMeasures = {
   // The tile of the hatch, in pixels. It holds two strokes.
@@ -83,4 +93,6 @@ export const deviceMeasures = {
   tick: { units: 2, height: 3, long: 5 },
   // In units of space: the size of a cell. Every strong line is the fifth.
   grid: { units: 4, strong: 5 },
+  // How far the underline stands under the words, in pixels.
+  underline: { offset: 3 },
 } as const;

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { deviceMeasures, devices } from "../source/devices.ts";
+import { deviceMeasures, devices, underline } from "../source/devices.ts";
 
 // The devices are typed in two files by nature: their classes in devices.css, and their names,
 // their rules and their measures in devices.ts, which a page reads. These tests hold the two
@@ -45,11 +45,13 @@ test("every utility a device names is in devices.css", () => {
   for (const device of devices) {
     for (const name of [device.utility, ...device.twins]) rulesOf(name);
   }
+  rulesOf(underline.utility);
 });
 
 test("every utility of devices.css belongs to a device, or is named as another", () => {
   const known = new Set([
     ...devices.flatMap((device) => [device.utility, ...device.twins]),
+    underline.utility,
     ...others,
   ]);
   const defined = [...stylesheet.matchAll(/@utility ([\w-]+) \{/g)].map(
@@ -111,6 +113,24 @@ test("a cell of the grid is its measure, and every fifth line is strong", () => 
   );
   assert.equal(rules.match(/var\(--role-strong-line\)/g)?.length, 2);
   assert.equal(rules.match(/var\(--role-line\)/g)?.length, 2);
+});
+
+test("the underline is dashes of its weight in its role, close to the words", () => {
+  const rules = rulesOf(underline.utility);
+  assert.ok(rules.includes("text-decoration-style: dashed;"));
+  assert.ok(
+    rules.includes(
+      `text-decoration-thickness: var(--line-${underline.weight});`,
+    ),
+  );
+  assert.ok(
+    rules.includes(`text-decoration-color: var(--role-${underline.role});`),
+  );
+  assert.ok(
+    rules.includes(
+      `text-underline-offset: ${deviceMeasures.underline.offset}px;`,
+    ),
+  );
 });
 
 test("no device has a glow or a soft shadow: a ring has hard edges", () => {
