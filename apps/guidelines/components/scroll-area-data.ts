@@ -205,20 +205,20 @@ export const statesForScroll: readonly StateForScroll[] = [
     name: "Hover",
     description:
       "The thumb takes the ink while the pointer is over its bar, so a person sees what they are about to grab. The bar is wider than the thumb, so it is easy to hit.",
-    code: ":hover",
+    code: "group-hover/bar:bg-ink",
   },
   {
     key: "dragged",
     name: "Dragged",
     description:
       "The thumb keeps the ink for as long as it is pressed, even when the pointer leaves the bar. It also takes the ink while the area scrolls, for a finger on a touch screen.",
-    code: ":active",
+    code: "group-active/bar:bg-ink",
   },
   {
     key: "focus",
     name: "Focus",
     description:
       "While its content overflows, the area is a stop of the keyboard. The outline of the Button stands around its frame, with its corner, and the arrow keys scroll it.",
-    code: ":focus-visible",
+    code: "outline-focus",
   },
 ];

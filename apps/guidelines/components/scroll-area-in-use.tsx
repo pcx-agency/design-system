@@ -69,7 +69,7 @@ export const InUseForScroll = function InUseForScroll() {
           four changes and a name on a wide screen, three and a name on a phone. */}
       <div onScrollCapture={heard}>
         <AreaForScroll
-          label="Changes to the project"
+          label="Changes since the last handover"
           className="h-91 w-full max-phone:h-98">
           <ul className="dash-between">
             {changesForScroll.map((change) => (
