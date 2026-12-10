@@ -10,9 +10,9 @@ const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: inWords(colorsForSwitch.length) },
-  { term: "Track", detail: `${measures.width} by ${measures.height}` },
+  { term: "Track", detail: `${measures.width} by ${measures.height}px` },
   { term: "States", detail: inWords(statesForSwitch.length) },
-  { term: "Touch", detail: `${measures.touch} pixels` },
+  { term: "Touch", detail: `${measures.touch}px` },
 ];
 
 export const OpeningForSwitch = function OpeningForSwitch() {
