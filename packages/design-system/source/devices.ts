@@ -8,4 +8,6 @@ export const deviceMeasures = {
   // In units of space: the room between two strokes, and the height of a long stroke. Every
   // long stroke is the fifth.
   tick: { units: 2, height: 3, long: 5 },
+  // In units of space: the size of a cell. Every strong line is the fifth.
+  grid: { units: 4, strong: 5 },
 } as const;

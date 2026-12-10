@@ -3,7 +3,7 @@
    The weight of a line and the length of a dash come from the layout tokens in theme.css.
    Import this file after tailwindcss and theme.css.
    No gradient is used for color: the only gradients here have hard stops and draw a dash, a
-   hatch or a tick. */
+   hatch, a tick or a line of the grid. */
 
 /* Hatch: thin diagonal strokes over the margin fill. Fixed to the window, so
    the margins and the bands share one pattern as the page scrolls.
@@ -262,4 +262,35 @@
     var(--tick-step, calc(var(--spacing) * 2)) 50%;
   background-repeat: repeat-x;
   background-position: left top;
+}
+
+/* Grid: a ground of hairlines for a figure or a diagram. A cell is four units of space, in
+   the quiet line, and every fifth line is the strong one. The pattern is centered, so a figure
+   of any size has the same room at its two sides.
+   A figure may set --grid-step, the size of a cell. */
+@utility figure-grid {
+  --figure-grid-cell: var(--grid-step, calc(var(--spacing) * 4));
+  --figure-grid-block: calc(var(--figure-grid-cell) * 5);
+  background-image:
+    linear-gradient(
+      var(--role-strong-line) var(--line-hairline),
+      transparent 0
+    ),
+    linear-gradient(
+      to right,
+      var(--role-strong-line) var(--line-hairline),
+      transparent 0
+    ),
+    linear-gradient(var(--role-line) var(--line-hairline), transparent 0),
+    linear-gradient(
+      to right,
+      var(--role-line) var(--line-hairline),
+      transparent 0
+    );
+  background-size:
+    var(--figure-grid-block) var(--figure-grid-block),
+    var(--figure-grid-block) var(--figure-grid-block),
+    var(--figure-grid-cell) var(--figure-grid-cell),
+    var(--figure-grid-cell) var(--figure-grid-cell);
+  background-position: center;
 }

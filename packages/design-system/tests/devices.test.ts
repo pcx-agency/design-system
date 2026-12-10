@@ -55,6 +55,23 @@ test("a tick stands at every step of its measure, and every fifth is long", () =
   assert.ok(rules.includes(`${step} 50%;`));
 });
 
+test("a cell of the grid is its measure, and every fifth line is strong", () => {
+  const { units, strong } = deviceMeasures.grid;
+  const rules = rulesOf("figure-grid");
+  assert.ok(
+    rules.includes(
+      `--figure-grid-cell: var(--grid-step, calc(${unit} * ${units}));`,
+    ),
+  );
+  assert.ok(
+    rules.includes(
+      `--figure-grid-block: calc(var(--figure-grid-cell) * ${strong});`,
+    ),
+  );
+  assert.equal(rules.match(/var\(--role-strong-line\)/g)?.length, 2);
+  assert.equal(rules.match(/var\(--role-line\)/g)?.length, 2);
+});
+
 test("no device has a glow or a soft shadow: a ring has hard edges", () => {
   const shadows = [...stylesheet.matchAll(/box-shadow: ([^;]+);/g)].map(
     ([, value = ""]) => value,
