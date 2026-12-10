@@ -105,11 +105,44 @@ test("inside a Field, the trigger is the field's control, which ties its descrip
   );
   assert.match(
     frame,
-    /<PopUpTrigger[\s\S]*render=\{\s*<PrimitiveField\.Control\s+render=\{\s*<Button/,
+    /<PopUpTrigger[\s\S]*render=\{\s*<PrimitiveField\.Control\s+value=\{value\}\s+render=\{\s*<Button/,
   );
   // The picker never writes these itself: the field sets them, and outside a Field none is set.
   const code = source.replace(/^\s*\/\/.*$/gm, "");
   assert.doesNotMatch(code, /aria-describedby|aria-invalid/);
+});
+
+test("the control holds the chosen day as an ISO day, so the Field validates the day it holds", () => {
+  // Without a value, Base UI read the value of the button, "", so a `validate` on the Field
+  // rejected a chosen day, a Form sent "" for it, and a pick never told the Field it changed.
+  assert.match(frame, /<PrimitiveField\.Control\s+value=\{value\}/);
+  assert.match(
+    partSource("DatePicker"),
+    /value=\{chosen \? isoDayOf\(chosen\) : ""\}/,
+  );
+  assert.match(
+    partSource("DateRangePicker"),
+    /value=\{from && to \? `\$\{isoDayOf\(from\)\}\/\$\{isoDayOf\(to\)\}` : ""\}/,
+  );
+  // The day is read in the time zone of the browser, never through the UTC of `toISOString`.
+  const code = source.replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /toISOString/);
+  const helper = source.slice(
+    source.indexOf("const isoDayOf ="),
+    source.indexOf("// The first day the person reaches"),
+  );
+  const isoDayOf = new Function(
+    "day",
+    helper
+      .replace(
+        /^const isoDayOf = function isoDayOf\(day: Date\): string \{/,
+        "",
+      )
+      .replace(/\};\s*$/, ""),
+  ) as (day: Date) => string;
+  assert.equal(isoDayOf(new Date(2026, 5, 12)), "2026-06-12");
+  assert.equal(isoDayOf(new Date(2026, 0, 1, 0, 30)), "2026-01-01");
+  assert.equal(isoDayOf(new Date(2026, 11, 31, 23, 30)), "2026-12-31");
 });
 
 test("one day closes the picker, and a range closes once its second end is chosen", () => {

@@ -81,6 +81,16 @@ const useLabelling = function useLabelling() {
   return [labelling, takeLabel] as const;
 };
 
+// A day as the Field holds it: its year, month and day, such as "2026-06-12", read in the time
+// zone of the browser. It is never built with `toISOString`, which writes the moment in UTC and
+// gives the day before or after in many time zones.
+const isoDayOf = function isoDayOf(day: Date): string {
+  const year = String(day.getFullYear()).padStart(4, "0");
+  const month = String(day.getMonth() + 1).padStart(2, "0");
+  const date = String(day.getDate()).padStart(2, "0");
+  return `${year}-${month}-${date}`;
+};
+
 // The first day the person reaches with the keyboard when the picker opens: the chosen day,
 // else today, else the first day of the month. The package gives that one day `tabindex="0"`.
 const focusTargetOf = function focusTargetOf(calendarId: string) {
@@ -99,6 +109,8 @@ type PickerFrameProps = {
   "open": boolean;
   "onOpenChange": (open: boolean) => void;
   "text": ReactNode;
+  // What the Field holds: an ISO day, two joined by a slash for a range, or "" for none.
+  "value": string;
   "isEmpty": boolean;
   "label": string | undefined;
   "size": ButtonProps["size"];
@@ -114,12 +126,15 @@ type PickerFrameProps = {
 // The trigger is the control of Base UI's field, as an input in our Field is. Inside a Field,
 // the label's `for` points at it, so a press on the label opens the picker, and the field ties
 // its description and its error to it with `aria-describedby` and says `aria-invalid` while it
-// is invalid. Outside a Field, the control adds none of these.
+// is invalid. Outside a Field, the control adds none of these. The control holds the chosen
+// day as its value, so the Field's `validate` and the values of a Form receive it, and a pick
+// or a clear tells the Field it changed: it turns dirty and checks itself if its mode asks.
 const PickerFrame = function PickerFrame({
   "data-slot": slot,
   open,
   onOpenChange,
   text,
+  value,
   isEmpty,
   label,
   size,
@@ -140,6 +155,7 @@ const PickerFrame = function PickerFrame({
         aria-labelledby={[nameId, valueId].filter(Boolean).join(" ")}
         render={
           <PrimitiveField.Control
+            value={value}
             render={
               <Button
                 variant="outline"
@@ -234,6 +250,7 @@ export const DatePicker = function DatePicker({
       open={open}
       onOpenChange={setOpen}
       text={chosen ? written.format(chosen) : placeholder}
+      value={chosen ? isoDayOf(chosen) : ""}
       isEmpty={!chosen}
       label={label}
       size={size}
@@ -305,6 +322,7 @@ export const DateRangePicker = function DateRangePicker({
       open={open}
       onOpenChange={setOpen}
       text={text}
+      value={from && to ? `${isoDayOf(from)}/${isoDayOf(to)}` : ""}
       isEmpty={!from}
       label={label}
       size={size}
