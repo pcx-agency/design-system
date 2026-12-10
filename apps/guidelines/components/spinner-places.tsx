@@ -19,8 +19,8 @@ import { inWords } from "./opening-facts";
 import { storyProjects } from "./project-story";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
-import { SpinnerCase } from "./spinner-case";
 import { spinnerPlaces, spinnerSettings } from "./spinner-data";
+import { StageCase } from "./stage-case";
 
 const { list, search, row } = spinnerPlaces;
 
@@ -221,26 +221,26 @@ export const SpinnerPlaces = function SpinnerPlaces() {
       title="Places"
       text="Places of the sample tool that wait for an answer. The spinner stands where the answer will appear, and words say what is coming.">
       <ul className="dash-between">
-        <SpinnerCase
+        <StageCase
           name={list.name}
           description={list.description}
           code={list.code}
           isPicture>
           <LoadingList />
-        </SpinnerCase>
-        <SpinnerCase
+        </StageCase>
+        <StageCase
           name={search.name}
           description={search.description}
           code={search.code}>
           <LookingSearch />
-        </SpinnerCase>
-        <SpinnerCase
+        </StageCase>
+        <StageCase
           width="large"
           name={row.name}
           description={row.description}
           code={row.code}>
           <SavingRow />
-        </SpinnerCase>
+        </StageCase>
       </ul>
     </Section>
   );

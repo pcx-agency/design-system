@@ -4,7 +4,6 @@ import type { FunctionComponent } from "react";
 
 import { inWords } from "./opening-facts";
 import { Section } from "./section";
-import { SpinnerCase } from "./spinner-case";
 import {
   moreProjectsWords,
   spinnerFiles,
@@ -13,6 +12,7 @@ import {
   spinnerSizes,
 } from "./spinner-data";
 import type { SpinnerSize } from "./spinner-data";
+import { StageCase } from "./stage-case";
 
 // The small size, at the end of a row of files: one file is uploaded, and the other is still on
 // its way, with the spinner before its word.
@@ -101,7 +101,7 @@ export const SpinnerSizes = function SpinnerSizes() {
         {spinnerSizes.map((size) => {
           const Scene = scenes[size.key];
           return (
-            <SpinnerCase
+            <StageCase
               key={size.key}
               name={size.name}
               description={size.description}
@@ -109,7 +109,7 @@ export const SpinnerSizes = function SpinnerSizes() {
               code={`className="${size.className}"`}
               isPicture>
               <Scene />
-            </SpinnerCase>
+            </StageCase>
           );
         })}
       </ul>
