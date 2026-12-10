@@ -14,7 +14,7 @@ import { narrowPanel } from "./menu-bar-data";
 
 // The wash a trigger keeps while its menu is open, held on while the picture of the open menu
 // stands under it.
-const triggerOpen = "bg-ink/10";
+const triggerOpen = "bg-ink/quiet";
 
 export type BarMenu = {
   // The word of the trigger.

@@ -10,11 +10,11 @@ import type { ComponentProps } from "react";
 // yellow stays rare.
 const tints = {
   "deep-tech-purple":
-    "border-deep-tech-purple-ink bg-deep-tech-purple-ink/10 text-deep-tech-purple-ink",
+    "border-deep-tech-purple-ink bg-deep-tech-purple-ink/quiet text-deep-tech-purple-ink",
   "electric-blue":
-    "border-electric-blue-ink bg-electric-blue-ink/10 text-electric-blue-ink",
+    "border-electric-blue-ink bg-electric-blue-ink/quiet text-electric-blue-ink",
   "digital-pink":
-    "border-digital-pink-ink bg-digital-pink-ink/10 text-digital-pink-ink",
+    "border-digital-pink-ink bg-digital-pink-ink/quiet text-digital-pink-ink",
 } as const;
 
 export type CoverColor = keyof typeof tints;

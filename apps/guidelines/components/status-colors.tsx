@@ -20,7 +20,7 @@ export const StatusColors = function StatusColors() {
               className={`relative flex aspect-[5/2] items-end rounded-field px-[18px] py-3.5 text-[56px] leading-none font-semibold tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px] ${status.utilities.wash} ${status.utilities.ink}`}>
               {/* The tag sits one step of 16 pixels inside the corner of the field, so it takes
                   the nested corner. */}
-              <span className="absolute top-4 right-4 rounded-field-in-4 border border-current/40 px-2 py-0.5 text-label">
+              <span className="absolute top-4 right-4 rounded-field-in-4 border border-current/line px-2 py-0.5 text-label">
                 <span className="light:hidden">{status.levels.dark}</span>
                 <span className="dark:hidden">{status.levels.light}</span>
               </span>

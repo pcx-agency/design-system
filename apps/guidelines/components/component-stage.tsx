@@ -29,7 +29,7 @@ export const ComponentStage = function ComponentStage({
     <div
       className={`relative flex items-center justify-center overflow-clip px-frame-padding ${size}`}>
       <div
-        className={`guides w-fit max-w-full transition-colors duration-140 ${isTight ? "" : room} ${field}`}>
+        className={`guides w-fit max-w-full transition-colors duration-motion ${isTight ? "" : room} ${field}`}>
         {children}
         <StagePoints />
       </div>

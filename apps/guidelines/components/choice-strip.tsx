@@ -91,11 +91,11 @@ export const ChoiceStrip = function ChoiceStrip({
               onPointerEnter={() => onChoose(item.key)}
               onFocus={() => onChoose(item.key)}
               onClick={() => onChoose(item.key)}
-              className={`group grid w-full gap-2 pt-5 pb-6 text-left text-muted-ink transition-colors duration-140 hover:text-soft-ink focus-visible:-outline-offset-2 aria-pressed:text-ink ${paddingOf(index, columns, keepsEdge)}`}>
+              className={`group grid w-full gap-2 pt-5 pb-6 text-left text-muted-ink transition-colors duration-motion hover:text-soft-ink focus-visible:-outline-offset-2 aria-pressed:text-ink ${paddingOf(index, columns, keepsEdge)}`}>
               <span
                 className={`flex items-center gap-2.5 group-aria-pressed:text-highlight ${figureText}`}>
                 <i
-                  className="size-1.5 rounded-full bg-strong-line transition-colors duration-140 group-aria-pressed:bg-highlight"
+                  className="size-1.5 rounded-full bg-strong-line transition-colors duration-motion group-aria-pressed:bg-highlight"
                   aria-hidden="true"
                 />
                 {item.figure}

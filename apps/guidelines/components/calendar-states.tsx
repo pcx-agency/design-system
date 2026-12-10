@@ -24,7 +24,7 @@ const oneWeek = {
 // focus outline inside the day. They are the classes the part gives the button of a day.
 const dayHeld = planDay("June", 10);
 const held: Partial<Record<CalendarState["key"], string>> = {
-  hover: "[&>button]:bg-ink/10",
+  hover: "[&>button]:bg-ink/quiet",
   focus:
     "[&>button]:outline-(length:--line-strong) [&>button]:-outline-offset-2 [&>button]:outline-focus",
 };

@@ -62,7 +62,7 @@ export const ProjectLink = function ProjectLink({
 const holdsForAnchor = {
   rest: "",
   hover: "after:outline after:-outline-offset-1 after:outline-strong-line",
-  focus: "after:outline-(length:--line-strong) after:outline-offset-3",
+  focus: "after:outline-(length:--line-strong) after:outline-offset-focus",
 } as const;
 
 // A pressable card, in its states: rest, hover and focus. The first row is a live card, whose

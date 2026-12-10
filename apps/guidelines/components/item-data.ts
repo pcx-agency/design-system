@@ -298,7 +298,7 @@ export const statesForLinks: readonly StateForLink[] = [
 // The classes that hold a linked row in its state, so it shows without a pointer or the keyboard.
 export const holdingClasses: Record<StateForLink["key"], string> = {
   rest: "",
-  hover: "after:bg-ink/10",
+  hover: "after:bg-ink/quiet",
   focus: "after:outline-(length:--line-strong)",
 };
 

@@ -64,10 +64,10 @@ const Specimen = function Specimen({
 
 const controls: Record<NavigationMenuState["key"], ReactNode> = {
   rest: <Specimen name="Rest" />,
-  hover: <Specimen name="Hover" held="bg-ink/10" />,
+  hover: <Specimen name="Hover" held="bg-ink/quiet" />,
   // The look of a trigger whose panel is open: the wash stays and the chevron points up. The
   // panel itself has the figure and the live examples, so the row stays as narrow as the rest.
-  open: <Specimen name="Open" held="bg-ink/10 [&_svg]:-rotate-90" />,
+  open: <Specimen name="Open" held="bg-ink/quiet [&_svg]:-rotate-90" />,
   focus: <Specimen name="Focus" held={focusHeld} />,
   current: (
     <NavigationMenu label="Sample, current page">

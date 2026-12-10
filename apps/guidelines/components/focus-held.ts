@@ -3,4 +3,4 @@
 // example needs beside it: pointer-events-none where the example would still take a press, and
 // the corner of the part where its outline doesn't follow a corner of its own.
 export const focusHeld =
-  "outline-(length:--line-strong) outline-offset-3 outline-focus";
+  "outline-(length:--line-strong) outline-offset-focus outline-focus";

@@ -65,7 +65,7 @@ export const SpaceSteps = function SpaceSteps() {
           aria-label={`Two things with ${current.pixels} pixels between them.`}>
           <i className={thing} />
           <i
-            className="relative block flex-none hatch-highlight transition-[width] duration-140"
+            className="relative block flex-none hatch-highlight transition-[width] duration-motion"
             style={{ width: current.pixels }}>
             <MeasureEdge side="left" />
             <MeasureEdge side="right" />

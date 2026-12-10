@@ -184,7 +184,7 @@ export const TypeFigure = function TypeFigure() {
         )}
       </svg>
       <div
-        className={`absolute inset-0 transition-opacity duration-140 ${metrics ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 transition-opacity duration-motion ${metrics ? "opacity-100" : "opacity-0"}`}
         aria-hidden="true">
         {lines.map((line) => {
           const top = topOf(metrics?.[line.key] ?? baseline);

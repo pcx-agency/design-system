@@ -24,7 +24,7 @@ export const ContrastPairs = function ContrastPairs() {
                   }}>
                   {/* The tag sits one step of 16 pixels inside the corner of the field, so it takes
                       the nested corner. */}
-                  <span className="absolute top-4 right-4 rounded-field-in-4 border border-current/40 px-2 py-0.5 text-label">
+                  <span className="absolute top-4 right-4 rounded-field-in-4 border border-current/line px-2 py-0.5 text-label">
                     {pair.level}
                   </span>
                   <span aria-hidden="true">Aa</span>
