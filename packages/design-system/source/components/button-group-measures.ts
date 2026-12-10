@@ -7,7 +7,8 @@ import { layout } from "../../generated/layout.ts";
 export const buttonGroupMeasures = {
   // The unit of space, which the classes of the group count in.
   unit: layout.unit,
-  // The heights of a cell of words, which are the heights of the button and of a field.
+  // The heights of a cell of words, which are the heights of the button. A field has one height,
+  // the default one.
   heights: { small: 32, default: 40, large: 48 },
   // The room between a group and the group beside it, inside a group.
   gapBetweenGroups: 8,

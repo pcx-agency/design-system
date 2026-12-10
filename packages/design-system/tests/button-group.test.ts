@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { buttonGroupMeasures as measures } from "../source/components/button-group-measures.ts";
+import { buttonMeasures } from "../source/components/button-measures.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
@@ -241,6 +242,9 @@ test("the cell of words is built from inputVariants, so it has the line, the cor
     /large: "h-(\d+) /.exec(sizes)?.[1],
   ].map((steps) => Number(steps) * measures.unit);
   assert.deepEqual(heights, Object.values(measures.heights));
+  // The heights are the button's, and a field has one of them, the default.
+  assert.deepEqual(measures.heights, buttonMeasures.heights);
+  assert.equal(measures.heights.default, inputMeasures.height);
 });
 
 test("the measures are the numbers the classes draw", () => {
