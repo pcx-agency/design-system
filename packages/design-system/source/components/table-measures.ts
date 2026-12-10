@@ -34,7 +34,7 @@ export const tableMeasures = {
   // The wash of Electric Blue under a selected row, as under the current page of the Side bar.
   wash: strengths.quiet.percent,
   // The wash of the ink under a row that answers the pointer, as under a row of the Side bar.
-  hover: strengths.faint.percent,
+  hover: strengths.quiet.percent,
   // The quiet line between two rows: Slate at 24 percent. The line of the head is Slate in full.
   quiet: 24,
   sort: {
