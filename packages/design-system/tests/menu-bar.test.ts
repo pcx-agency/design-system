@@ -87,10 +87,7 @@ test("the menu bar exports its three parts, each with the type of its props and 
 // The Menu draws Base UI's own menu root, trigger and panel, which take the menu bar from their
 // context. So the Menu works inside the bar unchanged, with no part of its own in between.
 test("the Menu works inside the bar unchanged: it draws Base UI's own root, and the bar fills it", () => {
-  assert.match(
-    menu,
-    /<MenuPrimitive\.Root data-slot="menu" \{\.\.\.props\} \/>/,
-  );
+  assert.match(menu, /<MenuPrimitive\.Root \{\.\.\.props\} \/>/);
   const html = renderToString(
     createElement(
       MenubarPrimitive,

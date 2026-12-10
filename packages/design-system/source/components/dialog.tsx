@@ -29,7 +29,7 @@ export type DialogProps = DialogPrimitive.Root.Props;
 export const Dialog = function Dialog({ modal = true, ...props }: DialogProps) {
   return (
     <DialogModality value={modal}>
-      <DialogPrimitive.Root data-slot="dialog" modal={modal} {...props} />
+      <DialogPrimitive.Root modal={modal} {...props} />
     </DialogModality>
   );
 };

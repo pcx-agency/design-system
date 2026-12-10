@@ -91,10 +91,13 @@ test("every exported part has an exported type of its props, named by the naming
   }
 });
 
+// The combo box itself draws nothing: Base UI's root renders only a context, so it sets no
+// slot, and the rule of the parts holds that.
 test("every piece that draws an element sets its data-slot", () => {
-  for (const name of pieces) {
+  for (const name of pieces.filter((piece) => piece !== "ComboBox")) {
     assert.match(partSource(name), /data-slot="combo-box[\w-]*"/, name);
   }
+  assert.doesNotMatch(partSource("ComboBox"), /data-slot=/);
 });
 
 test("a row is the row of the Select, with the wash of the ink under the pointer or the keyboard", () => {

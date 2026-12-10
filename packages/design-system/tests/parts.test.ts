@@ -439,11 +439,110 @@ test("every component exports the type of its props, and types its props with it
   assert.deepEqual(messages, []);
 });
 
-// A component sets `data-slot`, so a page, a test and a group around it find it. The Badge and
-// the links of the Trail and the Pagination set it another way: Base UI's `useRender` draws
-// them, and it writes each key of its `state` as a data attribute, so `slot: "badge"` becomes
-// `data-slot="badge"`. A component drawn as another component of the folder carries the slot of
-// that one, as Previous and Next of the Pagination carry the slot of its link.
+// The roots and the providers of Base UI that render no element of their own: only a context
+// and their children. They are read from Base UI's own code, which renders an element through
+// `useRenderElement`, so a newer release that draws one is known on the day it comes.
+const baseUi = new URL("../", import.meta.resolve("@base-ui/react/menu"));
+const drawsNoElement = function drawsNoElement(
+  module: string,
+  piece: string,
+): boolean {
+  if (!["Root", "SubmenuRoot", "Provider"].includes(piece)) {
+    return false;
+  }
+  const index = readFileSync(
+    new URL(`${module}/index.parts.mjs`, baseUi),
+    "utf8",
+  );
+  const [, path = ""] =
+    new RegExp(`export \\{ \\w+ as ${piece} \\} from "([^"]+)"`).exec(index) ??
+    [];
+  assert.notEqual(path, "", `${module} exports no ${piece}`);
+  const code = readFileSync(new URL(`${module}/${path}`, baseUi), "utf8");
+  return !/\buseRenderElement\(/.test(code);
+};
+
+// The contexts of the folder, which render no element either.
+const contexts = new Set(
+  sources.flatMap(({ code }) =>
+    [...code.matchAll(/\bconst (\w+) =\s*createContext\b/g)].map(
+      ([, name = ""]) => name,
+    ),
+  ),
+);
+
+// Whether a component draws no element at all: every element it renders is a context of the
+// folder or a root of Base UI that renders none, such as the Dialog, which only holds whether
+// the dialog is open.
+const drawsNothing = function drawsNothing(
+  file: string,
+  body: string,
+): boolean {
+  const code = sources.find((source) => source.name === file)?.code ?? "";
+  const modules = new Map(
+    [
+      ...code.matchAll(
+        /import \{ \w+ as (\w+) \} from "@base-ui\/react\/([\w-]+)";/g,
+      ),
+    ].map(([, alias = "", module = ""]) => [alias, module]),
+  );
+  const tags = [...body.matchAll(/(?<![\w$])<([A-Za-z][\w.]*)(?=[\s/>])/g)].map(
+    ([, tag = ""]) => tag,
+  );
+  return (
+    tags.length > 0 &&
+    tags.every((tag) => {
+      const [owner = "", piece] = tag.split(".");
+      if (contexts.has(owner)) {
+        return piece === undefined || piece === "Provider";
+      }
+      const module = modules.get(owner);
+      return (
+        module !== undefined &&
+        piece !== undefined &&
+        drawsNoElement(module, piece)
+      );
+    })
+  );
+};
+
+const drawingNothing = components.filter(({ file, body }) =>
+  drawsNothing(file, body),
+);
+
+test("the folder holds components that draw nothing, read from Base UI", () => {
+  const names = drawingNothing.map(({ file, name }) => `${file} ${name}`);
+  for (const name of [
+    "dialog.tsx Dialog",
+    "menu.tsx MenuInner",
+    "select.tsx Select",
+  ]) {
+    assert.ok(names.includes(name), name);
+  }
+  // The root of the Collapsible renders an element, so it is not among them.
+  assert.ok(!names.includes("collapsible.tsx Collapsible"));
+});
+
+// A `data-slot` on a component that draws no element never reaches the page.
+test("a component that draws nothing sets no data-slot", () => {
+  assert.deepEqual(
+    drawingNothing
+      .filter(({ body }) => /\bdata-slot=|"data-slot":/.test(body))
+      .map(
+        ({ file, name }) =>
+          `${file}: ${name} draws no element, so its \`data-slot\` never reaches the page.`,
+      ),
+    [],
+  );
+});
+
+// A component that draws an element sets `data-slot` on it, so a page, a test and a group around
+// it find it. The Badge and the links of the Trail and the Pagination set it another way: Base
+// UI's `useRender` draws them, and it writes each key of its `state` as a data attribute, so
+// `slot: "badge"` becomes `data-slot="badge"`. A component drawn as another component of the
+// folder carries the slot of that one, as Previous and Next of the Pagination carry the slot of
+// its link. A component of the folder that draws nothing, such as the Dialog, is passed over for
+// the first one inside it, as the Dialog of the Command is drawn by its content.
 const setsSlot = function setsSlot(body: string): boolean {
   if (
     /\bdata-slot=|"data-slot":/.test(body) ||
@@ -451,28 +550,28 @@ const setsSlot = function setsSlot(body: string): boolean {
   ) {
     return true;
   }
-  const drawn = /\breturn \(?\s*<([A-Z]\w*)[\s/>]/.exec(body)?.[1];
-  const other = components.find((component) => component.name === drawn);
-  return other !== undefined && setsSlot(other.body);
+  const drawn = [...body.matchAll(/(?<![\w$])<([A-Z]\w*)(?=[\s/>])/g)]
+    .map(([, tag = ""]) =>
+      components.find((component) => component.name === tag),
+    )
+    .find(
+      (component) =>
+        component === undefined ||
+        !drawsNothing(component.file, component.body),
+    );
+  return drawn !== undefined && setsSlot(drawn.body);
 };
 
-const withoutSlot: Record<string, string> = {
-  "hint.tsx HintProvider":
-    "A fault of the part: it sets no `data-slot`, though every other part that draws nothing sets one.",
-  "select.tsx Select":
-    "A fault of the part: it sets no `data-slot`, though every other part that draws nothing sets one.",
-};
-
-test("every component sets its data-slot", () => {
-  const breaches = new Map(
+test("every component that draws an element sets its data-slot", () => {
+  assert.deepEqual(
     components
-      .filter(({ body }) => !setsSlot(body))
-      .map(({ file, name }) => [
-        `${file} ${name}`,
-        `${file}: ${name} sets no \`data-slot\`. Set \`data-slot="<part>-<piece>"\` on the element it draws.`,
-      ]),
+      .filter(({ file, body }) => !drawsNothing(file, body) && !setsSlot(body))
+      .map(
+        ({ file, name }) =>
+          `${file}: ${name} sets no \`data-slot\`. Set \`data-slot="<part>-<piece>"\` on the element it draws.`,
+      ),
+    [],
   );
-  assert.deepEqual(unrecorded(breaches, withoutSlot), []);
 });
 
 // The text of some code with every definition of the folder it names, and every definition

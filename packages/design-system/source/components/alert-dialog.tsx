@@ -26,7 +26,7 @@ export type AlertDialogProps = AlertDialogPrimitive.Root.Props;
 export const AlertDialog = function AlertDialog(props: AlertDialogProps) {
   return (
     <DialogModality value>
-      <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
+      <AlertDialogPrimitive.Root {...props} />
     </DialogModality>
   );
 };

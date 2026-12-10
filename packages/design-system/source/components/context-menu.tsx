@@ -20,7 +20,7 @@ export type ContextMenuProps = ContextMenuPrimitive.Root.Props;
 // The context menu itself. It draws nothing: it holds whether the menu is open, and its trigger
 // and its content stand inside it.
 export const ContextMenu = function ContextMenu(props: ContextMenuProps) {
-  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
+  return <ContextMenuPrimitive.Root {...props} />;
 };
 
 // Classes from outside win over the area's own.

@@ -18,7 +18,7 @@ export type PopUpProps = PopoverPrimitive.Root.Props;
 // The pop-up itself. It draws nothing: it holds whether the panel is open, and its trigger
 // and its content stand inside it.
 export const PopUp = function PopUp(props: PopUpProps) {
-  return <PopoverPrimitive.Root data-slot="pop-up" {...props} />;
+  return <PopoverPrimitive.Root {...props} />;
 };
 
 export type PopUpTriggerProps = PopoverPrimitive.Trigger.Props;
