@@ -10,8 +10,7 @@ import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";
 import { hintStates, hintWords } from "./hint-data";
-import { Row } from "./row";
-import { Section } from "./section";
+import { StatesSection } from "./states-section";
 
 type SpecimenProps = {
   isDisabled?: boolean;
@@ -50,31 +49,19 @@ const controls: Record<string, ReactNode> = {
   disabled: <Specimen isDisabled />,
 };
 
-// The states of the trigger. The rest and disabled ones are live. The open and focus ones are
-// pictures of the trigger in its look, so they show without a pointer: the hint itself
-// stands in the figure and the examples, as a layer beside its trigger is never held open in a
-// list. The open look is the wash of the pointer resting on the button.
+// The states of the trigger. The rest one is live. The others are pictures of the trigger in
+// its look, so they show without a pointer: the hint itself stands open in the figure and in
+// the sides above. The open look is the wash of the pointer resting on the button.
 export const HintStates = function HintStates() {
   return (
-    <Section
-      id="states"
-      title="States"
-      text="What the trigger shows at rest, while its hint is open, from the keyboard and when the hint is turned off. A hint has no statuses: it only names.">
-      <HintProvider>
-        <ul className="dash-between">
-          {hintStates.map((state) => (
-            <Row
-              key={state.key}
-              width="small"
-              name={state.name}
-              description={state.description}
-              code={state.code}
-              isPicture={state.key === "open" || state.key === "focus"}>
-              {controls[state.key]}
-            </Row>
-          ))}
-        </ul>
-      </HintProvider>
-    </Section>
+    <HintProvider>
+      <StatesSection
+        text="What the trigger shows at rest, while its hint is open, from the keyboard and when the hint is turned off. A hint has no statuses: it only names."
+        width="small"
+        states={hintStates}
+        live="rest">
+        {(state) => controls[state.key]}
+      </StatesSection>
+    </HintProvider>
   );
 };
