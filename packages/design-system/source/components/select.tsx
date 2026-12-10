@@ -6,6 +6,7 @@ import type { ClassNamed } from "../class-names.ts";
 import { IconCheck, IconChevron } from "./icons.tsx";
 import { inputVariants } from "./input.tsx";
 import { classesForLabel } from "./label.tsx";
+import { layerClasses } from "./layer.ts";
 import { listClasses } from "./list-classes.ts";
 
 // A select on Base UI, in parts: the select holds the value, the trigger is the field that
@@ -13,21 +14,11 @@ import { listClasses } from "./list-classes.ts";
 // the screen reader are Base UI's: the arrows move, a letter jumps to a row, and the list is
 // read as a listbox. The panel is the panel of the Menu, so the two look like one.
 //
-// The classes of the panel are written again from the Menu's, because `menu.tsx` doesn't
-// export them, and they are not whole copies. The motion of the panel names only a panel below
-// or above its trigger, where a select opens, and leaves out the sides a panel of an inner menu
-// opens at. A change to a panel of the Menu must be made here too, until both take it from one
-// shared place.
-
 // A row is the row of a list, as in the Menu: ink words, an icon in the muted ink, and under
 // the pointer or the keyboard the solid field in Electric Blue, whose letters its text and its
 // icon take. That field is also its focus mark. It leaves out the group a row of the Menu is
 // for its shortcut, because a select has no shortcut.
 const rowBase = `${listClasses.row} ${listClasses.rowInk} ${listClasses.rowSolid}`;
-
-// The panel moves in from the side of its trigger, and fades. With reduced motion it only appears.
-const motionPanel =
-  "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1";
 
 // What a select trigger adds to the look of a field. It is a button, so it takes the pointer
 // cursor and the touch target of the button: an unseen box, never smaller than 44 pixels high.
@@ -180,7 +171,7 @@ export const SelectContent = function SelectContent({
     <SelectPrimitive.Portal container={container}>
       <SelectPrimitive.Positioner
         data-slot="select-positioner"
-        className="isolate z-50 outline-none"
+        className={layerClasses.positioner}
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={false}
@@ -191,8 +182,9 @@ export const SelectContent = function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           className={classNames(
-            "relative flex max-h-(--available-height) min-w-[max(var(--anchor-width),--spacing(48))] origin-(--transform-origin) flex-col overflow-hidden rounded-control border border-strong-line bg-ground/82 backdrop-blur-[14px] outline-none",
-            motionPanel,
+            layerClasses.panel,
+            layerClasses.motionAboveOrBelow,
+            "relative flex max-h-(--available-height) min-w-[max(var(--anchor-width),--spacing(48))] origin-(--transform-origin) flex-col overflow-hidden",
             className,
           )}
           {...props}>

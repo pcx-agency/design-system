@@ -1,7 +1,13 @@
 // What the layers share, as classes. A layer is a part that opens above the page: a panel
 // beside its trigger, or a surface that takes the page over. Each layer takes its classes from
-// here, so every panel, every backdrop and every motion is one and the same. A test holds the
-// panel and its motion to the Menu, which drew them first.
+// here, so every panel, every backdrop and every motion is one and the same, the Menu's and
+// the Select's too.
+
+// The motion of a panel below or above its trigger: it moves in from the side of its trigger,
+// and fades. With reduced motion it only appears.
+const motionAboveOrBelow =
+  "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1";
+
 export const layerClasses = {
   // A panel that opens beside its trigger: the corner of a control, a hairline in the strong
   // line, and the ground at 82 percent with a blur. It has no shadow.
@@ -9,8 +15,10 @@ export const layerClasses = {
     "rounded-control border border-strong-line bg-ground/82 backdrop-blur-[14px] outline-none",
   // Such a panel moves in from the side of its trigger, and fades. With reduced motion it
   // only appears.
-  motion:
-    "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1 data-[side=right]:data-starting-style:-translate-x-1 data-[side=right]:data-ending-style:-translate-x-1 data-[side=left]:data-starting-style:translate-x-1 data-[side=left]:data-ending-style:translate-x-1",
+  motion: `${motionAboveOrBelow} data-[side=right]:data-starting-style:-translate-x-1 data-[side=right]:data-ending-style:-translate-x-1 data-[side=left]:data-starting-style:translate-x-1 data-[side=left]:data-ending-style:translate-x-1`,
+  // The motion of a panel that opens only below or above its trigger, as the panel of the
+  // Select does: it names no side a panel of an inner menu opens at.
+  motionAboveOrBelow,
   // The element that places a panel beside its trigger: above the page, with an order of its
   // own inside, so nothing in the panel climbs over another layer.
   positioner: "isolate z-50 outline-none",

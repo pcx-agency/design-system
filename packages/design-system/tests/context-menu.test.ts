@@ -86,9 +86,8 @@ test("the content is the Menu's panel, so the panel and its rows keep one set of
   assert.equal(measures.windowRoom, menuMeasures.windowRoom);
   // The panel draws no classes of its own: the Menu's panel is the layer panel.
   assert.doesNotMatch(content, /className/);
-  for (const name of layerClasses.panel.split(" ")) {
-    assert.ok(menu.includes(name), name);
-  }
+  assert.match(menu, /layerClasses\.panel,/);
+  assert.ok(layerClasses.panel.split(" ").length > 1);
 });
 
 test("the content passes `container` to the portal of the Menu's panel", () => {

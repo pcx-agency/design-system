@@ -958,8 +958,6 @@ const valuesApart: Record<string, string> = {
   "hint.tsx max-w-[min(--spacing(80),var(--available-width))]":
     "At most 320 pixels wide, and in a narrow window as wide as the room the window leaves.",
   "layer.ts backdrop-blur-[14px]": glassPanel,
-  "menu.tsx backdrop-blur-[14px]": glassPanel,
-  "select.tsx backdrop-blur-[14px]": glassPanel,
   "navigation-menu.tsx max-h-[calc(var(--available-height)_-_2px)]":
     "The links never reach past the room Base UI measures, less the line of the popup.",
   "navigation-menu.tsx max-w-[calc(var(--available-width)_-_2px)]":

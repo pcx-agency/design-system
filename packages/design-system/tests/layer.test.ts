@@ -19,20 +19,33 @@ const theme = readFileSync(
   "utf8",
 );
 
+// The Menu and the Select take the positioner and the panel of the layers by name, as every
+// panel does.
 test("the panel of a layer is the panel of the Menu and of the Select", () => {
-  for (const name of layerClasses.panel.split(" ")) {
-    assert.ok(menu.includes(name), `the Menu has no ${name}`);
-    assert.ok(select.includes(name), `the Select has no ${name}`);
+  for (const [name, code] of [
+    ["Menu", menu],
+    ["Select", select],
+  ] as const) {
+    assert.match(code, /className=\{layerClasses\.positioner\}/, name);
+    assert.match(code, /layerClasses\.panel,/, name);
   }
 });
 
-// The Select opens only below or above its trigger, so its motion is the start of the Menu's.
+// The Select opens only below or above its trigger, so its motion names those two sides only,
+// and the motion of every other panel adds the two sides an inner menu opens at.
 test("the motion of a panel is the motion of the Menu, which the Select starts with", () => {
-  assert.ok(menu.includes(`"${layerClasses.motion}"`));
-  const selectMotion =
-    /const motionPanel =\s+"([^"]+)";/.exec(select)?.[1] ?? "";
-  assert.notEqual(selectMotion, "");
-  assert.ok(layerClasses.motion.startsWith(selectMotion));
+  assert.match(menu, /layerClasses\.panel,\s*layerClasses\.motion,/);
+  assert.match(
+    select,
+    /layerClasses\.panel,\s*layerClasses\.motionAboveOrBelow,/,
+  );
+  assert.ok(
+    layerClasses.motion.startsWith(`${layerClasses.motionAboveOrBelow} `),
+  );
+  assert.doesNotMatch(layerClasses.motionAboveOrBelow, /side=(?:left|right)/);
+  for (const side of ["left", "right"]) {
+    assert.ok(layerClasses.motion.includes(`data-[side=${side}]`), side);
+  }
 });
 
 test("the motion of a layer takes the time of motion and stops for reduced motion", () => {
@@ -98,17 +111,15 @@ test("the close button of a surface is the small button of the ink with no line"
   });
 });
 
-// The Menu and the Select drew the panel first, and the tests above hold the shared classes to
-// them. Every other part reads the shared classes and never types a set of them again, in any
-// order and with any classes beside them.
+// Every part reads the shared classes and never types a set of them again, in any order and
+// with any classes beside them, the Menu and the Select too, which drew the panel first.
 test("no part types a set of the classes the layers share", () => {
   const folder = new URL("../source/components/", import.meta.url);
-  const first = new Set(["menu.tsx", "select.tsx"]);
   const sets = Object.entries(layerClasses)
     .map(([key, classes]) => ({ key, names: classes.split(" ") }))
     .filter((set) => set.names.length >= 3);
   for (const name of readdirSync(folder)) {
-    if (!name.endsWith(".tsx") || first.has(name)) {
+    if (!name.endsWith(".tsx")) {
       continue;
     }
     const part = readFileSync(new URL(name, folder), "utf8");

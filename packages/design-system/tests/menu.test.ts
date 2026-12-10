@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
+import { layerClasses } from "../source/components/layer.ts";
 import { listClasses } from "../source/components/list-classes.ts";
 import { menuMeasures as measures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
@@ -56,7 +57,15 @@ const rowParts = [
   "MenuInnerTrigger",
 ];
 
-const panel = partSource("MenuContent");
+// The panel, with the classes it takes from the layers by name written out.
+const layersWrittenOut = function layersWrittenOut(text: string) {
+  return text.replaceAll(
+    /layerClasses\.(\w+)/g,
+    (name, key: string) =>
+      `"${(layerClasses as Record<string, string>)[key] ?? name}"`,
+  );
+};
+const panel = layersWrittenOut(partSource("MenuContent"));
 const row = classesOf("rowBase");
 
 test("the measures hold the row: its height, padding, gap and icon", () => {
@@ -107,7 +116,10 @@ test("the measures hold the label, the dot, the motion and the inner menu", () =
       `size-${measures.dot / measures.unit} rounded-full bg-current`,
     ),
   );
-  assert.ok(classesOf("motionPanel").includes(layout.durations.motion.utility));
+  assert.ok(
+    layerClasses.motion.split(" ").includes(layout.durations.motion.utility),
+  );
+  assert.ok(panel.includes(`"${layerClasses.motion}"`));
   assert.equal(measures.motion, layout.durations.motion.milliseconds);
   const innerMenu = partSource("MenuInnerContent");
   assert.match(
@@ -271,7 +283,7 @@ test("the inner menu trigger ends with a chevron and has the ink at 10 percent w
 });
 
 test("the panel stands still with reduced motion", () => {
-  const motion = classesOf("motionPanel");
+  const motion = layerClasses.motion.split(" ");
   assert.ok(motion.includes("motion-reduce:transition-none"));
   assert.ok(motion.includes("data-starting-style:opacity-0"));
 });

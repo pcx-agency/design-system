@@ -6,6 +6,7 @@ import { layout } from "../generated/layout.ts";
 import { typography } from "../generated/typography.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
+import { layerClasses } from "../source/components/layer.ts";
 import { listClasses } from "../source/components/list-classes.ts";
 import { menuMeasures as measures } from "../source/components/menu-measures.ts";
 import { selectMeasures as own } from "../source/components/select-measures.ts";
@@ -56,7 +57,15 @@ const menuRow = [
   ...classesOf(menu, "rowBase"),
   ...classesOf(menu, "rowDefault"),
 ];
-const panel = partSource("SelectContent");
+// The panel, with the classes it takes from the layers by name written out.
+const layersWrittenOut = function layersWrittenOut(text: string) {
+  return text.replaceAll(
+    /layerClasses\.(\w+)/g,
+    (name, key: string) =>
+      `"${(layerClasses as Record<string, string>)[key] ?? name}"`,
+  );
+};
+const panel = layersWrittenOut(partSource("SelectContent"));
 const trigger = partSource("SelectTrigger");
 
 test("the select exports the parts the Field and the pages name", () => {
@@ -294,12 +303,13 @@ test("a chosen row shows the check in a column of 16 pixels at the start", () =>
 });
 
 test("the motion is the Menu's, and the panel stands still with reduced motion", () => {
-  const motion = classesOf(source, "motionPanel");
+  const motion = layerClasses.motionAboveOrBelow.split(" ");
+  assert.ok(panel.includes(`"${layerClasses.motionAboveOrBelow}"`));
   assert.deepEqual(
     motion.filter((name) => !name.includes("data-[side=")),
-    classesOf(menu, "motionPanel").filter(
-      (name) => !name.includes("data-[side="),
-    ),
+    layerClasses.motion
+      .split(" ")
+      .filter((name) => !name.includes("data-[side=")),
   );
   assert.ok(motion.includes(layout.durations.motion.utility));
   assert.equal(measures.motion, layout.durations.motion.milliseconds);
