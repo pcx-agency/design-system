@@ -14,7 +14,7 @@ const facts = [
   { term: "Primitives", detail: "Base UI" },
   {
     term: "Heights",
-    detail: `${measures.heights.small} to ${measures.heights.large}`,
+    detail: `${measures.heights.small} to ${measures.heights.large}px`,
   },
   { term: "Sizes", detail: inWords(avatarSizes.length) },
   { term: "Colors", detail: inWords(avatarColors.length) },
