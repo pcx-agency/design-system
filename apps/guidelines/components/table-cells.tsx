@@ -5,12 +5,12 @@ import {
   TableCell,
   TableHeading,
 } from "@pcx-agency/design-system/components/table";
-import { AppWindow, Globe, ShoppingBag, Smartphone } from "lucide-react";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 
 import type { AvatarPerson } from "./avatar-data";
 import { PersonAvatar } from "./avatar-person";
+import { projectMarks } from "./story-marks";
 import type {
   PageForTable,
   ProjectKind,
@@ -106,20 +106,18 @@ export const ProgressInCell = function ProgressInCell({
   );
 };
 
-// The tile of each kind of project: its mark, and the brand color of its family. A website is
-// Deep Tech Purple, a store Digital Pink, and an application Electric Blue.
+// The tile of each kind of project is the brand color of its family: a website is Deep Tech
+// Purple, a store Digital Pink, and an application Electric Blue. Its mark is the mark of the
+// kind, from the marks of the story.
 const tiles: Record<
   ProjectKind,
-  {
-    mark: ReactNode;
-    color: "deep-tech-purple" | "digital-pink" | "electric-blue";
-  }
+  "deep-tech-purple" | "digital-pink" | "electric-blue"
 > = {
-  "website": { mark: <Globe />, color: "deep-tech-purple" },
-  "online-store": { mark: <ShoppingBag />, color: "digital-pink" },
-  "web-application": { mark: <AppWindow />, color: "electric-blue" },
-  "iphone-application": { mark: <Smartphone />, color: "electric-blue" },
-  "android-application": { mark: <Smartphone />, color: "electric-blue" },
+  "website": "deep-tech-purple",
+  "online-store": "digital-pink",
+  "web-application": "electric-blue",
+  "iphone-application": "electric-blue",
+  "android-application": "electric-blue",
 };
 
 type PropsForProjectInCell = { project: ProjectForTable };
@@ -131,12 +129,12 @@ type PropsForProjectInCell = { project: ProjectForTable };
 export const ProjectInCell = function ProjectInCell({
   project,
 }: PropsForProjectInCell) {
-  const tile = tiles[project.kind];
+  const Mark = projectMarks[project.kind];
   return (
     <span className="flex items-center gap-3">
-      <Avatar shape="square" color={tile.color}>
+      <Avatar shape="square" color={tiles[project.kind]}>
         <span className="text-(color:--avatar-ink) [&_svg]:size-5">
-          {tile.mark}
+          <Mark />
         </span>
       </Avatar>
       <TwoLines name={project.name} line={project.type} />

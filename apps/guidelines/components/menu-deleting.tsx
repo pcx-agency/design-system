@@ -15,11 +15,11 @@ import {
   MenuSeparator,
   MenuShortcut,
 } from "@pcx-agency/design-system/components/menu";
-import { Copy, FolderOpen, Share2, Trash2 } from "lucide-react";
 import { Fragment, useState } from "react";
 import type { ReactNode } from "react";
 
 import { deleteWords } from "./alert-dialog-data";
+import { ExampleIconFolderOpen, ExampleIconTrash } from "./example-icons";
 import {
   deletingLast,
   deletingRows,
@@ -30,12 +30,13 @@ import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { Row } from "./row";
 import { Section } from "./section";
+import { actionIcons } from "./story-marks";
 
 // The icon of each row. The icons only decorate, so assistive technology skips them.
 const icons: Record<(typeof deletingRows)[number]["key"], ReactNode> = {
-  open: <FolderOpen aria-hidden="true" />,
-  share: <Share2 aria-hidden="true" />,
-  duplicate: <Copy aria-hidden="true" />,
+  open: <ExampleIconFolderOpen />,
+  share: <actionIcons.share />,
+  duplicate: <actionIcons.duplicate />,
 };
 
 // The size of the box: the trigger, 8 pixels, and a panel of four rows of 40, a line of nine
@@ -87,7 +88,7 @@ export const MenuDeleting = function MenuDeleting() {
                   variant="deleting"
                   aria-keyshortcuts={deletingLast.keysNamed}
                   onClick={() => setIsAsking(true)}>
-                  <Trash2 aria-hidden="true" />
+                  <ExampleIconTrash />
                   {deletingLast.name}
                   <MenuShortcut>{deletingLast.keys}</MenuShortcut>
                 </MenuItem>

@@ -8,13 +8,13 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@pcx-agency/design-system/components/empty";
-import { IconNote } from "@pcx-agency/design-system/components/icons";
 import { useState } from "react";
 
 import { commentWords } from "./empty-data";
 import { Readout } from "./readout";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
+import { actionIcons } from "./story-marks";
 
 // The comments screen of a project that has none yet. The head names the screen and invites the
 // team, and the empty place under its dashed line says what will stand there. Its second action
@@ -45,7 +45,7 @@ export const EmptyInUse = function EmptyInUse() {
       <div className="dash-top">
         <Empty>
           <EmptyMedia>
-            <IconNote />
+            <actionIcons.comments />
           </EmptyMedia>
           <EmptyTitle>{commentWords.empty.title}</EmptyTitle>
           <EmptyDescription>{commentWords.empty.text}</EmptyDescription>

@@ -4,10 +4,14 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@pcx-agency/design-system/components/toggle-group";
-import { Bold, Italic, Underline } from "lucide-react";
 import { useState } from "react";
 
 import { CopyButton } from "./copy-button";
+import {
+  ExampleIconBold,
+  ExampleIconItalic,
+  ExampleIconUnderline,
+} from "./example-icons";
 import { Readout } from "./readout";
 import { Section } from "./section";
 import { bordersBetween, cell, threeCells } from "./three-cells";
@@ -73,13 +77,13 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
               onValueChange={setMany}
               aria-label="Text style">
               <ToggleGroupItem value="bold" aria-label="Bold">
-                <Bold aria-hidden="true" />
+                <ExampleIconBold />
               </ToggleGroupItem>
               <ToggleGroupItem value="italic" aria-label="Italic">
-                <Italic aria-hidden="true" />
+                <ExampleIconItalic />
               </ToggleGroupItem>
               <ToggleGroupItem value="underline" aria-label="Underline">
-                <Underline aria-hidden="true" />
+                <ExampleIconUnderline />
               </ToggleGroupItem>
             </ToggleGroup>
           </div>

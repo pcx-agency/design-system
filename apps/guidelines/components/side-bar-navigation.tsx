@@ -6,6 +6,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@pcx-agency/design-system/components/collapsible";
+import { IconCalendar } from "@pcx-agency/design-system/components/icons";
 import {
   Menu,
   MenuContent,
@@ -36,36 +37,25 @@ import {
   SideBarList,
   useSideBar,
 } from "@pcx-agency/design-system/components/side-bar";
-import {
-  AppWindow,
-  Archive,
-  Bell,
-  CalendarDays,
-  Coffee,
-  Globe,
-  House,
-  Inbox,
-  Link,
-  LogOut,
-  Mail,
-  Palette,
-  PenLine,
-  Plus,
-  Settings,
-  Shapes,
-  Share2,
-  ShoppingBag,
-  Smartphone,
-  Stethoscope,
-  SunMoon,
-  UserRound,
-  UserRoundPlus,
-  UsersRound,
-} from "lucide-react";
 import { Fragment, useState } from "react";
 import type { MouseEvent } from "react";
 
 import { PersonAvatar } from "./avatar-person";
+import {
+  ExampleIconArchive,
+  ExampleIconBell,
+  ExampleIconCoffee,
+  ExampleIconHouse,
+  ExampleIconInbox,
+  ExampleIconLogOut,
+  ExampleIconMail,
+  ExampleIconPenLine,
+  ExampleIconPeople,
+  ExampleIconPerson,
+  ExampleIconPlus,
+  ExampleIconShapes,
+  ExampleIconStethoscope,
+} from "./example-icons";
 import type { RowSymbol, SideBarRow } from "./side-bar-data";
 import {
   clientRows,
@@ -79,60 +69,66 @@ import {
   workspace,
   workspaceMenu,
 } from "./side-bar-data";
+import { actionIcons, projectMarks } from "./story-marks";
 
 type PropsForRowMark = { mark: RowSymbol };
 
-// The mark at the start of a row, from the example icons of the website. Every kind has a mark
-// of its own, so no two rows of a side bar show the same one.
+// The mark at the start of a row: a project takes the mark of its type and a setting the icon of
+// its action, from the marks of the story, and every other row an example icon of the website.
+// Every kind has a mark of its own, so no two rows of a side bar show the same one.
 export const RowMark = function RowMark({ mark }: PropsForRowMark) {
   switch (mark) {
     case "overview": {
-      return <House />;
+      return <ExampleIconHouse />;
     }
     case "inbox": {
-      return <Inbox />;
+      return <ExampleIconInbox />;
     }
     case "calendar": {
-      return <CalendarDays />;
+      return <IconCalendar />;
     }
     case "website": {
-      return <Globe />;
+      const Mark = projectMarks.website;
+      return <Mark />;
     }
     case "store": {
-      return <ShoppingBag />;
+      const Mark = projectMarks["online-store"];
+      return <Mark />;
     }
     case "web-application": {
-      return <AppWindow />;
+      const Mark = projectMarks["web-application"];
+      return <Mark />;
     }
     case "phone-application": {
-      return <Smartphone />;
+      const Mark = projectMarks["iphone-application"];
+      return <Mark />;
     }
     case "coffee-shop": {
-      return <Coffee />;
+      return <ExampleIconCoffee />;
     }
     case "clinic": {
-      return <Stethoscope />;
+      return <ExampleIconStethoscope />;
     }
     case "writer": {
-      return <PenLine />;
+      return <ExampleIconPenLine />;
     }
     case "settings": {
-      return <Settings />;
+      return <actionIcons.settings />;
     }
     case "profile": {
-      return <UserRound />;
+      return <ExampleIconPerson />;
     }
     case "notifications": {
-      return <Bell />;
+      return <ExampleIconBell />;
     }
     case "theme": {
-      return <Palette />;
+      return <actionIcons.theme />;
     }
     case "team": {
-      return <UsersRound />;
+      return <ExampleIconPeople />;
     }
     case "updates": {
-      return <Mail />;
+      return <ExampleIconMail />;
     }
   }
 };
@@ -159,7 +155,7 @@ export const RowCount = function RowCount({ count }: PropsForRowCount) {
 export const StudioTile = function StudioTile() {
   return (
     <Avatar size="small" shape="square" color="electric-blue">
-      <Shapes className="text-(color:--avatar-ink)" />
+      <ExampleIconShapes className="text-(color:--avatar-ink)" />
     </Avatar>
   );
 };
@@ -177,17 +173,17 @@ export const WorkspaceMenuRows = function WorkspaceMenuRows({
       <MenuGroup>
         <MenuLabel>{workspaceMenu.label}</MenuLabel>
         <MenuItem onClick={() => onAction?.("invite")}>
-          <UserRoundPlus />
+          <actionIcons.invite />
           {workspaceMenu.rows[0].name}
         </MenuItem>
         <MenuItem onClick={() => onAction?.("studio-settings")}>
-          <Settings />
+          <actionIcons.settings />
           {workspaceMenu.rows[1].name}
         </MenuItem>
       </MenuGroup>
       <MenuSeparator />
       <MenuItem onClick={() => onAction?.(workspaceMenu.last.key)}>
-        <Plus />
+        <ExampleIconPlus />
         {workspaceMenu.last.name}
       </MenuItem>
     </Fragment>
@@ -264,16 +260,16 @@ export const UserMenuRows = function UserMenuRows({
       <PersonInMenu />
       <MenuSeparator />
       <MenuItem onClick={() => onAction?.(userMenu.rows[0].key)}>
-        <UserRound />
+        <ExampleIconPerson />
         {userMenu.rows[0].name}
       </MenuItem>
       <MenuItem onClick={() => onAction?.(userMenu.rows[1].key)}>
-        <Bell />
+        <ExampleIconBell />
         {userMenu.rows[1].name}
       </MenuItem>
       <MenuInner>
         <MenuInnerTrigger>
-          <SunMoon />
+          <actionIcons.theme />
           {userMenu.theme.name}
         </MenuInnerTrigger>
         <MenuInnerContent>
@@ -297,7 +293,7 @@ export const UserMenuRows = function UserMenuRows({
       </MenuInner>
       <MenuSeparator />
       <MenuItem onClick={() => onAction?.(userMenu.last.key)}>
-        <LogOut />
+        <ExampleIconLogOut />
         {userMenu.last.name}
       </MenuItem>
     </Fragment>
@@ -430,16 +426,16 @@ export const StudioRows = function StudioRows({
                   of its row, 12 of room and the line of the side bar, then 8 pixels of air. */}
               <MenuContent side="right" align="start" sideOffset={29}>
                 <MenuItem onClick={() => onAction?.(projectMenu[0].key)}>
-                  <Share2 />
+                  <actionIcons.share />
                   {projectMenu[0].name}
                 </MenuItem>
                 <MenuItem onClick={() => onAction?.(projectMenu[1].key)}>
-                  <Link />
+                  <actionIcons.copy />
                   {projectMenu[1].name}
                 </MenuItem>
                 <MenuSeparator />
                 <MenuItem onClick={() => onAction?.(projectMenu[2].key)}>
-                  <Archive />
+                  <ExampleIconArchive />
                   {projectMenu[2].name}
                 </MenuItem>
               </MenuContent>

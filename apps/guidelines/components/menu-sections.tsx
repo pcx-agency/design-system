@@ -7,20 +7,21 @@ import {
   MenuSeparator,
   MenuShortcut,
 } from "@pcx-agency/design-system/components/menu";
-import { Copy, Pencil, Share2 } from "lucide-react";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 
+import { ExampleIconPencil } from "./example-icons";
 import { menuSections, pageGroups, pageIconRows } from "./menu-data";
 import { MenuShown } from "./menu-shown";
 import { Row } from "./row";
 import { Section } from "./section";
+import { actionIcons } from "./story-marks";
 
 // The icon of each row. The icons only decorate, so assistive technology skips them.
 const icons: Record<(typeof pageIconRows)[number]["key"], ReactNode> = {
-  edit: <Pencil aria-hidden="true" />,
-  duplicate: <Copy aria-hidden="true" />,
-  share: <Share2 aria-hidden="true" />,
+  edit: <ExampleIconPencil />,
+  duplicate: <actionIcons.duplicate />,
+  share: <actionIcons.share />,
 };
 
 // The size of each box: the trigger, 8 pixels, and a panel of two labels of 32 pixels, four

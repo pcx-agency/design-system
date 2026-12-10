@@ -1,6 +1,6 @@
 import { Button } from "@pcx-agency/design-system/components/button";
-import { ArrowRight, Plus } from "lucide-react";
 
+import { ExampleIconArrowRight, ExampleIconPlus } from "./example-icons";
 import { IconForms } from "./icon-forms";
 import type { IconForm } from "./icon-forms";
 
@@ -15,7 +15,7 @@ const forms: readonly IconForm[] = [
       "The icon stands before the text, with less padding on its side.",
     specimen: (
       <Button>
-        <Plus data-icon="inline-start" aria-hidden="true" />
+        <ExampleIconPlus data-icon="inline-start" />
         New project
       </Button>
     ),
@@ -28,7 +28,7 @@ const forms: readonly IconForm[] = [
     specimen: (
       <Button>
         See the work
-        <ArrowRight data-icon="inline-end" aria-hidden="true" />
+        <ExampleIconArrowRight data-icon="inline-end" />
       </Button>
     ),
   },
@@ -39,7 +39,7 @@ const forms: readonly IconForm[] = [
       "A square button, from the icon sizes. It carries a name for assistive technology.",
     specimen: (
       <Button size="icon" aria-label="Add">
-        <Plus aria-hidden="true" />
+        <ExampleIconPlus />
       </Button>
     ),
   },
