@@ -298,6 +298,23 @@ test("the stack opens for the keyboard, and the focus never falls to the page as
   assert.match(code, /observer\.disconnect\(\)/);
 });
 
+// Sonner gives the focus back to where it came from as soon as it leaves the toasts, by Tab
+// too, so a keyboard could never get past a toast that stays. The part keeps where the focus
+// came from itself and takes it out of the event before Sonner reads it.
+test("Tab goes on past the toasts, and never back to where the focus came from", () => {
+  assert.match(
+    sonner,
+    /lastFocusedElementRef\.current = event\.relatedTarget;/,
+  );
+  assert.match(sonner, /lastFocusedElementRef\.current\.focus\(/);
+  assert.match(
+    code,
+    /Object\.defineProperty\(event, "relatedTarget", \{ value: null \}\)/,
+  );
+  assert.match(code, /origin = relatedTarget;\s*hideOrigin\(event\);/);
+  assert.match(code, /region\.addEventListener\("focusin", onFocusIn\)/);
+});
+
 test("the press targets are the system's: 32 pixels for the close, with the touch box", () => {
   assert.equal(measures.close, 32);
   assert.match(

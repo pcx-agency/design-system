@@ -271,6 +271,16 @@ const besideOf = function besideOf(item: HTMLElement) {
   );
 };
 
+// Sonner keeps the element the focus came from as it enters the toasts, and gives the focus
+// back to it as soon as the focus leaves them, by Tab too. So Tab past the last toast went back
+// to the element before the toasts, and a keyboard could never get past a toast that stays.
+// Sonner reads where the focus came from after the region does, so the region takes it out of
+// the event: Sonner then keeps nothing, and Tab goes on through the page. The region keeps it
+// itself, for the toast that goes.
+const hideOrigin = function hideOrigin(event: FocusEvent) {
+  Object.defineProperty(event, "relatedTarget", { value: null });
+};
+
 // The keyboard in the toasts of one region. Sonner opens the stack only under the pointer, and
 // lets the focus fall to the top of the page when the toast in focus goes. So this follows the
 // region. It says whether the keyboard is in the toasts, so the stack opens for it as for the
@@ -283,12 +293,14 @@ const followKeyboard = function followKeyboard(
 ) {
   let origin: HTMLElement | null = null;
 
-  const onFocusIn = function onFocusIn({ relatedTarget }: FocusEvent) {
+  const onFocusIn = function onFocusIn(event: FocusEvent) {
+    const { relatedTarget } = event;
     if (
       relatedTarget instanceof HTMLElement &&
       !region.contains(relatedTarget)
     ) {
       origin = relatedTarget;
+      hideOrigin(event);
     }
     setHasKeyboard(region.querySelector(":focus-visible") !== null);
   };
