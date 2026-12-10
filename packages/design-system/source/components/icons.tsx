@@ -256,3 +256,117 @@ export const IconSignNote = function IconSignNote(props: IconProps) {
     </svg>
   );
 };
+
+// The signs of the keys, which the Key draws in place of a word. A font draws these signs thin
+// and small, and each system draws them from another font, or not at all, so the set draws them
+// as it draws every mark. A sign stands about 10 pixels tall in its box of 16, the height of a
+// capital of the code font beside it.
+
+// Four loops around a square, for the Command key of a Mac.
+export const IconKeyCommand = function IconKeyCommand(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M9.75 4.5v7a1.75 1.75 0 1 0 1.75-1.75h-7a1.75 1.75 0 1 0 1.75 1.75v-7a1.75 1.75 0 1 0-1.75 1.75h7a1.75 1.75 0 1 0-1.75-1.75" />
+    </svg>
+  );
+};
+
+// A hollow arrow that points up, for the Shift key.
+export const IconKeyShift = function IconKeyShift(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M8 2.75 13 8.25h-2.75v5h-4.5v-5H3z" />
+    </svg>
+  );
+};
+
+// A line that turns down from the top to the bottom, beside a short line at the top, for the
+// Option key.
+export const IconKeyOption = function IconKeyOption(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M2.75 3.25h3.5l3.5 9.5h3.5M9.5 3.25h3.75" />
+    </svg>
+  );
+};
+
+// A chevron that points up, for the Control key.
+export const IconKeyControl = function IconKeyControl(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M3.25 10.5 8 5l4.75 5.5" />
+    </svg>
+  );
+};
+
+// A line that comes down and turns back to the start, with its arrow, for the Enter key.
+export const IconKeyEnter = function IconKeyEnter(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M13.25 3.25V8a1.5 1.5 0 0 1-1.5 1.5h-9M5.75 6.5l-3 3 3 3" />
+    </svg>
+  );
+};
+
+// A key that points to the start, with a cross in it, for the Backspace key.
+export const IconKeyBackspace = function IconKeyBackspace(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M5.5 3.25h7a1.5 1.5 0 0 1 1.5 1.5v6.5a1.5 1.5 0 0 1-1.5 1.5h-7L2 8zM7.75 6l4 4M11.75 6l-4 4" />
+    </svg>
+  );
+};
+
+// An arrow that points to the end, up against a bar, for the Tab key.
+export const IconKeyTab = function IconKeyTab(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M2.75 8h8.5M8 4.75 11.25 8 8 11.25M13.25 3.25v9.5" />
+    </svg>
+  );
+};
+
+// A broken circle, with an arrow out of its gap to the top start corner, for the Escape key.
+export const IconKeyEscape = function IconKeyEscape(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M8.75 3.75a4.75 4.75 0 1 1-5 5M2.75 6V2.75H6M3 3l5 5" />
+    </svg>
+  );
+};
+
+// An arrow that points up, for the Up arrow key.
+export const IconKeyUp = function IconKeyUp(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M8 13.25V2.75M3.75 7 8 2.75 12.25 7" />
+    </svg>
+  );
+};
+
+// An arrow that points down, for the Down arrow key.
+export const IconKeyDown = function IconKeyDown(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M8 2.75v10.5M3.75 9 8 13.25 12.25 9" />
+    </svg>
+  );
+};
+
+// An arrow that points to the left, for the Left arrow key.
+export const IconKeyLeft = function IconKeyLeft(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M13.25 8H2.75M7 3.75 2.75 8 7 12.25" />
+    </svg>
+  );
+};
+
+// An arrow that points to the right, for the Right arrow key.
+export const IconKeyRight = function IconKeyRight(props: IconProps) {
+  return (
+    <svg {...propsMark} {...props}>
+      <path d="M2.75 8h10.5M9 3.75 13.25 8 9 12.25" />
+    </svg>
+  );
+};
