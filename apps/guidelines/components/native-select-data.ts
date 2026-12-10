@@ -29,7 +29,7 @@ export const nativeSelectStates: readonly SelectRow[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "The select stands at half strength, and it takes no press and no key.",
+      "The select is half as strong, and it takes no press and no key.",
     code: "disabled",
   },
 ];
