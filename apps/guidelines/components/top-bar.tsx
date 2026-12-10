@@ -1,4 +1,4 @@
-import { Logo } from "./logo";
+import { Logo, heights } from "./logo";
 import { ThemeSwitch } from "./theme-switch";
 import { TopBarMenu } from "./top-bar-menu";
 
@@ -59,7 +59,7 @@ export const TopBar = function TopBar({ current, links }: TopBarProps) {
     <header className="sticky top-0 z-20 border-b border-line bg-ground/82 backdrop-blur-[14px]">
       <div className="mx-auto flex h-frame-bar max-w-frame items-center gap-5 px-[calc(var(--frame-margin)+var(--frame-padding))]">
         <a className="inline-flex text-ink" href="#top">
-          <Logo label="PCX" className="h-[22px]" />
+          <Logo label="PCX" heightInLine={heights.topBar} />
         </a>
         <div
           className={`flex items-center gap-2.5 border-l border-line pl-5 max-tablet:hidden ${quietText}`}>
