@@ -2,8 +2,7 @@
 // comes from its measures. The words are those of the sample project: its pages, and the
 // projects of the team. The Context menu page shows the same rows, opened at a pointer.
 
-import { menuMeasures as measures } from "@pcx-agency/design-system/measures/menu";
-
+import { dotsDescription } from "./board-choices-data";
 import { buttonLooks } from "./button-data";
 import type { ButtonLook } from "./button-data";
 
@@ -38,10 +37,6 @@ export const pageIconRows = [
   { key: "duplicate", name: "Duplicate page", keys: "⌘D", keysNamed: "Meta+D" },
   { key: "share", name: "Share page" },
 ] as const;
-
-// What a board shows, and how close its rows stand.
-export const viewChecks = ["Grid", "Rulers"] as const;
-export const densities = ["Compact", "Comfortable", "Spacious"] as const;
 
 // The rows of the menu of a page with an inner menu, and the rows of that inner menu.
 export const innerRows = {
@@ -111,7 +106,7 @@ export const menuChoices: readonly MenuExample[] = [
   {
     key: "dots",
     name: "Dots",
-    description: `Rows with a dot choose one of several. A check or a dot stands in a column of ${measures.icon} pixels at the start, so the words of every row line up.`,
+    description: dotsDescription,
     code: "MenuRadioItem",
   },
 ];

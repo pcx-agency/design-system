@@ -1,0 +1,51 @@
+import { test } from "node:test";
+
+import { codeFiles, noBreach, piecesOf, sourceText } from "./website.ts";
+
+// What several pages show in the same way is written once and shared, so a change to one page
+// reaches the others, and no page drifts from the rest with a copy of its own.
+
+// Each word, or the start of each sentence, stands only in the file named beside it.
+const piecesElsewhere = function piecesElsewhere(
+  owner: string,
+  pieces: readonly string[],
+  what: string,
+): string[] {
+  return codeFiles
+    .filter((file) => file !== owner)
+    .flatMap(piecesOf)
+    .filter(({ text }) => pieces.some((piece) => text.startsWith(piece)))
+    .map(
+      ({ file, line, text }) =>
+        `${file}:${line}: "${text.slice(0, 40)}" is ${what}, typed again here. Import it from ${owner}.`,
+    );
+};
+
+// A piece of code stands only in the file named beside it.
+const writtenOnce = function writtenOnce(
+  owner: string,
+  code: RegExp,
+  what: string,
+): string[] {
+  return codeFiles
+    .filter((file) => file !== owner && code.test(sourceText(file)))
+    .map(
+      (file) =>
+        `${file}: ${what} is written again here. Use the one of ${owner}.`,
+    );
+};
+
+test("the choices of the menu of a board are typed in one file and drawn by one piece", () => {
+  noBreach([
+    ...piecesElsewhere(
+      "components/board-choices-data.ts",
+      ["Rulers", "Compact", "Comfortable", "Spacious", "Rows with a dot"],
+      "a choice of the menu of a board",
+    ),
+    ...writtenOnce(
+      "components/board-choices.tsx",
+      /<MenuLabel>Density<\/MenuLabel>|\bviewChecks\.map\(|\bdensities\.map\(/,
+      "a group of the choices of a board",
+    ),
+  ]);
+});

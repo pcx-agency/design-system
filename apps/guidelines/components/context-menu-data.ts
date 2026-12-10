@@ -58,10 +58,6 @@ export const actionRows: readonly MenuRow[] = [
 ];
 export const actionLast: MenuRow = { name: "Archive page", isDisabled: true };
 
-// The choices of the menu of a board: what it shows, and how close its rows stand.
-export const viewChecks = ["Grid", "Rulers"] as const;
-export const densities = ["Compact", "Comfortable", "Spacious"] as const;
-
 // The rows of the inner menu of a page.
 export const shareActions = ["Send by email", "Copy the link"] as const;
 
