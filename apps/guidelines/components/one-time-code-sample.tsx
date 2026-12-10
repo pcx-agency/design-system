@@ -43,7 +43,7 @@ export const CodeSample = function CodeSample({
   return (
     <Field
       label={confirmation.label}
-      hiddenLabel
+      hasHiddenLabel
       status={error === undefined ? undefined : "error"}
       message={error}
       className="w-full items-center">

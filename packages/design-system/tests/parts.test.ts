@@ -216,6 +216,29 @@ test("no part types the touch box, the focus outline or the disabled look of the
   assert.deepEqual(breaches, []);
 });
 
+// A boolean of a part's own starts with is or has, as hasHiddenLabel does, or with can where it
+// says a move can be made. The names the platform and Base UI give a state keep their names, so
+// a part reads as the element it stands for.
+const platformNames = new Set(["disabled", "open", "defaultOpen"]);
+
+test("every boolean of a part's own is named with is or has", () => {
+  assert.deepEqual(
+    found(/^\s+"?[A-Za-z]\w*"?\??: boolean;/m)
+      .map((line) => {
+        const [file = "", text = ""] = line.split(": ");
+        return { file, name: text.replace(/["?]/g, "") };
+      })
+      .filter(
+        ({ name }) =>
+          !/^(?:is|has|can)[A-Z]/.test(name) && !platformNames.has(name),
+      )
+      .map(
+        ({ file, name }) => `${file}: ${name} is a boolean without is or has`,
+      ),
+    [],
+  );
+});
+
 // What a part hands down through a context is one object while what it holds stays the same,
 // kept with `useMemo`, so every piece that reads it draws again only when something it reads has
 // changed. An object or a list built in the value itself is new at every render.
