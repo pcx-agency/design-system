@@ -79,7 +79,8 @@ test("the dialog exports the nine parts of its brief", () => {
 });
 
 test("a long dialog scrolls in its body, and its head and its actions keep their place", () => {
-  const body = classesOf("body");
+  // The body is the body of every surface that takes the page over, which the Sheet takes too.
+  const body = layerClasses.body.split(" ");
   // The body may get smaller than what it holds, and then it scrolls.
   for (const name of ["min-h-0", "overflow-y-auto", "overscroll-contain"]) {
     assert.ok(body.includes(name), name);
@@ -99,6 +100,7 @@ test("a long dialog scrolls in its body, and its head and its actions keep their
   assert.match(part, /tabIndex = 0/);
   assert.match(part, /tabIndex=\{tabIndex\}/);
   assert.match(part, /buttonClasses\.focus/);
+  assert.match(part, /layerClasses\.body/);
   assert.ok(
     body.includes(
       `focus-visible:outline-offset-focus-in-${measures.body.focusInset}`,

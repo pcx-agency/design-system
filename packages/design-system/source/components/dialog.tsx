@@ -176,11 +176,7 @@ export const DialogBody = function DialogBody({
     <div
       data-slot="dialog-body"
       tabIndex={tabIndex}
-      className={classNames(
-        buttonClasses.focus,
-        classesForDialog.body,
-        className,
-      )}
+      className={classNames(buttonClasses.focus, layerClasses.body, className)}
       {...props}
     />
   );

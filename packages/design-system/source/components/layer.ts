@@ -29,6 +29,17 @@ export const layerClasses = {
   // The words under the name break so that no word is left alone on the last line, where the
   // browser knows how. On a phone the surface is narrow, and such a word was common.
   description: "text-body text-pretty text-muted-ink",
+  // The body of a surface that takes the page over, in the Dialog and in the Sheet: the part of
+  // a long surface that scrolls. It keeps the height of what it holds, and may get smaller than
+  // that where the surface has no more room: then it scrolls, and the head, the close button and
+  // the actions keep their place. It never takes `flex-1`: the surface is as tall as its blocks,
+  // and Safari on a phone gives a block that grows from nothing no height at all there. It
+  // reaches both edges of the surface, whose padding is 24 pixels in both, so its scroll bar
+  // stands on the edge and not over the words, and it keeps that padding inside. A dashed line
+  // stands along its top and its bottom, so what scrolls ends on a line, with 16 pixels between
+  // a line and the words. Its focus outline is drawn 2 pixels inside it, where the surface
+  // can't clip it.
+  body: "-mx-6 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 dash-top-bottom focus-visible:outline-offset-focus-in-2",
   // The actions stand at the end, the main one last. On a phone they stack, the main one on top.
   footer: "flex flex-col-reverse gap-2 phone:flex-row phone:justify-end",
   // The button that closes the layer stands in the top corner at the end, 12 pixels in.
