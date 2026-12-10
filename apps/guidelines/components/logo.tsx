@@ -75,13 +75,18 @@ const guideStyle = {
   "--guide-inline": `${(space / (logo.width + space * 2)) * 100}%`,
 } as CSSProperties;
 
+type FlatProps = {
+  // The width of the drawing, as classes, for a page that shows the mark larger.
+  width?: string;
+};
+
 // The mark, flat, in one color, inside its dashed guides, with a point where each pair of guides
 // meets.
-export const FlatMark = function FlatMark() {
+export const FlatMark = function FlatMark({
+  width = "w-[min(100%,480px)] max-tablet:w-[min(100%,380px)]",
+}: FlatProps) {
   return (
-    <div
-      className="guides w-[min(100%,480px)] max-tablet:w-[min(100%,380px)]"
-      style={guideStyle}>
+    <div className={`guides ${width}`} style={guideStyle}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox={`${logo.left - space} ${logo.top - space} ${logo.width + space * 2} ${logo.height + space * 2}`}

@@ -48,6 +48,50 @@
 @theme {
   --breakpoint-roomy: 1181px;
   --breakpoint-broad: 1321px;
+
+  /* The one animation of this website: the turn of a part, in a drawing that shows its parts
+     one at a time. A loop of 25 seconds is 100 shares, and a turn lasts 8 shares, which is
+     2000 milliseconds. A part fades in over 2 shares, shows for 4, and fades out over 2. The
+     next part fades in only then, so no two parts show at once. Twelve turns leave the last
+     4 shares of the loop to the drawing alone. */
+  --animate-turn: turn 25s linear infinite backwards;
+
+  @keyframes turn {
+    0% {
+      opacity: 0;
+    }
+
+    2% {
+      opacity: 1;
+    }
+
+    6% {
+      opacity: 1;
+    }
+
+    8% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+/* A drawing that shows its parts in turn moves only on a screen, and only for a reader who has
+   not asked for less motion. On paper and for reduced motion it stands still, with every part
+   drawn. */
+@custom-variant moving {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+@custom-variant still {
+  @media print, (prefers-reduced-motion: reduce) {
+    @slot;
+  }
 }
 
 @layer base {

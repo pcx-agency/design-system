@@ -16,6 +16,7 @@ import {
   Menu,
   MessageSquare,
   Palette,
+  Pause,
   Pencil,
   PenLine,
   Plus,
@@ -174,6 +175,13 @@ export const ExampleIconPalette = function ExampleIconPalette(
   props: ExampleIconProps,
 ) {
   return <Palette {...propsBorrowed} {...props} />;
+};
+
+// Two bars side by side, for the action that pauses a thing that moves.
+export const ExampleIconPause = function ExampleIconPause(
+  props: ExampleIconProps,
+) {
+  return <Pause {...propsBorrowed} {...props} />;
 };
 
 // A pencil, for the action that edits a thing.
