@@ -45,7 +45,10 @@ export const IconClose = function IconClose(props: IconProps) {
   );
 };
 
-// Three dots, for the steps that a row of links leaves out.
+// Three dots, for the steps that a row of links leaves out, and for more actions. Each dot is a
+// line of no length, which the round cap draws as a circle as wide as the stroke, so the stroke
+// is the size of a dot. At the stroke of the other marks a dot would be a pixel and a half across
+// and read as a speck, so the dots take a stroke of 2, and are 2 pixels across.
 export const IconMore = function IconMore(props: IconProps) {
   return (
     <svg {...propsMark} strokeWidth={2} {...props}>

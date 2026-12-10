@@ -40,7 +40,8 @@ const classesForLink = classNames(
 // The current page is the ink at the semi-bold weight. It is not a link.
 const classesForPage = "font-semi-bold text-ink";
 
-// The slash stands in the muted ink, as in the top bar of this website.
+// The slash stands in the muted ink. The top bar of this website draws its slash fainter, at 60
+// percent of that ink, beside words that are quiet already.
 const classesForSeparator = "text-muted-ink select-none";
 
 // The ellipsis is a box as tall as a step, with the three dots centered in it.

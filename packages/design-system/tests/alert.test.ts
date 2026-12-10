@@ -234,6 +234,11 @@ test("the alert says its status with a mark and an unseen word, never by color a
   assert.match(marks, /\.\.\.statusLooks/);
   // The marks stand apart from the Field, so an Alert never loads the machinery of a form.
   assert.doesNotMatch(marks, /from "\.\/field\.tsx"/);
+  // Only a message of a field draws the circled mark, so the note, which no field shows, has none.
+  assert.match(
+    marks,
+    /note: \{ ink: "text-note-ink", word: nameForStatus\("note"\) \}/,
+  );
   // The word of each status is its name, read from the list of the statuses.
   for (const status of statuses) {
     assert.match(

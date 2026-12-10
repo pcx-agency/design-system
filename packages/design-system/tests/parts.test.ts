@@ -239,6 +239,24 @@ test("every boolean of a part's own is named with is or has", () => {
   );
 });
 
+// A mark of the set takes the stroke of the shared props, and a mark that takes its own says why
+// in the comment over it, as the More dots do.
+test("a mark with a stroke of its own says why", () => {
+  const icons = readFileSync(new URL("icons.tsx", folder), "utf8");
+  const owners = [...icons.matchAll(/^export const (\w+) = function/gm)].map(
+    ([, name = ""]) => name,
+  );
+  for (const name of owners) {
+    const start = icons.indexOf(`export const ${name} =`);
+    const code = icons.slice(start, icons.indexOf("\n};", start));
+    const comment =
+      /(?:^|\n)((?:\/\/.*\n)+)$/.exec(icons.slice(0, start))?.[1] ?? "";
+    if (/strokeWidth=\{/.test(code)) {
+      assert.match(comment, /\bstroke\b/, `${name} says nothing of its stroke`);
+    }
+  }
+});
+
 // What a part hands down through a context is one object while what it holds stays the same,
 // kept with `useMemo`, so every piece that reads it draws again only when something it reads has
 // changed. An object or a list built in the value itself is new at every render.
