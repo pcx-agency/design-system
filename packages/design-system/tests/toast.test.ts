@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { typography } from "../generated/typography.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { layerClasses } from "../source/components/layer.ts";
 import { toastMeasures as measures } from "../source/components/toast-measures.ts";
@@ -99,6 +100,20 @@ test("the measures hold the toast: the panel of the Menu, its padding, its tile 
     code,
     /bottom: `calc\(\$\{String\(measures\.edge\)\}px \+ env\(safe-area-inset-bottom\)\)`/,
   );
+});
+
+// The tile stands on the middle of the first line of the title, with a description or without
+// one, as the Alert's does: the title takes room above and below its line, so the line box is
+// as tall as the tile, and both start on the padding of the toast.
+test("the first line of the title is as tall as the tile and stands on its middle", () => {
+  const body = typography.styles.find((style) => style.key === "body");
+  const line = body?.lineHeightPixels ?? 0;
+  assert.ok(pieceOf("title").includes("text-body"));
+  const room = (measures.tile - line) / 2;
+  assert.equal(room, 1);
+  assert.match(pieceOf("title"), /"py-px /);
+  assert.doesNotMatch(pieceOf("description"), /\bp[ty]?-/);
+  assert.doesNotMatch(pieceOf("content"), /\bp[ty]-/);
 });
 
 test("the words take the roles of the theme: the title in ink, the description muted", () => {

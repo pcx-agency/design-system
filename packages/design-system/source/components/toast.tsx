@@ -44,15 +44,16 @@ const pieces = {
     buttonClasses.focus,
     "outline-solid outline-0 flex w-(--width) flex-col items-start gap-4 p-5 ps-15 text-ink data-[expanded=false]:data-[front=false]:*:opacity-0",
   ),
-  // The tile stands in the top start corner, on the line of the title.
+  // The tile stands in the top start corner, on the first line of the title.
   icon: "absolute start-5 top-5 flex size-7 items-center justify-center",
-  // The words stand beside the tile and are at least as tall as it, so a title alone is
-  // centered on the tile. The description stands close under the title, with no gap. The words
-  // keep 32 pixels clear at their end, the title and the description alike, so the close button
-  // stands in a column of its own, as the tile does at the start: no word runs under the cross,
-  // and the nearest one ends 16 pixels before it.
+  // The words stand beside the tile and are at least as tall as it. The title has a pixel above
+  // and below its line of 26, so its first line is as tall as the tile and stands on its middle,
+  // with a description or without one, as the title of the Alert does. The description stands
+  // close under the title, with no gap. The words keep 32 pixels clear at their end, the title
+  // and the description alike, so the close button stands in a column of its own, as the tile
+  // does at the start: no word runs under the cross, and the nearest one ends 16 pixels before it.
   content: "flex min-h-7 min-w-0 flex-col justify-center self-stretch pe-8",
-  title: "text-body font-bold text-ink",
+  title: "py-px text-body font-bold text-ink",
   description: "text-small text-pretty text-muted-ink",
 };
 
