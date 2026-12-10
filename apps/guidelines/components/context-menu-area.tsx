@@ -21,7 +21,7 @@ import { Section } from "./section";
 // sends for these keys: Chrome sends it for the Menu key alone. So the row stops the browser's
 // own and sends that event itself, once, at the start of its name and the bottom of the row,
 // where the menu then opens. Escape closes the menu and gives the focus back to the row.
-const openFromKeyboard = function openFromKeyboard(
+export const openFromKeyboard = function openFromKeyboard(
   event: KeyboardEvent<HTMLElement>,
 ) {
   const isMenuKey =
@@ -54,7 +54,7 @@ export const ContextMenuArea = function ContextMenuArea() {
     <Section
       id="press"
       title="Press"
-      text="Any area can take the press, such as a row of a list. The menu opens at the point that was pressed, with the actions of that row."
+      text="Any area can take the press, such as a row of a list. The menu opens at the point that was pressed, with the actions of that row. From the keyboard, Shift with F10 or the Menu key opens it on the row that has the focus."
       head={
         <Readout label={readoutWords.row} className="mt-7">
           {chosen}

@@ -1,9 +1,12 @@
+"use client";
+
 import {
   ContextMenu,
   ContextMenuContent,
 } from "@pcx-agency/design-system/components/context-menu";
 import { MenuItem } from "@pcx-agency/design-system/components/menu";
 
+import { openFromKeyboard } from "./context-menu-area";
 import type { ContextMenuState } from "./context-menu-data";
 import {
   contextMenuStates,
@@ -28,8 +31,9 @@ const held: Record<ContextMenuState["key"], string> = {
 };
 
 // The states of the area: at rest, open and from the keyboard. The rest row is a real area, so
-// right-click it. The other two are pictures of the row in its look. The menu itself stands in
-// the figure and in the sections above, as a panel beside its area is never held open in a list.
+// right-click it, or reach it with Tab and open its menu from the keyboard, as in the list of
+// the Press section. The other two are pictures of the row in its look, and a picture is inert,
+// so the keyboard passes them by. The menu itself stands open in the figure and the Contents.
 export const ContextMenuStates = function ContextMenuStates() {
   return (
     <Section
@@ -49,6 +53,8 @@ export const ContextMenuStates = function ContextMenuStates() {
               <ContextMenu>
                 <PageRow
                   page={page}
+                  tabIndex={0}
+                  onKeyDown={openFromKeyboard}
                   className={`${alone} ${held[state.key]}`}
                 />
                 <ContextMenuContent>

@@ -22,3 +22,20 @@ test("each row of the Press list takes the focus and opens its menu from the key
   const row = sourceText("components/context-menu-page-row.tsx");
   assert.match(row, /tabIndex=\{tabIndex\}\s+onKeyDown=\{onKeyDown\}/);
 });
+
+// The live row of the States of the Context menu is a real area too, so it is reached and
+// opened from the keyboard as the rows of the Press list are, and the lead of that list says
+// how.
+test("the live row of the Context menu States takes the focus and opens its menu from the keyboard", () => {
+  const states = sourceText("components/context-menu-states.tsx");
+  assert.match(
+    states,
+    /<PageRow\s+page=\{page\}\s+tabIndex=\{0\}\s+onKeyDown=\{openFromKeyboard\}/,
+    "components/context-menu-states.tsx: the row at rest takes no focus or no keys.",
+  );
+  assert.match(
+    sourceText("components/context-menu-area.tsx"),
+    /Shift with F10 or the Menu key/,
+    "components/context-menu-area.tsx: the lead of the Press list no longer names the keyboard.",
+  );
+});
