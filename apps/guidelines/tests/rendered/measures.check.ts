@@ -3,6 +3,7 @@ import { after, before, describe, test } from "node:test";
 import type { Browser } from "playwright-core";
 
 import { unrecorded } from "./exceptions.ts";
+import { bar } from "./measures/bar.ts";
 import { lines } from "./measures/lines.ts";
 import { load } from "./measures/load.ts";
 import { room } from "./measures/room.ts";
@@ -27,6 +28,7 @@ import type { Measure } from "./visits.ts";
 // once for each window, and the measures of that window share the load. One file holds them
 // all, because Node runs each file of checks in a process of its own, which shares nothing.
 const measures: readonly Measure[] = [
+  bar,
   lines,
   ...load,
   room,
