@@ -11,6 +11,8 @@ import { ColorRowsForLooks } from "./color-rows-for-looks";
 export const BadgeColors = function BadgeColors() {
   return (
     <ColorRowsForLooks
+      id="colors"
+      title="Colors"
       partName="badge"
       colors={badgeColors}
       looks={badgeLooks}

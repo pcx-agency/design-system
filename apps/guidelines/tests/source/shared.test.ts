@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { codeFiles, noBreach, piecesOf, sourceText } from "./website.ts";
@@ -56,6 +57,22 @@ test("the ink on the field of a color is typed in one file", () => {
       "components/part-colors.ts",
       /--role-ink:var\(--role-(?:dark|light)-ink\)/,
       "the ink on the field of a color",
+    ),
+  );
+});
+
+test("the Toggle draws its colors with the grid of the button, in the same tight size", () => {
+  const toggle = "components/toggle-looks.tsx";
+  assert.ok(
+    /<ColorRowsForLooks\b/.test(sourceText(toggle)) &&
+      !/<ColorRows\b/.test(sourceText(toggle)),
+    `${toggle}: the colors of the toggle are drawn by hand. Draw them with ColorRowsForLooks.`,
+  );
+  noBreach(
+    writtenOnce(
+      "components/color-rows-for-looks.tsx",
+      /max-wide:h-8 max-wide:gap-1\.5 max-wide:px-3 max-wide:text-small/,
+      "the tight size of a row of colors",
     ),
   );
 });
