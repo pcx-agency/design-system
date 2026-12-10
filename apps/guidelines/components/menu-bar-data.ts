@@ -5,6 +5,7 @@
 
 import { menuBarMeasures as measures } from "@pcx-agency/design-system/measures/menu-bar";
 
+import { dotsDescription } from "./board-choices-data";
 import { inWords } from "./opening-facts";
 import { storyCounts, storyProjects } from "./project-story";
 
@@ -39,10 +40,6 @@ export const helpRows: readonly BarRow[] = [
   { name: "Read the guide", keys: "⌘/", keysNamed: "Meta+/" },
   { name: "Contact the studio" },
 ];
-
-// What a board shows, and how close its rows stand, for the menus of choices.
-export const viewChecks = ["Grid", "Rulers"] as const;
-export const densities = ["Compact", "Comfortable", "Spacious"] as const;
 
 // The rows of the inner menu of the File menu.
 export const innerRows = {
@@ -134,7 +131,7 @@ export const choiceExamples: readonly BarExample[] = [
   {
     key: "dots",
     name: "Dots",
-    description: `Rows with a dot choose one of several. A check or a dot stands in a column of ${measures.icon} pixels at the start, so the words of every row line up.`,
+    description: dotsDescription,
     code: "MenuRadioItem",
     box: boxes.dots,
   },

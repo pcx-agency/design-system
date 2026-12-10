@@ -3,28 +3,18 @@
 import { ContextMenuContent } from "@pcx-agency/design-system/components/context-menu";
 import {
   Menu,
-  MenuCheck,
-  MenuGroup,
   MenuInner,
   MenuInnerContent,
   MenuInnerTrigger,
   MenuItem,
-  MenuLabel,
-  MenuRadioGroup,
-  MenuRadioItem,
   MenuSeparator,
   MenuShortcut,
   MenuTrigger,
 } from "@pcx-agency/design-system/components/menu";
 import { Fragment } from "react";
 
-import {
-  actionLast,
-  actionRows,
-  densities,
-  shareActions,
-  viewChecks,
-} from "./context-menu-data";
+import { DensityDots, ViewChecks } from "./board-choices";
+import { actionLast, actionRows, shareActions } from "./context-menu-data";
 import type { ContextMenuKind } from "./context-menu-data";
 import { LayerHeld, stayInPlace } from "./layer-held";
 
@@ -51,25 +41,9 @@ const Rows = function Rows({
   if (kind === "choices") {
     return (
       <Fragment>
-        <MenuGroup>
-          <MenuLabel>Show</MenuLabel>
-          {viewChecks.map((name) => (
-            <MenuCheck key={name} checked={name === viewChecks[0]}>
-              {name}
-            </MenuCheck>
-          ))}
-        </MenuGroup>
+        <ViewChecks />
         <MenuSeparator />
-        <MenuGroup>
-          <MenuLabel>Density</MenuLabel>
-          <MenuRadioGroup value={densities[1]}>
-            {densities.map((density) => (
-              <MenuRadioItem key={density} value={density}>
-                {density}
-              </MenuRadioItem>
-            ))}
-          </MenuRadioGroup>
-        </MenuGroup>
+        <DensityDots />
       </Fragment>
     );
   }
