@@ -31,7 +31,7 @@ export const EmptyOpening = function EmptyOpening() {
   return (
     <Opening
       title="Empty"
-      lead="A place that has nothing in it yet, or nothing after a search. A centered column holds a mark in a tile of a brand color, a title, a description and the actions that fill the place."
+      lead="A place that has nothing in it yet, or nothing after a search. A centered column holds an icon in a tile of a brand color, a title, a description and the actions that fill the place."
       facts={facts}
       figure={
         <PartFigure
