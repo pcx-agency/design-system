@@ -8,8 +8,8 @@ import {
 } from "@pcx-agency/design-system/components/empty";
 import {
   IconCalendar,
-  IconError,
   IconGlobe,
+  IconSignError,
 } from "@pcx-agency/design-system/components/icons";
 import type { ReactNode } from "react";
 
@@ -18,11 +18,13 @@ import type { EmptyColor } from "./empty-data";
 import { Row } from "./row";
 import { Section } from "./section";
 
-// The mark of each place.
+// The icon of each place. A place that failed to load takes the sign of the error alone, as the
+// tile of an Alert or a Toast draws it: the tile is its shape, so a circle in it would be a shape
+// inside a shape.
 const marks: Record<EmptyColor["key"], ReactNode> = {
   "deep-tech-purple": <IconGlobe />,
   "innovation-yellow": <IconCalendar />,
-  "digital-pink": <IconError />,
+  "digital-pink": <IconSignError />,
 };
 
 // The brand colors of the tile, each once, in the place of the sample tool whose role it has:
