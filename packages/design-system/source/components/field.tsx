@@ -141,9 +141,9 @@ export type PropsForField = Omit<
   PrimitiveField.Root.Props,
   "className" | "children" | "render"
 > & {
-  // The name of the control, always set. `hiddenLabel` keeps it for a screen reader only.
+  // The name of the control, always set. `hasHiddenLabel` keeps it for a screen reader only.
   label: ReactNode;
-  hiddenLabel?: boolean;
+  hasHiddenLabel?: boolean;
   // A line under the control that helps to fill it in. It is shown at all times.
   description?: ReactNode;
   status?: StatusKey;
@@ -162,7 +162,7 @@ export type PropsForField = Omit<
 // error makes the field invalid. A warning and a success only describe it.
 export const Field = function Field({
   label,
-  hiddenLabel = false,
+  hasHiddenLabel = false,
   description,
   status,
   message,
@@ -197,7 +197,7 @@ export const Field = function Field({
         className={classNames(
           classesForLabel,
           place.label,
-          hiddenLabel && "sr-only",
+          hasHiddenLabel && "sr-only",
         )}>
         {label}
       </PrimitiveField.Label>

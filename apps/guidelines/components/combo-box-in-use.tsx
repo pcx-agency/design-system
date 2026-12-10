@@ -62,7 +62,7 @@ export const ComboBoxInUse = function ComboBoxInUse() {
               <div className="w-64 shrink-0 max-narrow:w-full">
                 <Field
                   label={`${projectWords.label} of the task: ${task.name}`}
-                  hiddenLabel>
+                  hasHiddenLabel>
                   <ComboBox
                     name={`task-${index}`}
                     items={projectItems}
