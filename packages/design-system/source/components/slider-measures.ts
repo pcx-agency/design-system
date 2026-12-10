@@ -5,7 +5,7 @@ import { layout } from "../../generated/layout.ts";
 
 export const sliderMeasures = {
   // The unit of space, which the classes of the slider count in.
-  unit: 4,
+  unit: layout.unit,
   thumb: 20,
   // The box of the slider is as high as the thumb when it is horizontal, and as wide when
   // vertical, so a label above it never touches the thumb.

@@ -2,12 +2,12 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes and its props, and a test holds the two together, so a number here that the
 // component no longer draws fails `pnpm test`. Sizes are in pixels and strengths in percent.
-
+import { layout } from "../../generated/layout.ts";
 import { strengths } from "../strengths.ts";
 
 export const chartMeasures = {
   // The unit of space, which the classes of the chart count in.
-  unit: 4,
+  unit: layout.unit,
   // The box is sixteen by nine, unless a class from outside gives it another ratio.
   ratio: { width: 16, height: 9 },
   // The size the server gives the box, before the browser measures it.

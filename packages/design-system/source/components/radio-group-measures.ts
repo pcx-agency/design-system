@@ -7,7 +7,7 @@ import { strengths } from "../strengths.ts";
 
 export const radioGroupMeasures = {
   // The unit of space, which the classes of the radio group count in.
-  unit: 4,
+  unit: layout.unit,
   // The circle of an item, and the dot inside it when it is chosen.
   circle: 20,
   dot: 8,

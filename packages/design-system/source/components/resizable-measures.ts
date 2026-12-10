@@ -6,7 +6,7 @@ import { layout } from "../../generated/layout.ts";
 
 export const resizableMeasures = {
   // The unit of space, which the classes of the resizable count in.
-  unit: 4,
+  unit: layout.unit,
   // The line between two panels: a hairline in the quiet line, in every state.
   line: 1,
   // The grip in the middle of the line: a short line with round ends, 4 pixels thick. Under the

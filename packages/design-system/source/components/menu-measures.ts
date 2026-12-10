@@ -6,7 +6,7 @@ import { layout } from "../../generated/layout.ts";
 
 export const menuMeasures = {
   // The unit of space, which the classes of the menu count in.
-  unit: 4,
+  unit: layout.unit,
   row: { height: 40, padding: 12, gap: 8 },
   icon: 16,
   label: { height: 32 },

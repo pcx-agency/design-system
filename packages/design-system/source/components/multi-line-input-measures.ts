@@ -5,7 +5,7 @@ import { layout } from "../../generated/layout.ts";
 
 export const multiLineInputMeasures = {
   // The unit of space, which the classes of the multi-line input count in.
-  unit: 4,
+  unit: layout.unit,
   // The least height: a few lines, never one.
   startingHeight: 96,
   // The room above the first line and below the last. With the line around the field, the

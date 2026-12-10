@@ -2,12 +2,12 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, shares in percent and contrast in a ratio to one.
-
+import { layout } from "../../generated/layout.ts";
 import { strengths } from "../strengths.ts";
 
 export const alertMeasures = {
   // The unit of space, which the classes of the alert count in.
-  unit: 4,
+  unit: layout.unit,
   // The shape: the room inside it, the field and the hairline as shares of the ink of the status.
   field: { padding: 20, wash: strengths.quiet.percent, line: 24 },
   // The tile of the status, the sign in it, the wash of the tile as a share of the ink of the

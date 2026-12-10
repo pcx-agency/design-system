@@ -7,7 +7,7 @@ import { strengths } from "../strengths.ts";
 
 export const measuresForCheck = {
   // The unit of space, which the classes of the check box count in.
-  unit: 4,
+  unit: layout.unit,
   // The box, and the mark inside it: a check of this size at this stroke.
   box: 20,
   mark: 16,

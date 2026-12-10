@@ -3,9 +3,11 @@
 // classes and its drawing, and a test holds the two together, so a number here that the
 // component no longer draws fails `pnpm test`. Sizes are in pixels, times in milliseconds, the
 // arc in degrees and the track in percent of the strength of the words.
+import { layout } from "../../generated/layout.ts";
+
 export const spinnerMeasures = {
   // The unit of space, which the classes of the spinner count in.
-  unit: 4,
+  unit: layout.unit,
   // The size of the ring by default.
   size: 16,
   // The sizes the page shows: beside small words, beside the body style and beside a heading.

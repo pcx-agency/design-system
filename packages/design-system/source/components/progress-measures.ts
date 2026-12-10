@@ -6,7 +6,7 @@ import { layout } from "../../generated/layout.ts";
 
 export const progressMeasures = {
   // The unit of space, which the classes of the progress count in.
-  unit: 4,
+  unit: layout.unit,
   track: {
     // How thick the track and the indicator are: the track of the Slider, without a thumb.
     thickness: 4,

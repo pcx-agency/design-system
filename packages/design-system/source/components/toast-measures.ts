@@ -3,9 +3,11 @@
 // classes and hands them to Sonner, and a test holds the two together, so a number here that
 // the component no longer draws fails `pnpm test`. Sizes are in pixels and times in
 // milliseconds.
+import { layout } from "../../generated/layout.ts";
+
 export const toastMeasures = {
   // The unit of space, which the classes of the toast count in.
-  unit: 4,
+  unit: layout.unit,
   // The widest a toast is. In a narrower room, and below Sonner's phone width of 600 pixels, it
   // spans the room less the edges.
   width: 384,
