@@ -87,6 +87,22 @@ test("no group names the strong line for a line of its own", () => {
   assert.doesNotMatch(group, /strong-line/);
 });
 
+// The owner's decision for the Button group: a pressed item of a joined group stays in place,
+// because its nudge would break the joined line. A group with room between its items keeps it.
+test("a pressed item of the joined look stays in place, and a pill item keeps the nudge", () => {
+  const stay = "[&>*]:active:translate-y-0!";
+  assert.ok(entry(group, "outline").split(" ").includes(stay));
+  assert.ok(!entry(group, "pill").split(" ").includes(stay));
+  assert.ok(!groupBase.split(" ").includes(stay));
+  assert.ok(itemBase.split(" ").includes("active:translate-y-px"));
+  // The same class as the Button group's.
+  const buttonGroup = readFileSync(
+    new URL("../source/components/button-group-classes.ts", import.meta.url),
+    "utf8",
+  );
+  assert.ok(buttonGroup.includes(stay));
+});
+
 test("a pressed pill item has the ring around its fill, as the button does", () => {
   assert.ok(
     entry(items, "pill").split(" ").includes("data-pressed:border-ring"),
