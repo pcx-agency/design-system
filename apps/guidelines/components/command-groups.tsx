@@ -20,7 +20,7 @@ export const GroupsForCommand = function GroupsForCommand() {
     <Section
       id="groups"
       title="Groups"
-      text="The rows of a command can stand in named groups, open with a mark of their action, show its keys, or wait half as strong until it can run."
+      text="The rows of a command can stand in named groups, open with an icon of their action, show its keys, or wait half as strong until it can run."
       head={
         <Readout label="Last action" className="mt-7">
           {last}
