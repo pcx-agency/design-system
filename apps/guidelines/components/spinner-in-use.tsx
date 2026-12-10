@@ -1,10 +1,10 @@
 "use client";
 
 import { Button } from "@pcx-agency/design-system/components/button";
-import { IconSuccess } from "@pcx-agency/design-system/components/icons";
 import { Spinner } from "@pcx-agency/design-system/components/spinner";
 import { useEffect, useRef, useState } from "react";
 
+import { Readout } from "./readout";
 import { Facts, ScreenHead } from "./screen";
 import { Section } from "./section";
 import { spinnerPublish as publish } from "./spinner-data";
@@ -13,9 +13,9 @@ type WebsiteState = "draft" | "publishing" | "live";
 
 // The website of the project in the sample tool, with the button that publishes it. A press
 // starts the wait: the button waits and spins before the word "Publishing", in its full color,
-// and it keeps the focus, so a person on the keyboard stays where they were. The status of the
-// website says what is under way, then that the website is live, and a screen reader hears
-// each change once.
+// and it keeps the focus, so a person on the keyboard stays where they were. The state of the
+// website is read out beside the screen: what is under way, then that the website is live, and
+// a screen reader hears each change once.
 export const SpinnerInUse = function SpinnerInUse() {
   const [state, setState] = useState<WebsiteState>("draft");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -32,22 +32,22 @@ export const SpinnerInUse = function SpinnerInUse() {
     timer.current = setTimeout(() => setState("live"), publish.wait);
   };
 
-  const status = {
-    draft: <span className="text-muted-ink">{publish.waiting}</span>,
-    publishing: <span className="text-ink">{publish.publishing}</span>,
-    live: (
-      <span className="inline-flex items-center gap-2 font-semi-bold text-success-ink">
-        <IconSuccess className="size-4 shrink-0" />
-        {publish.done}
-      </span>
-    ),
+  const words = {
+    draft: publish.waiting,
+    publishing: publish.publishing,
+    live: publish.done,
   }[state];
 
   return (
     <Section
       id="in-use"
       title="In use"
-      text="The website of a project, ready to go live. A press starts the wait, the button spins while the tool publishes, and the status then says it is done.">
+      text="The website of a project, ready to go live. A press starts the wait, the button spins while the tool publishes, and the state then says it is done."
+      head={
+        <Readout label={publish.stateTerm} className="mt-7">
+          {words}
+        </Readout>
+      }>
       <div className="grid">
         <ScreenHead
           title={publish.title}
@@ -67,16 +67,7 @@ export const SpinnerInUse = function SpinnerInUse() {
             </span>
           </Button>
         </ScreenHead>
-        <Facts
-          hasLineAbove
-          items={[
-            ...publish.facts,
-            {
-              term: publish.statusTerm,
-              value: <span role="status">{status}</span>,
-            },
-          ]}
-        />
+        <Facts hasLineAbove items={publish.facts} />
       </div>
     </Section>
   );
