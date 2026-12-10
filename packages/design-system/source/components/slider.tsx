@@ -10,6 +10,11 @@ import { sliderVariants } from "./slider-classes.ts";
 
 type SliderValue = number | readonly number[];
 
+// How many steps of the slider a large step is: Page Up, Page Down, and Shift with an arrow key
+// move a thumb by it. Base UI counts its own large step in values, 10 whatever the step, so on a
+// slider that steps by 500 a large step was less than one step and moved nothing at all.
+const stepsInLargeStep = 10;
+
 // Base UI gives a thumb no prop that reaches its input but the name and the description, so
 // the mark of an error is written on the input itself, and taken off when the error ends. A
 // function can't be handed to Base UI from the server, which is why this file is a client
@@ -50,6 +55,9 @@ export type SliderProps<Value extends SliderValue = SliderValue> = Omit<
 // part stands out clearly. The thumb is a circle of 20 pixels with a hairline in the ink of its
 // color, and it takes the strong fill under the pointer and while it is dragged. It shows the focus
 // outline of the button, and on a touch screen it takes a press within 44 pixels each way.
+//
+// Page Up, Page Down, and Shift with an arrow key move a thumb by ten steps of the slider,
+// whatever its step, unless the caller sets `largeStep`.
 export const Slider = function Slider<Value extends SliderValue = SliderValue>({
   className,
   color,
@@ -58,6 +66,8 @@ export const Slider = function Slider<Value extends SliderValue = SliderValue>({
   value,
   min = 0,
   max = 100,
+  step = 1,
+  largeStep = step * stepsInLargeStep,
   "aria-invalid": invalid,
   "aria-describedby": descriptions,
   ...props
@@ -82,6 +92,8 @@ export const Slider = function Slider<Value extends SliderValue = SliderValue>({
       value={value}
       min={min}
       max={max}
+      step={step}
+      largeStep={largeStep}
       thumbAlignment="edge"
       // The mark is set only when the slider itself is told it is wrong. Inside a field,
       // Base UI sets it from the field, and a key with no value here would wipe that mark.
