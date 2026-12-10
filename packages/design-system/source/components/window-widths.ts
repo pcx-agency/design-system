@@ -16,12 +16,13 @@ export const upToOf = function upToOf(key: BreakpointKey): number {
 };
 
 // The media query of a side of a named width: every window up to it, or every window past it,
-// where the classes of the width, such as `tablet:flex`, start.
+// where the classes of the width, such as `tablet:flex`, start. The two sides meet at one
+// number, as the classes of Tailwind do, so a window that zoom leaves at a fraction of a pixel
+// between two whole widths is on one side, never on neither.
 export const queryFor = function queryFor(
   side: "up-to" | "past",
   key: BreakpointKey,
 ): string {
-  return side === "up-to"
-    ? `(max-width: ${String(upToOf(key))}px)`
-    : `(min-width: ${String(upToOf(key) + 1)}px)`;
+  const start = String(upToOf(key) + 1);
+  return side === "up-to" ? `(width < ${start}px)` : `(min-width: ${start}px)`;
 };
