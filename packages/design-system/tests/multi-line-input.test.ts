@@ -81,3 +81,31 @@ test("the motion is the measure, the field's: the multi-line input draws no dura
   assert.ok(inputBase.split(" ").includes(`duration-${measures.motion}`));
   assert.equal(measures.motion, inputMeasures.motion);
 });
+
+// The props of the element of the render prop win over the control's. A caller's ID there would
+// replace the ID that the label of a Field points to, so the label would reach nothing. The
+// props that Base UI's control joins with the field's reach the control, and only the rest
+// reach the element.
+test("the ID, the name, the value, the state and the ref reach the control of Base UI", () => {
+  const propsForControl = [
+    "id",
+    "name",
+    "value",
+    "defaultValue",
+    "disabled",
+    "onValueChange",
+    "ref",
+  ];
+  const [, taken = ""] =
+    /function MultiLineInput\(\{([^}]*)\.\.\.props,?\s*\}/.exec(source) ?? [];
+  const control = /<InputPrimitive([^>]*)render=/.exec(source)?.[1] ?? "";
+  assert.match(source, /render=\{<textarea \{\.\.\.props\} \/>\}/);
+  for (const property of propsForControl) {
+    assert.match(taken, new RegExp(`\\b${property},`), property);
+    assert.match(
+      control,
+      new RegExp(`\\b${property}=\\{${property}\\}`),
+      property,
+    );
+  }
+});

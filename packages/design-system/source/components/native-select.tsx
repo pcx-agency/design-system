@@ -33,6 +33,8 @@ export type NativeSelectProps = Omit<
   // Classes from outside win over the wrapper's own. They reach the wrapper, not the
   // `select`, which always fills it, so a narrowed select keeps its chevron at its end.
   className?: string;
+  // Called with the new value at each change, as the input's is.
+  onValueChange?: InputPrimitive.Props["onValueChange"];
 };
 
 // The browser's own select in the look of a field, for a long list on a phone, where the
@@ -42,8 +44,19 @@ export type NativeSelectProps = Omit<
 // needs a `Label` with `for`, or an `aria-label`. An error outside a field is shown with
 // `aria-invalid`. A width goes in `className`, which sets the width of the wrapper. Its rows
 // are `NativeSelectOption`, so the list reads in both themes.
+//
+// The ID, the name, the value, the state of being disabled and the ref go to the control, which
+// joins them with the field's: a caller's ID then stays the one the label points to. The rest,
+// the rows among them, are attributes of the `select`.
 export const NativeSelect = function NativeSelect({
   className,
+  id,
+  name,
+  value,
+  defaultValue,
+  disabled,
+  onValueChange,
+  ref,
   ...props
 }: NativeSelectProps) {
   return (
@@ -52,6 +65,13 @@ export const NativeSelect = function NativeSelect({
       className={classNames("group/native-select relative w-full", className)}>
       <InputPrimitive
         data-slot="native-select"
+        id={id}
+        name={name}
+        value={value}
+        defaultValue={defaultValue}
+        disabled={disabled}
+        onValueChange={onValueChange}
+        ref={ref}
         render={<select {...props} />}
         className={classNames(inputVariants(), nativeSelectOwn)}
       />

@@ -24,6 +24,17 @@ const partSource = function partSource(name: string) {
 };
 
 const select = partSource("NativeSelect");
+
+// The props that Base UI's control takes for itself and joins with those of a Field.
+const propsForControl = [
+  "id",
+  "name",
+  "value",
+  "defaultValue",
+  "disabled",
+  "onValueChange",
+  "ref",
+];
 const inputSource = readFileSync(
   new URL("../source/components/input.tsx", import.meta.url),
   "utf8",
@@ -135,6 +146,24 @@ test("the select is the control of Base UI drawn as a select, so a Field labels 
     select,
     /<InputPrimitive[\s\S]*render=\{<select \{\.\.\.props\} \/>\}/,
   );
+});
+
+// The props of the element of the render prop win over the control's. A caller's ID there would
+// replace the ID that the label of a Field points to, so the label would reach nothing. The
+// props that Base UI's control joins with the field's reach the control, and only the rest
+// reach the element.
+test("the ID, the name, the value, the state and the ref reach the control of Base UI", () => {
+  const [, taken = ""] =
+    /function NativeSelect\(\{([^}]*)\.\.\.props,?\s*\}/.exec(select) ?? [];
+  const control = /<InputPrimitive([^>]*)render=/.exec(select)?.[1] ?? "";
+  for (const property of propsForControl) {
+    assert.match(taken, new RegExp(`\\b${property},`), property);
+    assert.match(
+      control,
+      new RegExp(`\\b${property}=\\{${property}\\}`),
+      property,
+    );
+  }
 });
 
 test("the rows and the groups take the ground and the ink of the theme", () => {
