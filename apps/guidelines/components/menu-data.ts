@@ -5,6 +5,8 @@
 import { dotsDescription } from "./board-choices-data";
 import { buttonLooks } from "./button-data";
 import type { ButtonLook } from "./button-data";
+import type { projectStates } from "./project-story";
+import { projectStory, studioPages } from "./project-story";
 import { shareActions, shareTrigger } from "./share-inner-menu-data";
 
 export type MenuRow = {
@@ -56,12 +58,14 @@ export type MenuExample = {
   code: string;
 };
 
-// What each look of the trigger is for, in the order of the Button page.
+// What each look of the trigger is for, in the order of the Button page. The look is the
+// Button's, passed to the trigger through `render`, so the code says that: the trigger itself
+// takes no `variant`.
 export const menuLooks: readonly (MenuExample & { key: ButtonLook["key"] })[] =
   buttonLooks.map((look) => ({
     key: look.key,
     name: look.name,
-    code: `variant="${look.key}"`,
+    code: `render={<Button variant="${look.key}" />}`,
     description: {
       default:
         "For the one menu of a view that holds its main actions, such as the actions of the project a person has open.",
@@ -155,20 +159,82 @@ export const menuDeleting: MenuExample = {
   code: 'variant="deleting"',
 };
 
-// The two rows of the disabled section.
-export const menuDisabled: readonly MenuExample[] = [
+export type MenuState = MenuExample & {
+  key: "rest" | "open" | "focus" | "highlight" | "row" | "trigger";
+};
+
+// The states of the trigger and of the rows, in the order of the page. The rest one is live, and
+// the others are pictures of the menu in their state.
+export const menuStates: readonly MenuState[] = [
+  {
+    key: "rest",
+    name: "Rest",
+    description:
+      "Closed, the menu is not in the page at all. Its trigger is any element that takes a press, a button here, and a press opens the menu under it.",
+    code: "MenuTrigger",
+  },
+  {
+    key: "open",
+    name: "Open",
+    description:
+      "While its menu is open, the trigger keeps the wash it has under the pointer, so a person sees what the rows belong to.",
+    code: "data-popup-open",
+  },
+  {
+    key: "focus",
+    name: "Focus",
+    description:
+      "From the keyboard, the strong line stands around the trigger, and Enter or Space opens its menu.",
+    code: "outline-focus",
+  },
+  {
+    key: "highlight",
+    name: "Highlighted row",
+    description:
+      "The row under the pointer or the arrow keys takes a solid field of Electric Blue, and its words and its keys turn to the letters of that field.",
+    code: "data-highlighted",
+  },
   {
     key: "row",
-    name: "A row",
+    name: "Disabled row",
     description:
-      "A page in review can't be published yet, so its row stays in its place at half the strength. The arrow keys still reach it, and a press does nothing.",
+      "A page in review can't be published yet, so its row stays in its place, half as strong. The arrow keys still reach it, and a press does nothing.",
     code: "<MenuItem disabled>",
   },
   {
     key: "trigger",
-    name: "The trigger",
+    name: "Disabled trigger",
     description:
-      "A menu with nothing a person can do now keeps its button at half the strength. The button takes no press, so its menu never opens.",
+      "A menu with nothing a person can do now keeps its button half as strong. The button takes no press, so its menu never opens.",
     code: "<MenuTrigger disabled>",
   },
 ];
+
+// The two states a page of the website moves between in the screen in use.
+export type PageState =
+  typeof projectStates.review | typeof projectStates.draft;
+
+// The address of the website, before the path of a page: studio.example.
+const website = `${projectStory.address.value}${projectStory.address.after}`;
+
+// The pages of the Studio website in the screen in use, each with its address and the state it
+// starts in, as the story gives them.
+export const pagesInUse: readonly {
+  name: string;
+  address: string;
+  state: PageState;
+}[] = Object.values(studioPages).map(({ name, path, state }) => ({
+  name,
+  address: `${website}${path}`,
+  state,
+}));
+
+// The words of the screen in use: its name, the website its pages belong to, and the rows of
+// the menu of a page. A row that moves a page to the state it is in already can't be used.
+export const pagesInUseWords = {
+  title: "Pages",
+  website: projectStory.name.value,
+  preview: "Preview page",
+  review: "Send to review",
+  draft: "Move back to draft",
+} as const;

@@ -41,10 +41,6 @@ const idsForTitles: Partial<Record<string, { id: string; reason: string }>> = {
   },
 };
 
-// The pages of a part that have no "In use" section yet. They are open points: each one ends
-// with its rules, and a page that is not on this list ends with "In use" and then "Rules".
-const pagesWithout = new Set(["menu"]);
-
 const slugOf = function slugOf(title: string): string {
   return title
     .toLowerCase()
@@ -232,32 +228,14 @@ test("every title with an ID of its own is still on a page", () => {
 
 test("each page of a part ends with In use and then Rules", () => {
   noBreach(
-    pages.flatMap(({ page, name, sections }) => {
-      const names = sections.map((section) => section.name);
-      const wanted = pagesWithout.has(name) ? ["Rules"] : ["In use", "Rules"];
-      const end = names.slice(-wanted.length);
-      if (pagesWithout.has(name) && names.includes("In use")) {
-        return [
-          `${page}: the page has an "In use" section now. Take "${name}" out of pagesWithout in tests/source/pages.test.ts.`,
-        ];
-      }
+    pages.flatMap(({ page, sections }) => {
+      const wanted = ["In use", "Rules"];
+      const end = sections.map((section) => section.name).slice(-wanted.length);
       return end.join(" > ") === wanted.join(" > ")
         ? []
         : [
             `${page}: the page ends with "${end.join(" > ")}". End it with "${wanted.join(" > ")}".`,
           ];
     }),
-  );
-});
-
-test("every page without In use is still a page", () => {
-  const names = new Set(pages.map(({ name }) => name));
-  noBreach(
-    [...pagesWithout]
-      .filter((name) => !names.has(name))
-      .map(
-        (name) =>
-          `tests/source/pages.test.ts: there is no page "${name}" now. Take it out of pagesWithout.`,
-      ),
   );
 });

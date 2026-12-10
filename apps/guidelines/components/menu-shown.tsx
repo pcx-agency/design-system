@@ -12,9 +12,23 @@ import type { ReactNode } from "react";
 
 import { LayerHeld, stayInPlace } from "./layer-held";
 
-// The wash an outline button keeps while its menu is open, held on while the picture of the
-// open menu stands under it.
-const triggerOpen = "bg-(color:--button-ink)/10";
+type Look = NonNullable<ButtonProps["variant"]>;
+
+// What each look of the Button keeps while its menu is open, held on while the picture of the
+// open menu stands under it: the wash it takes under the pointer, as the Button gives it on
+// `aria-expanded`. A filled button and a link keep their look at rest.
+const triggerOpen: Record<Look, string> = {
+  default: "",
+  secondary: "bg-(color:--button-ink)/16",
+  outline: "bg-(color:--button-ink)/10",
+  ghost: "bg-(color:--button-ink)/10",
+  link: "",
+};
+
+// The field of the row under the pointer, held on in a picture, so a menu shows it without a
+// pointer: the field the Menu gives a highlighted row.
+export const rowPointed =
+  "bg-electric-blue-fill text-electric-blue-fill-ink [&_svg]:text-electric-blue-fill-ink";
 
 type PropsForMenuShown = {
   // The words of the trigger.
@@ -24,7 +38,14 @@ type PropsForMenuShown = {
   box: string;
   // The width of the panel, as classes, the same for the picture and the live panel.
   panel?: string;
+  // The look and the color of the trigger: the outline in the ink unless a row shows another.
+  look?: Pick<ButtonProps, "variant" | "color">;
   isDisabled?: boolean;
+  // True to show the trigger alone and closed, with no picture of its panel: the menu opens
+  // only on a press.
+  isClosed?: boolean;
+  // The classes that hold the trigger in a state, so a picture shows it without the keyboard.
+  held?: string;
   // The rows of the menu. The picture gives the box, where an inner panel held open stands.
   children: (container?: HTMLElement) => ReactNode;
 };
@@ -38,17 +59,16 @@ export const MenuShown = function MenuShown({
   trigger,
   box,
   panel = "w-56",
+  look = { variant: "outline", color: "ink" },
   isDisabled = false,
+  isClosed = false,
+  held = "",
   children,
 }: PropsForMenuShown) {
   const [isOpen, setIsOpen] = useState(false);
   const [isPictured, setIsPictured] = useState(true);
-  const isHeld = isPictured && !isDisabled;
-  const look: Pick<ButtonProps, "variant" | "color" | "size"> = {
-    variant: "outline",
-    color: "ink",
-    size: "small",
-  };
+  const isHeld = isPictured && !isDisabled && !isClosed;
+  const wash = triggerOpen[look.variant ?? "default"];
 
   return (
     <div className={`relative max-w-full ${box}`}>
@@ -67,7 +87,13 @@ export const MenuShown = function MenuShown({
         }}>
         <MenuTrigger
           disabled={isDisabled}
-          render={<Button {...look} className={isHeld ? triggerOpen : ""} />}>
+          render={
+            <Button
+              {...look}
+              size="small"
+              className={`${isHeld ? wash : ""} ${held}`}
+            />
+          }>
           {trigger}
         </MenuTrigger>
         <MenuContent className={panel}>{children()}</MenuContent>
