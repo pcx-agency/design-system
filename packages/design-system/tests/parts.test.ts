@@ -278,6 +278,10 @@ const notParts: Record<string, string> = {
   "status-marks.tsx": "the ink, the mark and the word of each status",
   "status-tile.tsx": "the tile that the Alert and the Toast draw a status in",
   "text-classes.ts": "the classes of words that the parts share",
+  "window-width.ts":
+    "the hook that tells a part which side of a width of the layout the window is on",
+  "window-widths.ts":
+    "the widths of the window from the layout tokens, as plain data",
 };
 
 // Every file of the folder, with its comments cut away.

@@ -5,6 +5,7 @@
 import { buttonMeasures } from "./button-measures.ts";
 import { calendarMeasures } from "./calendar-measures.ts";
 import { popUpMeasures } from "./pop-up-measures.ts";
+import { upToOf } from "./window-widths.ts";
 
 export const datePickerMeasures = {
   unit: buttonMeasures.unit,
@@ -22,8 +23,9 @@ export const datePickerMeasures = {
       calendarMeasures.padding * 2 +
       calendarMeasures.months,
   },
-  // The width of the window from which a range shows two months: the tablet width.
-  tablet: 961,
+  // The width of the window from which a range shows two months: the first past the tablet
+  // width of the layout tokens.
+  tablet: upToOf("tablet") + 1,
   // How long the panel takes to open, which is the Pop-up's.
   motion: popUpMeasures.motion,
   // The count of exported parts.

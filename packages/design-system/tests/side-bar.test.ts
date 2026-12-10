@@ -304,10 +304,7 @@ test("the side bar is a named nav that keeps to the top, and the server draws th
     assert.ok(column.includes(name), name);
   }
   assert.match(source, /offcanvas: "hidden tablet:flex/);
-  assert.match(
-    source,
-    /phoneOnServer = function phoneOnServer\(\) \{\n\s+return false;/,
-  );
+  assert.match(source, /const isPhone = useIsWindow\("up-to", "tablet"\);/);
   // A side bar that slides away takes no focus while it is away.
   assert.match(sideBar, /inert=\{isAway \|\| undefined\}/);
 });
