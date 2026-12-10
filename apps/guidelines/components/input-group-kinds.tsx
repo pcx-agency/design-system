@@ -1,6 +1,10 @@
 "use client";
 
 import {
+  IconCheck,
+  IconSearch,
+} from "@pcx-agency/design-system/components/icons";
+import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
@@ -9,12 +13,12 @@ import {
 } from "@pcx-agency/design-system/components/input-group";
 import { Label } from "@pcx-agency/design-system/components/label";
 import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
-import { Check, Copy, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { projectStory } from "./project-story";
 import { Row } from "./row";
 import { Section } from "./section";
+import { actionIcons } from "./story-marks";
 
 const { search, address, invite } = projectStory;
 
@@ -46,13 +50,13 @@ export const InputGroupKinds = function InputGroupKinds() {
       <ul className="dash-between">
         <Row
           width="field-large"
-          name="A mark"
-          description="A mark at the start says what the field is for before a word is typed. It takes the muted ink, so the words stay the first thing a person reads."
+          name="An icon"
+          description="An icon at the start says what the field is for before a word is typed. It takes the muted ink, so the words stay the first thing a person reads."
           code="<InputGroupAddon>"
           above={<Label for="input-group-search">{search.label}</Label>}>
           <InputGroup>
             <InputGroupAddon>
-              <Search aria-hidden="true" />
+              <IconSearch />
             </InputGroupAddon>
             <InputGroupInput
               id="input-group-search"
@@ -96,9 +100,9 @@ export const InputGroupKinds = function InputGroupKinds() {
             <InputGroupAddon align="inline-end">
               <InputGroupButton onClick={copy} aria-live="polite">
                 {isCopied ? (
-                  <Check aria-hidden="true" data-icon="inline-start" />
+                  <IconCheck data-icon="inline-start" />
                 ) : (
-                  <Copy aria-hidden="true" data-icon="inline-start" />
+                  <actionIcons.copy data-icon="inline-start" />
                 )}
                 {isCopied ? "Copied" : "Copy"}
               </InputGroupButton>

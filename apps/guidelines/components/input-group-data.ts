@@ -29,7 +29,7 @@ export const inputGroupStates: readonly InputGroupRow[] = [
     name: "Rest",
     description:
       "One line in Slate, the color of quiet lines, runs around the input and its add-ons together.",
-    code: "--role-field-line",
+    code: "border-field-line",
   },
   {
     key: "focus",
