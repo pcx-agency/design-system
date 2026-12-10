@@ -36,7 +36,6 @@ export const statesForTable = {
   progress: { name: "In progress", color: "electric-blue" },
   review: { name: "In review", color: "deep-tech-purple" },
   done: { name: "Done", color: "ink" },
-  live: { name: "Live", color: "electric-blue" },
   draft: { name: "Draft", color: "ink" },
 } as const satisfies Record<string, StateForTable>;
 
@@ -45,8 +44,8 @@ const personOf = function personOf(name: string): AvatarPerson {
   return avatarPeople.find((person) => person.name === name) ?? owner;
 };
 
-// The badge of a state of the story.
-const stateOf = function stateOf(
+// The badge of a state of the story. The Badge page draws the projects in use with it too.
+export const stateOf = function stateOf(
   state: (typeof projectStates)[keyof typeof projectStates],
 ): StateForTable {
   const states = {
@@ -285,7 +284,7 @@ export const pagesForTable: readonly PageForTable[] = [
     key: "home",
     name: studioPages.home.name,
     line: "The first page a visitor sees",
-    state: statesForTable.live,
+    state: stateOf(studioPages.home.state),
     editor,
     changed: "June 2",
   },
@@ -293,7 +292,7 @@ export const pagesForTable: readonly PageForTable[] = [
     key: "work",
     name: studioPages.work.name,
     line: "The past projects of the studio",
-    state: statesForTable.draft,
+    state: stateOf(studioPages.work.state),
     editor: nextEditor,
     changed: "June 8",
   },
@@ -301,7 +300,7 @@ export const pagesForTable: readonly PageForTable[] = [
     key: "contact",
     name: studioPages.contact.name,
     line: "A form that writes to the team",
-    state: statesForTable.review,
+    state: stateOf(studioPages.contact.state),
     editor,
     changed: "June 6",
   },
@@ -309,7 +308,7 @@ export const pagesForTable: readonly PageForTable[] = [
     key: "about",
     name: studioPages.about.name,
     line: "The team and how it works",
-    state: statesForTable.live,
+    state: stateOf(studioPages.about.state),
     editor: owner,
     changed: "May 20",
   },
@@ -409,7 +408,7 @@ export const tableStates: readonly TableState[] = [
   {
     key: "hover",
     name: "Hover",
-    description: `Pricing is under the pointer, so its row takes the ink at ${measures.hover} percent, from one end of the lines to the other.`,
+    description: `Work is under the pointer, so its row takes the ink at ${measures.hover} percent, from one end of the lines to the other.`,
     code: "onClick",
   },
   {
