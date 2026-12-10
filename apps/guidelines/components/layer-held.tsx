@@ -29,6 +29,11 @@ export const stayInside = { side: "none", align: "shift" } as const;
 // The box is a layer of its own (`isolate`). A layer stands over everything in its window, and
 // in a picture that window is the box: so the part stands over nothing but its box, and the
 // picture scrolls under the top bar with the rest of the page.
+// The box also holds the layout of what it holds (`contain-layout`), so it is the containing
+// block of a fixed element in it. Base UI puts the focus guards of a layer in its container,
+// fixed to the window. Safari counted them in the overflow of the box as if they stood far below
+// it, and so made the page taller than its content. Held in the box, they stand in its corner.
+// A guard is one pixel and clipped away, so nothing of it shows.
 // The part itself is held by its page: `open`, no modal behavior and no focus taken. A panel
 // beside a trigger also takes `stayInPlace`, or `stayInside` in a box that clips.
 export const LayerHeld = function LayerHeld({
@@ -41,7 +46,7 @@ export const LayerHeld = function LayerHeld({
     <div
       ref={setContainer}
       inert
-      className={`relative isolate max-w-full ${className}`}>
+      className={`relative isolate max-w-full contain-layout ${className}`}>
       {container ? children(container) : null}
     </div>
   );
