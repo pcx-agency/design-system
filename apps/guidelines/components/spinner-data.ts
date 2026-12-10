@@ -131,6 +131,8 @@ export const spinnerPlaces = {
     code: 'align="inline-end"',
     label: projectStory.search.label,
     placeholder: projectStory.search.placeholder,
+    // The name already typed when the page opens, while the tool still looks for it.
+    typed: "Studio",
     looking: "Looking for the projects that match",
     none: "No project of the studio has this name.",
     // How long the sample tool takes to answer, in milliseconds.
