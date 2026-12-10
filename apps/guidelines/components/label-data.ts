@@ -18,3 +18,12 @@ export const factsForLabel = [
     detail: "Half as strong inside something disabled, and it takes no press.",
   },
 ] as const;
+
+// The words of the short form the In use section shows, and of its read-out of the field that
+// has the focus.
+export const inUseForLabel = {
+  title: "Project details",
+  text: "The details your team and the client see about the project.",
+  readout: "Field in focus",
+  none: "None",
+} as const;

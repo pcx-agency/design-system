@@ -9,7 +9,7 @@ const facts = [
   { term: "Element", detail: "label" },
   { term: "Type", detail: "Small, semi-bold" },
   { term: "Color", detail: "The ink" },
-  { term: "Disabled", detail: "Half opacity" },
+  { term: "Disabled", detail: "Half as strong" },
   { term: "Names", detail: "One control" },
 ];
 
