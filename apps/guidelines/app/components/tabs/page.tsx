@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PageFrame } from "../../../components/page-frame";
 import { Band } from "../../../components/section";
 import { TabsDisabled } from "../../../components/tabs-disabled";
-import { TabsFlat } from "../../../components/tabs-flat";
+import { TabsHorizontal } from "../../../components/tabs-horizontal";
 import { TabsInUse } from "../../../components/tabs-in-use";
 import { TabsLooks } from "../../../components/tabs-looks";
 import { TabsOpening } from "../../../components/tabs-opening";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const links = [
   { id: "looks", name: "Looks" },
-  { id: "flat", name: "Flat" },
+  { id: "horizontal", name: "Horizontal" },
   { id: "vertical", name: "Vertical" },
   { id: "disabled", name: "Disabled" },
   { id: "states", name: "States" },
@@ -31,7 +31,7 @@ const TabsPage = function TabsPage() {
       <TabsOpening />
       <Band />
       <TabsLooks />
-      <TabsFlat />
+      <TabsHorizontal />
       <TabsVertical />
       <TabsDisabled />
       <TabsStates />
