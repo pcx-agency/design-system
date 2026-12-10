@@ -72,7 +72,7 @@ export const PagesMenu = function PagesMenu({
         data-current={isCurrent ? "" : undefined}
         className={`group/half inline-flex cursor-pointer items-center gap-1 pr-1.5 data-popup-open:bg-muted-ink/quiet data-popup-open:text-ink ${className}`}>
         {name}
-        <IconChevron className="size-3.5 rotate-90 transition-transform duration-motion group-data-popup-open/half:-rotate-90" />
+        <IconChevron className="size-4 rotate-90 transition-transform duration-motion group-data-popup-open/half:-rotate-90" />
       </MenuTrigger>
       <MenuContent align="start">
         <PageRows pages={pages} currentHref={currentHref} />

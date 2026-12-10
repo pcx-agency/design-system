@@ -96,7 +96,7 @@ test("the sizes, lines and gaps of the page come from one measures file, true to
   const stylesheet = sourceText(
     "../../packages/design-system/source/components.css",
   );
-  for (const key of ["small", "medium", "large"] as const) {
+  for (const key of ["tight", "small", "medium", "large"] as const) {
     const size = iconMeasures.sizes[key];
     const block = new RegExp(
       `@container [^{]*\\(${size - 0.5}px <= width <= ${size + 0.5}px\\)[^{]*\\{\\s*svg\\.lucide > \\* \\{\\s*stroke-width: ${iconMeasures.lines[key]}px;`,
@@ -107,7 +107,7 @@ test("the sizes, lines and gaps of the page come from one measures file, true to
   assert.equal(inputGroupMeasures.room, buttonMeasures.gap.default);
   assert.equal(menuMeasures.row.gap, buttonMeasures.gap.default);
   // No other piece of the page writes a size, a line or a gap of its own: no measure in pixels
-  // but the box of a picture in brackets, no size class, and none of the numbers of the three
+  // but the box of a picture in brackets, no size class, and none of the numbers of the four
   // sizes or their lines, in its words or its classes.
   const numbers = [
     ...Object.values(iconMeasures.sizes),
@@ -145,6 +145,30 @@ test("the sizes, lines and gaps of the page come from one measures file, true to
               `${file}:${lineOf(node)}: writes a measure of its own. Take it from ${measuresFile}.`,
           ),
       ),
+  );
+});
+
+// The page shows every size of the package, smallest first, the tight one included, and its
+// opening and its rules name all of them.
+test("the page shows the four sizes of an icon, smallest first", () => {
+  const data = sourceText(measuresFile);
+  const keys = [...data.matchAll(/^ {4}key: "(\w+)",$/gm)].map(
+    ([, key]) => key,
+  );
+  assert.deepEqual(keys, Object.keys(iconMeasures.sizes));
+  assert.deepEqual(Object.keys(iconMeasures.sizes), [
+    "tight",
+    "small",
+    "medium",
+    "large",
+  ]);
+  assert.match(
+    data,
+    /detail: `\$\{sizes\.tight\}, \$\{sizes\.small\}, \$\{sizes\.medium\} and \$\{sizes\.large\}`/,
+  );
+  assert.match(
+    sourceText("components/iconography-rules.tsx"),
+    /\$\{numbers\.tight\}/,
   );
 });
 

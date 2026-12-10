@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@pcx-agency/design-system/components/button";
 import {
   Empty,
@@ -19,6 +21,14 @@ import {
   ItemTitle,
   ItemValue,
 } from "@pcx-agency/design-system/components/item";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeading,
+  TableRow,
+} from "@pcx-agency/design-system/components/table";
 import type { FunctionComponent } from "react";
 
 import {
@@ -26,6 +36,7 @@ import {
   filesScene,
   iconSizes,
   projectsScene,
+  sortScene,
 } from "./iconography-data";
 import type { IconSize } from "./iconography-data";
 import { inWords } from "./opening-facts";
@@ -37,6 +48,51 @@ const ExportIcon = actionIcons.export;
 
 // The icon of each kind of file.
 const fileIcons = { file: IconFile, picture: IconPicture } as const;
+
+// The scene is a picture, so a press on a heading sorts nothing.
+const sortNothing = function sortNothing() {
+  return undefined;
+};
+
+// The tight size: three projects sorted by name. The heading of the names holds the one blue
+// chevron of its order, and the other two headings the two quiet chevrons that say they sort.
+// The heading sets the size of its chevrons. On a phone the column of days is left out, so
+// the table fits without scrolling.
+const SceneTight = function SceneTight() {
+  const { columns } = sortScene;
+  return (
+    <Table label={sortScene.label}>
+      <TableHeader>
+        <TableRow>
+          <TableHeading
+            className="w-full"
+            sort="ascending"
+            onSort={sortNothing}>
+            {columns.project}
+          </TableHeading>
+          <TableHeading
+            sort="none"
+            onSort={sortNothing}
+            className="max-phone:hidden">
+            {columns.due}
+          </TableHeading>
+          <TableHeading isNumber sort="none" onSort={sortNothing}>
+            {columns.screens}
+          </TableHeading>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {sortScene.rows.map((project) => (
+          <TableRow key={project.key}>
+            <TableHeading scope="row">{project.name}</TableHeading>
+            <TableCell className="max-phone:hidden">{project.due}</TableCell>
+            <TableCell isNumber>{project.screens}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+};
 
 // The small size: the files of the project under their head, with the action that exports them.
 // On a phone the action stands under the head, and each row keeps the day alone at its end.
@@ -121,12 +177,13 @@ const SceneLarge = function SceneLarge() {
 };
 
 const scenes: Record<IconSize["key"], FunctionComponent> = {
+  tight: SceneTight,
   small: SceneSmall,
   medium: SceneMedium,
   large: SceneLarge,
 };
 
-// The three sizes, one case for each: its name, its size and its line, and the sentence that
+// The four sizes, one case for each: its name, its size and its line, and the sentence that
 // says where the parts of the package draw it. Under them, a scene of the sample tool built from
 // the parts, where several icons of that size are at work at their real size. Each scene is a
 // picture.

@@ -9,7 +9,8 @@ const { size, line, gaps } = numbers;
 const rules = [
   "Every icon is a Lucide icon. No icon is drawn by hand, and none comes from another set.",
   `An icon is ${numbers.sizes}, set by a class such as \`${numbers.className}\` on the icon or on the part around it.`,
-  `The line is ${line.small} pixels at ${size.small} and at ${size.medium}, and ${line.large} pixels at ${size.large}. It never scales with the icon.`,
+  `An icon of ${numbers.tight} stands only in a tight place inside a part, such as the chevrons of a heading that sorts, and never beside words on its own.`,
+  `The line is ${line.tight} pixels at ${size.tight}, ${size.small} and ${size.medium}, and ${line.large} pixels at ${size.large}. It never scales with the icon.`,
   "An icon takes the color of the words beside it, through `currentColor`.",
   `The gap between an icon and its words is ${gaps.small} pixels in a small button, ${gaps.default} in a default button, a field and a row of a menu, and ${gaps.large} in a large button.`,
   "An icon with no words beside it gives its part a name for a screen reader, such as `aria-label` on its button.",

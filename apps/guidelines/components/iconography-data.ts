@@ -15,6 +15,7 @@ import {
   pastProjects,
   storyProjects,
 } from "./project-story";
+import { columnWords, runningProjects } from "./table-data";
 
 const { sizes, lines, classes } = iconMeasures;
 
@@ -36,10 +37,10 @@ export const iconographyFacts = [
   { term: "Set", detail: "Lucide" },
   {
     term: "Sizes",
-    detail: `${sizes.small}, ${sizes.medium} and ${sizes.large}`,
+    detail: `${sizes.tight}, ${sizes.small}, ${sizes.medium} and ${sizes.large}`,
   },
   {
-    term: `Line at ${sizes.small} and ${sizes.medium}`,
+    term: `Line at ${sizes.tight} to ${sizes.medium}`,
     detail: pixelsInWords(lines.small),
   },
   { term: `Line at ${sizes.large}`, detail: pixelsInWords(lines.large) },
@@ -62,8 +63,17 @@ export type IconSize = {
   width: "medium" | "large";
 };
 
-// The three sizes, each with the place the parts of the package give it.
+// The four sizes, smallest first, each with the place the parts of the package give it.
 export const iconSizes: readonly IconSize[] = [
+  {
+    key: "tight",
+    name: "Tight",
+    pixels: inPixels(sizes.tight),
+    line: `Line ${inPixels(lines.tight)}`,
+    description:
+      "Only for a tight place inside a part, never beside words on its own: the two chevrons of a heading that sorts, as here, and the cross that removes a chip from a combo box.",
+    width: "large",
+  },
   {
     key: "small",
     name: "Small",
@@ -94,6 +104,25 @@ export const iconSizes: readonly IconSize[] = [
 ];
 
 const { studio } = storyProjects;
+
+// The scene of the tight size: the projects under way, three of them, sorted by name.
+export const sortScene = {
+  label: "Projects sorted by name",
+  columns: {
+    project: columnWords.project,
+    due: columnWords.due,
+    screens: columnWords.screens,
+  },
+  rows: [...runningProjects]
+    .sort((first, second) => first.name.localeCompare(second.name))
+    .slice(0, 3)
+    .map((project) => ({
+      key: project.key,
+      name: project.name,
+      due: project.due,
+      screens: project.screens,
+    })),
+} as const;
 
 // The scene of the small size: the files of the project of the story, with the action that
 // exports them.
@@ -193,6 +222,7 @@ export const iconsInUse = {
 // The numbers the rules of the page name, from the measures.
 export const iconographyRuleNumbers = {
   sizes: `${sizes.small}, ${sizes.medium} or ${sizes.large} pixels`,
+  tight: `${sizes.tight} pixels`,
   className: classes.small,
   size: sizes,
   line: lines,
