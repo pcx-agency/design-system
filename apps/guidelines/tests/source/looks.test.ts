@@ -96,6 +96,12 @@ const sizesTyped: readonly {
       "The large letters on the field of each pair, the same sizes as the fields of statuses.",
   },
   {
+    file: "components/rule-list.tsx",
+    sizes: ["text-[length:calc(1em*10/11)]"],
+    reason:
+      "A code name in a rule, sized so its small letters stand as tall as the words around it.",
+  },
+  {
     file: "components/layout-opening.tsx",
     sizes: ["text-[66cqi]"],
     reason:

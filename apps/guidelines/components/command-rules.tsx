@@ -8,16 +8,17 @@ import { Section, Tag } from "./section";
 export const RulesForCommand = function RulesForCommand() {
   const { input, list, row, icon, wash, dialog, motion } = measures;
   const rules = [
-    "The command stands on Base UI's autocomplete, shown inline, and on our Dialog. It needs no package of its own.",
-    "Typing filters the rows. The words are found anywhere in the label or the keywords of an action, whatever their case or their accents, and the rows keep the order the tool gave them.",
+    "The command stands on Base UI's autocomplete, shown inline, and on the design system's Dialog. It needs no package of its own.",
+    "Typing filters the rows. The words are found anywhere in the label or the keywords of an action, whatever their case or their accents, and the rows keep the order the caller gave them.",
+    `The search is ${input.height} pixels tall, a row ${row.height}, and the list scrolls inside itself past ${list.height} pixels.`,
+    `In its dialog the command is at most ${dialog.width} pixels wide, and its top stands one third down the window.`,
+    `An icon at the start of a row is ${icon} pixels, in the muted ink, in its own column. A screen reader never hears it, so the words of the row name the action. Every row of a list has an icon, or none does.`,
+    `The pointer moves the same highlight as the keys: the wash of the ink at ${wash} percent, never a second mark.`,
+    "When nothing matches, a sentence takes the place of the rows, in the middle of their room, and a screen reader hears it.",
+    `It fades and rises in ${motion} milliseconds. With reduced motion it only appears.`,
     "The focus stays in the search. The down and up arrow keys move the highlight through the rows, and past the last row it comes back to the first. Enter runs the highlighted action.",
     "Home and End move the caret to the start and the end of the search words, as in any field. Escape closes the dialog and gives the focus back where it was.",
-    `The pointer moves the same highlight as the keys: the wash of the ink at ${wash} percent, never a second mark.`,
-    `The search is ${input.height} pixels tall, a row ${row.height}, and the list scrolls inside itself past ${list.height} pixels.`,
-    `A mark at the start of a row is ${icon} pixels, in the muted ink, in a column of its own. A screen reader never hears it, so the words of the row name the action. Give every row of a list a mark, or none.`,
-    `In its dialog the command is at most ${dialog.width} pixels wide, and its top stands one third down the window. It fades and rises in ${motion} milliseconds, and it only appears with reduced motion.`,
-    "When nothing matches, a sentence takes the place of the rows, in the middle of their room, and a screen reader says it at once.",
-    "The command binds no key. A page that opens it with Control or Command and K binds that key itself, and a button opens it too.",
+    "The command binds no key. A caller that opens it with Control or Command with K binds that key itself, and a button opens it too.",
   ];
 
   return (

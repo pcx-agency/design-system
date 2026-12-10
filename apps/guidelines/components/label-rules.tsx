@@ -3,10 +3,10 @@ import { Section, Tag } from "./section";
 
 // Only rules the label already follows. The owner sets the rules.
 const rules = [
-  "A label always names a control with for, which holds the ID of the control.",
+  "Inside a Field, the Field draws its own label, and outside one a control takes this label.",
   "A label is small, semi-bold text in the ink, and it can't be selected.",
-  "Inside something that is disabled, the label dims to half opacity with it and takes no press.",
-  "Inside a Field, the field draws its own label, and outside one, use the Label.",
+  "Inside something disabled, the label is half as strong and takes no press.",
+  "A label always names a control: its `for` holds the ID of the control.",
   "The words of a label are the name of what is asked, such as Project name, never an instruction.",
 ];
 
