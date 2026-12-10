@@ -6,6 +6,7 @@ import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
 import { comboBoxMeasures as own } from "../source/components/combo-box-measures.ts";
+import { iconMeasures } from "../source/components/icon-measures.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
 import { layerClasses } from "../source/components/layer.ts";
 import { listClasses } from "../source/components/list-classes.ts";
@@ -249,19 +250,17 @@ test("a chip is 24 pixels tall, with a quiet Slate hairline, the corner of a con
     /ChipRemove[\s\S]*?<\/ComboboxPrimitive\.ChipRemove>/.exec(chip)?.[0] ?? "";
   assert.equal(pixelsOf(wordsOf(remove), "size"), own.chip.remove);
   // The cross is in the ink, as the cross that clears the field, with the wash of the ink under
-  // the pointer. Its mark of 12 pixels takes a stroke of 2, a pixel and a half as drawn, the
-  // line of a mark of 16 at the stroke of the set, as the sort chevrons of the Table do.
+  // the pointer. Its mark is of the tight size of an icon, whose line the stylesheet fixes, so it
+  // passes no line of its own, as the sort chevrons of the Table do.
+  assert.equal(own.chip.mark, iconMeasures.sizes.tight);
   assert.match(
     remove,
-    new RegExp(
-      `<IconClose className="size-${own.chip.mark / own.unit}" strokeWidth=\\{2\\} />`,
-    ),
+    new RegExp(`<IconClose className="size-${own.chip.mark / own.unit}" />`),
   );
   const removeWords = wordsOf(remove);
   assert.ok(removeWords.includes("text-ink"));
   assert.ok(removeWords.includes(`hover:bg-ink/${keyForShare(own.chip.wash)}`));
   assert.ok(!removeWords.some((name) => name.includes("muted")));
-  assert.equal((2 * own.chip.mark) / 16, 1.5);
   for (const name of ["touch", "focus", "disabled"]) {
     assert.match(remove, new RegExp(`buttonClasses\\.${name}`), name);
   }

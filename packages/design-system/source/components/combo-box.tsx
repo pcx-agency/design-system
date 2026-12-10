@@ -317,10 +317,11 @@ export type ComboBoxChipProps = ClassNamed<ComboboxPrimitive.Chip.Props> & {
 
 // One choice in the field of several: 24 pixels tall, in the small style, with a quiet hairline
 // in Slate and the corner of a control. The button at its end removes it. Its cross is in the
-// ink, as the cross that clears the field, and its mark of 12 pixels takes a stroke of 2, so its
-// line is a pixel and a half, as strong as the other small marks. The arrow keys reach the chips
-// from the start of the input, and Backspace or Delete removes the one with the focus, so the
-// chip shows the focus outline of the button. The button takes no Tab stop of its own.
+// ink, as the cross that clears the field. Its mark is of the tight size, 12 pixels, whose line
+// the stylesheet fixes at a pixel and a half, as strong as the other small marks. The arrow keys
+// reach the chips from the start of the input, and Backspace or Delete removes the one with the
+// focus, so the chip shows the focus outline of the button. The button takes no Tab stop of its
+// own.
 export const ComboBoxChip = function ComboBoxChip({
   removeLabel,
   className,
@@ -349,7 +350,7 @@ export const ComboBoxChip = function ComboBoxChip({
           buttonClasses.focus,
           buttonClasses.disabled,
         )}>
-        <IconClose className="size-3" strokeWidth={2} />
+        <IconClose className="size-3" />
       </ComboboxPrimitive.ChipRemove>
     </ComboboxPrimitive.Chip>
   );

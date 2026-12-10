@@ -110,7 +110,7 @@ export const LogoPlacement = function LogoPlacement() {
                       key={half.key}
                       className={`inline-flex items-center gap-1 bg-ground pr-1.5 pl-2 ${link} ${look}`}>
                       {half.name}
-                      <IconChevron className="size-3.5 rotate-90" />
+                      <IconChevron className="size-4 rotate-90" />
                     </span>
                   ) : (
                     <span

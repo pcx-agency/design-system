@@ -182,9 +182,19 @@ const stylesheet = readFileSync(
   "utf8",
 ).replace(/\/\*[\s\S]*?\*\//g, "");
 
-test("the measures of an icon are the three sizes, each with its line and its class", () => {
-  assert.deepEqual(iconMeasures.sizes, { small: 16, medium: 20, large: 24 });
-  assert.deepEqual(iconMeasures.lines, { small: 1.5, medium: 1.5, large: 2 });
+test("the measures of an icon are the four sizes, each with its line and its class", () => {
+  assert.deepEqual(iconMeasures.sizes, {
+    tight: 12,
+    small: 16,
+    medium: 20,
+    large: 24,
+  });
+  assert.deepEqual(iconMeasures.lines, {
+    tight: 1.5,
+    small: 1.5,
+    medium: 1.5,
+    large: 2,
+  });
   assert.equal(iconMeasures.grid, 24);
   // An icon with no size class is the small size, and draws the set's line there.
   assert.equal(iconMeasures.size, iconMeasures.sizes.small);
@@ -203,7 +213,7 @@ test("the measures of an icon are the three sizes, each with its line and its cl
   }
 });
 
-test("the stylesheet fixes the line of an icon at each of the three sizes, and nowhere else", () => {
+test("the stylesheet fixes the line of an icon at each of the four sizes, and nowhere else", () => {
   assert.match(
     stylesheet,
     /svg\.lucide \{\s*container-type: inline-size;\s*\}/,
@@ -229,6 +239,7 @@ test("the stylesheet fixes the line of an icon at each of the three sizes, and n
   }
   const { sizes, lines } = iconMeasures;
   assert.deepEqual(drawn, {
+    [sizes.tight]: lines.tight,
     [sizes.small]: lines.small,
     [sizes.medium]: lines.medium,
     [sizes.large]: lines.large,
@@ -238,16 +249,14 @@ test("the stylesheet fixes the line of an icon at each of the three sizes, and n
   assert.equal(stylesheet.match(/vector-effect/g)?.length, 2);
 });
 
-// The places of the package that draw an icon at a size other than the three, each with the
-// reason. A record that no longer applies fails too, so the list stays true.
-const otherSizes: Record<string, string> = {
-  "combo-box.tsx: IconClose size-3":
-    "the cross in a chip, 12 pixels, with the line of 2 that the chip passes",
-  "table.tsx: IconChevron size-3":
-    "the two chevrons of a sort, 12 pixels each, with the line of 2 that the head passes",
+// The tight places of the package, the only ones that draw an icon at the tight size, each with
+// what it is. A record that no longer applies fails too, so the list stays true.
+const tightPlaces: Record<string, string> = {
+  "combo-box.tsx: IconClose size-3": "the cross in the button of a chip",
+  "table.tsx: IconChevron size-3": "the two chevrons of a sort in a heading",
 };
 
-test("a part draws an icon at one of the three sizes, or the place is recorded", () => {
+test("a part draws an icon at one of the four sizes, and the tight size only in a tight place", () => {
   const sizes = new Set(Object.values(iconMeasures.sizes));
   const folder = new URL("../source/components/", import.meta.url);
   const found = new Map<string, number>();
@@ -280,23 +289,39 @@ test("a part draws an icon at one of the three sizes, or the place is recorded",
     }
   }
   assert.ok(found.size > 20);
-  const breaches = new Map(
-    [...found]
-      .filter(([, pixels]) => !sizes.has(pixels as 16 | 20 | 24))
-      .map(([place, pixels]) => [
-        place,
-        `${place}: draws an icon at ${pixels} pixels. Use 16, 20 or 24, or record the place.`,
-      ]),
-  );
+  const { tight } = iconMeasures.sizes;
   const messages = [
-    ...[...breaches]
-      .filter(([key]) => !Object.hasOwn(otherSizes, key))
-      .map(([, message]) => message),
-    ...Object.keys(otherSizes)
-      .filter((key) => !breaches.has(key))
+    ...[...found]
+      .filter(([, pixels]) => !sizes.has(pixels as 12 | 16 | 20 | 24))
       .map(
-        (key) => `${key}: recorded, but it draws one of the three sizes now.`,
+        ([place, pixels]) =>
+          `${place}: draws an icon at ${pixels} pixels. Use 16, 20 or 24, or 12 in a tight place.`,
+      ),
+    ...[...found]
+      .filter(
+        ([place, pixels]) =>
+          pixels === tight && !Object.hasOwn(tightPlaces, place),
+      )
+      .map(
+        ([place]) =>
+          `${place}: draws an icon at the tight size. Record the tight place, or use 16.`,
+      ),
+    ...Object.keys(tightPlaces)
+      .filter((key) => found.get(key) !== tight)
+      .map(
+        (key) =>
+          `${key}: recorded as a tight place, but it draws another size now.`,
       ),
   ];
+  // A tight place takes the line of the stylesheet, so it passes no line of its own.
+  for (const place of Object.keys(tightPlaces)) {
+    const [file = "", icon = ""] = place.split(/: | /);
+    const text = readFileSync(new URL(file, folder), "utf8");
+    for (const [tag] of text.matchAll(
+      new RegExp(`<${icon}\\b[^>]*?size-3[^>]*>`, "g"),
+    )) {
+      assert.doesNotMatch(tag, /strokeWidth/, place);
+    }
+  }
   assert.deepEqual(messages, []);
 });
