@@ -271,6 +271,26 @@ export const breakpointCss = function breakpointCss(
 // and a circle cuts 0.293. Set this much larger, the squircle looks as round as the circle.
 export const continuousScale = 1.84;
 
+// What Tailwind rounds apart from the whole box, by the letters it writes after `rounded-`: the
+// two sides of the reading direction, the four sides of the box, then each single corner, by
+// the reading direction and by the box.
+export const cornerSides = [
+  "s",
+  "e",
+  "t",
+  "r",
+  "b",
+  "l",
+  "ss",
+  "se",
+  "ee",
+  "es",
+  "tl",
+  "tr",
+  "br",
+  "bl",
+] as const;
+
 export const radiusCss = function radiusCss(radius: Radius): string {
   if (radius.isFull) {
     return "calc(infinity * 1px)";

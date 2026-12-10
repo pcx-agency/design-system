@@ -128,7 +128,8 @@ test("the characters of a group share their lines, and only its two ends are rou
   ]) {
     assert.ok(classes.includes(name), name);
   }
-  // A class for one side of a corner carries no continuous shape, so no end is rounded by one.
+  // Each end takes the whole corner class and gives up its inner side: none takes a class for
+  // one side.
   assert.ok(!classes.includes("rounded-s-control"));
   assert.ok(!classes.includes("rounded-e-control"));
   // The step back is one hairline, so two neighbors draw one line.
