@@ -1,17 +1,4 @@
-import { after, before, describe, test } from "node:test";
-
-import type { Browser } from "playwright-core";
-
-import { unrecorded } from "./exceptions.ts";
-import { assertNoBreaches, openBrowser, openPage, pagePaths } from "./pages.ts";
-
-let browser: Browser;
-before(async () => {
-  browser = await openBrowser();
-});
-after(async () => {
-  await browser.close();
-});
+import type { Measure } from "../visits.ts";
 
 // The area that answers to a finger, around the middle of each control of the page.
 const measureTouch = function measureTouch() {
@@ -97,25 +84,11 @@ const measureTouch = function measureTouch() {
 // is the real one that answers: the page is asked which element stands under each point around
 // the middle of a control, so a larger area drawn by a pseudo-element counts, and a neighbor
 // that covers part of it does not.
-describe(
-  "a control takes a press within 44 pixels at 360 pixels",
-  { concurrency: 4 },
-  () => {
-    for (const pagePath of pagePaths) {
-      test(pagePath, async () => {
-        const context = await browser.newContext({
-          viewport: { width: 360, height: 800 },
-          isMobile: true,
-          hasTouch: true,
-        });
-        const page = await openPage(context, pagePath, { isCoarse: true });
-        const breaches = await page.evaluate(measureTouch);
-        await context.close();
-        assertNoBreaches(
-          unrecorded("touch", pagePath, breaches),
-          `${pagePath} at 360 pixels`,
-        );
-      });
-    }
-  },
-);
+export const touch: Measure = {
+  name: "a control takes a press within 44 pixels at 360 pixels",
+  viewport: "finger",
+  exceptions: "touch",
+  label: (pagePath) => `${pagePath} at 360 pixels`,
+  // Each control is scrolled to the middle of the window to be measured, so the measure acts.
+  act: { turn: 1, run: (page) => page.evaluate(measureTouch) },
+};

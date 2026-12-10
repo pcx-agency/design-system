@@ -1,15 +1,4 @@
-import { after, before, describe, test } from "node:test";
-
-import type { Browser } from "playwright-core";
-
-import {
-  assertNoBreaches,
-  openBrowser,
-  openPage,
-  pagePaths,
-  servesGilroy,
-  skipsWithoutGilroy,
-} from "./pages.ts";
+import type { Measure } from "../visits.ts";
 
 // The lines of the quiet sentences: the lead of a section, the description of a row, the
 // words beside an example and the description of a field, in the muted ink of the body or the
@@ -100,37 +89,12 @@ const measureLines = function measureLines() {
   return found;
 };
 
-let browser: Browser;
-let isGilroyServed = false;
-before(async () => {
-  browser = await openBrowser();
-  isGilroyServed = await servesGilroy(browser);
-});
-after(async () => {
-  await browser.close();
-});
-
 // Where a line breaks depends on the letters, so the lines are only measured in Gilroy. On a
 // machine without its files each page says so and is skipped.
-describe(
-  "the lines of the quiet sentences break well at 1440 pixels",
-  { concurrency: 4 },
-  () => {
-    for (const pagePath of pagePaths) {
-      test(pagePath, async (testContext) => {
-        if (
-          skipsWithoutGilroy(isGilroyServed, testContext, "where a line breaks")
-        ) {
-          return;
-        }
-        const context = await browser.newContext({
-          viewport: { width: 1440, height: 900 },
-        });
-        const page = await openPage(context, pagePath);
-        const breaches = await page.evaluate(measureLines);
-        await context.close();
-        assertNoBreaches(breaches, pagePath);
-      });
-    }
-  },
-);
+export const lines: Measure = {
+  name: "the lines of the quiet sentences break well at 1440 pixels",
+  viewport: "broad",
+  withoutGilroy: "where a line breaks",
+  label: (pagePath) => pagePath,
+  read: (page) => page.evaluate(measureLines),
+};

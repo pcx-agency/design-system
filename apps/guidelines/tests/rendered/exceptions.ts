@@ -2,7 +2,7 @@
 // words it, and the reason it stands. A check lets a breach through only when its page and that
 // piece match, so an exception never covers more than it names. "Open point" marks a breach to
 // fix in a task of its own, not a decision.
-type ExceptionOnRecord = {
+export type ExceptionOnRecord = {
   check: "room" | "text sizes" | "touch" | "wording";
   // A path, or every page for what stands in the frame of every page.
   page: string;

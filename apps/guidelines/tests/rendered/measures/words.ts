@@ -1,8 +1,6 @@
-import { after, before, describe, test } from "node:test";
+import type { Page } from "playwright-core";
 
-import type { Browser } from "playwright-core";
-
-import { assertNoBreaches, openBrowser, openPage, pagePaths } from "./pages.ts";
+import type { Measure } from "../visits.ts";
 
 // The words the bar refuses, each with what a page writes in its place. The rule on numbers
 // (a number in digits is even or 5, and has no decimals) is not held here: the pages break it
@@ -90,64 +88,52 @@ const collectText = function collectText() {
   return found;
 };
 
-let browser: Browser;
-before(async () => {
-  browser = await openBrowser();
-});
-after(async () => {
-  await browser.close();
-});
-
-describe("the words of a page follow the bar", { concurrency: 4 }, () => {
-  for (const pagePath of pagePaths) {
-    test(pagePath, async () => {
-      const context = await browser.newContext({
-        viewport: { width: 1440, height: 900 },
-      });
-      const page = await openPage(context, pagePath);
-      const pieces = await page.evaluate(collectText);
-      await context.close();
-      // A breach found in a piece and again in the line of its block is said once.
-      const breaches: string[] = [];
-      const said = new Set<string>();
-      const say = (key: string, breach: string) => {
-        if (said.has(key)) return;
-        said.add(key);
-        breaches.push(breach);
-      };
-      for (const { section, text } of pieces) {
-        const quote = `"${text.slice(0, 60)}"`;
-        for (const [word, instead] of wordsRefused) {
-          const match = word.exec(text);
-          if (match !== null) {
-            say(
-              `${section} ${match[0]} ${instead}`,
-              `${section}: "${match[0]}" in ${quote}, ${instead}`,
-            );
-          }
-        }
-        for (const name of exactNames) {
-          for (const match of text.matchAll(
-            new RegExp(`\\b${name}s?\\b`, "gi"),
-          )) {
-            if (!match[0].startsWith(name)) {
-              say(
-                `${section} ${match[0]} ${name}`,
-                `${section}: "${match[0]}" in ${quote} is written ${name}`,
-              );
-            }
-          }
-        }
-        for (const match of text.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) {
-          if (!match[0].endsWith(sampleDomain)) {
-            say(
-              `${section} ${match[0]}`,
-              `${section}: the address ${match[0]} is not of ${sampleDomain}`,
-            );
-          }
+const measureWords = async function measureWords(page: Page) {
+  const pieces = await page.evaluate(collectText);
+  // A breach found in a piece and again in the line of its block is said once.
+  const breaches: string[] = [];
+  const said = new Set<string>();
+  const say = (key: string, breach: string) => {
+    if (said.has(key)) return;
+    said.add(key);
+    breaches.push(breach);
+  };
+  for (const { section, text } of pieces) {
+    const quote = `"${text.slice(0, 60)}"`;
+    for (const [word, instead] of wordsRefused) {
+      const match = word.exec(text);
+      if (match !== null) {
+        say(
+          `${section} ${match[0]} ${instead}`,
+          `${section}: "${match[0]}" in ${quote}, ${instead}`,
+        );
+      }
+    }
+    for (const name of exactNames) {
+      for (const match of text.matchAll(new RegExp(`\\b${name}s?\\b`, "gi"))) {
+        if (!match[0].startsWith(name)) {
+          say(
+            `${section} ${match[0]} ${name}`,
+            `${section}: "${match[0]}" in ${quote} is written ${name}`,
+          );
         }
       }
-      assertNoBreaches(breaches, pagePath);
-    });
+    }
+    for (const match of text.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) {
+      if (!match[0].endsWith(sampleDomain)) {
+        say(
+          `${section} ${match[0]}`,
+          `${section}: the address ${match[0]} is not of ${sampleDomain}`,
+        );
+      }
+    }
   }
-});
+  return breaches;
+};
+
+export const words: Measure = {
+  name: "the words of a page follow the bar",
+  viewport: "broad",
+  label: (pagePath) => pagePath,
+  read: measureWords,
+};

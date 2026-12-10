@@ -58,7 +58,7 @@ export const pagesAddress = address.replace(/\/$/, "");
 
 // The time a page takes to settle once React holds it: the parts that measure themselves, such
 // as a trail, place what they hold.
-const settleTime = 400;
+export const settleTime = 400;
 
 // React has taken over every control of the page: each holds the props React gives it. Until
 // then a press opens nothing and a label may not name its control yet. A development server
@@ -108,11 +108,9 @@ type PageOptions = {
   isCoarse?: boolean;
 };
 
-// Opens a page and waits until React holds its controls, its fonts are in and it stands still.
-// A page that does not answer with 200 fails here, so no check measures an error page.
-export const openPage = async function openPage(
+// Makes a page of a context, before it asks for an address.
+export const makePage = async function makePage(
   context: BrowserContext,
-  pagePath: string,
   { isCoarse = false }: PageOptions = {},
 ): Promise<Page> {
   const page = await context.newPage();
@@ -123,14 +121,40 @@ export const openPage = async function openPage(
       configuration: "mobile",
     });
   }
+  return page;
+};
+
+// Asks the website for a page and returns the status of its answer.
+export const requestPage = async function requestPage(
+  page: Page,
+  pagePath: string,
+) {
   const response = await page.goto(pagesAddress + pagePath, {
     waitUntil: "load",
   });
-  const status = response?.status();
-  if (status !== 200) {
-    await page.close();
-    throw new Error(`${pagePath} answers with ${String(status)}, not 200.`);
-  }
+  return response?.status();
+};
+
+// What a check fails with on a page that does not answer with 200, so none measures an error
+// page.
+export const statusError = function statusError(
+  pagePath: string,
+  status: number | undefined,
+) {
+  return new Error(`${pagePath} answers with ${String(status)}, not 200.`);
+};
+
+type SettleOptions = PageOptions & {
+  // The time the page is left to stand still, in milliseconds.
+  time?: number;
+};
+
+// Waits until React holds the controls of a page, its fonts are in and it stands still.
+export const settlePage = async function settlePage(
+  page: Page,
+  pagePath: string,
+  { isCoarse = false, time = settleTime }: SettleOptions = {},
+) {
   await page.waitForFunction(isHydrated, undefined, { timeout: 30_000 });
   const isPointerCoarse = await page.evaluate(waitForFonts);
   if (isCoarse && !isPointerCoarse) {
@@ -138,7 +162,23 @@ export const openPage = async function openPage(
       `${pagePath} is not taken with a finger: (pointer: coarse) does not match.`,
     );
   }
-  await page.waitForTimeout(settleTime);
+  await page.waitForTimeout(time);
+};
+
+// Opens a page and waits until React holds its controls, its fonts are in and it stands still.
+// A page that does not answer with 200 fails here, so no check measures an error page.
+export const openPage = async function openPage(
+  context: BrowserContext,
+  pagePath: string,
+  options: PageOptions = {},
+): Promise<Page> {
+  const page = await makePage(context, options);
+  const status = await requestPage(page, pagePath);
+  if (status !== 200) {
+    await page.close();
+    throw statusError(pagePath, status);
+  }
+  await settlePage(page, pagePath, options);
   return page;
 };
 
