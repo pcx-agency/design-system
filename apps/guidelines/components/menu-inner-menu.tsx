@@ -1,22 +1,10 @@
 "use client";
 
-import {
-  MenuInner,
-  MenuInnerContent,
-  MenuInnerTrigger,
-  MenuItem,
-} from "@pcx-agency/design-system/components/menu";
-import { Fragment } from "react";
-
-import { stayInPlace } from "./layer-held";
-import { innerRows, menuInners, shareActions } from "./menu-data";
+import { innerRows, menuInners } from "./menu-data";
 import { MenuShown } from "./menu-shown";
 import { Row } from "./row";
 import { Section } from "./section";
-
-// The panels of an inner menu are narrow, so the two fit side by side in the column, and on a
-// phone they are 144 pixels wide.
-const narrow = "w-48 max-phone:w-36 max-phone:min-w-0";
+import { narrowPanels, ShareRows } from "./share-inner-menu";
 
 // The size of each box: the trigger, 8 pixels, and a panel of three rows of 40 pixels and 10
 // of padding and line. Both are as wide as the two panels, the inner one 4 pixels beyond the
@@ -43,26 +31,14 @@ export const MenuInnerMenu = function MenuInnerMenu() {
               name={example.name}
               description={example.description}
               code={example.code}>
-              <MenuShown trigger="Page" box={box} panel={narrow}>
+              <MenuShown trigger="Page" box={box} panel={narrowPanels}>
                 {(container) => (
-                  <Fragment>
-                    <MenuItem>{innerRows.first}</MenuItem>
-                    {/* Only the picture of the open row holds its panel open, in its box. */}
-                    <MenuInner open={isOpen && container ? true : undefined}>
-                      <MenuInnerTrigger>{innerRows.inner}</MenuInnerTrigger>
-                      <MenuInnerContent
-                        container={isOpen ? container : undefined}
-                        collisionAvoidance={
-                          isOpen && container ? stayInPlace : undefined
-                        }
-                        className={`max-h-none ${narrow}`}>
-                        {shareActions.map((action) => (
-                          <MenuItem key={action}>{action}</MenuItem>
-                        ))}
-                      </MenuInnerContent>
-                    </MenuInner>
-                    <MenuItem>{innerRows.last}</MenuItem>
-                  </Fragment>
+                  <ShareRows
+                    first={innerRows.first}
+                    last={innerRows.last}
+                    isOpen={isOpen}
+                    container={container}
+                  />
                 )}
               </MenuShown>
             </Row>

@@ -3,9 +3,6 @@
 import { ContextMenuContent } from "@pcx-agency/design-system/components/context-menu";
 import {
   Menu,
-  MenuInner,
-  MenuInnerContent,
-  MenuInnerTrigger,
   MenuItem,
   MenuSeparator,
   MenuShortcut,
@@ -14,9 +11,10 @@ import {
 import { Fragment } from "react";
 
 import { DensityDots, ViewChecks } from "./board-choices";
-import { actionLast, actionRows, shareActions } from "./context-menu-data";
+import { actionLast, actionRows } from "./context-menu-data";
 import type { ContextMenuKind } from "./context-menu-data";
 import { LayerHeld, stayInPlace } from "./layer-held";
+import { narrowPanels, ShareRows } from "./share-inner-menu";
 
 // The size of each picture, which is the size of its panels. A row is 40 pixels, a label 32, a
 // line 9 with its room, and a panel adds its padding and its line, 10 pixels. The inner panel
@@ -27,8 +25,6 @@ const boxes: Record<ContextMenuKind["key"], string> = {
   choices: "h-[283px] w-56",
   inner: "h-[130px] w-[388px] max-phone:w-[292px]",
 };
-
-const narrow = "w-48 max-phone:w-36 max-phone:min-w-0";
 
 // The rows of each picture.
 const Rows = function Rows({
@@ -49,21 +45,12 @@ const Rows = function Rows({
   }
   if (kind === "inner") {
     return (
-      <Fragment>
-        <MenuItem>{actionRows[0]?.name}</MenuItem>
-        <MenuInner open>
-          <MenuInnerTrigger>Share</MenuInnerTrigger>
-          <MenuInnerContent
-            container={container}
-            collisionAvoidance={stayInPlace}
-            className={`max-h-none ${narrow}`}>
-            {shareActions.map((action) => (
-              <MenuItem key={action}>{action}</MenuItem>
-            ))}
-          </MenuInnerContent>
-        </MenuInner>
-        <MenuItem>{actionRows[1]?.name}</MenuItem>
-      </Fragment>
+      <ShareRows
+        first={actionRows[0]?.name}
+        last={actionRows[1]?.name}
+        isOpen
+        container={container}
+      />
     );
   }
   return (
@@ -105,7 +92,7 @@ export const ContextMenuHeld = function ContextMenuHeld({
           <ContextMenuContent
             container={container}
             collisionAvoidance={stayInPlace}
-            className={`max-h-none ${kind === "inner" ? narrow : "w-56"}`}>
+            className={`max-h-none ${kind === "inner" ? narrowPanels : "w-56"}`}>
             <Rows kind={kind} container={container} />
           </ContextMenuContent>
         </Menu>

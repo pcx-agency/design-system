@@ -58,9 +58,6 @@ export const actionRows: readonly MenuRow[] = [
 ];
 export const actionLast: MenuRow = { name: "Archive page", isDisabled: true };
 
-// The rows of the inner menu of a page.
-export const shareActions = ["Send by email", "Copy the link"] as const;
-
 export type ContextMenuKind = {
   key: "actions" | "choices" | "inner";
   name: string;

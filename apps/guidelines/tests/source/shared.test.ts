@@ -90,3 +90,19 @@ test("one hook on the website reads the width of the window, from the layout tok
     `${hook}: the width of the window is typed by hand. Read it from the layout tokens.`,
   );
 });
+
+// The Side bar copies the link of a project from a menu of its own, so its row is not held here.
+test("the inner menu of the ways to share is typed in one file and drawn by one piece", () => {
+  noBreach([
+    ...piecesElsewhere(
+      "components/share-inner-menu-data.ts",
+      ["Send by email"],
+      "a row of the inner menu of the ways to share",
+    ),
+    ...writtenOnce(
+      "components/share-inner-menu.tsx",
+      /w-48 max-phone:w-36 max-phone:min-w-0|<MenuInnerTrigger>Share</,
+      "the inner menu of the ways to share",
+    ),
+  ]);
+});
