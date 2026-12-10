@@ -21,7 +21,7 @@ const states: readonly State[] = [
     key: "hover",
     name: "Hover",
     description: "Under the pointer, a fill moves to its next shade.",
-    code: "electric-blue-fill-strong",
+    code: "bg-electric-blue-fill-strong",
     held: "bg-(color:--button-fill-strong)",
     isDisabled: false,
     isWaiting: false,
