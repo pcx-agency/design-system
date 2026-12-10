@@ -16,7 +16,7 @@ export const paginationMeasures = {
   // and the room on the other side.
   word: { gap: 8, beside: 16, away: 20 },
   // The chevron of previous and next, and the dots of the ellipsis.
-  icon: { chevron: 18, dots: 16 },
+  icon: { chevron: 16, dots: 16 },
   // How long a link takes to change color.
   motion: menuMeasures.motion,
   // The press a touch screen takes, each way.

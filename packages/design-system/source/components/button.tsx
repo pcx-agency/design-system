@@ -77,11 +77,11 @@ export const buttonVariants = cva(
         "small":
           "h-8 gap-1.5 px-3 text-small has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-4",
         "default":
-          "h-10 gap-2 px-5 text-body has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4.5",
+          "h-10 gap-2 px-5 text-body has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4",
         "large":
           "h-12 gap-2.5 px-6 text-sub-heading has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5 [&_svg:not([class*='size-'])]:size-5",
         "icon-small": "size-8 [&_svg:not([class*='size-'])]:size-4",
-        "icon": "size-10 [&_svg:not([class*='size-'])]:size-4.5",
+        "icon": "size-10 [&_svg:not([class*='size-'])]:size-4",
         "icon-large": "size-12 [&_svg:not([class*='size-'])]:size-5",
       },
     },
