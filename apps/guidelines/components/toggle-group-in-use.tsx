@@ -7,8 +7,8 @@ import {
 } from "@pcx-agency/design-system/components/toggle-group";
 import { useState } from "react";
 
-import { editorName, nextEditorName, ownerName } from "./project-people";
-import { pastProjects, storyProjects } from "./project-story";
+import { inWords } from "./opening-facts";
+import { pastProjects, storyCounts, storyProjects } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
@@ -19,35 +19,42 @@ const { garden, bike } = pastProjects;
 
 type Status = "active" | "done";
 
-// The projects of the team, with who leads each one and when it is due or was done.
+// Two projects the team runs and two it handed over, with who leads each one and when it is
+// due or was done.
 const projects: readonly { name: string; line: string; status: Status }[] = [
   {
     name: studio.name,
-    line: `${ownerName}, due ${studio.due}`,
+    line: `${studio.lead}, due ${studio.due}`,
     status: "active",
   },
   {
     name: coffee.name,
-    line: `${editorName}, due ${coffee.due}`,
+    line: `${coffee.lead}, due ${coffee.due}`,
     status: "active",
   },
   {
     name: garden.name,
-    line: `${nextEditorName}, done on ${garden.done}`,
+    line: `${garden.lead}, done on ${garden.done}`,
     status: "done",
   },
   {
     name: bike.name,
-    line: `${editorName}, done on ${bike.done}`,
+    line: `${bike.lead}, done on ${bike.done}`,
     status: "done",
   },
 ];
 
+// How many rows each choice of the filter shows, in words.
+const shownWords = function shownWords(status: Status): string {
+  return inWords(
+    projects.filter((project) => project.status === status).length,
+  ).toLowerCase();
+};
+
 // What the head says under the name, for each choice of the filter.
 const lines: Record<Status, string> = {
-  active:
-    "The projects your team is working on now, with the one due first at the top.",
-  done: "The projects your team has handed over, with the one done last at the top.",
+  active: `The ${shownWords("active")} projects due first of the ${storyCounts.projects.words} your team runs now.`,
+  done: `The ${shownWords("done")} projects your team handed over last, with the newest at the top.`,
 };
 
 // A filter over a list of projects. One choice at a time. Pressing the one that is on would

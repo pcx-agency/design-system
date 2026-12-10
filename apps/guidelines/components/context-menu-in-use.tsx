@@ -26,6 +26,8 @@ import {
   shareActions,
 } from "./context-menu-data";
 import { pageRowClasses } from "./context-menu-page-row";
+import { inWords } from "./opening-facts";
+import { storyCounts } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList } from "./screen";
@@ -92,7 +94,7 @@ export const ContextMenuInUse = function ContextMenuInUse() {
       }>
       <ScreenHead
         title="Projects"
-        text="Four projects of your team, with the one due first at the top.">
+        text={`The ${inWords(projectRows.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} your team runs.`}>
         <Button size="small" onClick={() => setChosen("New project")}>
           New project
         </Button>

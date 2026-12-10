@@ -11,9 +11,10 @@ import {
   ownerName,
   projectPeople,
 } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, studioHistory, studioPages } from "./project-story";
 
 export const dialogName = projectStory.name.value;
+const { home, about, work, contact } = studioPages;
 
 // The dialog of the figure: a person exports the project. Its description fills one line of
 // the dialog, and two on a phone.
@@ -43,10 +44,10 @@ export type WebsitePage = { name: string; edited: string };
 
 // The pages of the website, in the order of its menu.
 export const websitePages: readonly WebsitePage[] = [
-  { name: "Home", edited: `Edited by ${ownerName} today` },
-  { name: "About", edited: `Edited by ${editorName} yesterday` },
-  { name: "Work", edited: `Edited by ${ownerName} on Monday` },
-  { name: "Contact", edited: `Edited by ${nextEditorName} last week` },
+  { name: home.name, edited: `Edited by ${ownerName} today` },
+  { name: about.name, edited: `Edited by ${editorName} yesterday` },
+  { name: work.name, edited: `Edited by ${ownerName} on Monday` },
+  { name: contact.name, edited: `Edited by ${nextEditorName} last week` },
 ];
 
 // The words of the list of pages, over it, and the line of a page the dialog has just added.
@@ -77,93 +78,8 @@ export type HistoryEntry = {
 };
 
 // The changes of the project, the newest first, each with the month it falls in, so the dialog
-// can group them.
-export const historyEntries: readonly HistoryEntry[] = [
-  {
-    change: "Website live",
-    person: editorName,
-    date: "April 24",
-    month: "April",
-  },
-  {
-    change: "Launch planned",
-    person: ownerName,
-    date: "April 20",
-    month: "April",
-  },
-  {
-    change: "Words proofread",
-    person: ownerName,
-    date: "April 16",
-    month: "April",
-  },
-  {
-    change: "Phone layouts checked",
-    person: nextEditorName,
-    date: "April 14",
-    month: "April",
-  },
-  {
-    change: "Forms tested",
-    person: editorName,
-    date: "April 10",
-    month: "April",
-  },
-  {
-    change: "Content added",
-    person: nextEditorName,
-    date: "April 8",
-    month: "April",
-  },
-  {
-    change: "Pages built",
-    person: editorName,
-    date: "April 2",
-    month: "April",
-  },
-  {
-    change: "Type chosen",
-    person: editorName,
-    date: "March 20",
-    month: "March",
-  },
-  {
-    change: "Colors chosen",
-    person: nextEditorName,
-    date: "March 18",
-    month: "March",
-  },
-  {
-    change: "Visual design started",
-    person: nextEditorName,
-    date: "March 16",
-    month: "March",
-  },
-  {
-    change: "Layouts reviewed",
-    person: ownerName,
-    date: "March 12",
-    month: "March",
-  },
-  {
-    change: "Page list shared",
-    person: nextEditorName,
-    date: "March 10",
-    month: "March",
-  },
-  {
-    change: "Research finished",
-    person: editorName,
-    date: "March 6",
-    month: "March",
-  },
-  {
-    change: "Brief approved",
-    person: ownerName,
-    date: "March 2",
-    month: "March",
-  },
-];
+// can group them: the history of the story.
+export const historyEntries: readonly HistoryEntry[] = studioHistory;
 
 // The months of the history, the newest first, each with its changes.
 export const historyMonths = [
@@ -286,8 +202,8 @@ export const reviewWords = {
 export type ReviewRow = { page: string; person: string; day: string };
 
 export const reviewRows: readonly ReviewRow[] = [
-  { page: "Home", person: ownerName, day: "Today" },
-  { page: "About", person: editorName, day: "Yesterday" },
-  { page: "Work", person: ownerName, day: "Monday" },
-  { page: "Contact", person: nextEditorName, day: "Last week" },
+  { page: home.name, person: ownerName, day: "Today" },
+  { page: about.name, person: editorName, day: "Yesterday" },
+  { page: work.name, person: ownerName, day: "Monday" },
+  { page: contact.name, person: nextEditorName, day: "Last week" },
 ];

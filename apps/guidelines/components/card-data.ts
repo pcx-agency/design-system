@@ -3,9 +3,17 @@
 // examples hold the same thing. The words are sample words, not the words of PCX.
 
 import { avatarPeople } from "./avatar-data";
-import { projectStory, storyProjects, typeName } from "./project-story";
+import { inWords } from "./opening-facts";
+import {
+  pagesIn,
+  projectStates,
+  projectStory,
+  storyCounts,
+  storyProjects,
+  typeName,
+} from "./project-story";
 
-const { studio, coffee, clinic, travel } = storyProjects;
+const { studio } = storyProjects;
 
 // The project the cards belong to.
 export const projectName = studio.name;
@@ -19,13 +27,20 @@ export const team = {
 // The project card of the opening: the project, its state, how far it has come and its team.
 export const projectCard = {
   title: projectName,
-  state: "In progress",
-  words: `A new website for the studio itself, with its work, its team and a page for each service.`,
-  progress: { label: "Pages ready", done: 6, total: 12 },
+  state: studio.state,
+  // The opening card has room for more than the one sentence of the story, so it names the
+  // four pages of the website, which the story keeps.
+  words:
+    "A new website for the studio itself, with a home, its work, its team and a contact page.",
+  progress: {
+    label: "Pages ready",
+    done: pagesIn(projectStates.review).length,
+    total: storyCounts.pages.value,
+  },
   action: "Open project",
 } as const;
 
-// The value of a progress of pages, in the words of the task, such as "6 of 12".
+// The value of a progress of pages, in the words of the task, such as "2 of 4".
 export const pagesOf = function pagesOf(done: number, total: number) {
   return `${done} of ${total}`;
 };
@@ -138,37 +153,26 @@ export type ProjectForCard = {
   due: string;
 };
 
+// The four projects of the team due first, the one due first at the top, each with its type,
+// its sentence of the story and the day it is due.
+export const projectsForCard: readonly ProjectForCard[] = Object.values(
+  storyProjects,
+)
+  .slice(0, 4)
+  .map((project) => ({
+    name: project.name,
+    type: typeName(project.type),
+    words: project.about,
+    due: `Due ${project.due}`,
+  }));
+
 // The project of the linked states, which is the first of the four.
 export const studioProject: ProjectForCard = {
   name: studio.name,
   type: typeName(studio.type),
-  words: "A new website for the studio, with its work and its team.",
+  words: studio.about,
   due: `Due ${studio.due}`,
 };
-
-// The four projects of the team, the one due first at the top, each with its type, a sentence
-// on what it is and the day it is due.
-export const projectsForCard: readonly ProjectForCard[] = [
-  studioProject,
-  {
-    name: coffee.name,
-    type: typeName(coffee.type),
-    words: "An online store that sells the beans of a small coffee shop.",
-    due: `Due ${coffee.due}`,
-  },
-  {
-    name: clinic.name,
-    type: typeName(clinic.type),
-    words: "A web application where patients book a visit to the clinic.",
-    due: `Due ${clinic.due}`,
-  },
-  {
-    name: travel.name,
-    type: typeName(travel.type),
-    words: "An application that keeps the notes and the photos of a trip.",
-    due: `Due ${travel.due}`,
-  },
-];
 
 export type NumberForCard = {
   label: string;
@@ -180,8 +184,8 @@ export type NumberForCard = {
 export const numbersForCard: readonly NumberForCard[] = [
   {
     label: "Pages in review",
-    value: 4,
-    words: "Four pages wait for the client to read them.",
+    value: projectCard.progress.done,
+    words: `${inWords(projectCard.progress.done)} pages wait for the client to read them.`,
   },
   {
     label: "Comments open",
@@ -212,8 +216,7 @@ export const groupVariantsForCard: readonly GroupVariantForCard[] = [
   {
     key: "two",
     name: "Two columns",
-    description:
-      "The four projects of the team, each a linked card, in one frame with one hairline between two neighbors. Below the tablet width they stack in one column.",
+    description: `The ${inWords(projectsForCard.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} the team runs, each a linked card in one frame with one hairline between two neighbors. Below the tablet width they stack in one column.`,
     code: "columns={2}",
   },
   {

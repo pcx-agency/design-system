@@ -3,8 +3,7 @@
 // person pages through.
 
 import { inWords } from "./opening-facts";
-import { projectPeople } from "./project-people";
-import { pastProjects, projectStory } from "./project-story";
+import { pastProjects, projectStates, storyProjects } from "./project-story";
 
 // A place in a run: a page number, or null for the pages that were left out.
 export type PlaceForPagination = number | null;
@@ -43,39 +42,29 @@ export const readoutForPagination = function readoutForPagination(
   return `Page ${inWords(page).toLowerCase()} of ${inWords(total).toLowerCase()}`;
 };
 
-// A project of the list in use: its name, the person who looks after it, and its state.
+// A project of the list in use: its name, the person who leads it, and its state.
 export type ProjectForPagination = {
   name: string;
   owner: string;
   state: string;
 };
 
-const owners = projectPeople.map((person) => person.name);
-const states = ["In review", "Live", "Draft", "Live", "In review"];
-
-// The list of projects for the example in use, in pages of four: the six of the story and
-// fourteen more, so the list has five pages. Each has an owner from the team and a state.
+// The list of projects for the example in use, in pages of four: the projects the team runs,
+// the one due first at the top, then the archive of the projects it handed over, the last one
+// first. All of them, with their leads and their states, are the story's, so the list is long
+// enough for five pages without a project of its own.
 export const projectsForPagination: readonly ProjectForPagination[] = [
-  ...projectStory.search.projects,
-  pastProjects.garden.name,
-  pastProjects.bike.name,
-  "Music school",
-  "Art gallery",
-  "Bakery orders",
-  "Yoga studio",
-  "Hotel booking",
-  "Book club",
-  "Dental clinic",
-  "Farm market",
-  "Language school",
-  "Pet groomer",
-  "Film festival",
-  "Climbing gym",
-].map((name, index) => ({
-  name,
-  owner: owners[index % owners.length] ?? "",
-  state: states[index % states.length] ?? "",
-}));
+  ...Object.values(storyProjects).map((project) => ({
+    name: project.name,
+    owner: project.lead,
+    state: project.state,
+  })),
+  ...Object.values(pastProjects).map((project) => ({
+    name: project.name,
+    owner: project.lead,
+    state: projectStates.done,
+  })),
+];
 export const sizeForPagination = 4;
 
 export type StateForPagination = {

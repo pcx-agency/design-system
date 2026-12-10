@@ -8,7 +8,7 @@ import type {
 
 import { projectStory } from "./project-story";
 
-const { name, search } = projectStory;
+const { name } = projectStory;
 
 // The four parts of a field, as the anatomy names them, and the prop that gives each one.
 export const anatomyPartsForField = [
@@ -27,7 +27,8 @@ export type StatusForField = {
   message: string;
 };
 
-// The project name in each status. A name already in the list of projects is taken.
+// The project name in each status. The name of another project of the team is taken, and the
+// name of the project of the story is its own.
 export const statusesForField: readonly StatusForField[] = [
   {
     key: "error",
@@ -44,8 +45,8 @@ export const statusesForField: readonly StatusForField[] = [
     code: 'status="warning"',
     description:
       "The line turns to the ink of a warning, and the message describes the control.",
-    value: search.projects[1],
-    message: "A project has this name already.",
+    value: name.taken,
+    message: "Another project of the team has this name.",
   },
   {
     key: "success",
@@ -54,7 +55,7 @@ export const statusesForField: readonly StatusForField[] = [
     description:
       "The line turns to the ink of a success, and the message tells the person that the answer works.",
     value: name.value,
-    message: "This name is free to use.",
+    message: "No other project of the team has this name.",
   },
   {
     key: "description",

@@ -4,7 +4,7 @@ import { Fragment } from "react";
 
 import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
-import { projectStory } from "./project-story";
+import { pagesIn, projectStates, projectStory } from "./project-story";
 import { separatorLooks } from "./separator-data";
 
 const facts = [
@@ -20,10 +20,7 @@ const facts = [
 ];
 
 // The pages of the project that wait for a review, under the head of the figure.
-const pages = [
-  { name: "Home", state: "Ready" },
-  { name: "Pricing", state: "In review" },
-];
+const pages = pagesIn(projectStates.review);
 
 // The figure is a small piece of the project tool: a head, then a strong separator under it and
 // a quiet one between the two pages of the list, so both weights read in one place.
@@ -46,7 +43,7 @@ export const SeparatorOpening = function SeparatorOpening() {
               {projectStory.name.value}
             </p>
             <p className="mt-1 text-small text-muted-ink">
-              Two pages wait for a review this week.
+              {inWords(pages.length)} pages wait for a review this week.
             </p>
             <Separator variant="strong" className="mt-4" />
             {pages.map((page, index) => (

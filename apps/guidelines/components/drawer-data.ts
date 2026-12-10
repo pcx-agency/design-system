@@ -4,14 +4,20 @@
 
 import type { DrawerProps } from "@pcx-agency/design-system/components/drawer";
 
-import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory, storyProjects, typeName } from "./project-story";
+import { editorName } from "./project-people";
+import {
+  projectStory,
+  storyCounts,
+  storyProjects,
+  studioHistory,
+  typeName,
+} from "./project-story";
 import type { Fact } from "./screen";
 
 // The words of the drawer of project activity, opened at each edge, with its list of changes.
 export const drawerFigureWords = {
   title: "Project activity",
-  description: "Each change your team made this week, and who made it.",
+  description: "The last changes your team made, and who made each one.",
   close: "Close",
   all: "See all activity",
 };
@@ -27,17 +33,15 @@ export const drawerShareWords = {
   copy: "Copy link",
 };
 
-// What a drawer of project activity holds, newest first: each change, who made it and when.
+// What a drawer of project activity holds, newest first: the last four steps of the history of
+// the story, each with who made it and when.
 export const drawerActivity: readonly {
   change: string;
   person: string;
   day: string;
-}[] = [
-  { change: "Pages built", person: editorName, day: "Friday" },
-  { change: "Colors chosen", person: nextEditorName, day: "Thursday" },
-  { change: "Layouts reviewed", person: ownerName, day: "Tuesday" },
-  { change: "Page list shared", person: nextEditorName, day: "Monday" },
-];
+}[] = studioHistory
+  .slice(0, 4)
+  .map(({ change, person, date }) => ({ change, person, day: date }));
 
 export type DrawerDirection = NonNullable<DrawerProps["swipeDirection"]>;
 
@@ -157,8 +161,7 @@ export const drawerFactsInUse: readonly Fact[] = [
 // The words of the example with snap points.
 export const drawerSnapWords = {
   title: "Open a project",
-  description:
-    "Your six projects, the one due first at the top. Drag up to see them all.",
+  description: `Your ${storyCounts.projects.words} projects, the one due first at the top. Drag up to see them all.`,
   open: "Open",
   close: "Close",
   empty: "No project of your team has that name. Try a shorter part of it.",

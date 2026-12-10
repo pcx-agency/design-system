@@ -4,7 +4,7 @@
 
 import { emptyMeasures as measures } from "@pcx-agency/design-system/measures/empty";
 
-import { storyProjects } from "./project-story";
+import { storyCounts, storyProjects } from "./project-story";
 
 const { studio } = storyProjects;
 
@@ -90,9 +90,9 @@ export const emptyColors: readonly EmptyColor[] = [
 // The words of the example of a search.
 export const filterWords = {
   title: "Projects",
-  line: "Type a name to filter the six projects of the team.",
+  line: `Type a name to filter the ${storyCounts.projects.words} projects of the team.`,
   label: "Search projects",
-  query: "Bakery",
+  query: "Florist",
   readout: "Projects shown",
   none: "None",
   empty: {

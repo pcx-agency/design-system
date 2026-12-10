@@ -4,10 +4,13 @@
 import type { PopUpContentProps } from "@pcx-agency/design-system/components/pop-up";
 import { popUpMeasures as measures } from "@pcx-agency/design-system/measures/pop-up";
 
-import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory, storyProjects } from "./project-story";
+import {
+  projectStates as storyStates,
+  projectStory,
+  storyProjects,
+} from "./project-story";
 
-const { studio, coffee, clinic, travel, recipe, city } = storyProjects;
+const { studio } = storyProjects;
 
 type Side = NonNullable<PopUpContentProps["side"]>;
 type Align = NonNullable<PopUpContentProps["align"]>;
@@ -110,7 +113,7 @@ export const projectValues: readonly ProjectValue[] = [
   {
     key: "lead",
     label: "Lead",
-    value: ownerName,
+    value: studio.lead,
     title: "Change lead",
     description:
       "The lead answers for the project and signs off each page before it goes live.",
@@ -126,27 +129,25 @@ export const projectValues: readonly ProjectValue[] = [
   },
 ];
 
-export type ProjectState = "Draft" | "In review" | "Live";
+export type ProjectState = (typeof storyStates)[keyof typeof storyStates];
 
-// The states a list of projects is filtered by, and the projects of the list.
+// The states a list of projects is filtered by, the states of the story, and the projects of
+// the list, each with its lead and its state from the story.
 export const projectStates: readonly ProjectState[] = [
-  "Draft",
-  "In review",
-  "Live",
+  storyStates.progress,
+  storyStates.review,
+  storyStates.done,
 ];
 
 export const projectsToFilter: readonly {
   name: string;
   lead: string;
   state: ProjectState;
-}[] = [
-  { name: studio.name, lead: ownerName, state: "In review" },
-  { name: coffee.name, lead: editorName, state: "Live" },
-  { name: clinic.name, lead: nextEditorName, state: "Draft" },
-  { name: travel.name, lead: editorName, state: "In review" },
-  { name: recipe.name, lead: ownerName, state: "Draft" },
-  { name: city.name, lead: nextEditorName, state: "Live" },
-];
+}[] = Object.values(storyProjects).map(({ name, lead, state }) => ({
+  name,
+  lead,
+  state,
+}));
 
 export type PopUpState = {
   key: "rest" | "open" | "focus" | "disabled";

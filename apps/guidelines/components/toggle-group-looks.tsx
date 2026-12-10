@@ -51,7 +51,7 @@ const Moment = function Moment({ look, moment }: MomentProps) {
 };
 
 // Each look once, in a row of its own as wide as the block: the range and the view of a
-// project in rows, one over the other, and its phase in a column beside them, in the ink of
+// project in rows, one over the other, and its stage in a column beside them, in the ink of
 // the theme and in brand colors. On a phone the three stand one under another. The groups are
 // real, so they answer the pointer and the keyboard.
 export const ToggleGroupLooks = function ToggleGroupLooks() {

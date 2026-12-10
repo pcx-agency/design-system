@@ -6,7 +6,7 @@ import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
 import { spinnerMeasures } from "@pcx-agency/design-system/measures/spinner";
 
 import { ownerName } from "./project-people";
-import { projectStory, storyProjects } from "./project-story";
+import { projectStory, storyCounts, storyProjects } from "./project-story";
 
 export type SpinnerSize = {
   key: keyof typeof spinnerMeasures.sizes;
@@ -122,7 +122,7 @@ export const spinnerExamples = {
     code: 'className="size-6"',
     title: "Projects",
     line: "Every project of the studio, the one due first at the top.",
-    words: "Loading the six projects of the studio",
+    words: `Loading the ${storyCounts.projects.words} projects of the studio`,
   },
   search: {
     name: "A search that looks",
@@ -164,21 +164,27 @@ export const spinnerSettings = [
   },
 ] as const;
 
-// The screen of the section in use: the website of the project, published with one press.
+// The count of the pages of the website, as the first word of a line or a fact.
+const pagesInWords =
+  storyCounts.pages.words.charAt(0).toUpperCase() +
+  storyCounts.pages.words.slice(1);
+
+// The screen of the section in use: the website of the project on the day it goes live for the
+// first time, published with one press.
 export const spinnerPublish = {
   title: studio.name,
-  before: "Twelve pages changed since the website last went live.",
+  before: `The ${storyCounts.pages.words} pages of the website wait to go live for the first time.`,
   after: "Every page is live, and nothing waits to be published.",
   action: "Publish",
   busy: "Publishing",
   facts: [
     { term: "Address", value: "studio.example" },
-    { term: "Pages", value: "Twelve" },
-    { term: "Last published", value: `Monday, by ${ownerName}` },
+    { term: "Pages", value: pagesInWords },
+    { term: "Last preview", value: `Monday, by ${ownerName}` },
   ],
   statusTerm: "Status",
   waiting: "A draft, not live yet",
-  publishing: "Publishing twelve pages",
+  publishing: `Publishing ${storyCounts.pages.words} pages`,
   done: "Live, published just now",
   // How long the sample tool takes to publish, in milliseconds.
   wait: 1600,

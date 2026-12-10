@@ -1,8 +1,15 @@
 // What the Resizable pages say about the resizable. The classes live with the part, and every
 // number comes from its measures. The words are the words of the sample project.
 
-import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory, storyProjects, typeName } from "./project-story";
+import { inWords } from "./opening-facts";
+import {
+  pagesIn,
+  projectStates,
+  projectStory,
+  storyCounts,
+  storyProjects,
+  typeName,
+} from "./project-story";
 
 const { studio, coffee, clinic, travel } = storyProjects;
 
@@ -178,35 +185,39 @@ export const projectEntries: readonly ProjectEntry[] = [
     name: studio.name,
     due: studio.due,
     type: typeName(studio.type),
-    lead: ownerName,
-    line: "The home page is in review, and the other three pages are still drafts.",
+    lead: studio.lead,
+    line: `${pagesIn(projectStates.review)
+      .map((page) => page.name)
+      .join(
+        " and ",
+      )} are in review, and the other ${inWords(pagesIn(projectStates.draft).length).toLowerCase()} pages are drafts.`,
   },
   {
     name: coffee.name,
     due: coffee.due,
     type: typeName(coffee.type),
-    lead: editorName,
+    lead: coffee.lead,
     line: "The product pages are written, and the checkout is the next piece of work.",
   },
   {
     name: clinic.name,
     due: clinic.due,
     type: typeName(clinic.type),
-    lead: nextEditorName,
+    lead: clinic.lead,
     line: "The booking form works, and the reminder messages are being written now.",
   },
   {
     name: travel.name,
     due: travel.due,
     type: typeName(travel.type),
-    lead: editorName,
+    lead: travel.lead,
     line: "The first two entries read well on a phone, and the map comes after them.",
   },
 ];
 
 export const inUseWords = {
   title: "Projects",
-  line: "Four projects of your team, with the one due first at the top. Drag the line to give the list or the facts more room.",
+  line: `The ${inWords(projectEntries.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} your team runs. Drag the line to give the list or the facts more room.`,
   action: "New project",
   list: { id: "use-projects", name: "Projects", size: 40 },
   facts: { id: "use-facts", name: "Facts", size: 60 },

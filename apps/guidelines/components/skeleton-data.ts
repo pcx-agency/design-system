@@ -6,25 +6,30 @@ import { avatarPeople } from "./avatar-data";
 import type { AvatarPerson } from "./avatar-data";
 import { storyProjects } from "./project-story";
 
-const { studio, coffee, clinic, travel } = storyProjects;
-const [owner, editor, nextEditor] = avatarPeople;
+// The person of the team with the given name, as the Avatar page draws the person.
+const personOf = function personOf(name: string): AvatarPerson {
+  return avatarPeople.find((person) => person.name === name) ?? avatarPeople[0];
+};
 
 export type ProjectLine = {
   key: string;
   name: string;
   // The day the project is due, such as "June 12".
   due: string;
-  // Who looks after the project, as the Avatar page draws the person.
+  // Who leads the project, as the Avatar page draws the person.
   person: AvatarPerson;
 };
 
-// The projects the rows show, the one due first at the top. The figure takes the first three.
-export const projectLines: readonly ProjectLine[] = [
-  { key: "studio", name: studio.name, due: studio.due, person: owner },
-  { key: "coffee", name: coffee.name, due: coffee.due, person: editor },
-  { key: "clinic", name: clinic.name, due: clinic.due, person: nextEditor },
-  { key: "travel", name: travel.name, due: travel.due, person: owner },
-];
+// Four projects of the story, the one due first at the top, each with its lead. The figure
+// takes the first three.
+export const projectLines: readonly ProjectLine[] = (
+  ["studio", "coffee", "clinic", "recipe"] as const
+).map((key) => ({
+  key,
+  name: storyProjects[key].name,
+  due: storyProjects[key].due,
+  person: personOf(storyProjects[key].lead),
+}));
 
 export const figureLines = projectLines.slice(0, 3);
 

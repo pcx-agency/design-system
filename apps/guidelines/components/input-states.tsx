@@ -42,7 +42,11 @@ export const InputStates = function InputStates() {
             messageId={messageId}>
             <Input
               defaultValue={
-                status.key === "error" ? "" : projectStory.name.value
+                status.key === "error"
+                  ? ""
+                  : status.key === "warning"
+                    ? projectStory.name.taken
+                    : projectStory.name.value
               }
               aria-label={`${projectStory.name.label}, ${status.name.toLowerCase()}`}
               aria-describedby={messageId}

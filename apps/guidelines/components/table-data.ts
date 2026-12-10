@@ -8,7 +8,14 @@ import { tableMeasures as measures } from "@pcx-agency/design-system/measures/ta
 
 import { avatarPeople } from "./avatar-data";
 import type { AvatarPerson } from "./avatar-data";
-import { pastProjects, storyProjects, typeName } from "./project-story";
+import {
+  pastProjects,
+  projectStates,
+  storyCounts,
+  storyProjects,
+  studioPages,
+  typeName,
+} from "./project-story";
 
 const [owner, editor, nextEditor] = avatarPeople;
 const { studio, coffee, clinic, travel, recipe, city } = storyProjects;
@@ -32,6 +39,24 @@ export const statesForTable = {
   live: { name: "Live", color: "electric-blue" },
   draft: { name: "Draft", color: "ink" },
 } as const satisfies Record<string, StateForTable>;
+
+// The person of the team with the given name, such as the lead of a project of the story.
+const personOf = function personOf(name: string): AvatarPerson {
+  return avatarPeople.find((person) => person.name === name) ?? owner;
+};
+
+// The badge of a state of the story.
+const stateOf = function stateOf(
+  state: (typeof projectStates)[keyof typeof projectStates],
+): StateForTable {
+  const states = {
+    [projectStates.progress]: statesForTable.progress,
+    [projectStates.review]: statesForTable.review,
+    [projectStates.draft]: statesForTable.draft,
+    [projectStates.done]: statesForTable.done,
+  };
+  return states[state];
+};
 
 // The team: a person, the state of the person, the day each joined the team, and the day each
 // was last in the tool.
@@ -137,109 +162,112 @@ export const projectsForTable: readonly ProjectForTable[] = [
     name: studio.name,
     kind: studio.type,
     type: typeName(studio.type),
-    lead: owner,
+    lead: personOf(studio.lead),
     due: studio.due,
     dueOrder: 1,
     screens: 10,
     progress: 80,
     budget: 12000,
-    state: statesForTable.progress,
+    state: stateOf(studio.state),
   },
   {
     key: "coffee",
     name: coffee.name,
     kind: coffee.type,
     type: typeName(coffee.type),
-    lead: editor,
+    lead: personOf(coffee.lead),
     due: coffee.due,
     dueOrder: 2,
     screens: 16,
     progress: 60,
     budget: 18000,
-    state: statesForTable.review,
+    state: stateOf(coffee.state),
   },
   {
     key: "clinic",
     name: clinic.name,
     kind: clinic.type,
     type: typeName(clinic.type),
-    lead: nextEditor,
+    lead: personOf(clinic.lead),
     due: clinic.due,
     dueOrder: 4,
     screens: 12,
     progress: 40,
     budget: 16000,
-    state: statesForTable.progress,
+    state: stateOf(clinic.state),
   },
   {
     key: "travel",
     name: travel.name,
     kind: travel.type,
     type: typeName(travel.type),
-    lead: editor,
+    lead: personOf(travel.lead),
     due: travel.due,
     dueOrder: 6,
     screens: 8,
     progress: 20,
     budget: 14000,
-    state: statesForTable.progress,
+    state: stateOf(travel.state),
   },
   {
     key: "recipe",
     name: recipe.name,
     kind: recipe.type,
     type: typeName(recipe.type),
-    lead: owner,
+    lead: personOf(recipe.lead),
     due: recipe.due,
     dueOrder: 8,
     screens: 6,
     progress: 10,
     budget: 8000,
-    state: statesForTable.review,
+    state: stateOf(recipe.state),
   },
   {
     key: "city",
     name: city.name,
     kind: city.type,
     type: typeName(city.type),
-    lead: nextEditor,
+    lead: personOf(city.lead),
     due: city.due,
     dueOrder: 10,
     screens: 14,
     progress: 0,
     budget: 20000,
-    state: statesForTable.progress,
+    state: stateOf(city.state),
   },
   {
     key: "garden",
     name: pastProjects.garden.name,
-    kind: "web-application",
-    type: typeName("web-application"),
-    lead: editor,
+    kind: pastProjects.garden.type,
+    type: typeName(pastProjects.garden.type),
+    lead: personOf(pastProjects.garden.lead),
     due: pastProjects.garden.done,
     dueOrder: -2,
     screens: 10,
     progress: 100,
     budget: 10000,
-    state: statesForTable.done,
+    state: stateOf(projectStates.done),
   },
   {
     key: "bike",
     name: pastProjects.bike.name,
-    kind: "website",
-    type: typeName("website"),
-    lead: owner,
+    kind: pastProjects.bike.type,
+    type: typeName(pastProjects.bike.type),
+    lead: personOf(pastProjects.bike.lead),
     due: pastProjects.bike.done,
     dueOrder: -4,
     screens: 6,
     progress: 100,
     budget: 6000,
-    state: statesForTable.done,
+    state: stateOf(projectStates.done),
   },
 ];
 
 // The six projects the team runs now, the one due first at the top.
-export const runningProjects = projectsForTable.slice(0, 6);
+export const runningProjects = projectsForTable.slice(
+  0,
+  storyCounts.projects.value,
+);
 
 // A page of the Studio website: its name, what it holds, its state, the person who changed it
 // last and when.
@@ -255,23 +283,23 @@ export type PageForTable = {
 export const pagesForTable: readonly PageForTable[] = [
   {
     key: "home",
-    name: "Home",
+    name: studioPages.home.name,
     line: "The first page a visitor sees",
     state: statesForTable.live,
     editor,
     changed: "June 2",
   },
   {
-    key: "pricing",
-    name: "Pricing",
-    line: "The plans and what each costs",
+    key: "work",
+    name: studioPages.work.name,
+    line: "The past projects of the studio",
     state: statesForTable.draft,
     editor: nextEditor,
     changed: "June 8",
   },
   {
     key: "contact",
-    name: "Contact",
+    name: studioPages.contact.name,
     line: "A form that writes to the team",
     state: statesForTable.review,
     editor,
@@ -279,7 +307,7 @@ export const pagesForTable: readonly PageForTable[] = [
   },
   {
     key: "about",
-    name: "About",
+    name: studioPages.about.name,
     line: "The team and how it works",
     state: statesForTable.live,
     editor: owner,
@@ -411,7 +439,7 @@ export type ColumnForSorting = "name" | "due" | "screens";
 
 export const sortingWords = {
   title: "Projects",
-  line: "The six projects the team runs now. Press a heading to sort by it, and again to turn the order.",
+  line: `The ${storyCounts.projects.words} projects the team runs now. Press a heading to sort by it, and again to turn the order.`,
   label: "Order of the rows",
   none: "Date added",
   orders: {

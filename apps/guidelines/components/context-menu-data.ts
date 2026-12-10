@@ -4,9 +4,12 @@
 import { contextMenuMeasures } from "@pcx-agency/design-system/measures/context-menu";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory, storyProjects } from "./project-story";
-
-const { studio, coffee, clinic, travel } = storyProjects;
+import {
+  projectStory,
+  storyCounts,
+  storyProjects,
+  studioPages,
+} from "./project-story";
 
 // The project the pages of the first list belong to.
 export const projectName = projectStory.name.value;
@@ -17,12 +20,16 @@ export type ProjectPage = {
   edited: string;
 };
 
-// The pages of the project, in the list a press opens a menu on.
+// The pages of the project, in the list a press opens a menu on, each with who changed it
+// last and when.
 export const projectPages: readonly ProjectPage[] = [
-  { name: "Home", edited: `Edited by ${ownerName} today` },
-  { name: "About", edited: `Edited by ${editorName} yesterday` },
-  { name: "Work", edited: `Edited by ${ownerName} on Monday` },
-  { name: "Contact", edited: `Edited by ${nextEditorName} last week` },
+  { name: studioPages.home.name, edited: `Edited by ${ownerName} today` },
+  { name: studioPages.about.name, edited: `Edited by ${editorName} yesterday` },
+  { name: studioPages.work.name, edited: `Edited by ${ownerName} on Monday` },
+  {
+    name: studioPages.contact.name,
+    edited: `Edited by ${nextEditorName} last week`,
+  },
 ];
 
 // The rows of the menu of a page: one action each.
@@ -31,7 +38,7 @@ export const pageActions = ["Open page", "Preview page", "Duplicate page"];
 // The words of the list of pages, over it.
 export const pageListWords = {
   title: "Pages",
-  line: `${projectName} has four pages. Right-click one, or press and hold it, for its actions.`,
+  line: `${projectName} has ${storyCounts.pages.words} pages. Right-click one, or press and hold it, for its actions.`,
   action: "New page",
 } as const;
 
@@ -121,13 +128,14 @@ export const contextMenuStates: readonly ContextMenuState[] = [
   },
 ];
 
-// The projects of the list in use, with who leads each and when it is due.
-export const projectRows = [
-  { name: studio.name, detail: `${ownerName}, due ${studio.due}` },
-  { name: coffee.name, detail: `${editorName}, due ${coffee.due}` },
-  { name: clinic.name, detail: `${nextEditorName}, due ${clinic.due}` },
-  { name: travel.name, detail: `${editorName}, due ${travel.due}` },
-] as const;
+// The four projects of the list in use, the ones due first, with who leads each and when it
+// is due.
+export const projectRows = Object.values(storyProjects)
+  .slice(0, 4)
+  .map((project) => ({
+    name: project.name,
+    detail: `${project.lead}, due ${project.due}`,
+  }));
 
 // The rows of the menu of a project.
 export const projectActions = [

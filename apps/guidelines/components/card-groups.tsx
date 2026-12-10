@@ -41,7 +41,7 @@ const NumbersForCard = function NumbersForCard() {
   );
 };
 
-// Two real uses of a group, one row each: the four projects of the team as linked cards in two
+// Two real uses of a group, one row each: the four projects due first as linked cards in two
 // columns, and four numbers of the project in four. The group draws one frame, and one hairline
 // stands between two neighbors.
 export const GroupsForCard = function GroupsForCard() {

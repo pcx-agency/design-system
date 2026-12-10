@@ -1,12 +1,9 @@
 // What the Select pages say about the select. The classes live with the part. Every word of
 // an example comes from the one story.
 
-import { editorName, nextEditorName, ownerName } from "./project-people";
 import { projectStory, storyProjects } from "./project-story";
 
 const { type } = projectStory;
-const { studio, coffee, clinic, travel } = storyProjects;
-
 // Every choice of the type, flat, so the trigger can read the label of the chosen row before
 // the panel has ever opened.
 export const typeItems: readonly { value: string; label: string }[] =
@@ -105,27 +102,12 @@ export type TypeProject = {
   type: string;
 };
 
-// The projects of the team in the list of the In use block, each with the type the client
-// asked for.
-export const typeProjects: readonly TypeProject[] = [
-  {
-    name: studio.name,
-    detail: `${ownerName}, due ${studio.due}`,
-    type: studio.type,
-  },
-  {
-    name: coffee.name,
-    detail: `${editorName}, due ${coffee.due}`,
-    type: coffee.type,
-  },
-  {
-    name: clinic.name,
-    detail: `${nextEditorName}, due ${clinic.due}`,
-    type: clinic.type,
-  },
-  {
-    name: travel.name,
-    detail: `${editorName}, due ${travel.due}`,
-    type: travel.type,
-  },
-];
+// The four projects due first, in the list of the In use block, each with the type the client
+// asked for, who leads it and when it is due.
+export const typeProjects: readonly TypeProject[] = Object.values(storyProjects)
+  .slice(0, 4)
+  .map((project) => ({
+    name: project.name,
+    detail: `${project.lead}, due ${project.due}`,
+    type: project.type,
+  }));

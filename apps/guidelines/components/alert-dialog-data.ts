@@ -2,9 +2,9 @@
 // numbers come from the measures of the part, which the rules read themselves. The words of an
 // example are plain words about an imaginary project.
 
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects, typeName } from "./project-story";
 
-const [first, second, third] = projectStory.search.projects;
+const { studio, coffee, clinic } = storyProjects;
 
 const alertProject = projectStory.name.value;
 
@@ -40,9 +40,12 @@ export const deleteWords = {
 // The projects of the example in use, each with its type and the day it last changed. Each has
 // a button that deletes it. The longest day keeps its month and its number on one line.
 export const alertProjects: readonly { name: string; detail: string }[] = [
-  { name: first, detail: "Website, changed on May 12" },
-  { name: second, detail: "Online store, changed on May 8" },
-  { name: third, detail: "Web application, changed on April\u00a030" },
+  { name: studio.name, detail: `${typeName(studio.type)}, changed on May 12` },
+  { name: coffee.name, detail: `${typeName(coffee.type)}, changed on May 8` },
+  {
+    name: clinic.name,
+    detail: `${typeName(clinic.type)}, changed on April\u00a030`,
+  },
 ];
 
 export const inUseWords = {

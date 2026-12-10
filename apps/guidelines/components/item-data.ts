@@ -8,7 +8,7 @@ import { itemMeasures as measures } from "@pcx-agency/design-system/measures/ite
 
 import { avatarPeople } from "./avatar-data";
 import { projectPeople } from "./project-people";
-import { storyProjects, typeName } from "./project-story";
+import { storyProjects, studioPages, typeName } from "./project-story";
 
 export type ItemProject = {
   name: string;
@@ -61,21 +61,21 @@ export type ProjectRow = {
 export const projectRows: readonly ProjectRow[] = [
   {
     name: studio.name,
-    line: `${typeInSentence(studio.type)}, led by ${owner.name}`,
+    line: `${typeInSentence(studio.type)}, led by ${studio.lead}`,
     due: studio.due,
     color: "deep-tech-purple",
     mark: "globe",
   },
   {
     name: coffee.name,
-    line: `${typeInSentence(coffee.type)}, led by ${editor.name}`,
+    line: `${typeInSentence(coffee.type)}, led by ${coffee.lead}`,
     due: coffee.due,
     color: "digital-pink",
     mark: "bag",
   },
   {
     name: clinic.name,
-    line: `Online bookings, led by ${nextEditor.name}`,
+    line: `Online bookings, led by ${clinic.lead}`,
     due: clinic.due,
     color: "electric-blue",
     mark: "calendar",
@@ -158,12 +158,18 @@ const people: readonly RowForKind[] = avatarPeople.map((person, index) => ({
 
 // The layouts of the pages of the website, each with its cover.
 const layouts: readonly RowForKind[] = [
-  { name: "Home", line: `A layout by ${editor.name}, ready to review` },
   {
-    name: "Pricing",
+    name: studioPages.home.name,
+    line: `A layout by ${editor.name}, ready to review`,
+  },
+  {
+    name: studioPages.work.name,
     line: `A layout by ${nextEditor.name}, still in progress`,
   },
-  { name: "Contact", line: `A layout by ${editor.name}, approved June 2` },
+  {
+    name: studioPages.contact.name,
+    line: `A layout by ${editor.name}, approved June 2`,
+  },
 ];
 
 // The emails of the project a person can turn on or off.
@@ -301,10 +307,10 @@ export type PageRow = {
 
 // The pages of the website in the sample tool, two published and two still drafts.
 export const websitePages: readonly PageRow[] = [
-  { name: "Home", isPublished: true },
-  { name: "Pricing", isPublished: false },
-  { name: "Contact", isPublished: false },
-  { name: "About", isPublished: true },
+  { name: studioPages.home.name, isPublished: true },
+  { name: studioPages.work.name, isPublished: false },
+  { name: studioPages.contact.name, isPublished: false },
+  { name: studioPages.about.name, isPublished: true },
 ];
 
 // What a screen reader hears for the button that makes a page a draft again. The words of the
