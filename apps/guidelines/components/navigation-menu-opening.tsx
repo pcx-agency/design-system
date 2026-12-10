@@ -19,7 +19,7 @@ export const NavigationMenuOpening = function NavigationMenuOpening() {
   return (
     <Opening
       title="Navigation menu"
-      lead="A bar of links and triggers for the main pages of a website. Each trigger opens the same surface, the panel of the Menu, which follows the size of its links as it moves from one panel to the next."
+      lead="A bar of links and triggers for the main pages of a website. Each trigger opens the same panel, drawn as the panel of the Menu, and it follows the size of its links as it moves from one trigger to the next."
       facts={facts}
       figure={
         // On a phone the box is 208 pixels tall, and 224 on the smallest, with 24 above and

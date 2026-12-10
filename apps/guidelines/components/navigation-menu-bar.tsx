@@ -22,7 +22,7 @@ export const NavigationMenuBar = function NavigationMenuBar() {
     <Section
       id="bar"
       title="Bar"
-      text="Two triggers, each with its panel, and a plain link. Rest the pointer on a trigger, press it, or reach it with Tab and open it with the down arrow key. Move from one trigger to the other and the surface changes its size to the new links."
+      text="Two triggers, each with its panel, and a plain link. Rest the pointer on a trigger, press it, or reach it with Tab and open it with the down arrow key. Move from one trigger to the other and the panel changes its size to the new links."
       head={
         <Readouts
           className="mt-7"
