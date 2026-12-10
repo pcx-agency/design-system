@@ -135,7 +135,7 @@ export const comboBoxStates: readonly StateRow[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "The field stands at half strength, and it takes no press and no key at all.",
+      "The field is half as strong, and it takes no press and no key at all.",
     code: "disabled",
   },
 ];
