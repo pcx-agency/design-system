@@ -81,7 +81,7 @@ export const statesForPagination: readonly StateForPagination[] = [
     name: "Rest",
     description:
       "The number stands in the ink with no fill, in the ghost look of a button, so the current page is the one that stands out.",
-    code: "ghost",
+    code: "PaginationLink",
   },
   {
     key: "hover",
@@ -95,7 +95,7 @@ export const statesForPagination: readonly StateForPagination[] = [
     name: "Current",
     description:
       "The page a person is on takes the filled look in Electric Blue, and a screen reader hears that it is the current page.",
-    code: 'aria-current="page"',
+    code: "isActive",
   },
   {
     key: "focus",
@@ -109,6 +109,6 @@ export const statesForPagination: readonly StateForPagination[] = [
     name: "Disabled",
     description:
       "It stands half as strong, and without an address it takes no focus and no press. A screen reader says its name and that it is unavailable.",
-    code: "no href",
+    code: "<PaginationNext />",
   },
 ];
