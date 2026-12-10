@@ -1,5 +1,78 @@
-// The measures of the devices of the fingerprint look, as devices.css draws them. A page that
-// shows a device reads its numbers here. A test holds the two files together.
+// The devices of the fingerprint look: the six things a page of PCX is drawn with. The owner
+// accepted the six, each with its job and its rule, on a sample screen on 2026-12-05. Each is a
+// utility of devices.css, so a page draws a device by naming its class. The job and the rule of
+// a device are the owner's words, kept as he accepted them.
+
+export type Device = {
+  key: string;
+  name: string;
+  // What the device does on a page.
+  job: string;
+  // The one rule it keeps.
+  rule: string;
+  // The utility that draws it.
+  utility: string;
+  // The other utilities of the same device: another edge, another color or another shape.
+  twins: readonly string[];
+};
+
+// The keys are kept as they are typed, so a page that holds something for each device names
+// every key, and a seventh device added here is missing there until it is added.
+export const devices = [
+  {
+    key: "hatch",
+    name: "Hatch",
+    job: "Fills the margins and the empty bands.",
+    rule: "Never behind text",
+    utility: "hatch",
+    twins: ["hatch-neutral", "hatch-highlight", "hatch-frame", "frame-margins"],
+  },
+  {
+    key: "rule",
+    name: "Rule",
+    job: "A solid hairline that divides blocks, edge to edge.",
+    rule: "One weight",
+    utility: "rule",
+    twins: [],
+  },
+  {
+    key: "dash",
+    name: "Dash",
+    job: "Divides rows inside a block and extends an edge as a guide.",
+    rule: "One rhythm",
+    utility: "dash-top",
+    twins: ["dash-left", "dash-between", "dash-top-bottom", "guides"],
+  },
+  {
+    key: "point",
+    name: "Point",
+    job: "Marks an exact value or the place where two guides meet.",
+    rule: "A ring or a dot, always small",
+    utility: "point",
+    twins: ["point-dot"],
+  },
+  {
+    key: "tick",
+    name: "Tick",
+    job: "Shows steps and scale along a line.",
+    rule: "Only on a line that measures",
+    utility: "ticks",
+    twins: [],
+  },
+  {
+    key: "grid",
+    name: "Grid",
+    job: "A ground for figures and diagrams.",
+    rule: "Never under running text",
+    utility: "figure-grid",
+    twins: [],
+  },
+] as const satisfies readonly Device[];
+
+// The key of a device, such as "hatch".
+export type DeviceName = (typeof devices)[number]["key"];
+
+// The measures of the devices, as devices.css draws them. A test holds the two together.
 export const deviceMeasures = {
   // The tile of the hatch, in pixels. It holds two strokes.
   hatch: { tile: 10 },

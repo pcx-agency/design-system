@@ -3,7 +3,9 @@
    The weight of a line and the length of a dash come from the layout tokens in theme.css.
    Import this file after tailwindcss and theme.css.
    No gradient is used for color: the only gradients here have hard stops and draw a dash, a
-   hatch, a tick or a line of the grid. */
+   hatch, a tick or a line of the grid.
+   The names, the jobs, the rules and the measures of the six devices are in devices.ts, which a
+   page reads. A test holds the two files together. */
 
 /* Hatch: thin diagonal strokes over the margin fill. Fixed to the window, so
    the margins and the bands share one pattern as the page scrolls.

@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { deviceMeasures } from "../source/devices.ts";
+import { deviceMeasures, devices } from "../source/devices.ts";
 
-// The devices are typed in two files by nature: their classes in devices.css, and their
-// measures in devices.ts, which a page reads. These tests hold the two together, so a page
-// never says of a device what the stylesheet does not draw.
+// The devices are typed in two files by nature: their classes in devices.css, and their names,
+// their rules and their measures in devices.ts, which a page reads. These tests hold the two
+// together, so a page never says of a device what the stylesheet does not draw.
 
 const stylesheet = readFileSync(
   new URL("../source/devices.css", import.meta.url),
@@ -20,7 +20,48 @@ const rulesOf = function rulesOf(name: string) {
   return stylesheet.slice(start, stylesheet.indexOf("\n}", start));
 };
 
+// What devices.css holds beside the devices: the ring inside a color field, and the figures
+// of a large number.
+const others = ["inner-ring", "numeral"];
+
 const unit = "var(--spacing)";
+
+test("the list holds the six devices the owner accepted, in his order", () => {
+  assert.deepEqual(
+    devices.map((device) => device.key),
+    ["hatch", "rule", "dash", "point", "tick", "grid"],
+  );
+});
+
+test("every device has a name, a job that is a sentence and a rule that is not", () => {
+  for (const device of devices) {
+    assert.match(device.name, /^[A-Z][a-z]+$/, device.key);
+    assert.match(device.job, /^[A-Z].*\.$/, device.key);
+    assert.match(device.rule, /^[A-Z].*[a-z]$/, device.key);
+  }
+});
+
+test("every utility a device names is in devices.css", () => {
+  for (const device of devices) {
+    for (const name of [device.utility, ...device.twins]) rulesOf(name);
+  }
+});
+
+test("every utility of devices.css belongs to a device, or is named as another", () => {
+  const known = new Set([
+    ...devices.flatMap((device) => [device.utility, ...device.twins]),
+    ...others,
+  ]);
+  const defined = [...stylesheet.matchAll(/@utility ([\w-]+) \{/g)].map(
+    ([, name = ""]) => name,
+  );
+  assert.deepEqual(
+    defined.filter((name) => !known.has(name)),
+    [],
+    "a utility of devices.css that no device names",
+  );
+  assert.equal(new Set(defined).size, defined.length, "a utility twice");
+});
 
 test("the tile of the hatch is its measure", () => {
   const { tile } = deviceMeasures.hatch;
