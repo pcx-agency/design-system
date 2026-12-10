@@ -44,9 +44,12 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, "children">;
 // class, and is 16 pixels by default. Each icon is imported by its name with the prefix Lucide,
 // so it never reads as a part of the package of the same name, such as the Check or the Calendar.
 //
-// The set draws a line of 1.5 on a grid of 16, and Lucide draws on a grid of 24, so a mark takes
-// a line of 1.5 times 24 over 16. The line scales with the size of the mark, so a mark draws the
-// line of 1.5 at 16 pixels, as the set always has.
+// The line of an icon is fixed by its rendered size: 1.5 pixels at 16 and at 20, and 2 pixels
+// at 24 (`iconMeasures`). The stylesheet of the components draws that rule, because the size
+// comes from a class that only the browser resolves. The props here give the line at any other
+// size: the set's 1.5 on a grid of 16, which on Lucide's grid of 24 is 1.5 times 24 over 16, and
+// it scales with the mark there. A part that passes a line of its own, as the Check passes 2,
+// keeps it only at such a size.
 const strokeInSet = 1.5;
 const sizeInSet = 16;
 const lucideSize = 24;
@@ -185,9 +188,9 @@ export const IconNote = function IconNote(props: IconProps) {
 };
 
 // The sign of a status alone, without the circle, for a part that draws the status in a tile:
-// the tile is the shape, so a circle in it would be a shape inside a shape. The line is heavier
-// than a mark's, 2 on the grid of 16 and not 1.5, because the sign stands alone on a field of
-// color.
+// the tile is the shape, so a circle in it would be a shape inside a shape. The line given is
+// heavier than a mark's, 2 on the grid of 16 and not 1.5, because the sign stands alone on a
+// field of color. At 16, 20 or 24 pixels the rule of the stylesheet draws its line instead.
 const strokeInSign = 2;
 const propsSign = {
   ...propsMark,
