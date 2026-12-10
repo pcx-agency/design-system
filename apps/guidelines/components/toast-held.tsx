@@ -136,7 +136,7 @@ export const ToastScreen = function ToastScreen({
     <div className="group/screen relative isolate w-full">
       {children}
       <div
-        className={`flex items-center justify-center dash-top px-6 transition-opacity duration-140 group-has-data-sonner-toast/screen:opacity-0 motion-reduce:transition-none ${room}`}>
+        className={`flex items-center justify-center dash-top px-6 transition-opacity duration-motion group-has-data-sonner-toast/screen:opacity-0 motion-reduce:transition-none ${room}`}>
         <p className="text-center text-small text-pretty text-muted-ink">
           {hint}
         </p>

@@ -169,7 +169,7 @@ export const ExampleIconMessage = function ExampleIconMessage(
   return <MessageSquare {...propsBorrowed} {...props} />;
 };
 
-// A sun beside a moon, for the theme.
+// A palette, for the theme.
 export const ExampleIconPalette = function ExampleIconPalette(
   props: ExampleIconProps,
 ) {

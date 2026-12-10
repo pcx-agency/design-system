@@ -8,10 +8,10 @@ import type { ProjectPage } from "./context-menu-data";
 // open, the wash an inner menu gives its own row. The room inside the row is taken back outside
 // it, so the name lines up with the heading above the list.
 export const pageRowClasses =
-  "-mx-4 flex items-center justify-between gap-6 rounded-control px-4 py-4 data-popup-open:bg-ink/10";
+  "-mx-4 flex items-center justify-between gap-6 rounded-control px-4 py-4 data-popup-open:bg-ink/quiet";
 
 // The wash of the open look, held on for a picture of the state.
-export const pageRowOpen = "bg-ink/10";
+export const pageRowOpen = "bg-ink/quiet";
 
 type PropsForPageRow = {
   page: ProjectPage;

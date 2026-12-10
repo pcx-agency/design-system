@@ -56,7 +56,7 @@ export const ThemeSwitch = function ThemeSwitch() {
           type="button"
           aria-pressed={theme === choice}
           onClick={() => chooseTheme(choice)}
-          className={`rounded-pill px-3 py-1 text-label/4.5 font-semi-bold tracking-normal whitespace-nowrap text-muted-ink transition-colors duration-140 hover:text-ink max-phone:px-2 ${activeLook[choice]}`}>
+          className={`rounded-pill px-3 py-1 text-label/4.5 font-semi-bold tracking-normal whitespace-nowrap text-muted-ink transition-colors duration-motion hover:text-ink max-phone:px-2 ${activeLook[choice]}`}>
           {names[choice]}
         </button>
       ))}

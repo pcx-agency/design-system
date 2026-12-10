@@ -24,7 +24,7 @@ export const PartsList = function PartsList() {
           <li key={part.id}>
             <a
               href={`/components/${part.id}`}
-              className={`group relative min-h-16 items-stretch outline-focus transition-colors duration-140 focus-visible:outline-(length:--line-strong) focus-visible:-outline-offset-3 ${columns}`}>
+              className={`group relative min-h-16 items-stretch outline-focus transition-colors duration-motion focus-visible:outline-(length:--line-strong) focus-visible:-outline-offset-3 ${columns}`}>
               <span className="flex items-center border-r border-line px-frame-padding py-5 text-title whitespace-nowrap text-ink max-tablet:border-r-0 max-tablet:pt-5 max-tablet:pb-1 max-tablet:whitespace-normal">
                 {part.name}
               </span>
@@ -32,7 +32,7 @@ export const PartsList = function PartsList() {
                 {part.note}
               </span>
               <i
-                className="absolute top-1/2 right-frame-padding point -translate-y-1/2 text-frame-ink transition-colors duration-140 group-hover:text-highlight group-focus-visible:text-highlight"
+                className="absolute top-1/2 right-frame-padding point -translate-y-1/2 text-frame-ink transition-colors duration-motion group-hover:text-highlight group-focus-visible:text-highlight"
                 aria-hidden="true"
               />
             </a>

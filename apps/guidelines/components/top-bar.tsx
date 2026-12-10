@@ -28,7 +28,7 @@ const PageLinks = function PageLinks({ current, className }: PageLinksProps) {
           key={page.path}
           href={page.path}
           aria-current={page.path === current ? "page" : undefined}
-          className="transition-colors duration-140 hover:text-ink aria-[current=page]:font-semi-bold aria-[current=page]:text-ink">
+          className="transition-colors duration-motion hover:text-ink aria-[current=page]:font-semi-bold aria-[current=page]:text-ink">
           {page.name}
         </a>
       ))}
@@ -73,7 +73,7 @@ export const TopBar = function TopBar({ current, links }: TopBarProps) {
             <a
               key={link.id}
               href={`#${link.id}`}
-              className="rounded-pill px-2 py-1.5 text-small font-medium whitespace-nowrap text-muted-ink transition-colors duration-140 hover:bg-muted-ink/10 hover:text-ink">
+              className="rounded-pill px-2 py-1.5 text-small font-medium whitespace-nowrap text-muted-ink transition-colors duration-motion hover:bg-muted-ink/quiet hover:text-ink">
               {link.name}
             </a>
           ))}

@@ -7,7 +7,7 @@ import { ToastHeld } from "./toast-held";
 // The focus outline every part draws from the keyboard, held on the front toast of the open
 // picture, as the keyboard would set it.
 const focusHeld =
-  "[&_[data-sonner-toast][data-index='0']]:outline-(length:--line-strong) [&_[data-sonner-toast][data-index='0']]:outline-offset-3";
+  "[&_[data-sonner-toast][data-index='0']]:outline-(length:--line-strong) [&_[data-sonner-toast][data-index='0']]:outline-offset-focus";
 
 // The two states of the stack, each a toaster held still with the same four toasts: closed, at
 // rest, and open, as under the pointer, with the front toast in focus. In both, the oldest of the

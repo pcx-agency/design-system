@@ -11,7 +11,7 @@ const grown = `${blue} aria-[orientation=vertical]:[&>span]:scale-y-125 aria-[or
 
 // With the focus the grip is blue, and the outline of the button stands around it: the line
 // and the room of `focusHeld`, worn by the grip, as the part draws it from the keyboard.
-const focused = `${blue} [&>span]:outline-(length:--line-strong) [&>span]:outline-offset-3`;
+const focused = `${blue} [&>span]:outline-(length:--line-strong) [&>span]:outline-offset-focus`;
 
 // The classes that hold the line in its state, so it shows without a pointer or the keyboard.
 // A held state is for the eye only: the row that holds it is a picture, and the package never

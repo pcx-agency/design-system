@@ -202,3 +202,56 @@ test("every typed size of text stands on the list, with its reason", () => {
   );
   noBreach([...breaches, ...stale]);
 });
+
+// What the package names, the website writes by that name: the time of a motion, the offset of
+// the focus outline and the strengths of a wash and of a line. A number typed in their place
+// would stay behind when the package changes the measure.
+const numberForStrength =
+  /(?<![\w-])(?:bg|text|border|outline|fill|stroke)-[a-z-]+\/(?:10|16|40)(?![\w-])/;
+
+// The copy chips that still show a strength as a number. A visitor reads them, so they change
+// with the single pass before the first release, not with a change that alters no look.
+const shownStrengths: readonly { file: string; code: string }[] = [
+  { file: "components/calendar-data.ts", code: "hover:bg-ink/10" },
+  { file: "components/item-data.ts", code: "hover:after:bg-ink/10" },
+  { file: "components/toggle-states.tsx", code: "hover:bg-ink/10" },
+];
+
+test("no file of the website types a time, an offset or a strength the package names", () => {
+  const shown = function shown(file: string, text: string) {
+    return shownStrengths.some(
+      (known) => known.file === file && known.code === text,
+    );
+  };
+  const strengths = codeStrings
+    .filter(({ file, text }) => !shown(file, text))
+    .flatMap(({ file, line, text }) =>
+      [...text.matchAll(new RegExp(numberForStrength.source, "g"))].map(
+        ([match]) =>
+          `${file}:${line}: "${match}". Write the name of the strength: quiet, strong or line.`,
+      ),
+    );
+  const stale = shownStrengths
+    .filter(
+      ({ file, code }) =>
+        !codeStrings.some(
+          (piece) => piece.file === file && piece.text === code,
+        ),
+    )
+    .map(
+      ({ file, code }) =>
+        `${file}: "${code}" is gone from it. Take it out of shownStrengths in tests/source/looks.test.ts.`,
+    );
+  noBreach([
+    ...found(
+      /(?<![\w-])duration-\d+(?![\w-])/,
+      "Write duration-motion or duration-slide, the times of the package.",
+    ),
+    ...found(
+      /(?<![\w-])outline-offset-3(?![\w-])/,
+      "Write outline-offset-focus, the offset of the package.",
+    ),
+    ...strengths,
+    ...stale,
+  ]);
+});

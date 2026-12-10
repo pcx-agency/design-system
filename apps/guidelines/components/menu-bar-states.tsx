@@ -9,7 +9,7 @@ import type { BarMenu } from "./menu-bar-shown";
 import { StatesSection } from "./states-section";
 
 // The wash under the pointer, held on so the row shows it without one.
-const triggerWash = "bg-ink/10";
+const triggerWash = "bg-ink/quiet";
 
 // The menus of one row of the section: the first trigger is held in the state of the row, and
 // the disabled row turns off the Edit menu, so the other two still stand beside it.

@@ -27,14 +27,14 @@ const Part = function Part({ style, space = "", children }: PartProps) {
         {children}
       </div>
       <p
-        className="flex h-(--first-line) items-center gap-3 code whitespace-nowrap text-muted-ink transition-colors duration-140 group-hover:text-ink max-narrow:order-1 max-narrow:mb-2 max-narrow:h-auto"
+        className="flex h-(--first-line) items-center gap-3 code whitespace-nowrap text-muted-ink transition-colors duration-motion group-hover:text-ink max-narrow:order-1 max-narrow:mb-2 max-narrow:h-auto"
         style={
           {
             "--first-line": `var(--text-${style}--line-height)`,
           } as CSSProperties
         }>
         <i
-          className="size-1.5 flex-none rounded-full bg-strong-line transition-colors duration-140 group-hover:bg-highlight"
+          className="size-1.5 flex-none rounded-full bg-strong-line transition-colors duration-motion group-hover:bg-highlight"
           aria-hidden="true"
         />
         <i

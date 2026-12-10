@@ -16,7 +16,7 @@ const held: Record<StateForScroll["key"], string> = {
   rest: "",
   hover: "[&_[data-slot=scroll-area-thumb]]:bg-ink",
   dragged: "[&_[data-slot=scroll-area-thumb]]:bg-ink",
-  focus: "outline-(length:--line-strong) outline-offset-3",
+  focus: "outline-(length:--line-strong) outline-offset-focus",
 };
 
 type PropsForSpecimen = {

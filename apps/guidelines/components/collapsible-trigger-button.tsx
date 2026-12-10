@@ -35,7 +35,7 @@ export const CollapsibleTriggerButton = function CollapsibleTriggerButton({
           variant={variant}
           size={size}
           color="ink"
-          className={`[&_svg]:transition-transform [&_svg]:duration-140 aria-expanded:[&_svg]:rotate-90 motion-reduce:[&_svg]:transition-none ${className}`}
+          className={`[&_svg]:transition-transform [&_svg]:duration-motion aria-expanded:[&_svg]:rotate-90 motion-reduce:[&_svg]:transition-none ${className}`}
         />
       }>
       {children}
