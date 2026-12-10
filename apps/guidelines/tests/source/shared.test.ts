@@ -106,3 +106,13 @@ test("the inner menu of the ways to share is typed in one file and drawn by one 
     ),
   ]);
 });
+
+test("the cells of a page of the Studio website in a table are drawn by one piece", () => {
+  noBreach(
+    writtenOnce(
+      "components/table-cells.tsx",
+      /<PersonInCell person=\{page\.editor\}/,
+      "the cells of a page in a table",
+    ),
+  );
+});
