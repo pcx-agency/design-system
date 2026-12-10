@@ -47,18 +47,12 @@ const otherExports = function otherExports(code: string): string[] {
   return names.filter((name) => !/^use[A-Z]/.test(name));
 };
 
-// Exports that stay in their client module, each with its reason.
+// Exports that stay in their client module, each with its reason. A record that no longer
+// applies fails, so the list stays true.
 const exceptions: Record<string, string> = {
   "toast.tsx toast": "A toast can only be raised from the client.",
   "dialog.tsx DialogModality":
     "The modality is a context that a client part reads.",
-};
-
-// Exports that still break the rule, each waiting for a fix in its own part. A record that no
-// longer applies fails, so the list stays true.
-const waiting: Record<string, string> = {
-  "item.tsx itemMediaVariants": "The Lead moves it after the lanes are joined.",
-  "sheet.tsx sheetClasses": "The Lead moves it after the lanes are joined.",
 };
 
 test("the folder holds client modules to check", () => {
@@ -69,15 +63,14 @@ test("a client module exports components, hooks and types only", () => {
   const found = clientModules.flatMap(({ name, code }) =>
     otherExports(code).map((exported) => `${name} ${exported}`),
   );
-  const recorded = { ...exceptions, ...waiting };
   const messages = [
     ...found
-      .filter((key) => !Object.hasOwn(recorded, key))
+      .filter((key) => !Object.hasOwn(exceptions, key))
       .map(
         (key) =>
           `${key}: a server component can't call it. Move it into a file of its own beside the part, with no "use client".`,
       ),
-    ...Object.keys(recorded)
+    ...Object.keys(exceptions)
       .filter((key) => !found.includes(key))
       .map(
         (key) =>
