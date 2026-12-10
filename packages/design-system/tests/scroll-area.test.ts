@@ -198,6 +198,9 @@ test("the root takes the height from the caller, and the viewport fills it or st
   assert.ok(viewport.includes("size-full"));
   assert.ok(viewport.includes("max-h-[inherit]"));
   assert.ok(viewport.includes("rounded-[inherit]"));
+  // The viewport takes the shape of the corner with its radius: with the radius alone, a
+  // squircle frame cut what scrolled with a rounder corner.
+  assert.ok(viewport.includes("[corner-shape:inherit]"));
   // The root takes the classes of the caller last, so a height or a width from outside wins.
   assert.match(source, /classNames\(classesForArea, className\)/);
 });

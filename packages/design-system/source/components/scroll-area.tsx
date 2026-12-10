@@ -31,9 +31,11 @@ const classesForArea = classNames(
 );
 
 // The viewport is the part that scrolls. The caller gives the root a height, or a greatest
-// height, and the viewport fills it or stops at it, inside the frame and with its corner.
+// height, and the viewport fills it or stops at it, inside the frame and with its corner: the
+// radius and the shape both, so what scrolls is cut by the squircle of the frame where the
+// browser draws one, and not by a rounder corner.
 const classesForViewport =
-  "size-full max-h-[inherit] rounded-[inherit] outline-none";
+  "size-full max-h-[inherit] rounded-[inherit] [corner-shape:inherit] outline-none";
 
 // The room inside the frame, around the content: 24 pixels, the room of a card. The bar stands
 // in it, at the end edge and the bottom edge, so no word runs under the bar, and 12 pixels stay
