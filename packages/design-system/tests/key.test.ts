@@ -2,6 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import * as lucide from "lucide-react";
+import { createElement } from "react";
+import type { ElementType } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
 import { layout } from "../generated/layout.ts";
 import { typography } from "../generated/typography.ts";
 import { contrastRatio } from "../source/color-math.ts";
@@ -38,7 +43,8 @@ const pixelsOf = function pixelsOf(classes: string[], prefix: string) {
 
 const key = partSource("Key");
 
-// The set of icons, which draws the signs of the keys on the props every mark shares.
+// The set of icons, which draws the signs of the keys from Lucide, on the props every mark
+// shares.
 const icons = readFileSync(
   new URL("../source/components/icons.tsx", import.meta.url),
   "utf8",
@@ -160,25 +166,31 @@ test("every sign a tool needs is drawn, with a name a screen reader says", () =>
   }
 });
 
-// The marks of the signs in the set: each one's code, from its line to the next mark.
+// The marks of the signs in the set: each one's name and the Lucide icon it draws.
 const signMarks = [
   ...icons.matchAll(
-    /^export const (IconKey\w+) = function \1[\s\S]*?(?=^\/\/|(?![\s\S]))/gm,
+    /^export const (IconKey\w+) = function \1\(props: IconProps\) \{\s*return <(\w+) \{\.\.\.propsFrom\(propsMark, props\)\} \/>;/gm,
   ),
-].map(([code = "", name = ""]) => ({ name, code }));
+].map(([, name = "", icon = ""]) => ({ name, icon }));
 
-test("a sign is drawn on the grid of the icons, with their stroke, at the height of a capital", () => {
+// The grid Lucide draws on, which the set's box of 16 scales to.
+const lucideSize = 24;
+
+test("a sign is drawn in the box of the icons, with their stroke, clear of its edge", () => {
   const { box, stroke, giveBack } = measures.sign;
   // The props every mark shares hold the box and the stroke, and each sign takes them whole.
-  assert.match(icons, new RegExp(`"width": ${box},`));
-  assert.match(icons, new RegExp(`"height": ${box},`));
-  assert.match(icons, new RegExp(`"viewBox": "0 0 ${box} ${box}"`));
-  assert.match(icons, new RegExp(`"strokeWidth": ${stroke},`));
+  assert.match(icons, new RegExp(`const sizeInSet = ${box};`));
+  assert.match(icons, new RegExp(`const strokeInSet = ${stroke};`));
+  assert.match(icons, new RegExp(`const lucideSize = ${lucideSize};`));
+  assert.match(icons, /"size": sizeInSet,/);
+  assert.match(
+    icons,
+    /"strokeWidth": \(strokeInSet \* lucideSize\) \/ sizeInSet,/,
+  );
   assert.match(icons, /"strokeLinecap": "round",/);
   assert.match(icons, /"strokeLinejoin": "round",/);
   assert.equal(signMarks.length, measures.sign.count);
-  for (const { name, code } of signMarks) {
-    assert.match(code, /<svg \{\.\.\.propsMark\} \{\.\.\.props\}>/, name);
+  for (const { name } of signMarks) {
     assert.match(source, new RegExp(`mark: ${name}\\b`), name);
   }
   // The box gives back its room at each side, so a key of one sign is a square.
@@ -187,38 +199,52 @@ test("a sign is drawn on the grid of the icons, with their stroke, at the height
     box - 2 * giveBack + 2 * measures.padding + 2 * measures.line <=
       measures.width,
   );
-  // Every point of a drawing stays inside the box, clear of its edge by the half stroke.
-  const paths = signMarks.flatMap(({ code }) =>
-    [...code.matchAll(/<path d="([^"]+)"/g)].map(([, path = ""]) => path),
-  );
-  assert.equal(paths.length, measures.sign.count);
-  for (const path of paths) {
-    let x = 0;
-    let y = 0;
-    for (const [, command = "", list = ""] of path.matchAll(
-      /([MLHVZACmlhvzac])([^MLHVZACmlhvzac]*)/g,
-    )) {
-      const numbers = (list.match(/-?\d*\.?\d+/g) ?? []).map(Number);
-      const relative = command === command.toLowerCase();
-      const step = { m: 2, l: 2, h: 1, v: 1, a: 7, c: 6, z: 0 }[
-        command.toLowerCase()
-      ] as number;
-      for (let at = 0; step > 0 && at < numbers.length; at += step) {
-        const take = numbers.slice(at, at + step);
-        const lower = command.toLowerCase();
-        if (lower === "h") {
-          x = (relative ? x : 0) + (take[0] ?? 0);
-        } else if (lower === "v") {
-          y = (relative ? y : 0) + (take[0] ?? 0);
-        } else {
-          x = (relative ? x : 0) + (take[step - 2] ?? 0);
-          y = (relative ? y : 0) + (take[step - 1] ?? 0);
-        }
-        for (const point of [x, y]) {
-          assert.ok(
-            point >= stroke && point <= box - stroke,
-            `${path}: ${point}`,
-          );
+  // Every point of a drawing stays inside the grid of Lucide, clear of its edge by the half
+  // stroke, so no sign is cut at the edge of its box.
+  const edge = (stroke * lucideSize) / box / 2;
+  const library = lucide as unknown as Record<string, ElementType>;
+  for (const { name, icon } of signMarks) {
+    const drawn = renderToStaticMarkup(createElement(library[icon] ?? "svg"));
+    assert.match(
+      drawn,
+      new RegExp(`viewBox="0 0 ${lucideSize} ${lucideSize}"`),
+    );
+    assert.doesNotMatch(
+      drawn,
+      /<(?:circle|line|rect|polyline|polygon|ellipse)\b/,
+    );
+    const paths = [...drawn.matchAll(/ d="([^"]+)"/g)].map(
+      ([, path = ""]) => path,
+    );
+    assert.ok(paths.length > 0, name);
+    for (const path of paths) {
+      let x = 0;
+      let y = 0;
+      for (const [, command = "", list = ""] of path.matchAll(
+        /([MLHVZACSQmlhvzacsq])([^MLHVZACSQmlhvzacsq]*)/g,
+      )) {
+        const numbers = (list.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+        const relative = command === command.toLowerCase();
+        const step = { m: 2, l: 2, h: 1, v: 1, a: 7, c: 6, s: 4, q: 4, z: 0 }[
+          command.toLowerCase()
+        ] as number;
+        for (let at = 0; step > 0 && at < numbers.length; at += step) {
+          const take = numbers.slice(at, at + step);
+          const lower = command.toLowerCase();
+          if (lower === "h") {
+            x = (relative ? x : 0) + (take[0] ?? 0);
+          } else if (lower === "v") {
+            y = (relative ? y : 0) + (take[0] ?? 0);
+          } else {
+            x = (relative ? x : 0) + (take[step - 2] ?? 0);
+            y = (relative ? y : 0) + (take[step - 1] ?? 0);
+          }
+          for (const point of [x, y]) {
+            assert.ok(
+              point >= edge && point <= lucideSize - edge,
+              `${name}, ${path}: ${point}`,
+            );
+          }
         }
       }
     }

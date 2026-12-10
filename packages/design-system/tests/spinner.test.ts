@@ -32,7 +32,7 @@ const animationTime = function animationTime(name: string): number {
 const [, arcText = ""] = /const classesForArc =\s*"([^"]+)"/.exec(code) ?? [];
 const arcClasses = arcText.split(" ");
 
-// The ring of a status mark, which the spinner ends where it ends: its radius and its line.
+// The line of a mark of the set, on its grid of 16, which the spinner draws heavier.
 const iconSource = readFileSync(
   new URL("../source/components/icons.tsx", import.meta.url),
   "utf8",
@@ -53,17 +53,12 @@ test("the measures hold the size, the line and the drawing of the ring", () => {
   assert.match(code, /fill="none"/);
 });
 
-test("the line is heavier than the line of a mark, and the ring ends where a status mark ends", () => {
-  const [, statusLine = ""] = /"strokeWidth": ([\d.]+)/.exec(iconSource) ?? [];
+test("the line is heavier than the line of a mark", () => {
+  const [, lineInSet = ""] =
+    /const strokeInSet = ([\d.]+);/.exec(iconSource) ?? [];
   assert.ok(
-    measures.line > Number(statusLine),
-    `${measures.line} > ${statusLine}`,
-  );
-  const [, statusRadius = ""] =
-    /<circle cx="8" cy="8" r="([\d.]+)" \/>/.exec(iconSource) ?? [];
-  assert.equal(
-    measures.radius + measures.line / 2,
-    Number(statusRadius) + Number(statusLine) / 2,
+    measures.line > Number(lineInSet),
+    `${measures.line} > ${lineInSet}`,
   );
 });
 
