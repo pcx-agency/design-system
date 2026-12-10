@@ -46,11 +46,13 @@ type TopBarProps = {
 const quietText = "text-small font-medium whitespace-nowrap text-muted-ink";
 
 // The bar stays in view. From the tablet width up it names the guidelines and links the pages.
-// From the broad width up it also links the sections of the page, because only there do the
-// sections of the longest page fit beside the pages. Below the broad width the sections live
-// in the menu at the end of the bar, and below the tablet width the pages do too.
-// A section link never breaks onto a second line. Its padding is 8 pixels, so the seven
-// sections of the Field page leave air between them and the pages.
+// From the broad width up it also links the sections of the page. There the name of the
+// guidelines gives its room to them, because the four pages, the name and the sections of the
+// longest page don't fit in the frame together. The kicker of every page still names the
+// guidelines. Below the broad width the sections live in the menu at the end of the bar, and
+// below the tablet width the pages do too.
+// A section link never breaks onto a second line. Its padding is 8 pixels, so the eight
+// sections of the Menu page leave air between them and the pages.
 export const TopBar = function TopBar({ current, links }: TopBarProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-ground/82 backdrop-blur-[14px]">
@@ -60,8 +62,10 @@ export const TopBar = function TopBar({ current, links }: TopBarProps) {
         </a>
         <div
           className={`flex items-center gap-2.5 border-l border-line pl-5 max-tablet:hidden ${quietText}`}>
-          <span>Brand guidelines</span>
-          <i className="text-muted-ink/60 not-italic" aria-hidden="true">
+          <span className="broad:hidden">Brand guidelines</span>
+          <i
+            className="text-muted-ink/60 not-italic broad:hidden"
+            aria-hidden="true">
             /
           </i>
           <PageLinks current={current} className="flex gap-3" />
