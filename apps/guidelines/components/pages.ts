@@ -1,0 +1,25 @@
+// The pages of the guidelines, in the two halves of the website. The brand half holds the
+// guidelines of the brand. The system half holds what a project builds with. A half with one
+// page is linked by the name of that page, and a half with more opens a menu.
+export const halves = [
+  {
+    key: "brand",
+    name: "Brand",
+    pages: [
+      { path: "/color", name: "Color" },
+      { path: "/typography", name: "Typography" },
+      { path: "/layout", name: "Layout" },
+      { path: "/devices", name: "Devices" },
+    ],
+  },
+  {
+    key: "system",
+    name: "System",
+    pages: [{ path: "/components", name: "Components" }],
+  },
+] as const;
+
+export type PagePath = (typeof halves)[number]["pages"][number]["path"];
+
+// A section of a page, as the bar links it.
+export type PageLink = { id: string; name: string };
