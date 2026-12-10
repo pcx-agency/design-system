@@ -64,21 +64,21 @@ export const chartKinds: readonly ChartKind[] = [
   {
     key: "bars",
     name: "Bars",
-    code: "<Bar />",
+    code: '<Bar dataKey="hours" />',
     description:
       "Flat fields with square corners, one for each week. Bars suit numbers that are read and compared one by one.",
   },
   {
     key: "line",
     name: "Line",
-    code: "<Line />",
+    code: '<Line dataKey="hours" />',
     description:
       "A line through the points of the weeks, each point a ring. A line suits a number that rises and falls over time.",
   },
   {
     key: "area",
     name: "Area",
-    code: "<Area />",
+    code: '<Area dataKey="hours" />',
     description:
       "The line with a wash of its color under it. An area suits an amount whose size matters, such as the hours of each week.",
   },
