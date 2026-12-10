@@ -15,7 +15,7 @@ import { useState } from "react";
 
 import { DrawerActivity } from "./drawer-activity";
 import {
-  drawerDirections,
+  drawerSides,
   drawerFigureWords as words,
   drawerReasons,
 } from "./drawer-data";
@@ -24,28 +24,28 @@ import { readoutWords } from "./readout-words";
 import { Row } from "./row";
 import { Section } from "./section";
 
-// The same drawer of project activity, at each of the four edges. The edge opened last and the
+// The same drawer of project activity, at each of the four sides. The side opened last and the
 // way the drawer closed are read out beside the list, so each way to close it can be tried.
-export const DrawerDirections = function DrawerDirections() {
-  const [edge, setEdge] = useState<string>(readoutWords.none);
+export const DrawerSides = function DrawerSides() {
+  const [side, setSide] = useState<string>(readoutWords.none);
   const [reason, setReason] = useState<string>(readoutWords.none);
 
   return (
     <Section
-      id="directions"
-      title="Directions"
-      text="The same drawer at each edge of the window. Drag it toward its edge to close it, or use Escape, a press on the scrim or its close button."
+      id="sides"
+      title="Sides"
+      text="The same drawer at each side of the window. Drag it toward its edge to close it, or use Escape, a press on the scrim or its close button."
       head={
         <Readouts
           className="mt-7"
           items={[
-            { label: readoutWords.edge, value: edge },
+            { label: readoutWords.side, value: side },
             { label: "Closed by", value: reason },
           ]}
         />
       }>
       <ul className="dash-between">
-        {drawerDirections.map((entry) => (
+        {drawerSides.map((entry) => (
           <Row
             key={entry.key}
             width="large"
@@ -55,7 +55,7 @@ export const DrawerDirections = function DrawerDirections() {
               swipeDirection={entry.key}
               onOpenChange={(isOpen, details) => {
                 if (isOpen) {
-                  setEdge(entry.name);
+                  setSide(entry.name);
                 } else {
                   setReason(drawerReasons[details.reason] ?? details.reason);
                 }

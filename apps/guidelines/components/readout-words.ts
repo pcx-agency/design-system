@@ -10,6 +10,5 @@ export const readoutWords = {
   row: "Last row chosen",
   side: "Last side opened",
   width: "Last width opened",
-  edge: "Last edge opened",
   alignment: "Last alignment opened",
 } as const;

@@ -10,7 +10,7 @@ const facts = [
   { term: "Primitives", detail: "Base UI" },
   { term: "Handle", detail: `${measures.handle.width}px` },
   { term: "Padding", detail: `${measures.padding}px` },
-  { term: "Slide", detail: `${measures.slide}ms` },
+  { term: "Motion", detail: `${measures.slide}ms` },
 ];
 
 export const DrawerOpening = function DrawerOpening() {

@@ -45,16 +45,16 @@ export const drawerActivity: readonly {
 
 export type DrawerDirection = NonNullable<DrawerProps["swipeDirection"]>;
 
-export type DrawerDirectionRow = {
+export type DrawerSide = {
   key: DrawerDirection;
   name: string;
   description: string;
   code: string;
 };
 
-// The four directions a swipe closes a drawer in, in the order of the page: the default first.
-// The drawer stands at the edge it closes toward.
-export const drawerDirections: readonly DrawerDirectionRow[] = [
+// The four sides a drawer stands at, each named by the direction a swipe closes it in, in the
+// order of the page: the default first. The drawer stands at the side it closes toward.
+export const drawerSides: readonly DrawerSide[] = [
   {
     key: "down",
     name: "Bottom",
