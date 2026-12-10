@@ -162,16 +162,6 @@ export const SheetHeader = function SheetHeader({
   );
 };
 
-// The body keeps the height of what it holds, and gets smaller where the sheet has no more
-// room: then it scrolls, and the head, the close button and the actions keep their place, as
-// in the Dialog. It never takes `flex-1`: Safari on a phone gives a block that grows from
-// nothing no height at all. It reaches both edges of the sheet, so its scroll bar stands on the
-// edge and not over the words, and it keeps the padding of the sheet inside. A dashed line
-// stands along its top and its bottom, so what scrolls ends on a line. Its focus outline is
-// drawn 2 pixels inside it, where the sheet can't clip it.
-const classesForBody =
-  "-mx-6 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 dash-top-bottom focus-visible:outline-offset-focus-in-2";
-
 export type SheetBodyProps = ComponentProps<"div">;
 
 // The part of a long sheet that scrolls: a list or a text that is taller than the window. It
@@ -187,7 +177,7 @@ export const SheetBody = function SheetBody({
     <div
       data-slot="sheet-body"
       tabIndex={tabIndex}
-      className={classNames(buttonClasses.focus, classesForBody, className)}
+      className={classNames(buttonClasses.focus, layerClasses.body, className)}
       {...props}
     />
   );

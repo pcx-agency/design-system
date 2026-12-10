@@ -171,21 +171,20 @@ test("the actions stand at the foot, at least 32 pixels under the last block", (
 test("a long sheet scrolls in its body, as the Dialog does, so the head, the close button and the actions stay", () => {
   // The whole surface scrolled, with the close button placed in it, so in a sheet taller than
   // the window the cross went out of sight with the head and the actions stood at the end.
-  const dialog = read("dialog-classes.ts");
-  const [, dialogBody = ""] = /\bbody: "([^"]+)"/.exec(dialog) ?? [];
-  assert.notEqual(dialogBody, "");
-  assert.equal(classesOf("classesForBody").join(" "), dialogBody);
+  // The body is the one body of the layers, which the Dialog takes too, so the two never drift.
   const body = partSource("SheetBody");
   assert.match(body, /tabIndex = 0,/);
   assert.match(body, /tabIndex=\{tabIndex\}/);
-  assert.match(body, /buttonClasses\.focus, classesForBody, className/);
-  // The body reaches the edges of the sheet by its padding, and never grows.
-  assert.ok(
-    classesOf("classesForBody").includes(
-      `-mx-${measures.padding / measures.unit}`,
-    ),
+  assert.match(
+    body,
+    /buttonClasses\.focus,\s*layerClasses\.body,\s*className,?\s*\)/,
   );
-  assert.ok(!classesOf("classesForBody").includes("flex-1"));
+  assert.match(read("dialog.tsx"), /layerClasses\.body,/);
+  // The body reaches the edges of the sheet by its padding, and never grows.
+  const classes = layerClasses.body.split(" ");
+  assert.ok(classes.includes(`-mx-${measures.padding / measures.unit}`));
+  assert.ok(classes.includes(`px-${measures.padding / measures.unit}`));
+  assert.ok(!classes.includes("flex-1"));
   // The body stands between the head and the footer, in the source as on the sheet.
   assert.ok(
     source.indexOf("export const SheetHeader") <
