@@ -196,8 +196,10 @@ export const DrawerContent = function DrawerContent({
           ) : null}
           <DrawerPrimitive.Content
             data-slot="drawer-body"
+            // The body takes the corner of the drawer whole, its radius and its shape, so what
+            // scrolls is cut by the squircle of the drawer and not by a rounder corner.
             className={classNames(
-              "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain rounded-[inherit] select-text group-data-swiping/drawer:select-none",
+              "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain rounded-[inherit] select-text [corner-shape:inherit] group-data-swiping/drawer:select-none",
               classesForRoom[direction],
               hasHandle ? classesForHandleRoom[direction] : "",
             )}>

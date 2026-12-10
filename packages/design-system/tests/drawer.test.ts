@@ -113,6 +113,14 @@ test("the drawer exports its eight parts, each with the type of its props", () =
   }
 });
 
+test("the body takes the corner of the drawer whole, its radius and its shape", () => {
+  // With the radius alone, the squircle of the drawer cut what scrolled with a rounder corner.
+  const body = content.slice(content.indexOf('data-slot="drawer-body"'));
+  const [, classes = ""] = /classNames\(\s*"([^"]+)"/.exec(body) ?? [];
+  assert.ok(classes.split(" ").includes("rounded-[inherit]"));
+  assert.ok(classes.split(" ").includes("[corner-shape:inherit]"));
+});
+
 test("the drawer stands on Base UI's drawer, with its viewport, and adds no package", () => {
   assert.match(source, /from "@base-ui\/react\/drawer"/);
   assert.doesNotMatch(source, /vaul|from "\.\/dialog\.tsx"/);
