@@ -559,7 +559,7 @@ const classesForActionItem = classNames(
   "pointer-coarse:[&:has(>[data-slot=side-bar-action])>[data-slot=side-bar-link]_[data-slot=side-bar-end]]:opacity-100",
   "pointer-coarse:[&:has(>[data-slot=side-bar-action])>[data-slot=side-bar-link]]:pe-10",
   "[&:has(>[data-slot=side-bar-action])>[data-slot=side-bar-link]:not(:has([data-slot=side-bar-end]))]:pe-10",
-  "[&:has(>[data-slot=side-bar-action]:is(:hover,[data-popup-open]))>[data-slot=side-bar-link]:not([aria-current=page])]:bg-ink/faint",
+  "[&:has(>[data-slot=side-bar-action]:is(:hover,[data-popup-open]))>[data-slot=side-bar-link]:not([aria-current=page])]:bg-ink/quiet",
   "[&:has(>[data-slot=side-bar-action]:is(:hover,[data-popup-open]))>[data-slot=side-bar-link]]:text-ink",
 );
 
@@ -589,8 +589,8 @@ export const SideBarItem = function SideBarItem({
 // A row is 40 pixels tall, with 12 pixels of room at its sides, in the small style at the
 // semi-bold weight, in the muted ink. It is a shape with the inner corner, and the body of the
 // side bar keeps 12 pixels of room around it, so a wash never fills the side bar from edge to
-// edge. Under the pointer it takes the ink on a wash of the ink at 6 percent, and pressed, a
-// wash at 10 percent. Rows stand 4 pixels apart, so the touch box of the button, 44 pixels,
+// edge. Under the pointer it takes the ink on a wash of the ink at 10 percent, and pressed, a
+// wash at 16 percent. Rows stand 4 pixels apart, so the touch box of the button, 44 pixels,
 // reaches the middle of the room between two rows and never covers the next one. The body of
 // the side bar scrolls and an inner list clips, so the focus outline stands inside the edge of
 // the row, where nothing cuts it and it never lies over a neighbor. The touch box, the outline
@@ -600,7 +600,7 @@ const classesForRow = classNames(
   buttonClasses.touch,
   buttonClasses.focus,
   buttonClasses.disabled,
-  "flex h-10 w-full min-w-0 items-center gap-2 rounded-control-in-1 px-3 text-start text-small font-semi-bold text-muted-ink transition-colors duration-motion select-none hover:bg-ink/faint hover:text-ink focus-visible:outline-offset-focus-in-2 active:bg-ink/quiet active:text-ink data-popup-open:bg-ink/faint data-popup-open:text-ink motion-reduce:transition-none group-data-narrowed/side-bar:justify-center group-data-narrowed/side-bar:gap-0 group-data-narrowed/side-bar:px-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "flex h-10 w-full min-w-0 items-center gap-2 rounded-control-in-1 px-3 text-start text-small font-semi-bold text-muted-ink transition-colors duration-motion select-none hover:bg-ink/quiet hover:text-ink focus-visible:outline-offset-focus-in-2 active:bg-ink/strong active:text-ink data-popup-open:bg-ink/quiet data-popup-open:text-ink motion-reduce:transition-none group-data-narrowed/side-bar:justify-center group-data-narrowed/side-bar:gap-0 group-data-narrowed/side-bar:px-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 );
 
 // The large row of the head and the foot: 48 pixels tall, for a tile or an Avatar of 32 and two

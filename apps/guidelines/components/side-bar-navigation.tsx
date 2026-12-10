@@ -374,7 +374,8 @@ type PropsForStudioRows = {
 
 // A row held as it is under the pointer with its action showing: its wash, its ink, and its
 // count given way to the action.
-const actionShown = "bg-ink/6 text-ink [&_[data-slot=side-bar-end]]:opacity-0";
+const actionShown =
+  "bg-ink/quiet text-ink [&_[data-slot=side-bar-end]]:opacity-0";
 
 // The rows of one list, each a real link with its mark, its count where the list has them, and
 // the action of its project where the list has them.

@@ -11,17 +11,13 @@ export type Strength = {
 };
 
 export const strengths = {
-  faint: {
-    percent: 6,
-    use: "A row of the Side bar or of the Table under the pointer.",
-  },
   quiet: {
     percent: 10,
-    use: "The wash of an ink: a quiet look under the pointer, the secondary look and the soft badge at rest, the field behind a status, and a current or selected row.",
+    use: "The wash of an ink: a quiet look under the pointer, a row of the Side bar or of the Table under the pointer, the secondary look and the soft badge at rest, the field behind a status, and a current or selected row.",
   },
   strong: {
     percent: 16,
-    use: "The stronger wash: the secondary look and the soft badge under the pointer, a current row of the Side bar that is pressed, and the tile of a status in the light theme.",
+    use: "The stronger wash: the secondary look and the soft badge under the pointer, a row of the Side bar that is pressed, and the tile of a status in the light theme.",
   },
   line: {
     percent: 40,

@@ -2,6 +2,8 @@
 // number comes from its measures. The words are the words of the sample project: its projects,
 // its clients and its settings, in the tool the studio team works in.
 
+import { sideBarMeasures as measures } from "@pcx-agency/design-system/measures/side-bar";
+
 import { avatarPeople } from "./avatar-data";
 import { inWords } from "./opening-facts";
 import { editorName, nextEditorName, ownerName } from "./project-people";
@@ -283,9 +285,8 @@ export const sideBarStates: readonly SideBarState[] = [
   {
     key: "hover",
     name: "Hover",
-    description:
-      "Under the pointer the row takes the ink, on a wash of the ink at 6 percent, in its own shape with 12 pixels of room around it.",
-    code: "hover:bg-ink/6",
+    description: `Under the pointer the row takes the ink, on a wash of the ink at ${measures.wash.hover} percent, in its own shape with 12 pixels of room around it.`,
+    code: "hover:bg-ink/quiet",
   },
   {
     key: "focus",
@@ -297,9 +298,8 @@ export const sideBarStates: readonly SideBarState[] = [
   {
     key: "pressed",
     name: "Pressed",
-    description:
-      "While a press holds it, the row takes a deeper wash of the ink, at 10 percent, so the hand feels the row answer before the page changes.",
-    code: "active:bg-ink/10",
+    description: `While a press holds it, the row takes a deeper wash of the ink, at ${measures.wash.pressed} percent, so the hand feels the row answer before the page changes.`,
+    code: "active:bg-ink/strong",
   },
   {
     key: "current",
