@@ -14,7 +14,7 @@ export const statesWhenDisabled = {
     return {
       key: "disabled-on",
       name: "Disabled, on",
-      description: `The same half strength, with its fill and its ${mark}.`,
+      description: `Half as strong too, with its fill and its ${mark}.`,
       code: "disabled",
       isDisabled: true,
     };
