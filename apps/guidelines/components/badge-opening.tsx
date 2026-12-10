@@ -8,12 +8,12 @@ import { inWords } from "./opening-facts";
 const heights = badgeSizes.map((size) => size.height);
 
 const facts = [
-  {
-    term: "Heights",
-    detail: `${Math.min(...heights)} to ${Math.max(...heights)}`,
-  },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
+  {
+    term: "Heights",
+    detail: `${Math.min(...heights)} to ${Math.max(...heights)}px`,
+  },
   { term: "Colors", detail: inWords(badgeColors.length) },
   { term: "Looks", detail: inWords(badgeLooks.length) },
   { term: "Sizes", detail: inWords(badgeSizes.length) },
