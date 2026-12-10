@@ -166,9 +166,10 @@ export type ItemValueProps = ClassNamed<ComponentProps<"div">>;
 
 // A value at the end of an item, in words, such as a due day or how large a file is: the small
 // style in the muted ink, with figures of one width. On a linked row a chevron of 16 pixels
-// follows it, and says the row opens. An icon in it is 16 pixels unless it sets its own, and is
-// never squeezed, as an icon in a button or in a row of a menu. It is no control, so it stands
-// under the box of an `ItemLink`, and a press on it opens the row.
+// follows it, and says the row opens. An icon in it is 16 pixels unless a `size-` class of its
+// own says otherwise, the one way an icon of the package is sized, and it is never squeezed, as
+// an icon in a button or in a row of a menu. It is no control, so it stands under the box of an
+// `ItemLink`, and a press on it opens the row.
 export const ItemValue = function ItemValue({
   className,
   ...props
