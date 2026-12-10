@@ -8,15 +8,12 @@ import { pagesIn, projectStates, projectStory } from "./project-story";
 import { separatorLooks } from "./separator-data";
 
 const facts = [
-  {
-    term: "Weight",
-    detail: `${inWords(measures.line)} ${measures.line === 1 ? "pixel" : "pixels"}`,
-  },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
+  { term: "Line", detail: `${measures.line}px` },
   { term: "Looks", detail: inWords(separatorLooks.length) },
   { term: "Directions", detail: inWords(measures.directions) },
-  { term: "Dash", detail: `${inWords(measures.dash / 2)} pixels` },
+  { term: "Dash", detail: `${measures.dash / 2}px` },
 ];
 
 // The pages of the project that wait for a review, under the head of the figure.

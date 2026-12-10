@@ -15,11 +15,11 @@ import {
 // of a list. The vertical one stands between the actions of a toolbar under it, and takes the
 // height of that row. The name, the words and the role of the look stand under the two, with
 // its code at the end, as on every list of looks.
-export const SeparatorVariants = function SeparatorVariants() {
+export const SeparatorLooks = function SeparatorLooks() {
   return (
     <Section
-      id="variants"
-      title="Variants"
+      id="looks"
+      title="Looks"
       text={`${inWords(separatorLooks.length)} looks, each one horizontal and vertical. The parent sets the space around a separator.`}>
       <ul className="dash-between">
         {separatorLooks.map((look) => (

@@ -38,7 +38,7 @@ export const separatorLooks: readonly SeparatorLook[] = [
   },
 ];
 
-// The projects of the list in each row of the variants, with the date each is due.
+// The projects of the list in each row of the looks, with the date each is due.
 export const separatorProjects = [
   { name: studio.name, due: studio.due },
   { name: coffee.name, due: coffee.due },
