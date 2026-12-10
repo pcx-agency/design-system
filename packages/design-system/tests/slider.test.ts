@@ -418,3 +418,18 @@ test("the look of the slider stands in a file a server can call, and the part re
     /import \{ sliderVariants \} from "\.\/slider-classes\.ts";/,
   );
 });
+
+// Base UI moves a thumb by its large step on Page Up, Page Down, and Shift with an arrow key,
+// and counts it in values, 10 by default. On a slider that steps by 500 that is less than a
+// step, and the thumb moved nothing. The slider counts it in steps of its own, unless the
+// caller sets one, and hands both to Base UI.
+test("a large step is ten steps of the slider, unless the caller sets one", () => {
+  const slider = sliderSource.slice(
+    sliderSource.indexOf("export const Slider = function Slider"),
+  );
+  assert.match(source, /^const stepsInLargeStep = 10;$/m);
+  assert.match(slider, /\bstep = 1,/);
+  assert.match(slider, /\blargeStep = step \* stepsInLargeStep,/);
+  assert.match(slider, /\bstep=\{step\}/);
+  assert.match(slider, /\blargeStep=\{largeStep\}/);
+});
