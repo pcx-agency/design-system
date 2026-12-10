@@ -61,7 +61,7 @@ export const inputStates: readonly InputState[] = [
     key: "rest",
     name: "Rest",
     description: `A line in Slate, the color of quiet lines, which reaches ${inWords(inputMeasures.lineContrast).toLowerCase()} to one against the ground in both themes. The placeholder takes the muted ink.`,
-    code: "--role-field-line",
+    code: "border-field-line",
     held: "",
     isDisabled: false,
   },
@@ -122,7 +122,8 @@ export const inputTypes: readonly InputType[] = [
   {
     key: "number",
     name: "Number",
-    phone: "A phone shows a pad of digits, with no letters to tap by mistake.",
+    phone:
+      "A phone shows a pad of digits, with no letters to press by mistake.",
     label: team.label,
     placeholder: String(team.value),
   },
