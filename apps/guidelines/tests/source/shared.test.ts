@@ -116,3 +116,13 @@ test("the cells of a page of the Studio website in a table are drawn by one piec
     ),
   );
 });
+
+test("the dialog that invites a person holds what one piece draws", () => {
+  noBreach(
+    writtenOnce(
+      "components/dialog-invite.tsx",
+      /inviteWords\.(?:placeholder|role)\b/,
+      "the form of the dialog that invites a person",
+    ),
+  );
+});
