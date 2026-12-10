@@ -19,7 +19,7 @@ const read = function read(name: string) {
 };
 const source = read("command.tsx");
 const menu = read("menu.tsx");
-const dialogSource = read("dialog.tsx");
+const dialogSource = read("dialog-classes.ts");
 
 // The classes of a named constant of a source.
 const classesOf = function classesOf(text: string, name: string) {
