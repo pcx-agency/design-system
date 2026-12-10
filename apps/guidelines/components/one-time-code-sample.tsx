@@ -1,12 +1,12 @@
 "use client";
 
+import { oneTimeCodeCurrent } from "@pcx-agency/design-system/classes/one-time-code";
 import { Field } from "@pcx-agency/design-system/components/field";
 import {
   OneTimeCode,
   OneTimeCodeGroup,
   OneTimeCodeInput,
   OneTimeCodeSeparator,
-  oneTimeCodeCurrent,
 } from "@pcx-agency/design-system/components/one-time-code";
 import { Fragment } from "react";
 
