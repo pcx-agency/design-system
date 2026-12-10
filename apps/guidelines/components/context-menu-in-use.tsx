@@ -23,7 +23,6 @@ import {
   projectActions,
   projectArchive,
   projectRows,
-  shareActions,
 } from "./context-menu-data";
 import { pageRowClasses } from "./context-menu-page-row";
 import { inWords } from "./opening-facts";
@@ -32,6 +31,7 @@ import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
+import { shareActions, shareTrigger } from "./share-inner-menu-data";
 
 type PropsForProjectRows = {
   project: string;
@@ -55,7 +55,7 @@ const ProjectRows = function ProjectRows({
         </MenuItem>
       ))}
       <MenuInner>
-        <MenuInnerTrigger>Share</MenuInnerTrigger>
+        <MenuInnerTrigger>{shareTrigger}</MenuInnerTrigger>
         <MenuInnerContent>
           {shareActions.map((action) => (
             <MenuItem

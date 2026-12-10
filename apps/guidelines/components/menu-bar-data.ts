@@ -41,13 +41,11 @@ export const helpRows: readonly BarRow[] = [
   { name: "Contact the studio" },
 ];
 
-// The rows of the inner menu of the File menu.
+// The rows of the File menu around its inner menu, the one before it and the one after.
 export const innerRows = {
   first: "Open project",
-  inner: "Share",
   last: "Archive project",
 };
-export const shareActions = ["Send by email", "Copy the link"] as const;
 
 // The classes of a panel, as whole classes so Tailwind finds them. A panel of the bar is 192
 // pixels wide, and on a phone 160, so the panel of the third trigger fits a column of 264.

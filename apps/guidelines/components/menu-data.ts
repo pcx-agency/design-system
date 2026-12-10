@@ -5,6 +5,7 @@
 import { dotsDescription } from "./board-choices-data";
 import { buttonLooks } from "./button-data";
 import type { ButtonLook } from "./button-data";
+import { shareActions, shareTrigger } from "./share-inner-menu-data";
 
 export type MenuRow = {
   name: string;
@@ -28,7 +29,7 @@ export const projectPointed = "Share project";
 // The rows of the menu of a page, in two groups, each under its label.
 export const pageGroups = [
   { label: "Page", rows: ["Open page", "Preview page"] },
-  { label: "Share", rows: ["Send by email", "Copy the link"] },
+  { label: shareTrigger, rows: shareActions },
 ] as const;
 
 // The rows of the menu of a page, each with an icon, and keys where it has some.
@@ -38,13 +39,11 @@ export const pageIconRows = [
   { key: "share", name: "Share page" },
 ] as const;
 
-// The rows of the menu of a page with an inner menu, and the rows of that inner menu.
+// The rows of the menu of a page around its inner menu, the one before it and the one after.
 export const innerRows = {
   first: "Open page",
-  inner: "Share",
   last: "Preview page",
 };
-export const shareActions = ["Send by email", "Copy the link"] as const;
 
 // The menu of a page in review: it can't be published until the review is over.
 export const reviewRows = ["Open page", "Duplicate page"] as const;
