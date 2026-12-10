@@ -28,9 +28,9 @@ import { StatesSection } from "./states-section";
 // keyboard. The focus outline stands inside the row, as the part draws it.
 const held: Record<SideBarState["key"], string> = {
   rest: "",
-  hover: "bg-ink/6 text-ink",
+  hover: "bg-ink/quiet text-ink",
   focus: `${focusHeld} -outline-offset-2`,
-  pressed: "bg-ink/10 text-ink",
+  pressed: "bg-ink/strong text-ink",
   current: "",
   disabled: "",
 };

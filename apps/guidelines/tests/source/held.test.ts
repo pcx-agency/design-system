@@ -17,3 +17,43 @@ test("the box of a held layer holds the layout of what it holds", () => {
     "components/layer-held.tsx: the box lost `contain-layout`, so Safari makes the page taller than its content.",
   );
 });
+
+// A picture that holds a row in a state draws the look the part gives that state: the solid
+// Electric Blue field of a highlighted row, in the Combo box as in the Menu, and the washes of
+// the ink by the names of their strengths, so a picture can't keep a look the part has left.
+test("a held row draws the highlighted field and the washes the parts give their rows", () => {
+  assert.match(
+    sourceText("components/combo-box-held.tsx"),
+    /const rowHeld = \{ \[hoverValue\]: rowPointed \};/,
+  );
+  assert.match(
+    sourceText("components/menu-shown.tsx"),
+    /bg-electric-blue-fill text-electric-blue-fill-ink \[&_svg\]:text-electric-blue-fill-ink/,
+  );
+  const held = [
+    ["components/table-states.tsx", 'const hoverHeld = "bg-ink/quiet";'],
+    ["components/side-bar-states.tsx", 'hover: "bg-ink/quiet text-ink",'],
+    ["components/side-bar-states.tsx", 'pressed: "bg-ink/strong text-ink",'],
+    [
+      "components/side-bar-parts.tsx",
+      'const personOpen = "bg-ink/quiet text-ink";',
+    ],
+    [
+      "components/side-bar-navigation.tsx",
+      '"bg-ink/quiet text-ink [&_[data-slot=side-bar-end]]:opacity-0"',
+    ],
+  ] as const;
+  for (const [file, look] of held) {
+    assert.ok(sourceText(file).includes(look), `${file}: ${look}`);
+  }
+  for (const file of [
+    "components/table-states.tsx",
+    "components/side-bar-states.tsx",
+    "components/side-bar-parts.tsx",
+    "components/side-bar-navigation.tsx",
+    "components/side-bar-data.ts",
+    "components/combo-box-held.tsx",
+  ]) {
+    assert.doesNotMatch(sourceText(file), /bg-ink\/(?:6|10|16)\b/, file);
+  }
+});

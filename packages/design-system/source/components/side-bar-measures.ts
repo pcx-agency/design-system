@@ -31,8 +31,8 @@ export const sideBarMeasures = {
   inner: { depth: 24, line: 20 },
   // The washes: under the pointer, pressed, and the field of the current page in Electric Blue.
   wash: {
-    hover: strengths.faint.percent,
-    pressed: strengths.quiet.percent,
+    hover: strengths.quiet.percent,
+    pressed: strengths.strong.percent,
     current: strengths.quiet.percent,
   },
   // How long the width and the colors take to change.

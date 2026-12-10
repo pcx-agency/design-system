@@ -71,7 +71,7 @@ const ShortSideBar = function ShortSideBar({
 };
 
 // The wash the row of the person keeps while the picture of its menu stands beside it.
-const personOpen = "bg-ink/6 text-ink";
+const personOpen = "bg-ink/quiet text-ink";
 
 // The user menu, shown open: the person at the foot of a short side bar, and the menu beside it,
 // its foot on the foot of the row. While the menu is closed, a picture of it stands in the very
