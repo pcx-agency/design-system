@@ -8,11 +8,12 @@ import { buttonMeasures } from "../source/components/button-measures.ts";
 import { comboBoxMeasures as own } from "../source/components/combo-box-measures.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
 import { layerClasses } from "../source/components/layer.ts";
+import { listClasses } from "../source/components/list-classes.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { baseOf } from "./source-classes.ts";
+import { baseOf, keyForShare, writeOutShared } from "./source-classes.ts";
 
 // The classes of the combo box, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
@@ -21,8 +22,10 @@ const read = function read(name: string) {
     "utf8",
   );
 };
-const source = read("combo-box.tsx");
-const select = read("select.tsx");
+// The part as it is written, and with the classes it takes by name written out.
+const written = read("combo-box.tsx");
+const source = writeOutShared(written);
+const select = writeOutShared(read("select.tsx"));
 const input = read("input.tsx");
 
 // The classes of a named constant in a source.
@@ -101,17 +104,18 @@ test("every piece that draws an element sets its data-slot", () => {
 });
 
 test("a row is the row of the Select, with the wash of the ink under the pointer or the keyboard", () => {
+  // The row of a list, its ink, and the wash, picked by name.
+  assert.match(
+    written,
+    /const rowBase = `\$\{listClasses\.row\} \$\{listClasses\.rowInk\} \$\{listClasses\.rowWash\}`;/,
+  );
   const row = classesOf(source, "rowBase");
-  const selectRow = classesOf(select, "rowBase").filter(
-    (name) => name !== "${rowHighlighted}",
-  );
-  assert.deepEqual(
-    row.filter((name) => !name.startsWith("data-highlighted:")).toSorted(),
-    selectRow.toSorted(),
-  );
+  const atRest = (classes: string[]) =>
+    classes.filter((name) => !name.startsWith("data-highlighted:")).toSorted();
+  assert.deepEqual(atRest(row), atRest(classesOf(select, "rowBase")));
   assert.deepEqual(
     row.filter((name) => name.startsWith("data-highlighted:")),
-    [`data-highlighted:bg-ink/${own.highlight}`],
+    [`data-highlighted:bg-ink/${keyForShare(own.highlight)}`],
   );
   assert.equal(pixelsOf(row, "h"), own.row.height);
   assert.equal(pixelsOf(row, "px"), own.row.padding);
@@ -119,14 +123,12 @@ test("a row is the row of the Select, with the wash of the ink under the pointer
 });
 
 test("a chosen row shows the check in the Select's column of 16 pixels, at the start", () => {
-  assert.deepEqual(
-    classesOf(source, "columnMark"),
-    classesOf(select, "columnMark"),
-  );
+  // The column is the column of a list, which the Select takes too.
   assert.ok(
-    classesOf(source, "columnMark").includes(`size-${own.icon / own.unit}`),
+    listClasses.columnMark.split(" ").includes(`size-${own.icon / own.unit}`),
   );
-  const item = partSource("ComboBoxItem");
+  const item = written.slice(written.indexOf("export const ComboBoxItem ="));
+  assert.match(item, /<span className=\{listClasses\.columnMark\}/);
   assert.match(
     item,
     /<ComboboxPrimitive\.ItemIndicator>\s*<IconCheck \/>\s*<\/ComboboxPrimitive\.ItemIndicator>/,
@@ -172,7 +174,8 @@ test("the list has the padding of the Menu's panel, so a separator reaches its e
 test("the label of a group is the Menu's label", () => {
   const label = partSource("ComboBoxGroupLabel");
   assert.ok(label.includes(`h-${own.label.height / own.unit} `));
-  assert.match(label, /px-3 text-label text-muted-ink uppercase/);
+  assert.match(label, /px-3 text-muted-ink text-label uppercase/);
+  assert.match(written, /classNames\(listClasses\.label, className\)/);
 });
 
 test("the words that say nothing was found stay in the page, and take room only when they speak", () => {

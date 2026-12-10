@@ -15,27 +15,17 @@ import {
 } from "./input-group.tsx";
 import { inputVariants } from "./input.tsx";
 import { layerClasses } from "./layer.ts";
+import { listClasses } from "./list-classes.ts";
 
 // A combo box on Base UI, in parts: a field a person types in to find one choice of a list, or
 // several. The combo box holds the value, the input is the field, and the content is its panel,
 // with rows inside. The keyboard and the screen reader are Base UI's: typing filters, the arrows
 // move through the rows while the focus stays in the field, and the list is read as a listbox.
 //
-// The row and its mark column are written again from the Select's, because `select.tsx` doesn't
-// export them. The one change is the row under the pointer or the keyboard: here it takes the
-// wash of the ink, so the field above it stays the strongest thing in sight. A change to a row of
-// the Select must be made here too, until both take it from one shared place.
-
-// A row is 40 pixels tall on every screen, with no press nudge. It doesn't grow on a touch
-// screen, because rows stand stacked with no room between them. An icon in it is 16 pixels, and
-// its words are in the small style at the semi-bold weight, as the Select's rows are. The row
-// under the pointer or the keyboard has the wash of the ink, which is its focus mark too.
-const rowBase =
-  "relative flex h-10 cursor-default items-center gap-2 rounded-control-in-1 px-3 text-small font-semi-bold text-ink outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-ink data-highlighted:bg-ink/10";
-
-// The mark column of a row: 16 pixels wide, at the start, so the words of every row line up
-// whether it is chosen or not. It is the Select's column.
-const columnMark = "flex size-4 shrink-0 items-center justify-center";
+// A row is the row of a list, as in the Select. The one change is the row under the pointer or
+// the keyboard: here it takes the wash of the ink, so the field above it stays the strongest
+// thing in sight. That wash is its focus mark too.
+const rowBase = `${listClasses.row} ${listClasses.rowInk} ${listClasses.rowWash}`;
 
 export type ComboBoxProps<
   Value,
@@ -213,7 +203,7 @@ export const ComboBoxItem = function ComboBoxItem({
       data-slot="combo-box-item"
       className={classNames(rowBase, className)}
       {...props}>
-      <span className={columnMark} data-slot="combo-box-item-mark">
+      <span className={listClasses.columnMark} data-slot="combo-box-item-mark">
         <ComboboxPrimitive.ItemIndicator>
           <IconCheck />
         </ComboboxPrimitive.ItemIndicator>
@@ -243,10 +233,7 @@ export const ComboBoxGroupLabel = function ComboBoxGroupLabel({
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combo-box-group-label"
-      className={classNames(
-        "flex h-8 items-center px-3 text-label text-muted-ink uppercase",
-        className,
-      )}
+      className={classNames(listClasses.label, className)}
       {...props}
     />
   );
@@ -286,10 +273,7 @@ export const ComboBoxSeparator = function ComboBoxSeparator({
   return (
     <ComboboxPrimitive.Separator
       data-slot="combo-box-separator"
-      className={classNames(
-        "-mx-1 my-1 h-(--line-hairline) bg-line",
-        className,
-      )}
+      className={classNames(listClasses.separator, className)}
       {...props}
     />
   );
@@ -358,7 +342,7 @@ export const ComboBoxChip = function ComboBoxChip({
         data-slot="combo-box-chip-remove"
         aria-label={name}
         className={classNames(
-          "flex size-5 shrink-0 items-center justify-center rounded-control-in-1 text-muted-ink transition-colors duration-motion hover:bg-ink/10 hover:text-ink motion-reduce:transition-none",
+          "flex size-5 shrink-0 items-center justify-center rounded-control-in-1 text-muted-ink transition-colors duration-motion hover:bg-ink/quiet hover:text-ink motion-reduce:transition-none",
           buttonClasses.touch,
           buttonClasses.focus,
           buttonClasses.disabled,

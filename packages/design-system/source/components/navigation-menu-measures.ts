@@ -5,6 +5,8 @@
 //
 // Its popup is the panel of the Menu, so the unit, the room to its trigger, the room to the edge
 // of the window and the time of its motion are read from the Menu's measures, never typed twice.
+import { strengths } from "../strengths.ts";
+
 import { menuMeasures } from "./menu-measures.ts";
 
 export const navigationMenuMeasures = {
@@ -18,7 +20,7 @@ export const navigationMenuMeasures = {
   // The room between two items of the bar, and between two lines of a bar that wraps.
   gap: 4,
   // The wash of the ink under the pointer and while a panel is open, in percent.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // The press a touch screen takes on an item of the bar, each way.
   touch: 44,
   // A link inside a panel: its height with a name only, its height with a line of description,

@@ -9,6 +9,7 @@ import { classNames } from "../class-names.ts";
 import type { ClassNamed } from "../class-names.ts";
 
 import { IconCheck, IconChevron } from "./icons.tsx";
+import { listClasses } from "./list-classes.ts";
 
 // A menu of actions on Base UI, in parts: the menu holds the state, the trigger opens it, and
 // the content is its panel, with rows inside. Any element can be the trigger, through
@@ -19,28 +20,20 @@ import { IconCheck, IconChevron } from "./icons.tsx";
 // those 4 pixels (`rounded-control-in-1`). If the padding of the panel changes, so must that
 // class on every row.
 
-// The row under the pointer or the keyboard is a solid field in Electric Blue, and its text,
-// icon and shortcut take the letters of that field. That field is also its focus mark.
-const rowHighlighted =
-  "data-highlighted:bg-electric-blue-fill data-highlighted:text-electric-blue-fill-ink data-highlighted:[&_svg]:text-electric-blue-fill-ink";
-
 // A row that deletes has the same field, in the error roles: at rest its words and icon take
 // the error ink, and under the pointer or the keyboard it is a solid field in the error fill,
 // with the letters of that fill. It never shows Electric Blue.
 const rowDeletingHighlighted =
   "data-highlighted:bg-error-fill data-highlighted:text-error-fill-ink data-highlighted:[&_svg]:text-error-fill-ink";
 
-// A row is 40 pixels tall on every screen, and has no press nudge. It doesn't grow on a touch
-// screen, because rows stand stacked with no room between them, so a taller target would cover
-// the row beside it. An icon in it is 16 pixels. Its words are in the small style at the
-// semi-bold weight, as a button is. Every part that is a row takes these classes. The colors
-// are not here: they are the look of the row, below.
-const rowBase =
-  "group/menu-item relative flex h-10 cursor-default items-center gap-2 rounded-control-in-1 px-3 text-small font-semi-bold outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+// A row is the row of a list. It is a group, so its shortcut reads its state. Every part that
+// is a row takes these classes. The colors are not here: they are the look of the row, below.
+const rowBase = `group/menu-item ${listClasses.row}`;
 
-// The colors of an ordinary row: ink words, an icon in the muted ink, and the Electric Blue
-// field.
-const rowDefault = `text-ink [&_svg]:text-muted-ink ${rowHighlighted}`;
+// The colors of an ordinary row: ink words, an icon in the muted ink, and under the pointer or
+// the keyboard the solid field in Electric Blue, whose letters its text, its icon and its
+// shortcut take. That field is also its focus mark.
+const rowDefault = `${listClasses.rowInk} ${listClasses.rowSolid}`;
 
 // The colors of a row that deletes. Its keys stay in the muted ink at rest, as the keys of
 // every row do.
@@ -140,10 +133,7 @@ export const MenuLabel = function MenuLabel({
   return (
     <MenuPrimitive.GroupLabel
       data-slot="menu-label"
-      className={classNames(
-        "flex h-8 items-center px-3 text-label text-muted-ink uppercase",
-        className,
-      )}
+      className={classNames(listClasses.label, className)}
       {...props}
     />
   );
@@ -212,7 +202,7 @@ export const MenuInnerTrigger = function MenuInnerTrigger({
       data-slot="menu-inner-trigger"
       className={classNames(
         rowLook(),
-        "data-popup-open:not-data-highlighted:bg-ink/10",
+        "data-popup-open:not-data-highlighted:bg-ink/quiet",
         className,
       )}
       {...props}>
@@ -245,10 +235,6 @@ export const MenuInnerContent = function MenuInnerContent({
   );
 };
 
-// The mark column of a row that can be on: 16 pixels wide, at the start, so the words of every
-// such row line up.
-const columnMark = "flex size-4 shrink-0 items-center justify-center";
-
 export type PropsForMenuCheck = ClassNamed<MenuPrimitive.CheckboxItem.Props>;
 
 // A row that is on or off. A check stands in its column while it is on.
@@ -262,7 +248,7 @@ export const MenuCheck = function MenuCheck({
       data-slot="menu-check-item"
       className={classNames(rowLook(), className)}
       {...props}>
-      <span className={columnMark} data-slot="menu-check-mark">
+      <span className={listClasses.columnMark} data-slot="menu-check-mark">
         <MenuPrimitive.CheckboxItemIndicator>
           <IconCheck />
         </MenuPrimitive.CheckboxItemIndicator>
@@ -295,7 +281,7 @@ export const MenuRadioItem = function MenuRadioItem({
       data-slot="menu-radio-item"
       className={classNames(rowLook(), className)}
       {...props}>
-      <span className={columnMark} data-slot="menu-radio-mark">
+      <span className={listClasses.columnMark} data-slot="menu-radio-mark">
         <MenuPrimitive.RadioItemIndicator>
           <i className="block size-1.5 rounded-full bg-current" />
         </MenuPrimitive.RadioItemIndicator>
@@ -315,10 +301,7 @@ export const MenuSeparator = function MenuSeparator({
   return (
     <MenuPrimitive.Separator
       data-slot="menu-separator"
-      className={classNames(
-        "-mx-1 my-1 h-(--line-hairline) bg-line",
-        className,
-      )}
+      className={classNames(listClasses.separator, className)}
       {...props}
     />
   );

@@ -13,6 +13,8 @@ import { navigationMenuMeasures as measures } from "../source/components/navigat
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // The classes of the navigation menu, read from its source: a test can't run the component.
 const source = readFileSync(
   new URL("../source/components/navigation-menu.tsx", import.meta.url),
@@ -123,8 +125,11 @@ test("the measures hold an item of the bar: height, padding, gap, chevron and wa
   for (const name of ["text-small", "font-semi-bold", "text-ink"]) {
     assert.ok(item.includes(name), name);
   }
-  assert.ok(item.includes(`hover:bg-ink/${measures.wash}`));
-  assert.match(trigger, new RegExp(`data-popup-open:bg-ink/${measures.wash}`));
+  assert.ok(item.includes(`hover:bg-ink/${keyForShare(measures.wash)}`));
+  assert.match(
+    trigger,
+    new RegExp(`data-popup-open:bg-ink/${keyForShare(measures.wash)}`),
+  );
 });
 
 test("the bar wraps, with the measured gap, and never scrolls sideways", () => {
@@ -159,7 +164,7 @@ test("a link of a panel is a row of the measured height, with a name and one lin
     2 * measures.row.block + 2 * small.lineHeightPixels,
   );
   assert.ok(row.includes("text-small"));
-  assert.ok(row.includes(`hover:bg-ink/${measures.wash}`));
+  assert.ok(row.includes(`hover:bg-ink/${keyForShare(measures.wash)}`));
   assert.match(
     partSource("NavigationMenuLink"),
     /className="text-small text-muted-ink"/,

@@ -8,19 +8,6 @@ import { strengths } from "../source/strengths.ts";
 
 const folder = new URL("../source/components/", import.meta.url);
 
-// The parts of a list keep their own washes for now: another change takes their rows and their
-// panel to one shared place.
-const listParts = new Set([
-  "combo-box.tsx",
-  "command.tsx",
-  "context-menu.tsx",
-  "layer.ts",
-  "menu-bar.tsx",
-  "menu.tsx",
-  "navigation-menu.tsx",
-  "select.tsx",
-]);
-
 test("the theme names every strength after the slash of a color utility", () => {
   const css = themeCss();
   for (const [key, strength] of Object.entries(strengths)) {
@@ -40,7 +27,6 @@ test("no part writes the number of a named strength after the slash of a color",
   );
   const breaches = readdirSync(folder)
     .filter((name) => /\.tsx?$/.test(name) && !name.endsWith("-measures.ts"))
-    .filter((name) => !listParts.has(name))
     .flatMap((name) =>
       [
         ...readFileSync(new URL(name, folder), "utf8")

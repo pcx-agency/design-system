@@ -3,6 +3,8 @@
 // classes, and a test holds the two together. Sizes are in pixels and times in milliseconds.
 // What the Combo box shares with the Menu is read from the Menu's data, what it shares with the
 // field and its height from the Input's, and its touch target from the Button's.
+import { strengths } from "../strengths.ts";
+
 import { buttonMeasures } from "./button-measures.ts";
 import { inputMeasures } from "./input-measures.ts";
 import { menuMeasures } from "./menu-measures.ts";
@@ -47,7 +49,7 @@ export const comboBoxMeasures = {
   // The words that say nothing was found, as tall as a list of one row.
   empty: 48,
   // The wash of the ink under the row with the pointer or the keyboard, in percent.
-  highlight: 10,
+  highlight: strengths.quiet.percent,
   windowRoom: menuMeasures.windowRoom,
   motion: menuMeasures.motion,
   // The count of exported parts.

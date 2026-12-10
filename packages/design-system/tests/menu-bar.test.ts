@@ -16,6 +16,8 @@ import { menuMeasures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare, writeOutShared } from "./source-classes.ts";
+
 // The classes of the part, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
   return readFileSync(
@@ -24,7 +26,7 @@ const read = function read(name: string) {
   );
 };
 const source = read("menu-bar.tsx");
-const menu = read("menu.tsx");
+const menu = writeOutShared(read("menu.tsx"));
 
 // A file of the installed Base UI, so the keys the page lists are held to the code that
 // answers them.
@@ -131,8 +133,10 @@ test("the measures hold a trigger: height, padding, the small semi-bold ink and 
   for (const name of ["text-small", "font-semi-bold", "text-ink"]) {
     assert.ok(trigger.includes(name), name);
   }
-  assert.ok(trigger.includes(`hover:bg-ink/${measures.wash}`));
-  assert.ok(trigger.includes(`data-popup-open:bg-ink/${measures.wash}`));
+  assert.ok(trigger.includes(`hover:bg-ink/${keyForShare(measures.wash)}`));
+  assert.ok(
+    trigger.includes(`data-popup-open:bg-ink/${keyForShare(measures.wash)}`),
+  );
   assert.ok(trigger.includes("rounded-control"));
 });
 
