@@ -9,6 +9,7 @@ import { classNames } from "../class-names.ts";
 import type { ClassNamed } from "../class-names.ts";
 
 import { IconCheck, IconChevron } from "./icons.tsx";
+import { layerClasses } from "./layer.ts";
 import { listClasses } from "./list-classes.ts";
 
 // A menu of actions on Base UI, in parts: the menu holds the state, the trigger opens it, and
@@ -47,10 +48,6 @@ const rowLook = cva(rowBase, {
   },
   defaultVariants: { variant: "default" },
 });
-
-// The panel moves in from the side of its trigger, and fades. With reduced motion it only appears.
-const motionPanel =
-  "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1 data-[side=right]:data-starting-style:-translate-x-1 data-[side=right]:data-ending-style:-translate-x-1 data-[side=left]:data-starting-style:translate-x-1 data-[side=left]:data-ending-style:translate-x-1";
 
 export type MenuProps = MenuPrimitive.Root.Props;
 
@@ -94,7 +91,7 @@ export const MenuContent = function MenuContent({
   return (
     <MenuPrimitive.Portal container={container}>
       <MenuPrimitive.Positioner
-        className="isolate z-50 outline-none"
+        className={layerClasses.positioner}
         align={align}
         alignOffset={alignOffset}
         side={side}
@@ -104,8 +101,9 @@ export const MenuContent = function MenuContent({
         <MenuPrimitive.Popup
           data-slot="menu-content"
           className={classNames(
-            "max-h-(--available-height) min-w-48 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-control border border-strong-line bg-ground/82 p-1 backdrop-blur-[14px] outline-none",
-            motionPanel,
+            layerClasses.panel,
+            layerClasses.motion,
+            "max-h-(--available-height) min-w-48 origin-(--transform-origin) overflow-x-hidden overflow-y-auto p-1",
             className,
           )}
           {...props}
