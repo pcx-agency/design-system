@@ -6,11 +6,23 @@ import {
   SideBarProvider,
   SideBarTrigger,
 } from "@pcx-agency/design-system/components/side-bar";
+import {
+  AnchorForTrail,
+  ItemForTrail,
+  ListForTrail,
+  PageForTrail,
+  SeparatorForTrail,
+  Trail,
+} from "@pcx-agency/design-system/components/trail";
 import type { ReactNode } from "react";
 
+import { sampleAddress, stayOnPage } from "./sample-link";
 import { sideBarLabel } from "./side-bar-data";
 
 type PropsForSideBarWindow = {
+  // What the window shows, in a few words, such as "slides away". The side bar and the trail of
+  // the window say it after their own name, so no two landmarks of the page share a name.
+  name: string;
   // The size of the window, as classes.
   box: string;
   collapsible?: "offcanvas" | "icon" | "none";
@@ -32,10 +44,11 @@ type PropsForSideBarWindow = {
 
 // A box of fixed height with a line and the corner of a control, which plays the window of the
 // studio's tool: the side bar at its left, and the page beside it, under a bar that holds the
-// trigger and the place of the page. The page scrolls inside the box. The page of these
-// guidelines has its own `main`, so the inset is a `div` here. Every window of the page stands
-// in one of these.
+// trigger and the trail of the page, drawn by the Trail: the group as a link, then the page. The
+// page scrolls inside the box. The page of these guidelines has its own `main`, so the inset is a
+// `div` here. Every window of the page stands in one of these.
 export const SideBarWindow = function SideBarWindow({
+  name,
   box,
   collapsible = "offcanvas",
   open,
@@ -53,7 +66,7 @@ export const SideBarWindow = function SideBarWindow({
       onOpenChange={onOpenChange}
       hasShortcut={hasShortcut}
       className={`overflow-hidden rounded-control border border-line ${box}`}>
-      <SideBar label={sideBarLabel} collapsible={collapsible}>
+      <SideBar label={`${sideBarLabel}, ${name}`} collapsible={collapsible}>
         {navigation}
       </SideBar>
       <SideBarInset
@@ -62,17 +75,27 @@ export const SideBarWindow = function SideBarWindow({
         <div
           className={`flex h-14 shrink-0 items-center gap-3 border-b border-line ${collapsible === "none" ? "px-8" : "px-4"}`}>
           {collapsible === "none" ? null : <SideBarTrigger />}
-          <p className="flex min-w-0 items-center gap-2 text-small font-semi-bold">
-            <span className="text-muted-ink">{place}</span>
-            {page === undefined ? null : (
-              <span className="flex min-w-0 items-center gap-2 text-ink">
-                <span className="text-muted-ink" aria-hidden="true">
-                  /
-                </span>
-                <span className="truncate">{page}</span>
-              </span>
-            )}
-          </p>
+          <Trail label={`Trail, ${name}`} className="min-w-0">
+            <ListForTrail>
+              <ItemForTrail>
+                {page === undefined ? (
+                  <PageForTrail>{place}</PageForTrail>
+                ) : (
+                  <AnchorForTrail
+                    href={sampleAddress(`/${place.toLowerCase()}`)}
+                    onClick={stayOnPage}>
+                    {place}
+                  </AnchorForTrail>
+                )}
+                {page === undefined ? null : <SeparatorForTrail />}
+              </ItemForTrail>
+              {page === undefined ? null : (
+                <ItemForTrail>
+                  <PageForTrail>{page}</PageForTrail>
+                </ItemForTrail>
+              )}
+            </ListForTrail>
+          </Trail>
         </div>
         <div className="px-8 pt-8 pb-4 max-phone:px-5 max-phone:pt-6">
           {children}

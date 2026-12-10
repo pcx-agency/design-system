@@ -99,6 +99,7 @@ export const SideBarCollapse = function SideBarCollapse() {
             description={kind.description}
             code={kind.code}>
             <SideBarWindow
+              name={kind.name.toLowerCase()}
               box={boxes[kind.key]}
               collapsible={kind.key}
               open={open[kind.key]}

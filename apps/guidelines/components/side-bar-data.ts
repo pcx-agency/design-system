@@ -179,9 +179,9 @@ export type CollapseKind = {
 export const collapseKinds: readonly CollapseKind[] = [
   {
     key: "icon",
-    name: "Narrows to marks",
+    name: "Narrows to icons",
     description:
-      "Closed, the side bar keeps a column of marks, with the tile at its head and the person at its foot. A hint names each row beside it, on hover and on focus.",
+      "Closed, the side bar keeps a column of icons, with the tile at its head and the person at its foot. A hint names each row beside it, on hover and on focus.",
     code: 'collapsible="icon"',
   },
   {
@@ -204,7 +204,7 @@ export const collapseKinds: readonly CollapseKind[] = [
 export const collapseWords = {
   open: "Open",
   away: "Slid away",
-  narrowed: "Narrowed to marks",
+  narrowed: "Narrowed to icons",
   always: "Always open",
 } as const;
 
@@ -218,14 +218,14 @@ export type SideBarPiece = {
   code: string;
 };
 
-// The pieces of the side bar, each in a short side bar of its own, in the order of the page.
+// The parts of the side bar, each in a short side bar of its own, in the order of the page.
 export const sideBarPieces: readonly SideBarPiece[] = [
   {
     key: "header",
     name: "Header",
     description:
       "The workspace stands at the head: a tile in Electric Blue, its name and a second line. A press opens the menu of the studio, under the row.",
-    code: 'SideBarButton size="large"',
+    code: '<SideBarButton size="large" />',
   },
   {
     key: "groups",
@@ -245,7 +245,7 @@ export const sideBarPieces: readonly SideBarPiece[] = [
     key: "inner",
     name: "Inner list",
     description:
-      "A row with a chevron opens the rows under it. Their words start on the line of the words above, behind a hairline under the mark.",
+      "A row with a chevron opens the rows under it. Their words start on the line of the words above, behind a hairline under the icon.",
     code: "SideBarInnerList",
   },
   {
@@ -257,9 +257,9 @@ export const sideBarPieces: readonly SideBarPiece[] = [
   },
   {
     key: "narrowed",
-    name: "Narrowed to marks",
+    name: "Narrowed to icons",
     description:
-      "Narrowed, every row is a square of 40 with its mark, and the tile and the person keep their place. Point at a mark to read its name in a hint.",
+      "Narrowed, every row is a square of 40 with its icon, and the tile and the person keep their place. Point at an icon to read its name in a hint.",
     code: 'collapsible="icon"',
   },
 ];
@@ -277,7 +277,7 @@ export const sideBarStates: readonly SideBarState[] = [
     key: "rest",
     name: "Rest",
     description:
-      "A row at rest is quiet: its mark and its words in the muted ink, with no field. Point at a row here, or move to it with the Tab key.",
+      "A row at rest is quiet: its icon and its words in the muted ink, with no field. Point at a row here, or move to it with the Tab key.",
     code: "SideBarLink",
   },
   {
@@ -305,15 +305,15 @@ export const sideBarStates: readonly SideBarState[] = [
     key: "current",
     name: "Current page",
     description:
-      "The page a person is on is the one row with a field at rest: a wash of Electric Blue, with its mark and its words in the ink of that blue.",
-    code: 'aria-current="page"',
+      "The page a person is on is the one row with a field at rest: a wash of Electric Blue, with its icon and its words in the ink of that blue.",
+    code: "isCurrent",
   },
   {
     key: "disabled",
     name: "Disabled",
     description:
-      "A row that can't be used yet stands at half strength and takes no press, such as the archive of a studio that has archived nothing.",
-    code: "data-disabled",
+      "A row that can't be used yet is half as strong and takes no press, such as the archive of a studio that has archived nothing.",
+    code: "disabled",
   },
 ];
 
@@ -566,8 +566,8 @@ export const destinations: Record<string, Destination> = {
   },
 };
 
-// The words of the full example.
-export const exampleWords = {
+// The words of the read-outs beside the whole tool.
+export const wordsForTool = {
   page: "Last page opened",
   action: "Last menu row",
   state: "Side bar",
