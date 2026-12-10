@@ -129,21 +129,21 @@ export const statesForHoverCard: readonly StateForHoverCard[] = [
     key: "rest",
     name: "Rest",
     description:
-      "Closed, the card is not in the page at all. The link is a real link, with a dashed line under it.",
+      "Closed, the panel is not in the page at all. The link is a real link, with a dashed line under it.",
     code: "href",
   },
   {
     key: "open",
     name: "Open",
     description:
-      "While the card is open, the line under the link turns solid. The pointer at rest on the link opens it, and a touch screen never does.",
+      "While the panel is open, the line under the link turns solid. The pointer at rest on the link opens it, and a touch screen never does.",
     code: "data-popup-open",
   },
   {
     key: "focus",
     name: "Focus",
     description:
-      "From the keyboard, the strong line stands around the link, and the card opens.",
+      "From the keyboard, the strong line stands around the link, and the panel opens.",
     code: "outline-focus",
   },
 ];

@@ -40,12 +40,12 @@ const controls: Record<string, ReactNode> = {
 };
 
 // The states of the link. The rest one is live. The open and focus ones are pictures of the
-// link in its look, so they show without a pointer: the card itself stands in the figure and
-// the examples, as a panel beside its link is never held open in a list.
+// link in its look, so they show without a pointer: the card itself stands open in the figure
+// and in the sides above.
 export const StatesForHoverCard = function StatesForHoverCard() {
   return (
     <StatesSection
-      text="What the link shows at rest, while its card is open and from the keyboard. A hover card has no statuses: it only previews."
+      text="What the link shows at rest, while its panel is open and from the keyboard. A hover card has no statuses: it only previews."
       width="large"
       states={statesForHoverCard}
       live="rest">
