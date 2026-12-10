@@ -103,19 +103,22 @@ test("every piece that draws an element sets its data-slot", () => {
   assert.doesNotMatch(partSource("ComboBox"), /data-slot=/);
 });
 
-test("a row is the row of the Select, with the wash of the ink under the pointer or the keyboard", () => {
-  // The row of a list, its ink, and the wash, picked by name.
+test("a row is the row of the Select, with its Electric Blue field under the pointer or the keyboard", () => {
+  // The row of a list, its ink, and the solid field, picked by name.
   assert.match(
     written,
-    /const rowBase = `\$\{listClasses\.row\} \$\{listClasses\.rowInk\} \$\{listClasses\.rowWash\}`;/,
+    /const rowBase = `\$\{listClasses\.row\} \$\{listClasses\.rowInk\} \$\{listClasses\.rowSolid\}`;/,
   );
   const row = classesOf(source, "rowBase");
-  const atRest = (classes: string[]) =>
-    classes.filter((name) => !name.startsWith("data-highlighted:")).toSorted();
-  assert.deepEqual(atRest(row), atRest(classesOf(select, "rowBase")));
+  assert.deepEqual(row.toSorted(), classesOf(select, "rowBase").toSorted());
+  // The words and the check of the highlighted row take the letters of the field.
   assert.deepEqual(
-    row.filter((name) => name.startsWith("data-highlighted:")),
-    [`data-highlighted:bg-ink/${keyForShare(own.highlight)}`],
+    row.filter((name) => name.startsWith("data-highlighted:")).toSorted(),
+    [
+      "data-highlighted:[&_svg]:text-electric-blue-fill-ink",
+      "data-highlighted:bg-electric-blue-fill",
+      "data-highlighted:text-electric-blue-fill-ink",
+    ],
   );
   assert.equal(pixelsOf(row, "h"), own.row.height);
   assert.equal(pixelsOf(row, "px"), own.row.padding);
@@ -245,10 +248,20 @@ test("a chip is 24 pixels tall, with a quiet Slate hairline, the corner of a con
   const remove =
     /ChipRemove[\s\S]*?<\/ComboboxPrimitive\.ChipRemove>/.exec(chip)?.[0] ?? "";
   assert.equal(pixelsOf(wordsOf(remove), "size"), own.chip.remove);
+  // The cross is in the ink, as the cross that clears the field, with the wash of the ink under
+  // the pointer. Its mark of 12 pixels takes a stroke of 2, a pixel and a half as drawn, the
+  // line of a mark of 16 at the stroke of the set, as the sort chevrons of the Table do.
   assert.match(
     remove,
-    new RegExp(`<IconClose className="size-${own.chip.mark / own.unit}" />`),
+    new RegExp(
+      `<IconClose className="size-${own.chip.mark / own.unit}" strokeWidth=\\{2\\} />`,
+    ),
   );
+  const removeWords = wordsOf(remove);
+  assert.ok(removeWords.includes("text-ink"));
+  assert.ok(removeWords.includes(`hover:bg-ink/${keyForShare(own.chip.wash)}`));
+  assert.ok(!removeWords.some((name) => name.includes("muted")));
+  assert.equal((2 * own.chip.mark) / 16, 1.5);
   for (const name of ["touch", "focus", "disabled"]) {
     assert.match(remove, new RegExp(`buttonClasses\\.${name}`), name);
   }
@@ -361,13 +374,12 @@ test("nothing in the combo box types a color, a shadow or an icon library", () =
 const floor = 4.5;
 const lineFloor = 3;
 
-test("the letters of the row under the pointer reach AA on the wash of the ink in both themes", () => {
+test("the letters and the check of the row under the pointer reach AA on its Electric Blue field in both themes", () => {
   for (const theme of themes) {
     const document = themeDocument(theme);
-    const ground = resolveColor(document, "role.ground").hex;
-    const ink = resolveColor(document, "role.ink").hex;
-    const wash = mixOnto(ink, ground, own.highlight / 100);
-    const ratio = contrastRatio(ink, wash);
+    const fill = resolveColor(document, "role.electric-blue-fill").hex;
+    const letters = resolveColor(document, "role.electric-blue-fill-ink").hex;
+    const ratio = contrastRatio(letters, fill);
     assert.ok(ratio >= floor, `${theme}: ${ratio.toFixed(2)}`);
   }
 });
@@ -380,10 +392,13 @@ test("the placeholder, a group label and the words of nothing found reach AA on 
     const muted = resolveColor(document, "role.muted-ink").hex;
     const ratio = contrastRatio(muted, ground);
     assert.ok(ratio >= floor, `${theme}: ${ratio.toFixed(2)}`);
-    // The chevron and the cross of a chip stay in the muted ink on the wash of a button.
-    const wash = mixOnto(ink, ground, own.highlight / 100);
-    const mark = contrastRatio(muted, wash);
-    assert.ok(mark >= lineFloor, `${theme} mark: ${mark.toFixed(2)}`);
+    // The chevron stays in the muted ink, and the cross of a chip is in the ink, on the wash of
+    // a button under the pointer.
+    const wash = mixOnto(ink, ground, own.chip.wash / 100);
+    const chevron = contrastRatio(muted, wash);
+    assert.ok(chevron >= lineFloor, `${theme} chevron: ${chevron.toFixed(2)}`);
+    const cross = contrastRatio(ink, wash);
+    assert.ok(cross >= floor, `${theme} cross: ${cross.toFixed(2)}`);
   }
 });
 
