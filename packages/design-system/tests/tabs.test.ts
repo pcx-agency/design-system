@@ -264,7 +264,7 @@ test("the pill look draws the numbers of the measures: the list, the tab, the ro
 
 test("the pill look is the pill look of the Toggle group", () => {
   const toggleGroup = readFileSync(
-    new URL("../source/components/toggle-group.tsx", import.meta.url),
+    new URL("../source/components/toggle-group-classes.ts", import.meta.url),
     "utf8",
   );
   for (const name of [

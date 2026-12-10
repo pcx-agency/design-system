@@ -10,11 +10,16 @@ import { sheetMeasures } from "../source/components/sheet-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-// The classes of the dialog, read from its source: a test can't run the component itself.
-const source = readFileSync(
-  new URL("../source/components/dialog.tsx", import.meta.url),
+// The classes of the dialog, read from its source: a test can't run the component itself. They
+// stand in a file of their own, which a server can use, and the checks read it with the part.
+const dialogClasses = readFileSync(
+  new URL("../source/components/dialog-classes.ts", import.meta.url),
   "utf8",
 );
+const source = `${dialogClasses}\n${readFileSync(
+  new URL("../source/components/dialog.tsx", import.meta.url),
+  "utf8",
+)}`;
 
 // The classes of one entry of `dialogClasses`.
 const classesOf = function classesOf(name: string) {

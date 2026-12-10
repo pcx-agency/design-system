@@ -9,7 +9,8 @@ import type { ClassNamed } from "../class-names.ts";
 
 import { Button } from "./button.tsx";
 import type { ButtonProps } from "./button.tsx";
-import { classesForDialog, DialogModality } from "./dialog.tsx";
+import { classesForDialog } from "./dialog-classes.ts";
+import { DialogModality } from "./dialog.tsx";
 import { layerClasses } from "./layer.ts";
 
 // The Alert dialog stands on the surface of the Dialog, which gives it its classes. It differs

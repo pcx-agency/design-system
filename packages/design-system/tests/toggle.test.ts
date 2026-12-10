@@ -20,10 +20,20 @@ const read = function read(name: string) {
   );
 };
 
+// A part and the classes it reads from a file of their own, which a server can call, as one
+// source: the classes first, then the part.
+const sourceOf = function sourceOf(name: string) {
+  const classes = readFileSync(
+    new URL(`../source/components/${name}-classes.ts`, import.meta.url),
+    "utf8",
+  );
+  return `${classes}\n${read(name)}`;
+};
+
 // The strings the sources share as constants, by name, such as `toggleBase`.
 const constants = new Map<string, string>();
 for (const name of ["toggle"]) {
-  for (const [, key = "", , value = ""] of read(name).matchAll(
+  for (const [, key = "", , value = ""] of sourceOf(name).matchAll(
     /^(?:export )?const (\w+) =\s*(["`])((?:(?!\2)[^])*)\2;/gm,
   )) {
     constants.set(key, value);
@@ -41,7 +51,7 @@ const expand = function expand(source: string): string {
 };
 
 const button = read("button");
-const toggle = expand(read("toggle"));
+const toggle = expand(sourceOf("toggle"));
 
 // A class that sets the color of a line, with the variants in front of it taken off.
 const lineColor = /^border-(transparent|\(color:)/;

@@ -21,7 +21,6 @@ const read = function read(name: string) {
   );
 };
 const source = read("alert-dialog.tsx");
-const dialog = read("dialog.tsx");
 const button = read("button.tsx");
 
 // The source of one exported part, up to the next one.
@@ -81,7 +80,7 @@ test("its numbers are the Dialog's, and it takes the surface of the Dialog witho
   assert.doesNotMatch(source, /width\?:|widths\[/);
   assert.match(
     source,
-    /import \{ classesForDialog, DialogModality \} from "\.\/dialog\.tsx"/,
+    /import \{ classesForDialog \} from "\.\/dialog-classes\.ts";\nimport \{ DialogModality \} from "\.\/dialog\.tsx"/,
   );
   assert.match(source, /useContext\(DialogModality\)/);
   assert.match(partSource("AlertDialogContent"), /classesForDialog\.popup/);
@@ -235,5 +234,5 @@ test("Base UI forces the alert dialog modal and keeps a press outside from closi
   assert.match(code, /const disablePointerDismissal = isAlertDialog \|\|/);
   assert.match(code, /'alertdialog'/);
   // The Dialog is the part the alert dialog shares its surface with.
-  assert.match(dialog, /export const classesForDialog/);
+  assert.match(read("dialog-classes.ts"), /export const classesForDialog/);
 });

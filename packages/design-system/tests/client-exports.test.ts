@@ -4,7 +4,7 @@ import { test } from "node:test";
 
 // A server component of a Next app that imports a module with "use client" gets a reference to
 // each export, not the export itself. It can render a component from there, but it can't call a
-// function or read a value. So a client module exports components and types only, and the
+// function or read a value. So a client module exports components, hooks and types only, and the
 // classes of a part, which a server may want to call, stand in a file of their own beside it.
 const folder = new URL("../source/components/", import.meta.url);
 
@@ -21,8 +21,10 @@ const clientModules = readdirSync(folder)
   .map((name) => ({ name, code: uncommented(name) }))
   .filter(({ code }) => /^\s*"use client";/.test(code));
 
-// The names a file exports that are neither a component nor a type. A component is written
-// `export const Name = function Name`, with a capital first letter.
+// The names a file exports that are neither a component, a hook nor a type. A component is
+// written `export const Name = function Name`, with a capital first letter. A hook, named `use`
+// and a capital, is allowed: a hook can only be called from a client component, so it loses
+// nothing by living in a client module.
 const otherExports = function otherExports(code: string): string[] {
   const names: string[] = [];
   for (const match of code.matchAll(
@@ -42,45 +44,44 @@ const otherExports = function otherExports(code: string): string[] {
     }
   }
   if (/^export\s+default\b/m.test(code)) names.push("default");
-  return names;
+  return names.filter((name) => !/^use[A-Z]/.test(name));
 };
 
-// The client modules that still export something else, each with the names, waiting for a fix in
-// their own part. Each is an open point. A record that no longer applies fails, so the list stays
-// true.
+// Exports that stay in their client module, each with its reason.
+const exceptions: Record<string, string> = {
+  "toast.tsx toast": "A toast can only be raised from the client.",
+  "dialog.tsx DialogModality":
+    "The modality is a context that a client part reads.",
+};
+
+// Exports that still break the rule, each waiting for a fix in its own part. A record that no
+// longer applies fails, so the list stays true.
 const waiting: Record<string, string> = {
-  "carousel.tsx": "useCarousel",
-  "dialog.tsx": "classesForDialog DialogModality",
-  "item.tsx": "itemMediaVariants",
-  "resizable.tsx": "useResizableControls",
-  "sheet.tsx": "sheetClasses",
-  "side-bar.tsx": "useSideBar",
-  "toast.tsx": "toast",
-  "toggle-group.tsx": "toggleGroupVariants",
+  "item.tsx itemMediaVariants": "The Lead moves it after the lanes are joined.",
+  "sheet.tsx sheetClasses": "The Lead moves it after the lanes are joined.",
 };
 
 test("the folder holds client modules to check", () => {
   assert.ok(clientModules.length > 0);
 });
 
-test("a client module exports components and types only", () => {
-  const found = new Map(
-    clientModules
-      .map(({ name, code }) => [name, otherExports(code).join(" ")] as const)
-      .filter(([, names]) => names !== ""),
+test("a client module exports components, hooks and types only", () => {
+  const found = clientModules.flatMap(({ name, code }) =>
+    otherExports(code).map((exported) => `${name} ${exported}`),
   );
+  const recorded = { ...exceptions, ...waiting };
   const messages = [
-    ...[...found]
-      .filter(([name, names]) => waiting[name] !== names)
+    ...found
+      .filter((key) => !Object.hasOwn(recorded, key))
       .map(
-        ([name, names]) =>
-          `${name}: exports ${names}, which a server component can't call. Move it into a file of its own beside the part, with no "use client".`,
+        (key) =>
+          `${key}: a server component can't call it. Move it into a file of its own beside the part, with no "use client".`,
       ),
-    ...Object.keys(waiting)
-      .filter((name) => !found.has(name))
+    ...Object.keys(recorded)
+      .filter((key) => !found.includes(key))
       .map(
-        (name) =>
-          `${name}: recorded as waiting, but it keeps the rule now. Take it out of the list.`,
+        (key) =>
+          `${key}: recorded, but the file keeps the rule now. Take it out of the list.`,
       ),
   ];
   assert.deepEqual(messages, []);

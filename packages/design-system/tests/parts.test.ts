@@ -182,6 +182,8 @@ const notParts: Record<string, string> = {
   "button-classes.ts": "the classes of the button that other parts take",
   "button-group-classes.ts":
     "the classes of the Button group, which a server can call",
+  "dialog-classes.ts":
+    "the classes of the Dialog and the Alert dialog, which a server can use",
   "icons.tsx": "the marks the parts draw, which no part names as its own",
   "layer.ts": "the classes that every layer shares",
   "one-time-code-classes.ts":
@@ -189,6 +191,10 @@ const notParts: Record<string, string> = {
   "pagination-state.ts":
     "the decision of a link of the Pagination, in a file a test can run",
   "slider-classes.ts": "the classes of the Slider, which a server can call",
+  "toggle-classes.ts":
+    "the classes of the Toggle and of the items of its group, which a server can call",
+  "toggle-group-classes.ts":
+    "the classes of the Toggle group, which a server can call",
   "status-marks.tsx": "the ink, the mark and the word of each status",
   "status-tile.tsx": "the tile that the Alert and the Toast draw a status in",
 };
@@ -670,8 +676,8 @@ const valuesApart: Record<string, string> = {
     "The field is the ink at 10 percent over the ground of a group, where it must hide the avatar under it, and over nothing elsewhere.",
   "check.tsx rounded-[calc(var(--radius-control)/2)]":
     "The corner is half the corner of a control: no utility draws half of it.",
-  "dialog.tsx max-h-[calc(100dvh-2rem)]": lessTheRoom,
-  "dialog.tsx w-[calc(100%-2rem)]": lessTheRoom,
+  "dialog-classes.ts max-h-[calc(100dvh-2rem)]": lessTheRoom,
+  "dialog-classes.ts w-[calc(100%-2rem)]": lessTheRoom,
   "drawer.tsx [--drawer-rest:translate3d(0,calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px)),0)]":
     drawerSwipe,
   "drawer.tsx [--drawer-rest:translate3d(var(--drawer-swipe-movement-x,0px),0,0)]":
@@ -705,14 +711,18 @@ const valuesApart: Record<string, string> = {
     reasonForTrack,
   "slider-classes.ts [--slider-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
     reasonForTrack,
-  "toggle.tsx [--toggle-line:color-mix(in_srgb,var(--role-*)_40%,transparent)]":
+  "toggle-classes.ts [--toggle-line:color-mix(in_srgb,var(--role-*)_40%,transparent)]":
     "The line is the ink at 40 percent, as in the outline button.",
-  "toggle.tsx [--toggle-quiet-ink:color-mix(in_srgb,var(--role-*)_72%,transparent)]":
+  "toggle-classes.ts [--toggle-quiet-ink:color-mix(in_srgb,var(--role-*)_72%,transparent)]":
     "The quiet ink of an ink that stays the same in every theme is that ink, thinned.",
-  "toggle-group.tsx rounded-l-[calc(var(--radius-control)-1px)]": cornerJoined,
-  "toggle-group.tsx rounded-r-[calc(var(--radius-control)-1px)]": cornerJoined,
-  "toggle-group.tsx rounded-t-[calc(var(--radius-control)-1px)]": cornerJoined,
-  "toggle-group.tsx rounded-b-[calc(var(--radius-control)-1px)]": cornerJoined,
+  "toggle-group-classes.ts rounded-l-[calc(var(--radius-control)-1px)]":
+    cornerJoined,
+  "toggle-group-classes.ts rounded-r-[calc(var(--radius-control)-1px)]":
+    cornerJoined,
+  "toggle-group-classes.ts rounded-t-[calc(var(--radius-control)-1px)]":
+    cornerJoined,
+  "toggle-group-classes.ts rounded-b-[calc(var(--radius-control)-1px)]":
+    cornerJoined,
 };
 
 test("every value typed in a class is recorded with its file and its reason", () => {
