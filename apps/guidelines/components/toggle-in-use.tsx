@@ -1,12 +1,13 @@
 "use client";
 
 import { Toggle } from "@pcx-agency/design-system/components/toggle";
-import { Star } from "lucide-react";
 import { useState } from "react";
 
+import { ExampleIconStar } from "./example-icons";
 import { inWords } from "./opening-facts";
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { projectStory } from "./project-story";
+import { Readout } from "./readout";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
@@ -19,14 +20,14 @@ const pages = [
 ] as const;
 
 // The pages of a project, each with a toggle at the end of its row that stars it. The toggle
-// has only an icon, so each one is named for its page. The count in the head says how many are
-// starred, so the list reads out what the toggles did.
+// has only an icon, so each one is named for its page. How many are starred is read out beside
+// the list, so the read-out says what the toggles did.
 export const ToggleInUse = function ToggleInUse() {
   const [starred, setStarred] = useState<readonly string[]>(["Home"]);
   const count =
     starred.length === 0
-      ? "None starred"
-      : `${inWords(starred.length)} starred`;
+      ? "None"
+      : `${inWords(starred.length)} of ${inWords(pages.length).toLowerCase()}`;
   const star = function star(name: string) {
     return function change(isPressed: boolean) {
       setStarred(
@@ -41,14 +42,16 @@ export const ToggleInUse = function ToggleInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="An icon-only toggle at the end of each row of a list. Each one is named for its row.">
+      text="An icon-only toggle at the end of each row of a list. Each one is named for its row."
+      head={
+        <Readout label="Pages starred" className="mt-7">
+          {count}
+        </Readout>
+      }>
       <ScreenHead
         title="Pages"
-        text={`The pages of the ${projectStory.name.value}. Star the ones you open most, so they stay at hand.`}>
-        <p className="label whitespace-nowrap" aria-live="polite">
-          {count}
-        </p>
-      </ScreenHead>
+        text={`The pages of the ${projectStory.name.value}. Star the ones you open most, so they stay at hand.`}
+      />
       <ScreenList>
         {pages.map((page) => (
           <ScreenRow key={page.name} gap={4}>
@@ -62,7 +65,7 @@ export const ToggleInUse = function ToggleInUse() {
               pressed={starred.includes(page.name)}
               onPressedChange={star(page.name)}
               aria-label={`Star ${page.name}`}>
-              <Star aria-hidden="true" />
+              <ExampleIconStar />
             </Toggle>
           </ScreenRow>
         ))}

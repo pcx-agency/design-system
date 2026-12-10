@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
 import { Band } from "../../../components/section";
+import { ToggleColors } from "../../../components/toggle-colors";
 import { ToggleIcons } from "../../../components/toggle-icons";
 import { ToggleInUse } from "../../../components/toggle-in-use";
-import { ToggleLooks } from "../../../components/toggle-looks";
 import { ToggleOpening } from "../../../components/toggle-opening";
 import { ToggleRules } from "../../../components/toggle-rules";
 import { ToggleSizes } from "../../../components/toggle-sizes";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { id: "looks", name: "Looks" },
+  { id: "colors", name: "Colors" },
   { id: "sizes", name: "Sizes" },
   { id: "icons", name: "Icons" },
   { id: "states", name: "States" },
@@ -28,7 +28,7 @@ const TogglePage = function TogglePage() {
     <PageFrame current="/components" links={links}>
       <ToggleOpening />
       <Band />
-      <ToggleLooks />
+      <ToggleColors />
       <ToggleSizes />
       <ToggleIcons />
       <ToggleStates />
