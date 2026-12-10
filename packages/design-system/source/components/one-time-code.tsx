@@ -127,8 +127,9 @@ export const OneTimeCodeInput = function OneTimeCodeInput({
 
 export type OneTimeCodeSeparatorProps = ComponentProps<"div">;
 
-// A line between two groups, 8 pixels long, in the quiet line, with round ends. It is only for
-// the eye, so a screen reader passes it by.
+// A line between two groups, 8 pixels long and a hairline thick, in the quiet line, with round
+// ends. The hairline is the token every line reads. It is only for the eye, so a screen reader
+// passes it by.
 export const OneTimeCodeSeparator = function OneTimeCodeSeparator({
   className,
   ...props
@@ -138,7 +139,7 @@ export const OneTimeCodeSeparator = function OneTimeCodeSeparator({
       data-slot="one-time-code-separator"
       aria-hidden="true"
       className={classNames(
-        "h-px w-2 shrink-0 rounded-pill bg-field-line",
+        "h-(--line-hairline) w-2 shrink-0 rounded-pill bg-field-line",
         className,
       )}
       {...props}
