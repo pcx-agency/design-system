@@ -8,16 +8,7 @@ import {
 import { chartColors, chartWeeks, hoursWords } from "./chart-data";
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
-import type { PartColor } from "./part-colors";
 import { Section } from "./section";
-
-// An ink that stays the same in every theme stands on its own field, so its name and its code
-// take the ink that reads on that field, in both themes. The code is a button of the ink
-// role, so the role is set again for it.
-const onField: Partial<Record<PartColor["key"], string>> = {
-  "dark-ink": "text-dark-ink [--role-ink:var(--role-dark-ink)]",
-  "light-ink": "text-light-ink [--role-ink:var(--role-light-ink)]",
-};
 
 const flat = { top: 0, right: 0, bottom: 0, left: 0 };
 
@@ -38,7 +29,7 @@ export const ChartColors = function ChartColors() {
             key={entry.key}
             className={`grid grow grid-cols-[88px_minmax(0,1fr)_14rem] items-center gap-x-8 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 ${entry.field ?? ""}`}>
             <p
-              className={`text-small font-semi-bold ${onField[entry.key] ?? "text-ink"}`}>
+              className={`text-small font-semi-bold ${entry.onField ?? "text-ink"}`}>
               {entry.name}
             </p>
             <ChartContainer
@@ -52,7 +43,7 @@ export const ChartColors = function ChartColors() {
               </BarChart>
             </ChartContainer>
             <div
-              className={`flex justify-end max-narrow:-ml-2 max-narrow:justify-start ${onField[entry.key] ?? ""}`}>
+              className={`flex justify-end max-narrow:-ml-2 max-narrow:justify-start ${entry.onField ?? ""}`}>
               <CopyButton code={`color: "${entry.key}"`} align="right" />
             </div>
           </li>

@@ -16,6 +16,9 @@ export type PartColor = {
   // A field under the row of the color, as classes. An ink that stays the same in every theme
   // only reads on the other ground. The field names itself, so the focus outline follows it.
   field?: string;
+  // The ink of the words and the code on that field, as classes, so they read on it in every
+  // theme. A copy button is of the ink role, so the role is set again for it.
+  onField?: string;
 };
 
 // What a page says about each color, for a part with letters on its fill, such as the button.
@@ -53,6 +56,7 @@ export const partColors: readonly PartColor[] = [
     nameInFull: "Dark ink",
     note: notes["dark-ink"],
     field: "bg-light-ink on-light-field",
+    onField: "text-dark-ink [--role-ink:var(--role-dark-ink)]",
   },
   {
     key: "light-ink",
@@ -60,6 +64,7 @@ export const partColors: readonly PartColor[] = [
     nameInFull: "Light ink",
     note: notes["light-ink"],
     field: "bg-dark-ink on-dark-field",
+    onField: "text-light-ink [--role-ink:var(--role-light-ink)]",
   },
 ];
 

@@ -6,17 +6,8 @@ import {
 
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";
-import type { PartColor } from "./part-colors";
 import { progressColors, shownValue } from "./progress-data";
 import { Section } from "./section";
-
-// An ink that stays the same in every theme stands on its own field, so its name, its value and
-// its code take the ink that reads on that field, in both themes. The code is a button of the
-// ink role, so the role is set again for it.
-const onField: Partial<Record<PartColor["key"], string>> = {
-  "dark-ink": "text-dark-ink [--role-ink:var(--role-dark-ink)]",
-  "light-ink": "text-light-ink [--role-ink:var(--role-light-ink)]",
-};
 
 // Every color of the progress, one row for each, in two columns: the progress, with the name of
 // the color and its value above the track, and the code. The code keeps a fixed width, so all
@@ -35,13 +26,13 @@ export const ProgressColors = function ProgressColors() {
             key={entry.key}
             className={`grid grow grid-cols-[minmax(0,1fr)_14rem] items-center gap-x-8 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 ${entry.field ?? ""}`}>
             <Progress color={entry.key} value={shownValue}>
-              <ProgressLabel className={onField[entry.key]}>
+              <ProgressLabel className={entry.onField}>
                 {entry.name}
               </ProgressLabel>
-              <ProgressValue className={onField[entry.key]} />
+              <ProgressValue className={entry.onField} />
             </Progress>
             <div
-              className={`flex justify-end max-narrow:-ml-2 max-narrow:justify-start ${onField[entry.key] ?? ""}`}>
+              className={`flex justify-end max-narrow:-ml-2 max-narrow:justify-start ${entry.onField ?? ""}`}>
               <CopyButton code={`color="${entry.key}"`} align="right" />
             </div>
           </li>

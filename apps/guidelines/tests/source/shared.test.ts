@@ -49,3 +49,13 @@ test("the choices of the menu of a board are typed in one file and drawn by one 
     ),
   ]);
 });
+
+test("the ink on the field of a color is typed in one file", () => {
+  noBreach(
+    writtenOnce(
+      "components/part-colors.ts",
+      /--role-ink:var\(--role-(?:dark|light)-ink\)/,
+      "the ink on the field of a color",
+    ),
+  );
+});
