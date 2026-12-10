@@ -160,7 +160,7 @@ test("the focus outline of the button stands around the whole code, never on one
   assert.ok(
     !classes.some((name) => /^(?:focus-visible:)?z-|^relative$/.test(name)),
   );
-  assert.match(partSource("OneTimeCodeGroup"), /"isolate flex"/);
+  assert.match(partSource("OneTimeCodeGroup"), /"isolate flex[ "]/);
 });
 
 test("the character under the keyboard shows a quiet field of the focus color, never a second outline", () => {
@@ -336,4 +336,37 @@ test("the classes of a character stand in a file a server can use, and the part 
     source,
     /import \{ oneTimeCodeClasses \} from "\.\/one-time-code-classes\.ts";/,
   );
+});
+
+test("on a touch screen a character takes a press 44 pixels high and keeps its width", () => {
+  assert.equal(measures.touch, buttonMeasures.touch);
+  // The group reaches half the difference above and below its characters, and its margins take
+  // the same room back, so nothing moves.
+  const room = (measures.touch - measures.height) / 2 / measures.unit;
+  const group = partSource("OneTimeCodeGroup");
+  assert.ok(
+    group.includes(`pointer-coarse:py-${room}`),
+    "the room of the group",
+  );
+  assert.ok(
+    group.includes(`pointer-coarse:-my-${room}`),
+    "the margin of the group",
+  );
+  assert.doesNotMatch(group, /pointer-coarse:-?(?:px|mx|p|m)-/);
+  // A press on that room goes to the character over it, as Base UI does with a press on the
+  // character, and only a press on the group itself does. The click hands it on, so a phone
+  // sends the press, and the mouse down keeps the focus in the code.
+  assert.match(group, /onClick=\{pressCharacter\}/);
+  assert.match(group, /onMouseDown=\{keepFocus\}/);
+  assert.match(group, /event\.target !== event\.currentTarget/);
+  assert.match(group, /event\.target === event\.currentTarget/);
+  assert.match(
+    group,
+    /event\.clientX >= box\.left && event\.clientX < box\.right/,
+  );
+  assert.match(group, /character\.focus\(\);\s*character\.select\(\);/);
+  assert.match(baseRoot, /target\?\.focus\(\);\s*target\?\.select\(\);/);
+  assert.match(baseInput, /onMouseDown\(event\)/);
+  // The character itself grows in no direction: two neighbors share a line.
+  assert.ok(!classes.some((name) => name.startsWith("pointer-coarse:")));
 });
