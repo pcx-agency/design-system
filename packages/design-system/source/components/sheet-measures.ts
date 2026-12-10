@@ -27,5 +27,5 @@ export const sheetMeasures = {
   travel: 16,
   motion: menuMeasures.motion,
   // The count of exported parts.
-  parts: 8,
+  parts: 9,
 } as const;
