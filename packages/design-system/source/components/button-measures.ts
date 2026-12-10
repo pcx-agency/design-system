@@ -18,7 +18,7 @@ export const buttonMeasures = {
   // The room between an icon and the words.
   gap: { small: 6, default: 8, large: 10 },
   // The icon, which grows with the button.
-  icon: { small: 16, default: 18, large: 20 },
+  icon: { small: 16, default: 16, large: 20 },
   // The line around the button.
   line: 1,
   // The line of the outline look: its ink, at this share.

@@ -73,7 +73,7 @@ export const toggleGroupVariants = cva(
 // side by side. In a column it doesn't grow, because the items are stacked with 2 pixels or no
 // room between them, so a taller target would cover its neighbor.
 export const toggleGroupItemVariants = cva(
-  `${toggleBase} ${toggleField} px-4 text-small focus-visible:z-10 group-data-[orientation=vertical]/toggle-group:pointer-coarse:after:min-h-0 [&_svg:not([class*='size-'])]:size-4.5`,
+  `${toggleBase} ${toggleField} px-4 text-small focus-visible:z-10 group-data-[orientation=vertical]/toggle-group:pointer-coarse:after:min-h-0 [&_svg:not([class*='size-'])]:size-4`,
   {
     variants: {
       variant: {
