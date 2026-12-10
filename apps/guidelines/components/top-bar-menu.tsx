@@ -10,7 +10,8 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@pcx-agency/design-system/components/menu";
-import { MenuIcon } from "lucide-react";
+
+import { ExampleIconMenu } from "./example-icons";
 
 type TopBarMenuLink = { href: string; name: string };
 
@@ -41,7 +42,7 @@ export const TopBarMenu = function TopBarMenu({
             className="broad:hidden"
           />
         }>
-        <MenuIcon aria-hidden="true" />
+        <ExampleIconMenu />
       </MenuTrigger>
       <MenuContent align="end">
         <MenuGroup>

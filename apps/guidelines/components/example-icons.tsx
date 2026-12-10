@@ -1,0 +1,268 @@
+import {
+  AppWindow,
+  Archive,
+  ArrowRight,
+  Bell,
+  Bold,
+  Coffee,
+  Copy,
+  CopyPlus,
+  FolderOpen,
+  House,
+  Inbox,
+  Italic,
+  LogOut,
+  Mail,
+  Menu,
+  MessageSquare,
+  Palette,
+  Pencil,
+  PenLine,
+  Plus,
+  Redo2,
+  Shapes,
+  Smartphone,
+  Star,
+  Stethoscope,
+  Trash2,
+  Underline,
+  Undo2,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
+import type { LucideProps } from "lucide-react";
+
+// The icons the examples borrow from Lucide, for the things the small set of the design system
+// doesn't draw. This is the one file of the website that imports Lucide: where the set has a
+// mark (search, close, check, the chevron, globe, bag, calendar, share, settings, invite), an
+// example takes that mark from the package and never borrows one.
+//
+// The set draws a line of 1.5 on a grid of 16, and Lucide draws on a grid of 24, so a borrowed
+// icon takes a line of 1.5 times 24 over 16. The line scales with the size of the icon as the
+// set's does, so the two draw the same line at every size. The size and the color come from the
+// part that holds the icon, as for a mark of the set.
+const strokeInSet = 1.5;
+const sizeInSet = 16;
+const lucideSize = 24;
+
+// Every icon here only decorates: the part that holds it says what it means.
+const propsBorrowed = {
+  "strokeWidth": (strokeInSet * lucideSize) / sizeInSet,
+  "aria-hidden": true,
+} as const;
+
+// The line and the size are the set's, so an example passes neither.
+export type ExampleIconProps = Omit<
+  LucideProps,
+  "ref" | "size" | "strokeWidth" | "absoluteStrokeWidth" | "nonScalingStroke"
+>;
+
+// A window with its bar, for a web application.
+export const ExampleIconAppWindow = function ExampleIconAppWindow(
+  props: ExampleIconProps,
+) {
+  return <AppWindow {...propsBorrowed} {...props} />;
+};
+
+// A box with its lid, for the action that archives a thing.
+export const ExampleIconArchive = function ExampleIconArchive(
+  props: ExampleIconProps,
+) {
+  return <Archive {...propsBorrowed} {...props} />;
+};
+
+// An arrow that points to the end, for a link that goes on.
+export const ExampleIconArrowRight = function ExampleIconArrowRight(
+  props: ExampleIconProps,
+) {
+  return <ArrowRight {...propsBorrowed} {...props} />;
+};
+
+// A bell, for the notifications.
+export const ExampleIconBell = function ExampleIconBell(
+  props: ExampleIconProps,
+) {
+  return <Bell {...propsBorrowed} {...props} />;
+};
+
+// The letter B, for bold words.
+export const ExampleIconBold = function ExampleIconBold(
+  props: ExampleIconProps,
+) {
+  return <Bold {...propsBorrowed} {...props} />;
+};
+
+// A cup, for a coffee shop.
+export const ExampleIconCoffee = function ExampleIconCoffee(
+  props: ExampleIconProps,
+) {
+  return <Coffee {...propsBorrowed} {...props} />;
+};
+
+// Two sheets, one over the other, for the action that copies.
+export const ExampleIconCopy = function ExampleIconCopy(
+  props: ExampleIconProps,
+) {
+  return <Copy {...propsBorrowed} {...props} />;
+};
+
+// Two sheets with a plus on the front one, for the action that makes a second of a thing.
+export const ExampleIconCopyPlus = function ExampleIconCopyPlus(
+  props: ExampleIconProps,
+) {
+  return <CopyPlus {...propsBorrowed} {...props} />;
+};
+
+// An open folder, for the action that opens a project.
+export const ExampleIconFolderOpen = function ExampleIconFolderOpen(
+  props: ExampleIconProps,
+) {
+  return <FolderOpen {...propsBorrowed} {...props} />;
+};
+
+// A house, for the overview.
+export const ExampleIconHouse = function ExampleIconHouse(
+  props: ExampleIconProps,
+) {
+  return <House {...propsBorrowed} {...props} />;
+};
+
+// A tray, for the inbox.
+export const ExampleIconInbox = function ExampleIconInbox(
+  props: ExampleIconProps,
+) {
+  return <Inbox {...propsBorrowed} {...props} />;
+};
+
+// The letter I, leaning, for words in italics.
+export const ExampleIconItalic = function ExampleIconItalic(
+  props: ExampleIconProps,
+) {
+  return <Italic {...propsBorrowed} {...props} />;
+};
+
+// An arrow that leaves a door, for the action that signs a person out.
+export const ExampleIconLogOut = function ExampleIconLogOut(
+  props: ExampleIconProps,
+) {
+  return <LogOut {...propsBorrowed} {...props} />;
+};
+
+// An envelope, for the email updates.
+export const ExampleIconMail = function ExampleIconMail(
+  props: ExampleIconProps,
+) {
+  return <Mail {...propsBorrowed} {...props} />;
+};
+
+// Three lines, for the button that opens the menu of the website.
+export const ExampleIconMenu = function ExampleIconMenu(
+  props: ExampleIconProps,
+) {
+  return <Menu {...propsBorrowed} {...props} />;
+};
+
+// A speech bubble, for the comments.
+export const ExampleIconMessage = function ExampleIconMessage(
+  props: ExampleIconProps,
+) {
+  return <MessageSquare {...propsBorrowed} {...props} />;
+};
+
+// A sun beside a moon, for the theme.
+export const ExampleIconPalette = function ExampleIconPalette(
+  props: ExampleIconProps,
+) {
+  return <Palette {...propsBorrowed} {...props} />;
+};
+
+// A pencil, for the action that edits a thing.
+export const ExampleIconPencil = function ExampleIconPencil(
+  props: ExampleIconProps,
+) {
+  return <Pencil {...propsBorrowed} {...props} />;
+};
+
+// A pen over a line, for a writer.
+export const ExampleIconPenLine = function ExampleIconPenLine(
+  props: ExampleIconProps,
+) {
+  return <PenLine {...propsBorrowed} {...props} />;
+};
+
+// A person, for a profile or an account.
+export const ExampleIconPerson = function ExampleIconPerson(
+  props: ExampleIconProps,
+) {
+  return <UserRound {...propsBorrowed} {...props} />;
+};
+
+// Two people, for a team.
+export const ExampleIconPeople = function ExampleIconPeople(
+  props: ExampleIconProps,
+) {
+  return <UsersRound {...propsBorrowed} {...props} />;
+};
+
+// A phone, for an application of a phone.
+export const ExampleIconPhone = function ExampleIconPhone(
+  props: ExampleIconProps,
+) {
+  return <Smartphone {...propsBorrowed} {...props} />;
+};
+
+// A plus, for the action that adds a thing.
+export const ExampleIconPlus = function ExampleIconPlus(
+  props: ExampleIconProps,
+) {
+  return <Plus {...propsBorrowed} {...props} />;
+};
+
+// An arrow that turns forward, for the action that does again what was undone.
+export const ExampleIconRedo = function ExampleIconRedo(
+  props: ExampleIconProps,
+) {
+  return <Redo2 {...propsBorrowed} {...props} />;
+};
+
+// A circle, a square and a triangle, for the studio.
+export const ExampleIconShapes = function ExampleIconShapes(
+  props: ExampleIconProps,
+) {
+  return <Shapes {...propsBorrowed} {...props} />;
+};
+
+// A star, for a thing a person keeps at hand.
+export const ExampleIconStar = function ExampleIconStar(
+  props: ExampleIconProps,
+) {
+  return <Star {...propsBorrowed} {...props} />;
+};
+
+// A stethoscope, for a clinic.
+export const ExampleIconStethoscope = function ExampleIconStethoscope(
+  props: ExampleIconProps,
+) {
+  return <Stethoscope {...propsBorrowed} {...props} />;
+};
+
+// A bin, for the action that deletes a thing.
+export const ExampleIconTrash = function ExampleIconTrash(
+  props: ExampleIconProps,
+) {
+  return <Trash2 {...propsBorrowed} {...props} />;
+};
+
+// The letter U over a line, for underlined words.
+export const ExampleIconUnderline = function ExampleIconUnderline(
+  props: ExampleIconProps,
+) {
+  return <Underline {...propsBorrowed} {...props} />;
+};
+
+// An arrow that turns back, for the action that undoes the last change.
+export const ExampleIconUndo = function ExampleIconUndo(
+  props: ExampleIconProps,
+) {
+  return <Undo2 {...propsBorrowed} {...props} />;
+};

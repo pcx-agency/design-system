@@ -1,6 +1,6 @@
 import { Toggle } from "@pcx-agency/design-system/components/toggle";
-import { Bell, Star } from "lucide-react";
 
+import { ExampleIconBell, ExampleIconStar } from "./example-icons";
 import { IconForms } from "./icon-forms";
 import type { IconForm } from "./icon-forms";
 
@@ -15,7 +15,7 @@ const forms: readonly IconForm[] = [
       "The icon stands before the text, with less padding on its side.",
     specimen: (
       <Toggle variant="outline" defaultPressed>
-        <Bell data-icon="inline-start" aria-hidden="true" />
+        <ExampleIconBell data-icon="inline-start" />
         Notify me
       </Toggle>
     ),
@@ -28,7 +28,7 @@ const forms: readonly IconForm[] = [
     specimen: (
       <Toggle variant="outline">
         Save for later
-        <Star data-icon="inline-end" aria-hidden="true" />
+        <ExampleIconStar data-icon="inline-end" />
       </Toggle>
     ),
   },
@@ -39,7 +39,7 @@ const forms: readonly IconForm[] = [
       "A square toggle, from the icon sizes. It needs an aria-label, because nothing else names it.",
     specimen: (
       <Toggle size="icon" variant="outline" aria-label="Star" defaultPressed>
-        <Star aria-hidden="true" />
+        <ExampleIconStar />
       </Toggle>
     ),
   },
