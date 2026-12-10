@@ -22,10 +22,10 @@ import { listClasses } from "./list-classes.ts";
 // with rows inside. The keyboard and the screen reader are Base UI's: typing filters, the arrows
 // move through the rows while the focus stays in the field, and the list is read as a listbox.
 //
-// A row is the row of a list, as in the Select. The one change is the row under the pointer or
-// the keyboard: here it takes the wash of the ink, so the field above it stays the strongest
-// thing in sight. That wash is its focus mark too.
-const rowBase = `${listClasses.row} ${listClasses.rowInk} ${listClasses.rowWash}`;
+// A row is the row of a list, as in the Select: under the pointer or the keyboard it is the
+// solid field in Electric Blue, and its words and its check take the letters of that field. That
+// field is its focus mark too, since the focus itself stays in the input.
+const rowBase = `${listClasses.row} ${listClasses.rowInk} ${listClasses.rowSolid}`;
 
 export type ComboBoxProps<
   Value,
@@ -316,9 +316,11 @@ export type ComboBoxChipProps = ClassNamed<ComboboxPrimitive.Chip.Props> & {
 };
 
 // One choice in the field of several: 24 pixels tall, in the small style, with a quiet hairline
-// in Slate and the corner of a control. The button at its end removes it. The arrow keys reach
-// the chips from the start of the input, and Backspace or Delete removes the one with the focus,
-// so the chip shows the focus outline of the button. The button takes no Tab stop of its own.
+// in Slate and the corner of a control. The button at its end removes it. Its cross is in the
+// ink, as the cross that clears the field, and its mark of 12 pixels takes a stroke of 2, so its
+// line is a pixel and a half, as strong as the other small marks. The arrow keys reach the chips
+// from the start of the input, and Backspace or Delete removes the one with the focus, so the
+// chip shows the focus outline of the button. The button takes no Tab stop of its own.
 export const ComboBoxChip = function ComboBoxChip({
   removeLabel,
   className,
@@ -342,12 +344,12 @@ export const ComboBoxChip = function ComboBoxChip({
         data-slot="combo-box-chip-remove"
         aria-label={name}
         className={classNames(
-          "flex size-5 shrink-0 items-center justify-center rounded-control-in-1 text-muted-ink transition-colors duration-motion hover:bg-ink/quiet hover:text-ink motion-reduce:transition-none",
+          "flex size-5 shrink-0 items-center justify-center rounded-control-in-1 text-ink transition-colors duration-motion hover:bg-ink/quiet motion-reduce:transition-none",
           buttonClasses.touch,
           buttonClasses.focus,
           buttonClasses.disabled,
         )}>
-        <IconClose className="size-3" />
+        <IconClose className="size-3" strokeWidth={2} />
       </ComboboxPrimitive.ChipRemove>
     </ComboboxPrimitive.Chip>
   );

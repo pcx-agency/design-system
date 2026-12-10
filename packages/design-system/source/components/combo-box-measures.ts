@@ -28,9 +28,11 @@ export const comboBoxMeasures = {
     gap: 8,
     side: 8,
     above: 4,
-    // The button that removes it, and the mark inside that button.
+    // The button that removes it, the mark inside that button, and the wash of the ink under
+    // the pointer, in percent.
     remove: 20,
     mark: 12,
+    wash: strengths.quiet.percent,
     lineRole: inputMeasures.lineRole,
   },
   // The least width of the input beside the chips.
@@ -48,8 +50,6 @@ export const comboBoxMeasures = {
   },
   // The words that say nothing was found, as tall as a list of one row.
   empty: 48,
-  // The wash of the ink under the row with the pointer or the keyboard, in percent.
-  highlight: strengths.quiet.percent,
   windowRoom: menuMeasures.windowRoom,
   motion: menuMeasures.motion,
   // The count of exported parts.

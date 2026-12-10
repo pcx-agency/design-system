@@ -114,7 +114,7 @@ export const comboBoxStates: readonly StateRow[] = [
     key: "hover",
     name: "Hover",
     description:
-      "The row under the pointer takes the wash of the ink, the same mark the arrow keys move.",
+      "The row under the pointer or the arrow keys takes a solid field of Electric Blue, and its words and its check turn to the letters of that field.",
     code: "data-highlighted",
   },
   {

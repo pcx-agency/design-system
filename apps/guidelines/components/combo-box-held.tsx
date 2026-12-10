@@ -16,6 +16,7 @@ import {
   typeWords,
 } from "./combo-box-data";
 import { LayerHeld, stayInPlace } from "./layer-held";
+import { rowPointed } from "./menu-shown";
 
 export type PictureKind = "open" | "hover" | "groups" | "nothing";
 
@@ -32,8 +33,9 @@ const heights: Record<PictureKind, string> = {
   nothing: "h-[126px]",
 };
 
-// The row held under the pointer in the picture of the hover state.
-const rowHeld = { [hoverValue]: "bg-ink/10" };
+// The row held under the pointer in the picture of the hover state: the Electric Blue field of
+// a highlighted row, which the combo box shares with the Menu, held on without a pointer.
+const rowHeld = { [hoverValue]: rowPointed };
 
 type PropsForComboBoxHeld = { kind: PictureKind };
 
