@@ -1,5 +1,6 @@
 "use client";
 
+import { Field as PrimitiveField } from "@base-ui/react/field";
 import { useCallback, useId, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 
@@ -64,25 +65,17 @@ const useChosen = function useChosen<Value>(
   return [current, choose] as const;
 };
 
-// The label of the Field around the picker, read from the page once the trigger is drawn. Our
-// Field draws its label with an ID, and with `for` set to the ID it keeps for its control, so
-// the trigger takes that ID: a press on the label then opens the picker, as it reaches an input.
-// The words of the trigger hand their element to `takeLabel`, which looks around it once.
+// The ID of the label of the Field around the picker, read from the page once the trigger is
+// drawn, so the trigger is named by the label and the date together. The words of the trigger
+// hand their element to `takeLabel`, which looks around it once.
 const useLabelling = function useLabelling() {
-  const [labelling, setLabelling] = useState<{
-    name: string;
-    control: string;
-  }>();
+  const [labelling, setLabelling] = useState<string>();
   const takeLabel = useCallback((node: HTMLElement | null) => {
     const label = node
       ?.closest("[data-slot=field]")
       ?.querySelector("[data-slot=field-label]");
-    if (label instanceof HTMLLabelElement && label.id && label.htmlFor) {
-      setLabelling((last) =>
-        last?.name === label.id && last.control === label.htmlFor
-          ? last
-          : { name: label.id, control: label.htmlFor },
-      );
+    if (label instanceof HTMLLabelElement && label.id) {
+      setLabelling(label.id);
     }
   }, []);
   return [labelling, takeLabel] as const;
@@ -117,6 +110,11 @@ type PickerFrameProps = {
 
 // What both pickers share: the trigger, named by the label and the date, and the panel with
 // the calendar in it, with no room of its own around the calendar's.
+//
+// The trigger is the control of Base UI's field, as an input in our Field is. Inside a Field,
+// the label's `for` points at it, so a press on the label opens the picker, and the field ties
+// its description and its error to it with `aria-describedby` and says `aria-invalid` while it
+// is invalid. Outside a Field, the control adds none of these.
 const PickerFrame = function PickerFrame({
   "data-slot": slot,
   open,
@@ -130,25 +128,26 @@ const PickerFrame = function PickerFrame({
   className,
   children,
 }: PickerFrameProps) {
-  const triggerId = useId();
   const ownNameId = useId();
   const valueId = useId();
   const [labelling, takeLabel] = useLabelling();
-  const nameId =
-    labelling?.name ?? (label === undefined ? undefined : ownNameId);
+  const nameId = labelling ?? (label === undefined ? undefined : ownNameId);
   return (
     <PopUp open={open} onOpenChange={onOpenChange}>
       <PopUpTrigger
         data-slot={slot}
-        id={labelling?.control ?? triggerId}
         disabled={isDisabled}
         aria-labelledby={[nameId, valueId].filter(Boolean).join(" ")}
         render={
-          <Button
-            variant="outline"
-            color="ink"
-            size={size}
-            className={classNames("justify-start", className)}
+          <PrimitiveField.Control
+            render={
+              <Button
+                variant="outline"
+                color="ink"
+                size={size}
+                className={classNames("justify-start", className)}
+              />
+            }
           />
         }>
         <IconCalendar data-icon="inline-start" />
