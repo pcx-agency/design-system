@@ -37,7 +37,9 @@ const defaultLook = { variant: "pill" } as const;
 // target of an item can reach beyond the container. The utility `rounded-control` sets all
 // four corners and the shape of a continuous corner, but an item rounds two of them. So the
 // item names the shape itself, under the same variants. Where the browser can't draw it, the
-// corners of both stay round and still match.
+// corners of both stay round and still match. An item of the outline look that is pressed stays
+// in place, as a button of the Button group does, because the nudge of a toggle would break the
+// joined line. The items of the pill look stand apart, so they keep the nudge of a toggle.
 //
 // Every look names the color of its own line, and the base names none.
 export const toggleGroupVariants = cva(
@@ -47,7 +49,8 @@ export const toggleGroupVariants = cva(
       color: toggleColors,
       variant: {
         pill: "gap-0.5 rounded-[--spacing(5)] border-(color:--toggle-line) p-0.75",
-        outline: "rounded-control border-(color:--toggle-line)",
+        outline:
+          "rounded-control border-(color:--toggle-line) [&>*]:active:translate-y-0!",
       },
     },
     defaultVariants: {
