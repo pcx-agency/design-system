@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+
+import { DeviceCells } from "../../components/device-cells";
+import { DevicesOpening } from "../../components/devices-opening";
+import { DevicesRules } from "../../components/devices-rules";
+import { DevicesUnderline } from "../../components/devices-underline";
+import { LineColors } from "../../components/line-colors";
+import { PageFrame } from "../../components/page-frame";
+import { Band } from "../../components/section";
+
+export const metadata: Metadata = {
+  title: "Devices: PCX brand guidelines",
+};
+
+const links = [
+  { id: "devices", name: "Devices" },
+  { id: "line-colors", name: "Line colors" },
+  { id: "underline", name: "Underline" },
+  { id: "rules", name: "Rules" },
+];
+
+const DevicesPage = function DevicesPage() {
+  return (
+    <PageFrame current="/devices" links={links}>
+      <DevicesOpening />
+      <DeviceCells />
+      <Band />
+      <LineColors />
+      <DevicesUnderline />
+      <DevicesRules />
+    </PageFrame>
+  );
+};
+
+export default DevicesPage;

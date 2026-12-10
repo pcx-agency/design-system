@@ -9,6 +9,7 @@ const pages = [
   { path: "/color", name: "Color" },
   { path: "/typography", name: "Typography" },
   { path: "/layout", name: "Layout" },
+  { path: "/devices", name: "Devices" },
   { path: "/components", name: "Components" },
 ] as const;
 
@@ -47,7 +48,7 @@ const quietText = "text-small font-medium whitespace-nowrap text-muted-ink";
 
 // The bar stays in view. From the tablet width up it names the guidelines and links the pages.
 // From the broad width up it also links the sections of the page. There the name of the
-// guidelines gives its room to them, because the four pages, the name and the sections of the
+// guidelines gives its room to them, because the five pages, the name and the sections of the
 // longest page don't fit in the frame together. The kicker of every page still names the
 // guidelines. Below the broad width the sections live in the menu at the end of the bar, and
 // below the tablet width the pages do too.
