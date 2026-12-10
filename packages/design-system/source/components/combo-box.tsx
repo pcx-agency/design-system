@@ -287,7 +287,7 @@ export const ComboBoxSeparator = function ComboBoxSeparator({
 // group draws it, and an error on the input turns the line to the error ink, from
 // `aria-invalid` and from `data-invalid` alike.
 const chipsLook =
-  "flex h-auto min-h-10 cursor-text flex-wrap items-center gap-2 px-2 py-1 has-[[data-slot=combo-box-chips-input]:focus-visible]:outline-(length:--line-strong) has-[[data-slot=combo-box-chips-input]:focus-visible]:outline-offset-3 has-[[data-slot=combo-box-chips-input][aria-invalid=true]]:border-error-ink has-[[data-slot=combo-box-chips-input][data-invalid]]:border-error-ink";
+  "flex h-auto min-h-10 cursor-text flex-wrap items-center gap-2 px-2 py-1 has-[[data-slot=combo-box-chips-input]:focus-visible]:outline-(length:--line-strong) has-[[data-slot=combo-box-chips-input]:focus-visible]:outline-offset-focus has-[[data-slot=combo-box-chips-input][aria-invalid=true]]:border-error-ink has-[[data-slot=combo-box-chips-input][data-invalid]]:border-error-ink";
 
 export type ComboBoxChipsProps = ClassNamed<ComboboxPrimitive.Chips.Props>;
 

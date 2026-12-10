@@ -99,7 +99,7 @@ const row = `${listClasses.row} ${listClasses.rowInk} ${listClasses.rowWash}`;
 // corner of a control. The focus sits in its input, so the outline of the button goes around
 // the whole command while the input has the focus from the keyboard.
 const standing =
-  "flex min-h-0 flex-col overflow-hidden rounded-control border border-strong-line bg-ground text-ink outline-focus has-focus-visible:outline-(length:--line-strong) has-focus-visible:outline-offset-3";
+  "flex min-h-0 flex-col overflow-hidden rounded-control border border-strong-line bg-ground text-ink outline-focus has-focus-visible:outline-(length:--line-strong) has-focus-visible:outline-offset-focus";
 
 // The command inside its dialog: the dialog is its frame, and the focus is in it by force.
 const inDialog = "flex min-h-0 flex-col text-ink";
