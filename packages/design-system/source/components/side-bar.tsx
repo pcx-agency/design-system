@@ -12,11 +12,9 @@ import {
   useId,
   useMemo,
   useState,
-  useSyncExternalStore,
 } from "react";
 import type { ComponentProps, ReactNode } from "react";
 
-import { layout } from "../../generated/layout.ts";
 import { classNames } from "../class-names.ts";
 import type { ClassNamed } from "../class-names.ts";
 
@@ -27,6 +25,7 @@ import { Hint, HintContent, HintTrigger } from "./hint.tsx";
 import { IconChevron, IconMore, IconPanel } from "./icons.tsx";
 import { Sheet, SheetContent, SheetTitle } from "./sheet.tsx";
 import { textClasses } from "./text-classes.ts";
+import { useIsWindow } from "./window-width.ts";
 
 // The navigation of a tool, at the side of the window, in parts: the provider holds whether the
 // side bar is open, the side bar is a `nav` with a head, a body of groups and a foot, and the
@@ -40,28 +39,6 @@ import { textClasses } from "./text-classes.ts";
 
 export type SideBarSide = "left" | "right";
 export type SideBarCollapsible = "offcanvas" | "icon" | "none";
-
-// Below this width the side bar is a sheet: the widest window of the tablet in the layout tokens,
-// the same width the `max-tablet` classes read.
-const phoneWidest =
-  layout.breakpoints.find((breakpoint) => breakpoint.key === "tablet")?.upTo ??
-  960;
-const phoneQuery = `(max-width: ${phoneWidest}px)`;
-
-// Whether the window is narrower than the tablet width. The server knows no window, so it says
-// no, and the first paint is the wide column. It listens to the list of the media query, never
-// to the window.
-const subscribeToPhone = function subscribeToPhone(onChange: () => void) {
-  const query = window.matchMedia(phoneQuery);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
-const phoneNow = function phoneNow() {
-  return window.matchMedia(phoneQuery).matches;
-};
-const phoneOnServer = function phoneOnServer() {
-  return false;
-};
 
 type SideBarState = {
   // Whether the wide side bar is open. Closed, it slides away or narrows to its marks.
@@ -167,11 +144,10 @@ export const SideBarProvider = function SideBarProvider({
     },
     [openGiven, onOpenChange],
   );
-  const isPhone = useSyncExternalStore(
-    subscribeToPhone,
-    phoneNow,
-    phoneOnServer,
-  );
+  // Whether the window is up to the tablet width of the layout tokens, the same width the
+  // `max-tablet` classes read. The server knows no window, so it says no, and the first paint is
+  // the wide column.
+  const isPhone = useIsWindow("up-to", "tablet");
   const [isOpenOnPhone, setOpenOnPhone] = useState(false);
   // A window that grows past the tablet width forgets the open sheet, so it never opens again
   // by itself when the window narrows. React redraws the provider at once, before it paints.

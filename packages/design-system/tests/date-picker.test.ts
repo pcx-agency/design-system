@@ -7,6 +7,7 @@ import { calendarMeasures } from "../source/components/calendar-measures.ts";
 import { datePickerMeasures as measures } from "../source/components/date-picker-measures.ts";
 import { layerClasses } from "../source/components/layer.ts";
 import { popUpMeasures } from "../source/components/pop-up-measures.ts";
+import { queryFor } from "../source/components/window-widths.ts";
 
 // Written against `react-day-picker` 10.0.2, through the Calendar: the pickers never name the
 // package themselves. They lean on its range mode with `resetOnSelect`, where the first press
@@ -171,18 +172,15 @@ test("a range shows two months from the tablet width of the theme, and one below
   );
   const tablet = /--breakpoint-tablet: (\d+)px;/.exec(theme)?.[1];
   assert.equal(Number(tablet), measures.tablet);
-  assert.ok(source.includes(`"(min-width: ${measures.tablet}px)"`));
+  assert.equal(queryFor("past", "tablet"), `(min-width: ${measures.tablet}px)`);
+  assert.match(source, /useIsWindow\("past", "tablet"\)/);
   assert.match(
     partSource("DateRangePicker"),
     /numberOfMonths=\{isWide \? 2 : 1\}/,
   );
-  // The server and the first draw take one month, and read no window while the module loads.
-  assert.match(
-    source,
-    /const isServerWide = function isServerWide\(\): boolean \{\n\s+return false;/,
+  // The server and the first draw take one month, and the part reads no window itself.
+  assert.doesNotMatch(
+    source.replace(/^\s*\/\/.*$/gm, ""),
+    /window\.|matchMedia/,
   );
-  const head = source
-    .slice(0, source.indexOf("const subscribeToWidth"))
-    .replace(/^\s*\/\/.*$/gm, "");
-  assert.doesNotMatch(head, /window|document/);
 });

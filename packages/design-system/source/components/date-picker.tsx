@@ -1,7 +1,7 @@
 "use client";
 
 import { Field as PrimitiveField } from "@base-ui/react/field";
-import { useCallback, useId, useState, useSyncExternalStore } from "react";
+import { useCallback, useId, useState } from "react";
 import type { ReactNode } from "react";
 
 import { classNames } from "../class-names.ts";
@@ -16,6 +16,7 @@ import type {
 } from "./calendar.tsx";
 import { IconCalendar } from "./icons.tsx";
 import { PopUp, PopUpContent, PopUpTrigger } from "./pop-up.tsx";
+import { useIsWindow } from "./window-width.ts";
 
 // A date picker is our Pop-up with our Button as its trigger and the Calendar inside it. The
 // date on the trigger is written by the browser's own `Intl.DateTimeFormat`, in the language of
@@ -24,27 +25,11 @@ import { PopUp, PopUpContent, PopUpTrigger } from "./pop-up.tsx";
 // Send a date to a server as its year, month and day, such as "2026-06-12", never as a `Date`:
 // a `Date` is a moment, and in another time zone that moment falls on another day.
 
-// The width from which a range shows two months side by side: the tablet width of the theme.
-const wideQuery = "(min-width: 961px)";
-
-// Whether the window is at least as wide as the tablet, and a way to hear it change. They touch
-// the window only when React calls them, in the browser.
-const subscribeToWidth = function subscribeToWidth(onChange: () => void) {
-  const list = window.matchMedia(wideQuery);
-  list.addEventListener("change", onChange);
-  return () => list.removeEventListener("change", onChange);
-};
-const isWindowWide = function isWindowWide(): boolean {
-  return window.matchMedia(wideQuery).matches;
-};
-const isServerWide = function isServerWide(): boolean {
-  return false;
-};
-
 // The server and the first draw take a narrow window, so a range starts with one month, and
-// the picker reads the window once it is in the browser.
+// the picker reads the window once it is in the browser. A range shows two months side by side
+// in a window past the tablet width of the layout tokens.
 const useIsWide = function useIsWide(): boolean {
-  return useSyncExternalStore(subscribeToWidth, isWindowWide, isServerWide);
+  return useIsWindow("past", "tablet");
 };
 
 // A value a caller holds, or the picker's own when the caller only gives a first one. A
