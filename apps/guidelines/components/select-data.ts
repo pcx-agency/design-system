@@ -47,14 +47,14 @@ export const selectStates: readonly SelectRow[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "The trigger stands at half strength, and it takes no press and no key.",
+      "The trigger is half as strong, and it takes no press and no key.",
     code: "disabled",
   },
   {
     key: "disabled-row",
     name: "Disabled row",
     description:
-      "A row that can't be chosen stays in the list at half strength. The arrow keys still reach it, and Enter does nothing on it.",
+      "A row that can't be chosen stays in the list, half as strong. The arrow keys still reach it, and Enter does nothing on it.",
     code: "disabled",
   },
 ];
