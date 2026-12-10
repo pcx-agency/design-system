@@ -6,6 +6,7 @@ import type { VariantProps } from "class-variance-authority";
 import { classNames } from "../class-names.ts";
 
 import { buttonClasses } from "./button-classes.ts";
+import { textClasses } from "./text-classes.ts";
 
 // The look of a badge, as classes.
 //
@@ -25,7 +26,8 @@ export const badgeVariants = cva(
   [
     buttonClasses.focus,
     buttonClasses.disabled,
-    "relative pointer-coarse:[&:is(a,button)]:after:absolute pointer-coarse:[&:is(a,button)]:after:top-1/2 pointer-coarse:[&:is(a,button)]:after:left-1/2 pointer-coarse:[&:is(a,button)]:after:size-full pointer-coarse:[&:is(a,button)]:after:min-h-11 pointer-coarse:[&:is(a,button)]:after:min-w-11 pointer-coarse:[&:is(a,button)]:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-pill border text-label whitespace-nowrap uppercase transition-colors duration-motion disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    textClasses.capitals,
+    "relative pointer-coarse:[&:is(a,button)]:after:absolute pointer-coarse:[&:is(a,button)]:after:top-1/2 pointer-coarse:[&:is(a,button)]:after:left-1/2 pointer-coarse:[&:is(a,button)]:after:size-full pointer-coarse:[&:is(a,button)]:after:min-h-11 pointer-coarse:[&:is(a,button)]:after:min-w-11 pointer-coarse:[&:is(a,button)]:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-pill border whitespace-nowrap transition-colors duration-motion disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
     variants: {

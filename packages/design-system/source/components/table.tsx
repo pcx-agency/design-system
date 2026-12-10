@@ -16,6 +16,7 @@ import type { ClassNamed } from "../class-names.ts";
 
 import { buttonClasses } from "./button-classes.ts";
 import { IconChevron } from "./icons.tsx";
+import { textClasses } from "./text-classes.ts";
 
 // The ID the table makes for its caption, and the way the caption tells the table the ID it
 // has: this one, or the caller's own, so the region always points at the caption in the page.
@@ -345,7 +346,7 @@ export const TableCell = function TableCell({
 // system reads. A heading of a row is the name of its row: the body style
 // at the semi-bold weight, in the ink.
 const forScope = {
-  col: "h-12 py-2 text-label text-muted-ink uppercase",
+  col: `${textClasses.capitals} h-12 py-2 text-muted-ink`,
   row: "h-14 py-3 text-body font-semi-bold text-ink",
 } as const;
 

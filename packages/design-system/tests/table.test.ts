@@ -10,12 +10,15 @@ import { tableMeasures as measures } from "../source/components/table-measures.t
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { keyForShare } from "./source-classes.ts";
+import { keyForShare, writeOutShared } from "./source-classes.ts";
 
 // The classes of the part, read from its source: a test can't run the component itself.
-const source = readFileSync(
-  new URL("../source/components/table.tsx", import.meta.url),
-  "utf8",
+// The names of the classes of words it shares are written out as the classes they stand for.
+const source = writeOutShared(
+  readFileSync(
+    new URL("../source/components/table.tsx", import.meta.url),
+    "utf8",
+  ),
 );
 
 // The code of the part, with its comments cut away, where a comment may name what is left out.

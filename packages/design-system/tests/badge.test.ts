@@ -57,6 +57,12 @@ test("the base of the badge names no color for the line or the letters", () => {
 
 // With the merge left out, as when a link takes the classes of the badge: every color in
 // every look names exactly one color of the line and one of the letters.
+test("the words of the badge are the label in capitals, which every such label shares", () => {
+  assert.match(source, /textClasses\.capitals,/);
+  assert.ok(base.includes("text-label"));
+  assert.ok(base.includes("uppercase"));
+});
+
 test("every color in every look names one color of the line and one of the letters", () => {
   const compounds = source.slice(source.indexOf("compoundVariants"));
   assert.equal(

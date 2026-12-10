@@ -26,6 +26,7 @@ import type { ButtonProps } from "./button.tsx";
 import { Hint, HintContent, HintTrigger } from "./hint.tsx";
 import { IconChevron, IconMore, IconPanel } from "./icons.tsx";
 import { Sheet, SheetContent, SheetTitle } from "./sheet.tsx";
+import { textClasses } from "./text-classes.ts";
 
 // The navigation of a tool, at the side of the window, in parts: the provider holds whether the
 // side bar is open, the side bar is a `nav` with a head, a body of groups and a foot, and the
@@ -545,7 +546,8 @@ export const SideBarGroupLabel = function SideBarGroupLabel({
       id={id}
       data-slot="side-bar-group-label"
       className={classNames(
-        "flex h-8 shrink-0 items-center px-3 text-label text-muted-ink uppercase group-data-narrowed/side-bar:sr-only",
+        textClasses.capitals,
+        "flex h-8 shrink-0 items-center px-3 text-muted-ink group-data-narrowed/side-bar:sr-only",
         className,
       )}
       {...props}
