@@ -21,13 +21,16 @@ const theme = readFileSync(
 test("a width is read from the layout tokens, and the side past it is where its classes start", () => {
   for (const breakpoint of layout.breakpoints) {
     assert.equal(upToOf(breakpoint.key), breakpoint.upTo);
-    assert.equal(
-      queryFor("up-to", breakpoint.key),
-      `(max-width: ${String(breakpoint.upTo)}px)`,
-    );
     const past = new RegExp(`--breakpoint-${breakpoint.key}: (\\d+)px;`).exec(
       theme,
     )?.[1];
+    // Up to a width ends where past it starts, at the same number, so a window at a fraction
+    // of a pixel between two whole widths is never on neither side.
+    assert.equal(
+      queryFor("up-to", breakpoint.key),
+      `(width < ${String(past)}px)`,
+      breakpoint.key,
+    );
     assert.equal(
       queryFor("past", breakpoint.key),
       `(min-width: ${String(past)}px)`,
