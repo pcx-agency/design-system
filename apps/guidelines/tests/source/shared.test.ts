@@ -62,7 +62,7 @@ test("the ink on the field of a color is typed in one file", () => {
 });
 
 test("the Toggle draws its colors with the grid of the button, in the same tight size", () => {
-  const toggle = "components/toggle-looks.tsx";
+  const toggle = "components/toggle-colors.tsx";
   assert.ok(
     /<ColorRowsForLooks\b/.test(sourceText(toggle)) &&
       !/<ColorRows\b/.test(sourceText(toggle)),

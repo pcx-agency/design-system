@@ -20,7 +20,7 @@ const states: readonly State[] = [
     name: "Hover",
     description:
       "Under the pointer, a soft wash of the ink of its color stands behind the letters.",
-    code: "--toggle-ink",
+    code: "hover:bg-ink/10",
     held: "bg-(color:--toggle-ink)/10 text-(color:--toggle-ink)",
     isPressed: false,
     isDisabled: false,

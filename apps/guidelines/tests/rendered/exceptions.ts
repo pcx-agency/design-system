@@ -140,9 +140,9 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
   {
     check: "touch",
     page: "/components/toggle",
-    match: "looks: <button toggle>",
+    match: "colors: <button toggle>",
     reason:
-      "Open point: toggles of two lines of looks take part of each other's area, where a narrow window or another typeface wraps the line.",
+      "Open point: toggles of two lines of colors take part of each other's area, where a narrow window or another typeface wraps the line.",
   },
   {
     check: "touch",
