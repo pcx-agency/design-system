@@ -29,7 +29,7 @@ export const SideBarOpening = function SideBarOpening() {
   return (
     <Opening
       title="Side bar"
-      lead="The navigation of a tool, at the side of the window. It slides away or narrows to its marks on a wide screen, and it is a sheet on a phone."
+      lead="The navigation of a tool, at the side of the window. It slides away or narrows to its icons on a wide screen, and it is a sheet on a phone."
       facts={facts}
       figure={
         <PartFigure

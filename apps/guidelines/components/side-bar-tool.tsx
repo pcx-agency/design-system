@@ -10,7 +10,7 @@ import { Section } from "./section";
 import {
   collapseWords,
   destinations,
-  exampleWords,
+  wordsForTool,
   menuWords,
 } from "./side-bar-data";
 import { StudioNavigation } from "./side-bar-navigation";
@@ -20,9 +20,9 @@ import { SideBarWindow } from "./side-bar-window";
 // head with its menu, the inbox and the calendar, the projects with their counts and the action
 // that opens the menu of each, the clients, the settings with their inner list, and the person
 // at the foot with the user menu. Every row opens its page beside the side bar. The side bar
-// narrows to its marks, and Control or Command with B opens and closes it. The read-outs name
+// narrows to its icons, and Control or Command with B opens and closes it. The read-outs name
 // the page opened last, the last row chosen in a menu, and what the side bar does now.
-export const SideBarExample = function SideBarExample() {
+export const SideBarTool = function SideBarTool() {
   const [current, setCurrent] = useState("studio");
   const [opened, setOpened] = useState<string>(readoutWords.none);
   const [chosen, setChosen] = useState<string>(readoutWords.none);
@@ -31,23 +31,24 @@ export const SideBarExample = function SideBarExample() {
 
   return (
     <Section
-      id="example"
-      title="Example"
+      id="the-tool"
+      title="The tool"
       text="The tool the studio team works in, whole. Open a project, its menu or the person at the foot, and press Control B, or Command B on a Mac, to narrow it."
       head={
         <Readouts
           className="mt-7"
           items={[
-            { label: exampleWords.page, value: opened },
-            { label: exampleWords.action, value: chosen },
+            { label: wordsForTool.page, value: opened },
+            { label: wordsForTool.action, value: chosen },
             {
-              label: exampleWords.state,
+              label: wordsForTool.state,
               value: open ? collapseWords.open : collapseWords.narrowed,
             },
           ]}
         />
       }>
       <SideBarWindow
+        name="in full"
         box="h-196 w-full max-phone:h-auto"
         collapsible="icon"
         open={open}

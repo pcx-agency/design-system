@@ -35,6 +35,9 @@ import {
 } from "./side-bar-navigation";
 
 type PropsForShortSideBar = {
+  // What the side bar shows, in a few words, such as "groups". It says it after its own name, so
+  // no two side bars of the page share a name.
+  name: string;
   // The height of the side bar, as a class: as tall as its rows and the two hairlines of its
   // box, so its rows never scroll.
   height: string;
@@ -48,6 +51,7 @@ type PropsForShortSideBar = {
 // corner of a control, which plays its window. The box draws the only line, so the strong line
 // of the side bar gives way to it.
 const ShortSideBar = function ShortSideBar({
+  name,
   height,
   isNarrowed = false,
   children,
@@ -57,7 +61,7 @@ const ShortSideBar = function ShortSideBar({
       open={!isNarrowed}
       className={`w-fit shrink-0 overflow-hidden rounded-control border border-line ${height}`}>
       <SideBar
-        label={sideBarLabel}
+        label={`${sideBarLabel}, ${name}`}
         collapsible={isNarrowed ? "icon" : "none"}
         className={isNarrowed ? "flex border-0" : "border-0"}>
         {children}
@@ -79,7 +83,7 @@ const UserMenuShown = function UserMenuShown() {
   const [isPictured, setIsPictured] = useState(true);
   return (
     <div className="relative h-65.5 w-128 max-w-full max-phone:h-128 max-phone:w-64">
-      <ShortSideBar height="h-65.5">
+      <ShortSideBar name="user menu" height="h-65.5">
         <SideBarContent>
           <SideBarGroup>
             <SideBarGroupLabel>{groupNames.projects}</SideBarGroupLabel>
@@ -154,7 +158,7 @@ const UserMenuShown = function UserMenuShown() {
 // What each row of the section shows: the piece, in a short side bar of the studio's tool.
 const pieceFor: Record<PieceKey, () => ReactNode> = {
   header: () => (
-    <ShortSideBar height="h-45.5">
+    <ShortSideBar name="header" height="h-45.5">
       <WorkspaceHead />
       <SideBarContent>
         <SideBarGroup>
@@ -164,7 +168,7 @@ const pieceFor: Record<PieceKey, () => ReactNode> = {
     </ShortSideBar>
   ),
   groups: () => (
-    <ShortSideBar height="h-73.5">
+    <ShortSideBar name="groups" height="h-73.5">
       <SideBarContent>
         <SideBarGroup>
           <StudioRows rows={overviewRows} current="inbox" hasCounts />
@@ -177,7 +181,7 @@ const pieceFor: Record<PieceKey, () => ReactNode> = {
     </ShortSideBar>
   ),
   actions: () => (
-    <ShortSideBar height="h-57.5">
+    <ShortSideBar name="counts and actions" height="h-57.5">
       <SideBarContent>
         <SideBarGroup>
           <SideBarGroupLabel>{groupNames.projects}</SideBarGroupLabel>
@@ -193,7 +197,7 @@ const pieceFor: Record<PieceKey, () => ReactNode> = {
     </ShortSideBar>
   ),
   inner: () => (
-    <ShortSideBar height="h-50.5">
+    <ShortSideBar name="inner list" height="h-50.5">
       <SideBarContent>
         <SideBarGroup>
           <SettingsItem current="team" isOpen />
@@ -208,7 +212,10 @@ const pieceFor: Record<PieceKey, () => ReactNode> = {
         <div
           key={String(isNarrowed)}
           className={isNarrowed ? "" : "max-phone:hidden"}>
-          <ShortSideBar height="h-109.5" isNarrowed={isNarrowed}>
+          <ShortSideBar
+            name={isNarrowed ? "narrowed to icons" : "open"}
+            height="h-109.5"
+            isNarrowed={isNarrowed}>
             <WorkspaceHead />
             <SideBarContent>
               <SideBarGroup>
@@ -227,15 +234,15 @@ const pieceFor: Record<PieceKey, () => ReactNode> = {
   ),
 };
 
-// The pieces of the side bar, each in a short side bar of its own: the head with the studio,
+// The parts of the side bar, each in a short side bar of its own: the head with the studio,
 // the groups with their labels, the counts and the actions of the projects, the inner list of
 // the settings, and the person at the foot with the user menu shown open. Each is live.
-export const SideBarPieces = function SideBarPieces() {
+export const SideBarParts = function SideBarParts() {
   return (
     <Section
-      id="pieces"
-      title="Pieces"
-      text="What a side bar is made of, from its head to its foot. Each piece stands in a short side bar of the studio's tool, and each one is live.">
+      id="parts"
+      title="Parts"
+      text="What a side bar is made of, from its head to its foot. Each part stands in a short side bar of the studio's tool, and each one is live.">
       <ul className="dash-between">
         {sideBarPieces.map((piece) => (
           <Row

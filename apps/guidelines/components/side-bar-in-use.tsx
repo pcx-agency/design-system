@@ -61,6 +61,7 @@ export const SideBarInUse = function SideBarInUse() {
         />
       }>
       <SideBarWindow
+        name="settings"
         box="h-112 w-full max-phone:h-auto"
         navigation={
           <SideBarContent>

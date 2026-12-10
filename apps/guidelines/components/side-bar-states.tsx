@@ -10,8 +10,8 @@ import {
   SideBarList,
   SideBarProvider,
 } from "@pcx-agency/design-system/components/side-bar";
-import { Archive } from "lucide-react";
 
+import { ExampleIconArchive } from "./example-icons";
 import { focusHeld } from "./focus-held";
 import type { SideBarState } from "./side-bar-data";
 import {
@@ -50,7 +50,7 @@ export const SideBarStates = function SideBarStates() {
       {(state) => (
         <SideBarProvider className="h-46.5 w-auto">
           <SideBar
-            label={sideBarLabel}
+            label={`${sideBarLabel}, ${state.name.toLowerCase()}`}
             collapsible="none"
             className="rounded-control border border-line">
             <SideBarContent>
@@ -64,7 +64,7 @@ export const SideBarStates = function SideBarStates() {
                 {state.key === "disabled" ? (
                   <SideBarList className="mt-1">
                     <SideBarItem>
-                      <SideBarButton mark={<Archive />} disabled>
+                      <SideBarButton mark={<ExampleIconArchive />} disabled>
                         {archiveRow.name}
                       </SideBarButton>
                     </SideBarItem>
