@@ -78,19 +78,25 @@ const firstStopSkips = async function firstStopSkips(page: Page) {
   });
 };
 
-// One h1, headings that never skip a level, the landmarks of the frame, no ID twice, and the
-// words on a control in its name.
+// One h1 that comes first, headings that never skip a level, the landmarks of the frame, no ID
+// twice, and the words on a control in its name. The headings of a picture count too: a screen
+// reader passes an inert picture by, but the eye reads its headings in the outline of the page,
+// so a heading in an example stands one level under the nearest heading of the page above it.
 const measureStructure = function measureStructure() {
   const found: string[] = [];
-  const isShown = (element: Element) =>
-    element.checkVisibility() &&
-    element.closest("[inert], [aria-hidden=true]") === null;
   const headings = [
     ...document.querySelectorAll("h1, h2, h3, h4, h5, h6"),
-  ].filter(isShown);
+  ].filter((heading) => heading.checkVisibility());
   const firsts = headings.filter((heading) => heading.tagName === "H1");
   if (firsts.length === 0) found.push("the page has no h1 heading");
   if (firsts.length > 1) found.push("the page has more than one h1 heading");
+  const [first] = headings;
+  if (first !== undefined && first.tagName !== "H1") {
+    const text = (first.textContent ?? "").trim().slice(0, 50);
+    found.push(
+      `the first heading "${text}" is an ${first.tagName.toLowerCase()}, not the h1`,
+    );
+  }
   let previous = 0;
   for (const heading of headings) {
     const level = Number(heading.tagName.slice(1));

@@ -21,7 +21,8 @@ const classesForHeld: Record<string, string> = {
 
 // The states of an item: closed, open, hover, focus and disabled. Each row is a picture of an
 // accordion of one item, so the row takes it out of the page: no press, no focus, and no
-// heading in the outline of the page.
+// heading a screen reader meets. Its heading stands one level under the h2 of the section, as
+// the eye reads it, so it keeps the default third level.
 export const AccordionStates = function AccordionStates() {
   return (
     <Section
@@ -44,7 +45,6 @@ export const AccordionStates = function AccordionStates() {
                 value={firstQuestion.value}
                 disabled={state.key === "disabled"}>
                 <AccordionTrigger
-                  headingLevel={4}
                   className={classesForHeld[state.key] ?? ""}
                   style={
                     state.key === "focus"

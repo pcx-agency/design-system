@@ -33,12 +33,15 @@ export const AccordionOpening = function AccordionOpening() {
       facts={facts}
       figure={
         <PartFigure caption="The accordion, with one item open">
-          {/* The figure is a picture: inert, so its headings leave the outline of the page. */}
+          {/* The figure is a picture: inert, so a screen reader passes its headings by. They
+              stand one level under the h1 of the page, as the eye reads them. */}
           <div inert className="w-md max-w-full">
             <Accordion defaultValue={["copy"]}>
               {questions.slice(0, 2).map((entry) => (
                 <AccordionItem key={entry.value} value={entry.value}>
-                  <AccordionTrigger>{entry.question}</AccordionTrigger>
+                  <AccordionTrigger headingLevel={2}>
+                    {entry.question}
+                  </AccordionTrigger>
                   <AccordionContent>{figureAnswer}</AccordionContent>
                 </AccordionItem>
               ))}

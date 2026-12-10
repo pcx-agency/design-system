@@ -25,7 +25,7 @@ export const SheetOpening = function SheetOpening() {
           isTight
           size="h-76"
           phoneSize="max-phone:h-98">
-          <SheetHeld box="h-72 w-lg max-phone:h-92" />
+          <SheetHeld box="h-72 w-lg max-phone:h-92" headingLevel={2} />
         </PartFigure>
       }
     />
