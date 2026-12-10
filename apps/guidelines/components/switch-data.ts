@@ -5,11 +5,11 @@ import { measuresForSwitch as measures } from "@pcx-agency/design-system/measure
 
 import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
-import { partColors } from "./part-colors";
+import { colorsForMark } from "./part-colors";
 import { editorName, nextEditorName } from "./project-people";
 import { projectStory } from "./project-story";
 
-export const colorsForSwitch = partColors;
+export const colorsForSwitch = colorsForMark("thumb");
 
 export type StateForSwitch = {
   key: string;

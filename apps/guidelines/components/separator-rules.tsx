@@ -1,5 +1,6 @@
 import { separatorMeasures as measures } from "@pcx-agency/design-system/measures/separator";
 
+import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";
 
@@ -7,7 +8,7 @@ import { Section, Tag } from "./section";
 const rules = [
   `A hairline is ${measures.line === 1 ? "one pixel" : `${measures.line} pixels`} thick, from the line token.`,
   "The line takes the role line. The strong look and the dash take the role strong-line. The dash reads lighter, because half of it is air.",
-  `A dash is ${measures.dash} pixels long. It is drawn as a repeating background, never as a dashed border, so it is the same in every browser.`,
+  `A dash is ${inWords(measures.dash / 2).toLowerCase()} pixels, with as much air after it. It is a repeating background and never a dashed border, so every browser draws it alike.`,
   "A separator has no margin of its own. The parent sets the space around it.",
   "A separator stands between the items of a list, never above the first or below the last.",
   "A vertical separator takes the height of the row it stands in.",

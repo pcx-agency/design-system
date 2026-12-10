@@ -37,7 +37,7 @@ export const LooksForLabel = function LooksForLabel() {
         </Row>
         <Row
           width="field-large"
-          name="When its control is disabled"
+          name="Inside something disabled"
           description="The label dims to half opacity and takes no press inside something that is disabled. The wrapper takes data-disabled, and the label follows it."
           code="data-disabled">
           <div data-disabled="" className="grid w-full gap-2">

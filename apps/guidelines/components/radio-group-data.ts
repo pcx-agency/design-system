@@ -5,11 +5,11 @@ import { radioGroupMeasures as measures } from "@pcx-agency/design-system/measur
 
 import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
-import { partColors } from "./part-colors";
+import { colorsForMark } from "./part-colors";
 import { editorName, nextEditorName } from "./project-people";
 import { projectStory } from "./project-story";
 
-export const radioGroupColors = partColors;
+export const radioGroupColors = colorsForMark("dot");
 
 export type RadioGroupState = {
   key: string;

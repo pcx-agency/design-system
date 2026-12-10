@@ -16,7 +16,7 @@ const rules = [
   "The action closes the dialog when it is pressed. To keep it open while work runs, hold open on the dialog and use a plain button as the action.",
   "The focus moves into the dialog when it opens, and returns to its trigger when it closes. Tab and Shift plus Tab move between the two buttons and wrap around, never to the page behind it.",
   `It fades and rises ${measures.rise} pixels in ${measures.motion} milliseconds. With reduced motion it only appears.`,
-  "When the choice deletes the thing the trigger stood on, the focus is sent on: to the next control of the page, never left on the page body.",
+  "When the choice deletes the thing its trigger stood on, finalFocus sends the focus to the next control of the page, never to the page body.",
   "A closed alert dialog is not in the page. Nothing of it is drawn, read or reached.",
 ];
 

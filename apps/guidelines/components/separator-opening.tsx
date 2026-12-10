@@ -16,7 +16,7 @@ const facts = [
   { term: "Primitives", detail: "Base UI" },
   { term: "Looks", detail: inWords(separatorLooks.length) },
   { term: "Directions", detail: inWords(measures.directions) },
-  { term: "Dash", detail: `${measures.dash} pixels` },
+  { term: "Dash", detail: `${inWords(measures.dash / 2)} pixels` },
 ];
 
 // The pages of the project that wait for a review, under the head of the figure.

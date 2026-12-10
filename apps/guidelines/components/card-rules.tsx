@@ -1,3 +1,4 @@
+import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
 import { measuresForCard as measures } from "@pcx-agency/design-system/measures/card";
 
 import { RuleList } from "./rule-list";
@@ -18,7 +19,7 @@ export const RulesForCard = function RulesForCard() {
     "A picture stands first, inside the room of the card, held at its ratio by the Aspect ratio, with a corner smaller than the corner of the card. So its edges line up with the title and the words under it.",
     `A group stands side by side from the tablet width, in rows of ${columns.least}, and stacked below it. A group of ${columns.most} takes rows of ${columns.most} from the wide width. Its cards are as tall as the tallest, and each footer keeps to the bottom.`,
     "Tab moves to the link of a card, and on to each button or link inside it, in the order they stand. Enter follows a link, and Enter or Space presses a button.",
-    "From the keyboard, the focus outline of the button stands around the whole card, so a person sees the whole card is the link. On a touch screen the unseen box takes a press within 44 pixels each way.",
+    `From the keyboard, the focus outline of the button stands around the whole card, so a person sees the whole card is the link. On a touch screen the unseen box takes a press within ${buttonMeasures.touch} pixels each way.`,
   ];
 
   return (

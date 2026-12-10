@@ -1,4 +1,5 @@
 import { oneTimeCodeMeasures as measures } from "./one-time-code-data";
+import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";
 
@@ -9,7 +10,7 @@ export const OneTimeCodeRules = function OneTimeCodeRules() {
     "The part stands on the one-time code field of Base UI. Each character is a real input, so a phone and a screen reader treat it as one.",
     `A character is as wide as it is tall, at ${height} pixels, the height of the Input and of the default button. It takes no size. The characters of a group stand edge on edge and share their lines, and only its two ends have the round corner of a control.`,
     "The digit is in the code font, centered, in digits of one width. The letters are never under 16 pixels, so a phone doesn't zoom the page.",
-    `At rest the line is Slate, the color of quiet lines, and it reaches three to one against the ground in both themes. An error turns it to the ink of an error, read from aria-invalid and data-invalid alike. The part is held to ${lineContrast} to one for lines.`,
+    `At rest the line is Slate, the color of quiet lines, and it reaches ${inWords(lineContrast).toLowerCase()} to one against the ground in both themes, as every line of a field must. An error turns it to the ink of an error, read from aria-invalid and data-invalid alike.`,
     "The first character takes its name from the label of the Field, and the part names every other one, such as Character 2 of 6, so a caller can't forget it.",
     `The separator is a line of ${separator} pixels in the quiet line, with round ends, and a screen reader passes it by.`,
     "The code shows its focus as one field: the outline of the button stands around the whole code while any character has the focus, and it never moves from one character to the next. The character under the keyboard shows the caret on a quiet field of the focus color.",

@@ -114,9 +114,9 @@ export const alertWordsLinked = {
   status: "success",
   title: "Changes saved",
   before:
-    "Every edit to the Home page is saved, and the page now waits in the ",
+    "Every edit to the Home page is saved, and the page waits for its last review. Read the ",
   link: "checks before publishing",
-  after: " further down this page.",
+  after: " to see what is left.",
   name: "A link in the words",
   description:
     "Where the next step is a place and not an action, a link in the description takes a person there. It is semi-bold and underlined.",
