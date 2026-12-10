@@ -84,7 +84,7 @@ export const ControlsForField = function ControlsForField() {
           width="field"
           name="Multi-line input"
           description="The field ties its label and its description to the multi-line input, which grows with the brief."
-          code="<MultiLineInput>">
+          code="<MultiLineInput />">
           <div className="w-full">
             <Field label={brief.label} description={brief.description}>
               <MultiLineInput
@@ -135,7 +135,7 @@ export const ControlsForField = function ControlsForField() {
           width="field"
           name="Slider"
           description="The description under the slider says its value, and it changes as the thumb moves."
-          code="<Slider>">
+          code="<Slider />">
           <div className="w-full">
             <Field
               label={length.label}
