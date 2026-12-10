@@ -1,5 +1,4 @@
 import {
-  IconBag,
   IconCalendar,
   IconFile,
   IconGlobe,
@@ -10,7 +9,6 @@ import type { NameForMark } from "./item-data";
 
 const marks = {
   globe: IconGlobe,
-  bag: IconBag,
   calendar: IconCalendar,
   file: IconFile,
   picture: IconPicture,

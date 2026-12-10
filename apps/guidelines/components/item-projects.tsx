@@ -12,7 +12,7 @@ import {
 import type { MouseEvent } from "react";
 
 import { projectRows } from "./item-data";
-import { ItemMark } from "./item-marks";
+import { projectMarks } from "./story-marks";
 
 type PropsForItemProjects = {
   // Where each link leads on this page.
@@ -41,32 +41,35 @@ export const ItemProjects = function ItemProjects({
 }: PropsForItemProjects) {
   return (
     <ItemGroup className={className}>
-      {projectRows.map((project, index) => (
-        <Item key={project.name}>
-          <ItemMedia variant="tile" color={project.color}>
-            <ItemMark name={project.mark} />
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>
-              <ItemLink
-                href={href}
-                className={index === held ? classesForHeld : ""}
-                onClick={
-                  onOpen === undefined
-                    ? undefined
-                    : (event) => onOpen(event, project.name)
-                }>
-                {project.name}
-              </ItemLink>
-            </ItemTitle>
-            <ItemDescription>{project.line}</ItemDescription>
-          </ItemContent>
-          <ItemValue>
-            {hasDueAtEnd ? project.due : null}
-            <IconChevron />
-          </ItemValue>
-        </Item>
-      ))}
+      {projectRows.map((project, index) => {
+        const Mark = projectMarks[project.type];
+        return (
+          <Item key={project.name}>
+            <ItemMedia variant="tile" color={project.color}>
+              <Mark />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>
+                <ItemLink
+                  href={href}
+                  className={index === held ? classesForHeld : ""}
+                  onClick={
+                    onOpen === undefined
+                      ? undefined
+                      : (event) => onOpen(event, project.name)
+                  }>
+                  {project.name}
+                </ItemLink>
+              </ItemTitle>
+              <ItemDescription>{project.line}</ItemDescription>
+            </ItemContent>
+            <ItemValue>
+              {hasDueAtEnd ? project.due : null}
+              <IconChevron />
+            </ItemValue>
+          </Item>
+        );
+      })}
     </ItemGroup>
   );
 };

@@ -18,42 +18,45 @@ import {
   pageListWords as words,
   websitePages,
 } from "./item-data";
+import type { PageState } from "./item-data";
 import { ItemMark } from "./item-marks";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
 
-// The pages of the website in the sample tool. Each row says whether its page is published,
-// and its button publishes a draft or makes a published page a draft again. The head publishes
-// every draft at once. Nothing leaves the page: the action taken last is read out beside the
-// list.
+type States = Readonly<Record<string, PageState>>;
+
+// Every page in the state the story gives it.
+const startStates: States = Object.fromEntries(
+  websitePages.map((page) => [page.name, page.state]),
+);
+
+// The pages of the website in the sample tool, each in the state the story gives it: two wait
+// for the review of the client and two are drafts. Each row says where its page stands, and its
+// button publishes the page or makes a published page a draft again. The head publishes every
+// page at once. Nothing leaves the page: the action taken last is read out beside the list.
 export const ItemInUse = function ItemInUse() {
-  const [published, setPublished] = useState<ReadonlySet<string>>(
-    () =>
-      new Set(
-        websitePages
-          .filter((page) => page.isPublished)
-          .map((page) => page.name),
-      ),
-  );
+  const [states, setStates] = useState<States>(startStates);
   const [last, setLast] = useState<string>(readoutWords.none);
-  const hasDrafts = websitePages.some((page) => !published.has(page.name));
+  const hasUnpublished = websitePages.some(
+    (page) => states[page.name] !== "published",
+  );
 
   const toggle = function toggle(name: string) {
-    const next = new Set(published);
-    if (next.has(name)) {
-      next.delete(name);
+    if (states[name] === "published") {
+      setStates({ ...states, [name]: "draft" });
       setLast(draftAgainDone(name));
     } else {
-      next.add(name);
+      setStates({ ...states, [name]: "published" });
       setLast(`${words.published} ${name}`);
     }
-    setPublished(next);
   };
 
   const makeEveryPageLive = function makeEveryPageLive() {
-    setPublished(new Set(websitePages.map((page) => page.name)));
+    setStates(
+      Object.fromEntries(websitePages.map((page) => [page.name, "published"])),
+    );
     setLast(words.everyDone);
   };
 
@@ -68,13 +71,17 @@ export const ItemInUse = function ItemInUse() {
         </Readout>
       }>
       <ScreenHead title={words.title} text={words.line}>
-        <Button size="small" disabled={!hasDrafts} onClick={makeEveryPageLive}>
+        <Button
+          size="small"
+          disabled={!hasUnpublished}
+          onClick={makeEveryPageLive}>
           {words.all}
         </Button>
       </ScreenHead>
       <ItemGroup className="dash-top" aria-label={words.title}>
         {websitePages.map((page) => {
-          const isPublished = published.has(page.name);
+          const state = states[page.name] ?? page.state;
+          const isPublished = state === "published";
           return (
             <Item key={page.name}>
               <ItemMedia>
@@ -82,9 +89,7 @@ export const ItemInUse = function ItemInUse() {
               </ItemMedia>
               <ItemContent>
                 <ItemTitle>{page.name}</ItemTitle>
-                <ItemDescription>
-                  {isPublished ? words.live : words.draft}
-                </ItemDescription>
+                <ItemDescription>{words.lines[state]}</ItemDescription>
               </ItemContent>
               <ItemActions>
                 <Button
