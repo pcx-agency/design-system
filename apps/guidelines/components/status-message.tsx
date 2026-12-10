@@ -1,5 +1,5 @@
-import { statusLooks } from "@pcx-agency/design-system/components/field";
-import type { StatusKey } from "@pcx-agency/design-system/components/field";
+import { statusLooks } from "@pcx-agency/design-system/components/status-marks";
+import type { StatusKey } from "@pcx-agency/design-system/components/status-marks";
 import type { ReactNode } from "react";
 
 type StatusMessageProps = {

@@ -7,21 +7,9 @@ import type { ReactElement, ReactNode } from "react";
 import { classNames } from "../class-names.ts";
 
 import { buttonClasses } from "./button-classes.ts";
-import { IconError, IconSuccess, IconWarning } from "./icons.tsx";
 import { classesForLabel } from "./label.tsx";
-
-export type StatusKey = "error" | "warning" | "success";
-
-// The ink and the mark of each status. A message always draws both, and a word for a screen
-// reader, so a status never leans on color alone.
-export const statusLooks = {
-  error: { ink: "text-error-ink", mark: IconError, word: "Error" },
-  warning: { ink: "text-warning-ink", mark: IconWarning, word: "Warning" },
-  success: { ink: "text-success-ink", mark: IconSuccess, word: "Success" },
-} as const satisfies Record<
-  StatusKey,
-  { ink: string; mark: typeof IconError; word: string }
->;
+import { statusLooks } from "./status-marks.tsx";
+import type { StatusKey } from "./status-marks.tsx";
 
 export type LayoutForField = "stacked" | "inline" | "inline-end";
 
