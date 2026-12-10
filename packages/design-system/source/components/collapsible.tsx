@@ -55,7 +55,7 @@ export const CollapsibleContent = function CollapsibleContent({
       keepMounted={isWordsKept}
       hiddenUntilFound={isWordsKept}
       className={classNames(
-        "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-140 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
+        "h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-motion data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
         className,
       )}
       {...props}

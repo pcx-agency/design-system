@@ -18,7 +18,7 @@ const classesForBar =
 // the pointer, while it is dragged and while the area scrolls, so a person on a touch screen,
 // with no pointer to hover, sees it too.
 const classesForThumb =
-  "relative rounded-pill bg-field-line transition-colors duration-140 group-hover/bar:bg-ink group-active/bar:bg-ink data-scrolling:bg-ink motion-reduce:transition-none data-[orientation=vertical]:w-1 data-[orientation=horizontal]:h-1";
+  "relative rounded-pill bg-field-line transition-colors duration-motion group-hover/bar:bg-ink group-active/bar:bg-ink data-scrolling:bg-ink motion-reduce:transition-none data-[orientation=vertical]:w-1 data-[orientation=horizontal]:h-1";
 
 // The area is a window, so a reader sees where it starts and ends: one quiet line around it,
 // the line of a card, with the corner of a control. The viewport takes the keyboard focus, but

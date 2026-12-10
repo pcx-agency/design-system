@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import {
   channelsFromHex,
   contrastRatio,
@@ -316,7 +317,8 @@ test("a badge that is a link or a button takes the touch target of the button, a
 });
 
 test("the motion is the measure, read from the classes", () => {
-  assert.ok(base.includes(`duration-${measures.motion}`));
+  assert.ok(base.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
 });
 
 test("the badge is a pill, by the token of the pill", () => {

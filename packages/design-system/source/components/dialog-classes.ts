@@ -30,7 +30,7 @@ export const classesForDialog = {
     large: "max-w-160",
   },
   motion:
-    "transition-[opacity,translate] duration-140 motion-reduce:transition-none data-starting-style:translate-y-1 data-starting-style:opacity-0 data-ending-style:translate-y-1 data-ending-style:opacity-0",
+    "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:translate-y-1 data-starting-style:opacity-0 data-ending-style:translate-y-1 data-ending-style:opacity-0",
   // The body keeps the height of what it holds, and may get smaller than that where the dialog
   // has no more room: then it scrolls, and the head and the actions keep their place. It never
   // takes `flex-1`: the dialog is as tall as its blocks, and Safari on a phone gives a block

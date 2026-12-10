@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { drawerMeasures as measures } from "../source/components/drawer-measures.ts";
 import { layerClasses } from "../source/components/layer.ts";
@@ -189,10 +190,11 @@ test("only transform moves the drawer, and only as a translate, so Base UI's dra
 
 test("the drawer slides its own length in an even number of milliseconds, with no bounce", () => {
   assert.equal(measures.slide % 2, 0);
-  assert.ok(motion.includes(`duration-${measures.slide}`));
+  assert.ok(motion.includes(layout.durations.slide.utility));
+  assert.equal(measures.slide, layout.durations.slide.milliseconds);
   assert.ok(
     motion.includes(
-      `data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*${measures.slide}ms)]`,
+      "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*var(--transition-duration-slide))]",
     ),
   );
   // Tailwind's ease-out is a curve whose points all stay between nought and one, so the drawer
@@ -223,7 +225,8 @@ test("the scrim is the layer's, fades as the drawer is dragged, and stands only 
   assert.doesNotMatch(content, /scrim, "z-50"/);
   assert.ok(scrim.includes("opacity-[calc(1-var(--drawer-swipe-progress,0))]"));
   assert.ok(scrim.includes("data-swiping:duration-0"));
-  assert.ok(layerClasses.scrim.includes(`duration-${measures.motion}`));
+  assert.ok(layerClasses.scrim.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.equal(measures.motion, menuMeasures.motion);
   // `false` and "trap-focus" both draw no scrim, and the comment says so.
   assert.match(source, /`false` or `"trap-focus"`\) draws no scrim/);
@@ -239,7 +242,7 @@ test("a drawer with snap points keeps its scrim at every snap point", () => {
   assert.ok(!kept.some((name) => name.startsWith("opacity-")));
   assert.ok(
     kept.includes(
-      "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*280ms)]",
+      "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*var(--transition-duration-slide))]",
     ),
   );
   // It still fades in and out with the layer's own scrim.

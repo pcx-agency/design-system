@@ -1,6 +1,8 @@
 // What the Slider measures, as data: the numbers the guidelines page shows. It has no
 // "use client", so a page on the server reads it too. The slider draws these numbers in its
 // classes, and a test holds the two together. Sizes are in pixels and times in milliseconds.
+import { layout } from "../../generated/layout.ts";
+
 export const sliderMeasures = {
   // The unit of space, which the classes of the slider count in.
   unit: 4,
@@ -26,5 +28,5 @@ export const sliderMeasures = {
     contrast: 3,
   },
   // How long the thumb takes to change color.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
 } as const;

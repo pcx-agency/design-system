@@ -3,6 +3,8 @@
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels and times in milliseconds. What it shares with
 // the button is read from the Button's data.
+import { layout } from "../../generated/layout.ts";
+
 import { buttonMeasures } from "./button-measures.ts";
 
 export const toggleGroupMeasures = {
@@ -28,7 +30,7 @@ export const toggleGroupMeasures = {
   // How far inside an item of the outline look its focus outline stands.
   inset: 2,
   // How long an item takes to change color.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
   // The press a touch screen takes, in height in a row.
   touch: 44,
   // The count of exported parts, and of looks.

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { dialogMeasures } from "../source/components/dialog-measures.ts";
 import { closeButtonLook, layerClasses } from "../source/components/layer.ts";
@@ -305,7 +306,8 @@ test("the sheet keeps clear of the home bar at the bottom and of the notch at th
 
 test("the sheet fades and moves 16 pixels from its edge, in the time of every layer", () => {
   assert.ok(motion.includes("transition-[opacity,translate]"));
-  assert.ok(motion.includes(`duration-${measures.motion}`));
+  assert.ok(motion.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.equal(measures.motion, menuMeasures.motion);
   assert.ok(motion.includes("motion-reduce:transition-none"));
   assert.ok(motion.includes("data-starting-style:opacity-0"));

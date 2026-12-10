@@ -100,7 +100,8 @@ test("the line of the current tab is Electric Blue with round ends, drawn by the
   assert.ok(indicatorLine.includes("bg-electric-blue-ink"));
   // Its two ends are round, as the handle of the drawer and the track of the slider are.
   assert.ok(indicator.includes("rounded-pill"));
-  assert.ok(indicator.includes(`duration-${measures.motion}`));
+  assert.ok(indicator.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(indicator.includes("motion-reduce:transition-none"));
   assert.equal(
     pixelsOf(flat, "data-[orientation=horizontal]:h"),

@@ -103,7 +103,7 @@ const classesForDay = classNames(
 // as the current tab has: in Electric Blue, and in the letters of the fill on a chosen day.
 const classesForDayButton = classNames(
   buttonClasses.focus,
-  "relative mx-auto flex size-9 items-center justify-center rounded-control text-small text-ink tabular-nums transition-colors duration-140 select-none before:absolute before:-inset-0.5 focus-visible:-outline-offset-2 motion-reduce:transition-none [--day-mark:var(--role-electric-blue-ink)]",
+  "relative mx-auto flex size-9 items-center justify-center rounded-control text-small text-ink tabular-nums transition-colors duration-motion select-none before:absolute before:-inset-0.5 focus-visible:-outline-offset-2 motion-reduce:transition-none [--day-mark:var(--role-electric-blue-ink)]",
   "group-data-[look=rest]/day:hover:bg-ink/10 group-data-[look=between]/day:hover:bg-ink/10",
   "group-data-[look=outside]/day:text-muted-ink group-data-[look=outside]/day:hover:bg-ink/10",
   "group-data-[look=chosen]/day:bg-electric-blue-fill group-data-[look=chosen]/day:text-electric-blue-fill-ink group-data-[look=chosen]/day:outline-electric-blue-fill-ink group-data-[look=chosen]/day:hover:bg-electric-blue-fill-strong group-data-[look=chosen]/day:focus-visible:-outline-offset-4 group-data-[look=chosen]/day:[--day-mark:var(--role-electric-blue-fill-ink)]",

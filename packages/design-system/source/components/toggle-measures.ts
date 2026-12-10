@@ -3,6 +3,8 @@
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
 // The sizes are the button's, so they are read from the Button's data.
+import { layout } from "../../generated/layout.ts";
+
 import { buttonMeasures } from "./button-measures.ts";
 
 export const toggleMeasures = {
@@ -26,7 +28,7 @@ export const toggleMeasures = {
   // How far the toggle moves down while it is pressed.
   nudge: 1,
   // How long the toggle takes to change color.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
   // The press a touch screen takes, each way.
   touch: 44,
 } as const;

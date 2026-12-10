@@ -7,6 +7,7 @@ import {
   continuousScale,
   frameMeasures,
   frameWidth,
+  durations,
   layoutDocument,
   lineMeasures,
   measureAt,
@@ -210,6 +211,33 @@ test("the theme gives every layout token its variable", () => {
     assert.ok(
       css.includes(`--line-${line.key}: ${line.pixels}px;`),
       `line.${line.key}`,
+    );
+  }
+  for (const duration of durations(document)) {
+    assert.ok(
+      css.includes(
+        `--transition-duration-${duration.key}: ${duration.milliseconds}ms;`,
+      ),
+      `duration.${duration.key}`,
+    );
+  }
+});
+
+test("the data module names each time of motion with its utility and its variable", () => {
+  const data = layoutData();
+  const times = durations(layoutDocument());
+  assert.deepEqual(
+    Object.keys(data.durations),
+    times.map((time) => time.key),
+  );
+  for (const time of times) {
+    const entry = data.durations[time.key];
+    assert.equal(entry?.milliseconds, time.milliseconds, time.key);
+    assert.equal(entry?.utility, `duration-${time.key}`, time.key);
+    assert.equal(
+      entry?.css,
+      `var(--transition-duration-${time.key})`,
+      time.key,
     );
   }
 });

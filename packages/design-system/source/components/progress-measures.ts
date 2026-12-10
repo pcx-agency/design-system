@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The progress draws these numbers in its
 // classes, and a test holds the two together, so a number here that the progress no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and shares in percent.
+import { layout } from "../../generated/layout.ts";
+
 export const progressMeasures = {
   // The unit of space, which the classes of the progress count in.
   unit: 4,
@@ -24,7 +26,7 @@ export const progressMeasures = {
   // three.
   unknown: { parts: 3, width: 1 },
   // How long the width of the indicator takes to change, in milliseconds.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
   // How long the block of an unknown end takes to cross the track, in milliseconds. It is
   // written in `components.css`, and a test holds the two together.
   slide: 1600,

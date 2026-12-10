@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, shares in percent and times in milliseconds.
+import { layout } from "../../generated/layout.ts";
+
 import { menuMeasures } from "./menu-measures.ts";
 import { sheetMeasures } from "./sheet-measures.ts";
 
@@ -30,7 +32,7 @@ export const drawerMeasures = {
   bleed: 48,
   // The time the drawer takes to slide its own length. A swipe makes it shorter, down to a
   // tenth of it, as Base UI scales it by the strength of the swipe.
-  slide: 280,
+  slide: layout.durations.slide.milliseconds,
   // The time the scrim takes to appear, which is the time of every layer.
   motion: menuMeasures.motion,
   // The count of exported parts.

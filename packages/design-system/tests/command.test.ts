@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 import { Autocomplete } from "@base-ui/react/autocomplete";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { measuresForCommand as measures } from "../source/components/command-measures.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
@@ -286,7 +287,8 @@ test("the dialog stands one third down, at most 544 pixels wide, with no padding
 test("the dialog moves as the Dialog moves, and stands still with reduced motion", () => {
   const [, text = ""] = /\bmotion:\s*"([^"]+)"/.exec(dialogSource) ?? [];
   const motion = text.split(" ");
-  assert.ok(motion.includes(`duration-${measures.motion}`));
+  assert.ok(motion.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(
     motion.includes(
       `data-starting-style:translate-y-${measures.rise / measures.unit}`,

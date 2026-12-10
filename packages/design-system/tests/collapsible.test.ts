@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { collapsibleMeasures as measures } from "../source/components/collapsible-measures.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 
@@ -23,7 +24,8 @@ const panel = partSource("CollapsibleContent");
 
 test("the measures hold the motion: the height moves over the time of every layer", () => {
   assert.equal(measures.motion, menuMeasures.motion);
-  assert.match(panel, new RegExp(`duration-${measures.motion}\\b`));
+  assert.match(panel, new RegExp(`${layout.durations.motion.utility}\\b`));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.match(panel, /transition-\[height\]/);
   assert.match(panel, /motion-reduce:transition-none/);
 });

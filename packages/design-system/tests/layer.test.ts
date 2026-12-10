@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { closeButtonLook, layerClasses } from "../source/components/layer.ts";
 
 const read = function read(name: string): string {
@@ -34,9 +35,10 @@ test("the motion of a panel is the motion of the Menu, which the Select starts w
   assert.ok(layerClasses.motion.startsWith(selectMotion));
 });
 
-test("the motion of a layer lasts 140 milliseconds and stops for reduced motion", () => {
+test("the motion of a layer takes the time of motion and stops for reduced motion", () => {
+  assert.equal(layout.durations.motion.milliseconds, 140);
   for (const classes of [layerClasses.motion, layerClasses.scrim]) {
-    assert.match(classes, /(?:^| )duration-140(?: |$)/);
+    assert.match(classes, /(?:^| )duration-motion(?: |$)/);
     assert.match(classes, /(?:^| )motion-reduce:transition-none(?: |$)/);
   }
 });

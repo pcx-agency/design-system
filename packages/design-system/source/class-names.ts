@@ -15,6 +15,10 @@ export const classNames = createCn({
       "radius": layout.radii.map((radius) => radius.key),
       "spacing": layout.frame.measures.map((measure) => `frame-${measure.key}`),
     },
+    // A time of motion is named, such as duration-motion, so the merge has to know it is a time.
+    classGroups: {
+      duration: [{ duration: Object.keys(layout.durations) }],
+    },
   },
 });
 

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { menuMeasures as measures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
@@ -101,7 +102,8 @@ test("the measures hold the label, the dot, the motion and the inner menu", () =
       `size-${measures.dot / measures.unit} rounded-full bg-current`,
     ),
   );
-  assert.ok(classesOf("motionPanel").includes(`duration-${measures.motion}`));
+  assert.ok(classesOf("motionPanel").includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   const innerMenu = partSource("MenuInnerContent");
   assert.match(
     innerMenu,

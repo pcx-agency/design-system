@@ -18,6 +18,7 @@ import {
   breakpointCss,
   breakpoints,
   continuousScale,
+  durations,
   frameMeasures,
   frameWidth,
   layoutDocument,
@@ -394,7 +395,7 @@ const layoutCss = function layoutCss(): string[] {
   const widths = breakpoints(document);
   const measures = frameMeasures(document);
   const css: string[] = [
-    "/* Layout: the widths where the layout changes, the frame, the corners and the lines. */",
+    "/* Layout: the widths where the layout changes, the frame, the corners, the lines and the times of motion. */",
     "/* These widths replace Tailwind's breakpoints: two sets in two units would sort badly. */",
     "@theme static {",
     "  --breakpoint-*: initial;",
@@ -408,6 +409,12 @@ const layoutCss = function layoutCss(): string[] {
   }
   for (const line of lineMeasures(document)) {
     css.push(`  --line-${line.key}: ${line.pixels}px;`);
+  }
+  // Each time of motion is a utility of Tailwind, such as duration-motion.
+  for (const duration of durations(document)) {
+    css.push(
+      `  --transition-duration-${duration.key}: ${duration.milliseconds}ms;`,
+    );
   }
   css.push(
     "}",
@@ -774,6 +781,17 @@ export const layoutData = function layoutData() {
       ...line,
       css: `var(--line-${line.key})`,
     })),
+    // The times of motion by their name, so a part's measures read one as `durations.motion`.
+    durations: Object.fromEntries(
+      durations(document).map((duration) => [
+        duration.key,
+        {
+          ...duration,
+          utility: `duration-${duration.key}`,
+          css: `var(--transition-duration-${duration.key})`,
+        },
+      ]),
+    ),
   };
 };
 

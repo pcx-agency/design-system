@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, shares in percent and times in milliseconds.
+import { layout } from "../../generated/layout.ts";
+
 export const resizableMeasures = {
   // The unit of space, which the classes of the resizable count in.
   unit: 4,
@@ -18,7 +20,7 @@ export const resizableMeasures = {
   // moves it to the next size a panel snaps to, where the panel has some.
   step: 5,
   // How long the grip takes to change its color and its length.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
   // The count of exported pieces of a page: the group, the panel and the handle.
   parts: 3,
   // The hooks the part exports again, so a page never imports the package.

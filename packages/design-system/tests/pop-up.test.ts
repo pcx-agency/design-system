@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { layerClasses } from "../source/components/layer.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 import { popUpMeasures as measures } from "../source/components/pop-up-measures.ts";
@@ -75,7 +76,8 @@ test("the panel is the panel of the menu, taken from the layer and never retyped
   assert.ok(menuMeasures.panel.blur === measures.blur);
   assert.ok(layerClasses.panel.includes(`backdrop-blur-[${measures.blur}px]`));
   assert.ok(layerClasses.panel.includes(`bg-ground/${measures.wash}`));
-  assert.ok(layerClasses.motion.includes(`duration-${measures.motion}`));
+  assert.ok(layerClasses.motion.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
 });
 
 test("the measures hold the panel: its width, its room and the room between its blocks", () => {

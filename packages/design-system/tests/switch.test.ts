@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { measuresForSwitch as measures } from "../source/components/switch-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
@@ -228,7 +229,8 @@ test("the touch target and the motion are the measures, read from the classes", 
       `pointer-coarse:after:min-w-${measures.touch / measures.unit}`,
     ),
   );
-  assert.ok(classes.includes(`duration-${measures.motion}`));
+  assert.ok(classes.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
 });
 
 test("the line of every color, off and on, reaches three to one against the ground it stands on, in both themes", () => {

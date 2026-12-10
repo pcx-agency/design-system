@@ -286,7 +286,7 @@
   font-family: var(--font-mono);
 }
 
-/* Layout: the widths where the layout changes, the frame, the corners and the lines. */
+/* Layout: the widths where the layout changes, the frame, the corners, the lines and the times of motion. */
 /* These widths replace Tailwind's breakpoints: two sets in two units would sort badly. */
 @theme static {
   --breakpoint-*: initial;
@@ -304,6 +304,8 @@
   --line-hairline: 1px;
   --line-strong: 2px;
   --line-dash: 6px;
+  --transition-duration-motion: 140ms;
+  --transition-duration-slide: 280ms;
 }
 
 /* The measures of the frame as utilities, such as px-frame-padding and h-frame-bar. */

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { typography } from "../generated/typography.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
@@ -211,7 +212,8 @@ test("the motion is the measure, the field's: the select draws no duration of it
   assert.doesNotMatch(source, /\bduration-/);
   assert.match(select, /inputVariants\(\)/);
   assert.equal(own.motion, inputMeasures.motion);
-  assert.ok(inputBase.includes(`duration-${own.motion}`));
+  assert.ok(inputBase.includes(layout.durations.motion.utility));
+  assert.equal(own.motion, layout.durations.motion.milliseconds);
 });
 
 test("every exported part has an exported type of its props", () => {

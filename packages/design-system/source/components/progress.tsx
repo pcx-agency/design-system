@@ -85,7 +85,7 @@ export const Progress = function Progress({
             a known value moves over 140 milliseconds, and with reduced motion it jumps. */}
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"
-          className="h-full rounded-pill bg-(color:--progress-ink) transition-[width] duration-140 data-indeterminate:w-1/3 data-indeterminate:animate-progress motion-reduce:transition-none motion-reduce:data-indeterminate:translate-x-full motion-reduce:data-indeterminate:animate-none"
+          className="h-full rounded-pill bg-(color:--progress-ink) transition-[width] duration-motion data-indeterminate:w-1/3 data-indeterminate:animate-progress motion-reduce:transition-none motion-reduce:data-indeterminate:translate-x-full motion-reduce:data-indeterminate:animate-none"
         />
       </ProgressPrimitive.Track>
     </ProgressPrimitive.Root>

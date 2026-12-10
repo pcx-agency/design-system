@@ -34,7 +34,7 @@ const classesForItem = "inline-flex min-h-5 items-center gap-2";
 const classesForLink = classNames(
   buttonClasses.touch,
   buttonClasses.focus,
-  "rounded-control transition-colors duration-140 hover:text-ink motion-reduce:transition-none",
+  "rounded-control transition-colors duration-motion hover:text-ink motion-reduce:transition-none",
 );
 
 // The current page is the ink at the semi-bold weight. It is not a link.

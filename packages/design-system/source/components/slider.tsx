@@ -107,7 +107,7 @@ export const Slider = function Slider<Value extends SliderValue = SliderValue>({
             aria-label={names?.[index]}
             aria-describedby={descriptions}
             inputRef={isInvalid ? flagInvalid : undefined}
-            className="block size-5 shrink-0 rounded-full border border-(color:--slider-ink) bg-(color:--slider-fill) outline-focus transition-colors duration-140 select-none hover:bg-(color:--slider-fill-strong) has-focus-visible:outline-(length:--line-strong) has-focus-visible:outline-offset-3 data-dragging:bg-(color:--slider-fill-strong) pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2"
+            className="block size-5 shrink-0 rounded-full border border-(color:--slider-ink) bg-(color:--slider-fill) outline-focus transition-colors duration-motion select-none hover:bg-(color:--slider-fill-strong) has-focus-visible:outline-(length:--line-strong) has-focus-visible:outline-offset-3 data-dragging:bg-(color:--slider-fill-strong) pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2"
           />
         ))}
       </SliderPrimitive.Control>

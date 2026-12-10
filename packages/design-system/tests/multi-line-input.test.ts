@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
 import { multiLineInputMeasures as measures } from "../source/components/multi-line-input-measures.ts";
 
@@ -78,7 +79,8 @@ test("the motion is the measure, the field's: the multi-line input draws no dura
   assert.doesNotMatch(source, /\bduration-/);
   assert.match(source, /inputVariants\(\)/);
   const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(input) ?? [];
-  assert.ok(inputBase.split(" ").includes(`duration-${measures.motion}`));
+  assert.ok(inputBase.split(" ").includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.equal(measures.motion, inputMeasures.motion);
 });
 

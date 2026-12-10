@@ -165,6 +165,15 @@ test("every disabled look takes no pointer events and half opacity", () => {
   assert.deepEqual(breaches, []);
 });
 
+// A time of motion is a token, such as duration-motion, and never a number typed in a part.
+// A duration of nought stops the motion, as under a drag, and is no time to name.
+test("no part types a time of motion", () => {
+  assert.deepEqual(
+    found(/(?:^|[\s"'`:])duration-(?!0(?=[\s"'`]|$))\d+\S*/),
+    [],
+  );
+});
+
 test("every part is a named function expression", () => {
   assert.deepEqual(found(/^\s*export\s+default\b/m), []);
   assert.deepEqual(found(/^\s*export\s+(?:async\s+)?function\b/m), []);
@@ -691,7 +700,7 @@ const valuesApart: Record<string, string> = {
   "drawer.tsx [--drawer-away:translate3d(0,calc(-100%-2px),0)]": drawerSwipe,
   "drawer.tsx [--drawer-away:translate3d(calc(-100%-2px),0,0)]": drawerSwipe,
   "drawer.tsx [--drawer-away:translate3d(calc(100%+2px),0,0)]": drawerSwipe,
-  "drawer.tsx duration-[calc(var(--drawer-swipe-strength,1)*280ms)]":
+  "drawer.tsx duration-[calc(var(--drawer-swipe-strength,1)*var(--transition-duration-slide))]":
     "After a swipe the drawer travels on as fast as the finger let it go: Base UI scales the time.",
   "drawer.tsx opacity-[calc(1-var(--drawer-swipe-progress,0))]":
     "The scrim fades as the drawer is dragged toward its edge.",

@@ -10,14 +10,14 @@ export const layerClasses = {
   // Such a panel moves in from the side of its trigger, and fades. With reduced motion it
   // only appears.
   motion:
-    "transition-[opacity,translate] duration-140 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1 data-[side=right]:data-starting-style:-translate-x-1 data-[side=right]:data-ending-style:-translate-x-1 data-[side=left]:data-starting-style:translate-x-1 data-[side=left]:data-ending-style:translate-x-1",
+    "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1 data-[side=right]:data-starting-style:-translate-x-1 data-[side=right]:data-ending-style:-translate-x-1 data-[side=left]:data-starting-style:translate-x-1 data-[side=left]:data-ending-style:translate-x-1",
   // The element that places a panel beside its trigger: above the page, with an order of its
   // own inside, so nothing in the panel climbs over another layer.
   positioner: "isolate z-50 outline-none",
   // The wash over the page, behind a layer that takes the page over. It is flat, because a
   // blur over the whole window costs too much on a phone. It fades with its layer.
   scrim:
-    "fixed inset-0 z-50 min-h-dvh bg-scrim transition-opacity duration-140 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0",
+    "fixed inset-0 z-50 min-h-dvh bg-scrim transition-opacity duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0",
   // A surface that takes the page over: the solid ground and the strong line. The part names
   // the edges that carry the line. It is a group, so its pieces can read what it holds.
   surface: "group/layer border-strong-line bg-ground text-ink outline-none",

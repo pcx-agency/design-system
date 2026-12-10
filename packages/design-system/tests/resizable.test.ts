@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { buttonClasses } from "../source/components/button-classes.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
@@ -251,7 +252,8 @@ test("the keys are the package's: the arrows, Home, End, Enter and F6", () => {
 
 test("the grip changes in the time of the layers, and with reduced motion it only changes", () => {
   assert.ok(grip.includes("transition"));
-  assert.ok(grip.includes(`duration-${measures.motion}`));
+  assert.ok(grip.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(grip.includes("motion-reduce:transition-none"));
   // The line never moves or fades.
   assert.ok(!handle.some((name) => name.includes("transition")));

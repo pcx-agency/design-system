@@ -285,7 +285,7 @@ test("the box takes the wash of the ink under the pointer and moves only its col
   assert.equal(measures.wash, 10);
   assert.ok(link.includes(`hover:after:bg-ink/${measures.wash}`));
   assert.ok(link.includes("after:transition-colors"));
-  assert.ok(link.includes("after:duration-140"));
+  assert.ok(link.includes("after:duration-motion"));
   assert.equal(menuMeasures.motion, 140);
   assert.ok(link.includes("motion-reduce:after:transition-none"));
 });
