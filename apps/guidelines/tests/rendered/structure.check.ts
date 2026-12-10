@@ -78,7 +78,8 @@ const firstStopSkips = async function firstStopSkips(page: Page) {
   });
 };
 
-// One h1, headings that never skip a level, the landmarks of the frame, and no ID twice.
+// One h1, headings that never skip a level, the landmarks of the frame, no ID twice, and the
+// words on a control in its name.
 const measureStructure = function measureStructure() {
   const found: string[] = [];
   const isShown = (element: Element) =>
@@ -114,6 +115,45 @@ const measureStructure = function measureStructure() {
   }
   if (document.querySelectorAll("main").length > 1) {
     found.push("the page has more than one main landmark");
+  }
+  // A control with words on it is named with those words, in the same order, so a person who
+  // speaks to the computer can say what they see. A name may add to them, such as whose they are.
+  // The words are the text a screen reader would read in it: a picture in it, such as the letter
+  // of an avatar, is not a word. A field that shows its value, such as the trigger of a Select,
+  // is named by its label, not by the value it shows.
+  const controls = document.querySelectorAll(
+    "button[aria-label]:not([role=combobox]), a[aria-label], [role=button][aria-label], [role=link][aria-label], [role=menuitem][aria-label], [role=tab][aria-label], [role=option][aria-label]",
+  );
+  const flat = (text: string) => text.replace(/\s+/g, " ").trim().toLowerCase();
+  const wordsOn = (control: Element) => {
+    const texts: string[] = [];
+    const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    for (
+      let node = walker.nextNode();
+      node !== null;
+      node = walker.nextNode()
+    ) {
+      const isPicture =
+        node.parentElement?.closest("[aria-hidden=true], [role=img]") !== null;
+      const isAway =
+        node.parentElement !== null && !node.parentElement.checkVisibility();
+      if (!isPicture && !isAway) texts.push(node.textContent ?? "");
+    }
+    return flat(texts.join(" "));
+  };
+  for (const control of controls) {
+    const isHeard =
+      control.checkVisibility() &&
+      control.closest("[inert], [aria-hidden=true]") === null;
+    if (!isHeard) continue;
+    const words = wordsOn(control);
+    const name = flat(control.getAttribute("aria-label") ?? "");
+    if (words !== "" && !name.includes(words)) {
+      const section = control.closest("section[id]")?.id ?? "the page";
+      found.push(
+        `${section}: the name "${name}" does not hold the words "${words}" on the control`,
+      );
+    }
   }
   const counts = new Map<string, number>();
   for (const element of document.querySelectorAll("[id]")) {
