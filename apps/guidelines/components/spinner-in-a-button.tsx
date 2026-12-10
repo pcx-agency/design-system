@@ -13,7 +13,7 @@ export const SpinnerInAButton = function SpinnerInAButton() {
     <Section
       id="in-a-button"
       title="In a button"
-      text="While a button waits for its answer, it keeps its color and takes no press, and the spinner stands before its word, in the place of a mark.">
+      text="While a button waits for its answer, it keeps its color and takes no press, and the spinner stands before its word, in the place of an icon.">
       <ul className="dash-between">
         {spinnerButtons.map((button) => (
           <Row

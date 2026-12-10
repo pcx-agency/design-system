@@ -92,7 +92,7 @@ export const spinnerButtons: readonly SpinnerButton[] = [
     name: "Small button",
     ring: buttonMeasures.icon.small,
     description:
-      "For the head of a screen, such as the list of pages. The ring is the size of the marks of a small button.",
+      "For the head of a screen, such as the list of pages. The ring is the size of the icons of a small button.",
   },
   {
     key: "default",
@@ -113,8 +113,8 @@ export const spinnerButtons: readonly SpinnerButton[] = [
 // The word of a button while it saves.
 export const savingWord = "Saving";
 
-// The examples of a place that waits, each a moment of the sample tool.
-export const spinnerExamples = {
+// The places that wait, each a moment of the sample tool.
+export const spinnerPlaces = {
   list: {
     name: "A list that loads",
     description:
@@ -182,7 +182,8 @@ export const spinnerPublish = {
     { term: "Pages", value: pagesInWords },
     { term: "Last preview", value: `Monday, by ${ownerName}` },
   ],
-  statusTerm: "Status",
+  // The label of the read-out beside the screen.
+  stateTerm: "State",
   waiting: "A draft, not live yet",
   publishing: `Publishing ${storyCounts.pages.words} pages`,
   done: "Live, published just now",

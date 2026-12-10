@@ -20,9 +20,9 @@ import { storyProjects } from "./project-story";
 import { Row } from "./row";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
-import { spinnerExamples, spinnerSettings } from "./spinner-data";
+import { spinnerPlaces, spinnerSettings } from "./spinner-data";
 
-const { list, search, row } = spinnerExamples;
+const { list, search, row } = spinnerPlaces;
 
 // The room a list of projects takes: the spinner stands in its middle, with its sentence under
 // it, until the rows arrive. It is a picture of that moment.
@@ -209,11 +209,11 @@ const SavingRow = function SavingRow() {
 // Places of the sample tool that wait, each built from the parts of the design system: a list
 // that loads, a search that looks and a row that saves. Each has room of its own, as wide as the
 // column, with its name and its words under it.
-export const SpinnerExamples = function SpinnerExamples() {
+export const SpinnerPlaces = function SpinnerPlaces() {
   return (
     <Section
-      id="examples"
-      title="Examples"
+      id="places"
+      title="Places"
       text="Places of the sample tool that wait for an answer. The spinner stands where the answer will appear, and words say what is coming.">
       <ul className="dash-between">
         <Row
