@@ -7,11 +7,11 @@ import { figureLines } from "./skeleton-data";
 import { ProjectRow, ProjectRowWaiting } from "./skeleton-rows";
 
 const facts = [
+  { term: "Parts", detail: inWords(skeletonMeasures.parts) },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "None" },
-  { term: "Color", detail: "Ink" },
+  { term: "Color", detail: "The ink" },
   { term: "Wash", detail: `${skeletonMeasures.wash}%` },
-  { term: "Pieces", detail: inWords(skeletonMeasures.parts) },
   { term: "Motion", detail: "Pulse" },
 ];
 
