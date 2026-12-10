@@ -16,7 +16,7 @@ import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
-import { PersonInCell, StateInCell, TwoLines } from "./table-cells";
+import { PageCells } from "./table-cells";
 import {
   captions,
   columnWords,
@@ -95,16 +95,7 @@ export const TableSelection = function TableSelection() {
                     onCheckedChange={(isOn) => change(page.key, isOn)}
                   />
                 </TableCell>
-                <TableHeading scope="row">
-                  <TwoLines name={page.name} line={page.line} />
-                </TableHeading>
-                <TableCell>
-                  <StateInCell state={page.state} />
-                </TableCell>
-                <TableCell>
-                  <PersonInCell person={page.editor} />
-                </TableCell>
-                <TableCell>{page.changed}</TableCell>
+                <PageCells page={page} />
               </TableRow>
             );
           })}

@@ -1,12 +1,22 @@
 import { Avatar } from "@pcx-agency/design-system/components/avatar";
 import { Badge } from "@pcx-agency/design-system/components/badge";
 import { Progress } from "@pcx-agency/design-system/components/progress";
+import {
+  TableCell,
+  TableHeading,
+} from "@pcx-agency/design-system/components/table";
 import { AppWindow, Globe, ShoppingBag, Smartphone } from "lucide-react";
+import { Fragment } from "react";
 import type { ReactNode } from "react";
 
 import type { AvatarPerson } from "./avatar-data";
 import { PersonAvatar } from "./avatar-person";
-import type { ProjectKind, ProjectForTable, StateForTable } from "./table-data";
+import type {
+  PageForTable,
+  ProjectKind,
+  ProjectForTable,
+  StateForTable,
+} from "./table-data";
 
 type TwoLinesProps = {
   // The name, in the weight of the cell it stands in.
@@ -131,5 +141,27 @@ export const ProjectInCell = function ProjectInCell({
       </Avatar>
       <TwoLines name={project.name} line={project.type} />
     </span>
+  );
+};
+
+type PropsForPageCells = { page: PageForTable };
+
+// The cells of a page of the Studio website after its check: its name and its line as the
+// heading of the row, its state, who changed it last and when. The table of states and the
+// table of selection show the same rows.
+export const PageCells = function PageCells({ page }: PropsForPageCells) {
+  return (
+    <Fragment>
+      <TableHeading scope="row">
+        <TwoLines name={page.name} line={page.line} />
+      </TableHeading>
+      <TableCell>
+        <StateInCell state={page.state} />
+      </TableCell>
+      <TableCell>
+        <PersonInCell person={page.editor} />
+      </TableCell>
+      <TableCell>{page.changed}</TableCell>
+    </Fragment>
   );
 };

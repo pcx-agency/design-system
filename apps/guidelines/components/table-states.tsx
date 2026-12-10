@@ -13,7 +13,7 @@ import {
 
 import { CopyButton } from "./copy-button";
 import { Section } from "./section";
-import { PersonInCell, StateInCell, TwoLines } from "./table-cells";
+import { PageCells } from "./table-cells";
 import {
   captions,
   columnWords,
@@ -81,16 +81,7 @@ export const TableStates = function TableStates() {
                     checked={page.key === "about"}
                   />
                 </TableCell>
-                <TableHeading scope="row">
-                  <TwoLines name={page.name} line={page.line} />
-                </TableHeading>
-                <TableCell>
-                  <StateInCell state={page.state} />
-                </TableCell>
-                <TableCell>
-                  <PersonInCell person={page.editor} />
-                </TableCell>
-                <TableCell>{page.changed}</TableCell>
+                <PageCells page={page} />
               </TableRow>
             ))}
           </TableBody>
