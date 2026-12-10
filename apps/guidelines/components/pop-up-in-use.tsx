@@ -17,6 +17,7 @@ import { useId, useState } from "react";
 import { inWords } from "./opening-facts";
 import { projectsToFilter, projectStates } from "./pop-up-data";
 import type { ProjectState } from "./pop-up-data";
+import { Readout } from "./readout";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
@@ -29,10 +30,18 @@ const summary = function summary(shown: number, chosen: number): string {
   return `${inWords(shown)} of ${all} projects, in the states you chose.`;
 };
 
+// The states a list shows, for the read-out: every state, or the ones chosen, in their order.
+const statesShown = function statesShown(chosen: readonly ProjectState[]) {
+  return chosen.length === projectStates.length
+    ? "Every state"
+    : chosen.join(", ");
+};
+
 // The projects of a team, with a pop-up that filters them. The panel holds a check box for
 // each state and two actions: the second one first in the ghost look, which shows every
 // project again, and the main one last, which applies the choice and closes the panel. The
-// list and the words over it change at once.
+// list and the words over it change at once, and the states the list shows are read out
+// beside the screen, so its words over the list are not read out again.
 export const PopUpInUse = function PopUpInUse() {
   const [applied, setApplied] = useState<ProjectState[]>([...projectStates]);
   const [draft, setDraft] = useState<ProjectState[]>(applied);
@@ -50,11 +59,13 @@ export const PopUpInUse = function PopUpInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The projects of a team, with a pop-up that filters them. The panel holds a short choice and its actions, and the list stays in sight behind it.">
-      <ScreenHead
-        title="Projects"
-        text={summary(shown.length, applied.length)}
-        isLive>
+      text="The projects of a team, with a pop-up that filters them. The panel holds a short choice and its actions, and the list stays in sight behind it."
+      head={
+        <Readout label="States shown" className="mt-7">
+          {statesShown(applied)}
+        </Readout>
+      }>
+      <ScreenHead title="Projects" text={summary(shown.length, applied.length)}>
         <PopUp
           open={isOpen}
           onOpenChange={(next) => {
