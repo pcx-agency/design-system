@@ -1,7 +1,15 @@
 import { color } from "@pcx-agency/design-system/color";
+import { constructLogo } from "@pcx-agency/design-system/logo";
 import type { CSSProperties } from "react";
 
 const { logo } = color;
+
+// The construction of the mark: its bars, the levels of its edges, and the circles its curves
+// follow.
+export const construction = constructLogo();
+
+// One bar of the mark, in the units of the logo: the thickness of the brace and of the bracket.
+export const { bar } = construction;
 
 type LogoProps = {
   // The accessible name. Without one, the logo is hidden from assistive technology.
@@ -24,9 +32,9 @@ export const Logo = function Logo({ label, className }: LogoProps) {
   );
 };
 
-// Room around the mark for its guides, in the units of the logo.
-const space = 220;
-const pointRadius = 22;
+// Room around the mark for its guides, and the size of a point, in the units of the logo.
+const space = bar * 1.2;
+const pointRadius = bar * 0.12;
 
 const corners = [
   [logo.left, logo.top],
