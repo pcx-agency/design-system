@@ -353,6 +353,121 @@
   corner-shape: squircle;
 }
 
+/* One side or one corner: Tailwind rounds it with the same radius, which has grown, so it
+   takes the shape too, and rounded-t-control looks as round as rounded-control. The shape
+   is set on the whole box: a corner with no radius draws none. */
+@utility rounded-s-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-e-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-t-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-r-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-b-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-l-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-ss-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-se-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-ee-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-es-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-tl-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-tr-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-br-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-bl-control {
+  corner-shape: squircle;
+}
+
+@utility rounded-s-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-e-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-t-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-r-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-b-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-l-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-ss-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-se-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-ee-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-es-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-tl-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-tr-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-br-field {
+  corner-shape: squircle;
+}
+
+@utility rounded-bl-field {
+  corner-shape: squircle;
+}
+
 /* Nested corners: a corner inside another takes the radius of the outer one, less the room
    between the two, in steps of space. So rounded-field-in-4 is the corner of a shape that
    sits 16 pixels inside a field corner. */

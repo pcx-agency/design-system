@@ -16,6 +16,7 @@ import {
   breakpointCss,
   breakpoints,
   continuousScale,
+  cornerSides,
   durations,
   focusRoom,
   frameMeasures,
@@ -351,8 +352,9 @@ const typographyCss = function typographyCss(): string[] {
 
 /* Layout in the Tailwind CSS theme */
 
-// The continuous corners. Tailwind makes each rounded utility from its radius in the theme.
-// The utilities here add the shape to it, and the corner of a shape that sits inside another.
+// The continuous corners. Tailwind makes each rounded utility from its radius in the theme: the
+// whole box, and each side and single corner of it. The utilities here add the shape to every
+// one of them, and the corner of a shape that sits inside another.
 const cornerCss = function cornerCss(document: Group): string[] {
   const continuous = radii(document).filter((radius) => radius.isContinuous);
   if (continuous.length === 0) {
@@ -381,6 +383,23 @@ const cornerCss = function cornerCss(document: Group): string[] {
       "}",
     );
   }
+  css.push(
+    "",
+    "/* One side or one corner: Tailwind rounds it with the same radius, which has grown, so it",
+    "   takes the shape too, and rounded-t-control looks as round as rounded-control. The shape",
+    "   is set on the whole box: a corner with no radius draws none. */",
+  );
+  for (const radius of continuous) {
+    for (const side of cornerSides) {
+      css.push(
+        `@utility rounded-${side}-${radius.key} {`,
+        "  corner-shape: squircle;",
+        "}",
+        "",
+      );
+    }
+  }
+  css.pop();
   css.push(
     "",
     "/* Nested corners: a corner inside another takes the radius of the outer one, less the room",
