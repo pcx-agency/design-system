@@ -17,6 +17,7 @@ import { useState } from "react";
 
 import { SelectForType, typeChoices } from "./field-controls";
 import { projectStory } from "./project-story";
+import { Readouts } from "./readout";
 import { readoutWords } from "./readout-words";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
@@ -32,7 +33,8 @@ const chosenName = function chosenName(
 };
 
 // The project, as a person would start it. The browser's own checks run when it is sent and
-// show under each field. What would be sent is read out beside the form.
+// show under each field. What would be sent is read out under the lead, one value for each
+// field, and a long brief stops after two lines there.
 export const InUseForField = function InUseForField() {
   const [title, setTitle] = useState("");
   const [kind, setKind] = useState<string | null>(null);
@@ -41,26 +43,38 @@ export const InUseForField = function InUseForField() {
   const [sent, setSent] = useState(false);
 
   const toSend = [
-    { term: "name", detail: title },
-    {
-      term: "type",
-      detail: chosenName(typeChoices, kind),
-    },
-    { term: "brief", detail: text },
-    { term: "access", detail: chosenName(access.choices, seen) },
+    { label: name.label, value: title },
+    { label: type.label, value: chosenName(typeChoices, kind) },
+    { label: brief.label, value: text },
+    { label: access.label, value: chosenName(access.choices, seen) },
   ];
 
   return (
     <Section
       id="in-use"
       title="In use"
-      text="Send it empty: the checks of the browser show under each field, and the focus moves to the first one that is wrong.">
+      text="Send it empty: the checks of the browser show under each field, and the focus moves to the first one that is wrong."
+      head={
+        <Readouts
+          className="mt-7"
+          items={toSend.map((entry) => ({
+            label: entry.label,
+            value: (
+              <span className="line-clamp-2 wrap-break-word">
+                {entry.value || readoutWords.nothing}
+              </span>
+            ),
+          }))}
+        />
+      }>
       <ScreenHead
         title="New project"
         text="Start a project for a client. The team sees it as soon as it is saved."
       />
-      <div className="grid grid-cols-2 gap-x-14 gap-y-12 dash-top pt-8 max-tablet:grid-cols-1">
-        <Form className="gap-8" onFormSubmit={() => setSent(true)}>
+      {/* The name and the type stand side by side, the brief and the choice of who sees the
+          project under them across the screen. Below the narrow width each field is a row. */}
+      <Form className="gap-8 dash-top pt-8" onFormSubmit={() => setSent(true)}>
+        <div className="grid grid-cols-2 gap-x-8 gap-y-8 max-narrow:grid-cols-1">
           <Field label={name.label} description={name.description}>
             <Input
               name="name"
@@ -78,58 +92,41 @@ export const InUseForField = function InUseForField() {
               onValueChange={(next) => setKind(next)}
             />
           </Field>
-          <Field label={brief.label} description={brief.description}>
-            <MultiLineInput
-              name="brief"
-              required
-              placeholder={brief.placeholder}
-              value={text}
-              onChange={(event) => setText(event.currentTarget.value)}
-            />
-          </Field>
-          <Fieldset
-            legend={access.label}
-            group={
-              <RadioGroup
-                name="access"
-                required
-                value={seen}
-                onValueChange={(next) => setSeen(String(next))}
-              />
-            }>
-            {access.choices.map((choice) => (
-              <Choice key={choice.value} label={choice.label}>
-                <RadioGroupItem value={choice.value} />
-              </Choice>
-            ))}
-          </Fieldset>
-          {/* The action stands further from the last field than the fields stand apart, so
-              it reads as the end of the form. */}
-          <div className="mt-4 flex flex-wrap items-center gap-5">
-            <Button type="submit">{send}</Button>
-            <p className="text-small text-muted-ink" aria-live="polite">
-              {sent ? "Saved on this page, and sent nowhere else." : ""}
-            </p>
-          </div>
-        </Form>
-        <div className="min-w-0 border-l border-line pl-14 max-tablet:border-t max-tablet:border-l-0 max-tablet:pt-9 max-tablet:pl-0">
-          <p className="label">What would be sent</p>
-          <dl className="mt-4 dash-between">
-            {toSend.map((entry) => (
-              <div
-                key={entry.term}
-                className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-4 py-3 first:pt-0 last:pb-0">
-                <dt className="text-code text-muted-ink">{entry.term}</dt>
-                {/* An answer not given yet is quiet, so the given ones stand out. */}
-                <dd
-                  className={`truncate text-heading ${entry.detail === "" ? "text-muted-ink" : "text-ink"}`}>
-                  {entry.detail || readoutWords.nothing}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
-      </div>
+        <Field label={brief.label} description={brief.description}>
+          <MultiLineInput
+            name="brief"
+            required
+            placeholder={brief.placeholder}
+            value={text}
+            onChange={(event) => setText(event.currentTarget.value)}
+          />
+        </Field>
+        <Fieldset
+          legend={access.label}
+          group={
+            <RadioGroup
+              name="access"
+              required
+              value={seen}
+              onValueChange={(next) => setSeen(String(next))}
+            />
+          }>
+          {access.choices.map((choice) => (
+            <Choice key={choice.value} label={choice.label}>
+              <RadioGroupItem value={choice.value} />
+            </Choice>
+          ))}
+        </Fieldset>
+        {/* The action stands further from the last field than the fields stand apart, so
+            it reads as the end of the form. */}
+        <div className="mt-4 flex flex-wrap items-center gap-5">
+          <Button type="submit">{send}</Button>
+          <p className="text-small text-muted-ink" aria-live="polite">
+            {sent ? "Saved on this page, and sent nowhere else." : ""}
+          </p>
+        </div>
+      </Form>
     </Section>
   );
 };

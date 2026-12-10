@@ -18,9 +18,9 @@ const statusCount = statusesForField.filter(
 ).length;
 
 const facts = [
+  { term: "Parts", detail: inWords(anatomyPartsForField.length) },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Parts", detail: inWords(anatomyPartsForField.length) },
   { term: "Layouts", detail: inWords(layoutsForField.length) },
   { term: "Statuses", detail: inWords(statusCount) },
   { term: "Controls", detail: "Eight" },
