@@ -10,9 +10,9 @@ const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: inWords(colorsForCheck.length) },
-  { term: "Box", detail: `${measures.box} pixels` },
+  { term: "Box", detail: `${measures.box}px` },
   { term: "States", detail: inWords(statesForCheck.length) },
-  { term: "Touch", detail: `${measures.touch} pixels` },
+  { term: "Touch", detail: `${measures.touch}px` },
 ];
 
 export const OpeningForCheck = function OpeningForCheck() {
