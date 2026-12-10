@@ -83,10 +83,33 @@ test("the trigger is named by the label of the field, or by `label`, and the dat
   assert.match(frame, /aria-labelledby=\{\[nameId, valueId\]/);
   assert.match(source, /closest\("\[data-slot=field\]"\)/);
   assert.match(source, /querySelector\("\[data-slot=field-label\]"\)/);
-  assert.match(frame, /id=\{labelling\?\.control \?\? triggerId\}/);
+  // The ID of the trigger is the field's own, so the label's `for` is never read.
+  const trigger = frame.slice(
+    frame.indexOf("<PopUpTrigger"),
+    frame.indexOf("<IconCalendar"),
+  );
+  assert.doesNotMatch(trigger, /\bid=\{/);
+  assert.doesNotMatch(source, /htmlFor/);
   assert.match(frame, /ref=\{takeLabel\}/);
   assert.match(frame, /className="sr-only"/);
   assert.match(frame, /<PopUpContent\s+aria-labelledby=\{nameId\}/);
+});
+
+test("inside a Field, the trigger is the field's control, which ties its description and error", () => {
+  // Base UI's `Field.Control` gives the trigger the `aria-describedby` of the field's
+  // description and error, and `aria-invalid` while the field is invalid. Without it the
+  // picker borrowed only the label, and a screen reader heard neither line under it.
+  assert.match(
+    source,
+    /^import \{ Field as PrimitiveField \} from "@base-ui\/react\/field";$/m,
+  );
+  assert.match(
+    frame,
+    /<PopUpTrigger[\s\S]*render=\{\s*<PrimitiveField\.Control\s+render=\{\s*<Button/,
+  );
+  // The picker never writes these itself: the field sets them, and outside a Field none is set.
+  const code = source.replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /aria-describedby|aria-invalid/);
 });
 
 test("one day closes the picker, and a range closes once its second end is chosen", () => {
