@@ -6,6 +6,7 @@ export const halves = [
     key: "brand",
     name: "Brand",
     pages: [
+      { path: "/logo", name: "Logo" },
       { path: "/color", name: "Color" },
       { path: "/typography", name: "Typography" },
       { path: "/layout", name: "Layout" },

@@ -113,11 +113,12 @@ test('every Rules section opens with "A few rules the <part> already follows."',
   );
 });
 
-// The four foundation pages, each with the file of its rules.
+// The foundation pages, each with the file of its rules.
 const foundations = [
   { page: "app/color/page.tsx", piece: "ColorRules" },
   { page: "app/devices/page.tsx", piece: "DevicesRules" },
   { page: "app/layout/page.tsx", piece: "LayoutRules" },
+  { page: "app/logo/page.tsx", piece: "LogoRules" },
   { page: "app/typography/page.tsx", piece: "TypeRules" },
 ];
 
