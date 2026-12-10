@@ -3,25 +3,15 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   DialogTrigger,
 } from "@pcx-agency/design-system/components/dialog";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@pcx-agency/design-system/components/native-select";
 import { useState } from "react";
 import type { FormEvent } from "react";
 
 import { dialogName, inviteWords, team, teamRoles } from "./dialog-data";
 import type { TeamMember } from "./dialog-data";
+import { InviteContent } from "./dialog-invite";
 import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
@@ -82,40 +72,7 @@ export const DialogInUse = function DialogInUse() {
           </DialogTrigger>
           <DialogContent>
             <form className="grid gap-4" onSubmit={send}>
-              <DialogHeader>
-                <DialogTitle>{inviteWords.title}</DialogTitle>
-                <DialogDescription>{inviteWords.description}</DialogDescription>
-              </DialogHeader>
-              <div className="grid gap-2">
-                <Label for="invite-email">{inviteWords.email}</Label>
-                <Input
-                  id="invite-email"
-                  name="email"
-                  type="email"
-                  autoComplete="off"
-                  required
-                  placeholder={inviteWords.placeholder}
-                />
-              </div>
-              <div className="grid gap-2">
-                <Label for="invite-role">{inviteWords.role}</Label>
-                <NativeSelect
-                  id="invite-role"
-                  name="role"
-                  defaultValue={teamRoles[0]}>
-                  {teamRoles.map((role) => (
-                    <NativeSelectOption key={role} value={role}>
-                      {role}
-                    </NativeSelectOption>
-                  ))}
-                </NativeSelect>
-              </div>
-              <DialogFooter>
-                <DialogClose render={<Button variant="ghost" color="ink" />}>
-                  {inviteWords.cancel}
-                </DialogClose>
-                <Button type="submit">{inviteWords.send}</Button>
-              </DialogFooter>
+              <InviteContent prefixForIds="invite" isRequired />
             </form>
           </DialogContent>
         </Dialog>

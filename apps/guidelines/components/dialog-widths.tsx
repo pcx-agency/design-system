@@ -13,22 +13,17 @@ import {
 } from "@pcx-agency/design-system/components/dialog";
 import { Input } from "@pcx-agency/design-system/components/input";
 import { Label } from "@pcx-agency/design-system/components/label";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@pcx-agency/design-system/components/native-select";
 import { Fragment, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 
 import {
   contactWords,
   dialogWidths,
-  inviteWords,
   reviewRows,
   reviewWords,
-  teamRoles,
 } from "./dialog-data";
 import type { RowForWidth } from "./dialog-data";
+import { InviteContent } from "./dialog-invite";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { Row } from "./row";
@@ -137,44 +132,7 @@ export const DialogWidths = function DialogWidths() {
                 </Fragment>
               ) : null}
               {entry.key === "default" ? (
-                <Fragment>
-                  <DialogHeader>
-                    <DialogTitle>{inviteWords.title}</DialogTitle>
-                    <DialogDescription>
-                      {inviteWords.description}
-                    </DialogDescription>
-                  </DialogHeader>
-                  <div className="grid gap-2">
-                    <Label for="width-default-email">{inviteWords.email}</Label>
-                    <Input
-                      id="width-default-email"
-                      name="email"
-                      type="email"
-                      autoComplete="off"
-                      placeholder={inviteWords.placeholder}
-                    />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label for="width-default-role">{inviteWords.role}</Label>
-                    <NativeSelect
-                      id="width-default-role"
-                      name="role"
-                      defaultValue={teamRoles[0]}>
-                      {teamRoles.map((role) => (
-                        <NativeSelectOption key={role} value={role}>
-                          {role}
-                        </NativeSelectOption>
-                      ))}
-                    </NativeSelect>
-                  </div>
-                  <DialogFooter>
-                    <DialogClose
-                      render={<Button variant="ghost" color="ink" />}>
-                      {inviteWords.cancel}
-                    </DialogClose>
-                    <Button type="submit">{inviteWords.send}</Button>
-                  </DialogFooter>
-                </Fragment>
+                <InviteContent prefixForIds="width-default" />
               ) : null}
               {entry.key === "large" ? (
                 <Fragment>
