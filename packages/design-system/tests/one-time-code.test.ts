@@ -187,11 +187,14 @@ test("the character is the code font, centered, in digits of one width, at the s
 
 test("the separator is a line of 8 pixels, in the quiet line, with round ends, hidden from a screen reader", () => {
   const separator = partSource("OneTimeCodeSeparator");
-  const [, classText = ""] = /"(h-px w-2[^"]*)"/.exec(separator) ?? [];
+  const [, classText = ""] =
+    /"(h-\(--line-hairline\) w-2[^"]*)"/.exec(separator) ?? [];
   const names = classText.split(" ");
   assert.equal(2 * measures.unit, measures.separator);
   assert.ok(names.includes("w-2"));
-  assert.ok(names.includes("h-px"));
+  // The thickness is the hairline of the tokens, as every line reads it, never a typed pixel.
+  assert.ok(names.includes("h-(--line-hairline)"));
+  assert.doesNotMatch(separator, /\b(h|w)-px\b/);
   assert.ok(names.includes("shrink-0"));
   assert.ok(names.includes("rounded-pill"));
   assert.ok(names.includes(`bg-${measures.lineRole}`));
