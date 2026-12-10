@@ -42,13 +42,15 @@ export const SpinnerInUse = function SpinnerInUse() {
     <Section
       id="in-use"
       title="In use"
+      isCentered
       text="The website of a project, ready to go live. A press starts the wait, the button spins while the tool publishes, and the state then says it is done."
       head={
         <Readout label={publish.stateTerm} className="mt-7">
           {words}
         </Readout>
       }>
-      <div className="grid">
+      {/* The screen stands in the middle of the section, as narrow as the examples above it. */}
+      <div className="grid w-full max-w-lg">
         <ScreenHead
           title={publish.title}
           text={state === "live" ? publish.after : publish.before}>
