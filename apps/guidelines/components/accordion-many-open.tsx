@@ -25,7 +25,7 @@ export const AccordionManyOpen = function AccordionManyOpen() {
         </Readout>
       }>
       <Accordion multiple value={value} onValueChange={setValue}>
-        <AccordionQuestions />
+        <AccordionQuestions sectionId="many-open" />
       </Accordion>
     </Section>
   );
