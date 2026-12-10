@@ -11,6 +11,7 @@
     "./components.css": "./source/components.css",
     "./components/*": "./source/components/*.tsx",
     "./measures/*": "./source/components/*-measures.ts",
+    "./classes/*": "./source/components/*-classes.ts",
     "./class-names": "./source/class-names.ts",
     "./color": "./generated/color.ts",
     "./typography": "./generated/typography.ts",

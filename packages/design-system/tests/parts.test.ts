@@ -13,9 +13,15 @@ const uncommented = function uncommented(name: string): string {
     .replace(/^\s*\/\/.*$/gm, "");
 };
 
-// The classes that the layers share stand in `layer.ts`, and are held to the same rules.
+// The classes that the layers share stand in `layer.ts`, and the classes of a part that a server
+// can call stand in `<part>-classes.ts`. They are held to the same rules.
 const files = readdirSync(folder)
-  .filter((name) => name.endsWith(".tsx") || name === "layer.ts")
+  .filter(
+    (name) =>
+      name.endsWith(".tsx") ||
+      name.endsWith("-classes.ts") ||
+      name === "layer.ts",
+  )
   .map((name) => ({ name, code: uncommented(name) }));
 
 // The text of a class starts after a space, a quote or the colon of a variant.
@@ -174,10 +180,15 @@ test("every part is a named function expression", () => {
 // part, and every other `.ts` file is the measures of a part.
 const notParts: Record<string, string> = {
   "button-classes.ts": "the classes of the button that other parts take",
+  "button-group-classes.ts":
+    "the classes of the Button group, which a server can call",
   "icons.tsx": "the marks the parts draw, which no part names as its own",
   "layer.ts": "the classes that every layer shares",
+  "one-time-code-classes.ts":
+    "the classes of the One-time code, which a server can use",
   "pagination-state.ts":
     "the decision of a link of the Pagination, in a file a test can run",
+  "slider-classes.ts": "the classes of the Slider, which a server can call",
   "status-marks.tsx": "the ink, the mark and the word of each status",
   "status-tile.tsx": "the tile that the Alert and the Toast draw a status in",
 };
@@ -692,7 +703,7 @@ const valuesApart: Record<string, string> = {
   "sheet.tsx pt-[calc(--spacing(6)+env(safe-area-inset-top))]": sheetEdge,
   "progress.tsx [--progress-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
     reasonForTrack,
-  "slider.tsx [--slider-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
+  "slider-classes.ts [--slider-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
     reasonForTrack,
   "toggle.tsx [--toggle-line:color-mix(in_srgb,var(--role-*)_40%,transparent)]":
     "The line is the ink at 40 percent, as in the outline button.",
@@ -717,7 +728,7 @@ test("every value typed in a class is recorded with its file and its reason", ()
 });
 
 const errorsFromOneAttribute: Record<string, string> = {
-  "slider.tsx":
+  "slider-classes.ts":
     "The slider turns the `aria-invalid` it is given into `data-invalid` on its root, so its look reads only that.",
 };
 

@@ -15,6 +15,12 @@ const source = readFileSync(
   new URL("../source/components/one-time-code.tsx", import.meta.url),
   "utf8",
 );
+// The classes of a character stand in a file of their own, with no "use client", so a server
+// can use them.
+const codeClasses = readFileSync(
+  new URL("../source/components/one-time-code-classes.ts", import.meta.url),
+  "utf8",
+);
 const base = new URL(
   "../node_modules/@base-ui/react/otp-field/",
   import.meta.url,
@@ -28,7 +34,7 @@ const baseText = readFileSync(new URL("utils/otp.mjs", base), "utf8");
 
 // The classes every character shares: the part has one height and no size.
 const [, shared = ""] =
-  /export const oneTimeCodeClasses =\s*"([^"]+)"/.exec(source) ?? [];
+  /export const oneTimeCodeClasses =\s*"([^"]+)"/.exec(codeClasses) ?? [];
 const classes = shared.split(" ");
 
 // The classes of the focus of the code, which the root takes.
@@ -161,7 +167,7 @@ test("the character under the keyboard shows a quiet field of the focus color, n
   const mark = `bg-focus/${measures.mark}`;
   assert.ok(classes.includes(`focus-visible:${mark}`));
   assert.match(
-    source,
+    codeClasses,
     new RegExp(`export const oneTimeCodeCurrent = "${mark}";`),
   );
   assert.ok(
@@ -315,4 +321,16 @@ test("the keys are the ones the page lists", () => {
     assert.ok(baseInput.includes(key), key);
   }
   assert.match(baseInput, /hasBoundaryModifier/);
+});
+
+test("the classes of a character stand in a file a server can use, and the part reads them there", () => {
+  assert.doesNotMatch(codeClasses, /^"use client"/m);
+  assert.doesNotMatch(
+    source,
+    /^export const oneTimeCode(?:Classes|Current)\b/m,
+  );
+  assert.match(
+    source,
+    /import \{ oneTimeCodeClasses \} from "\.\/one-time-code-classes\.ts";/,
+  );
 });

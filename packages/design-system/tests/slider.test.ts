@@ -14,7 +14,14 @@ const read = function read(name: string) {
   );
 };
 
-const source = read("slider");
+// The look of the slider stands in a file of its own, with no "use client", so a server can call
+// it. The checks read the two files as one source.
+const sliderSource = read("slider");
+const sliderClasses = readFileSync(
+  new URL("../source/components/slider-classes.ts", import.meta.url),
+  "utf8",
+);
+const source = `${sliderClasses}\n${sliderSource}`;
 const button = read("button");
 
 // The classes of the part named by its `data-slot`.
@@ -396,5 +403,14 @@ test("the motion is the measure, read from the classes of the thumb", () => {
 });
 
 test("the slider exports its look, as every part does with its main variants", () => {
-  assert.match(source, /^export const sliderVariants = cva\(/m);
+  assert.match(sliderClasses, /^export const sliderVariants = cva\(/m);
+});
+
+test("the look of the slider stands in a file a server can call, and the part reads it there", () => {
+  assert.doesNotMatch(sliderClasses, /^"use client"/m);
+  assert.doesNotMatch(sliderSource, /^export const sliderVariants/m);
+  assert.match(
+    sliderSource,
+    /import \{ sliderVariants \} from "\.\/slider-classes\.ts";/,
+  );
 });

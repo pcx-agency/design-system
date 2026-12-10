@@ -17,7 +17,14 @@ const read = function read(name: string) {
   );
 };
 
-const source = read("button-group");
+// The look of the group stands in a file of its own, with no "use client", so a server can call
+// it. The checks read the two files as one source.
+const groupSource = read("button-group");
+const groupClasses = readFileSync(
+  new URL("../source/components/button-group-classes.ts", import.meta.url),
+  "utf8",
+);
+const source = `${groupClasses}\n${groupSource}`;
 
 // The classes of a constant in the source, by name.
 const constant = function constant(name: string) {
@@ -257,14 +264,20 @@ test("the measures are the numbers the classes draw", () => {
 });
 
 test("the group exports its look, as every part does with its main variants", () => {
-  assert.match(source, /^export const buttonGroupVariants = cva\(/m);
+  assert.match(groupClasses, /^export const buttonGroupVariants = cva\(/m);
   assert.doesNotMatch(source, /^export const buttonGroupSeparatorVariants/m);
+});
+
+test("the look of the group stands in a file a server can call, and the part reads it there", () => {
+  assert.doesNotMatch(groupClasses, /^"use client"/m);
+  assert.doesNotMatch(groupSource, /^export const buttonGroupVariants/m);
+  assert.match(groupSource, /\} from "\.\/button-group-classes\.ts";/);
 });
 
 test("the rest of the group follows the rules of the parts", () => {
   assert.doesNotMatch(source, /shadow|gradient|#[0-9a-f]{3,8}\b/i);
   assert.doesNotMatch(source, /\bcn\(/);
-  assert.match(source, /^"use client";/);
+  assert.match(groupSource, /^"use client";/);
 });
 
 // The line of the cell is the line of a field, and its words are quiet. The separator is the
