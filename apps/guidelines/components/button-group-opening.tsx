@@ -3,8 +3,8 @@ import {
   ButtonGroup,
   ButtonGroupSeparator,
 } from "@pcx-agency/design-system/components/button-group";
+import { IconChevron } from "@pcx-agency/design-system/components/icons";
 import { buttonGroupMeasures } from "@pcx-agency/design-system/measures/button-group";
-import { ChevronDown } from "lucide-react";
 
 import { buttonGroupSizes } from "./button-group-data";
 import { Opening, PartFigure } from "./opening";
@@ -12,9 +12,9 @@ import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 
 const facts = [
+  { term: "Parts", detail: inWords(buttonGroupMeasures.parts) },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Parts", detail: inWords(buttonGroupMeasures.parts) },
   { term: "Directions", detail: inWords(buttonGroupMeasures.directions) },
   { term: "Sizes", detail: inWords(buttonGroupSizes.length) },
   {
@@ -36,7 +36,7 @@ export const ButtonGroupOpening = function ButtonGroupOpening() {
             <Button size="large">{projectStory.send}</Button>
             <ButtonGroupSeparator />
             <Button size="icon-large" aria-label="More ways to save">
-              <ChevronDown aria-hidden="true" />
+              <IconChevron className="rotate-90" />
             </Button>
           </ButtonGroup>
         </PartFigure>
