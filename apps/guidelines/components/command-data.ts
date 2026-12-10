@@ -252,7 +252,7 @@ export const statesForCommand: readonly StateForCommand[] = [
     key: "highlight",
     name: "Highlighted row",
     description:
-      "The first row that matches takes a wash of the ink, and Enter runs it. The pointer and the arrow keys move that one highlight.",
+      "The first row that matches takes a solid field of Electric Blue, and Enter runs it. The pointer and the arrow keys move that one highlight.",
     code: "data-highlighted",
   },
   {

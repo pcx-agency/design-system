@@ -3,7 +3,6 @@
 // Menu's, and the dialog moves as the Dialog moves, so their numbers are read from there and
 // never written twice. A test holds the numbers of this file to the component. Sizes are in
 // pixels and times in milliseconds.
-import { strengths } from "../strengths.ts";
 
 import { dialogMeasures } from "./dialog-measures.ts";
 import { menuMeasures } from "./menu-measures.ts";
@@ -22,8 +21,6 @@ export const measuresForCommand = {
   // A row and the label of a group, which are the Menu's.
   row: menuMeasures.row,
   label: menuMeasures.label,
-  // The wash of the ink under the highlighted row, in percent.
-  wash: strengths.quiet.percent,
   // The least room above and under the words that say nothing was found, which stand in the
   // middle of the room under the search.
   empty: 24,

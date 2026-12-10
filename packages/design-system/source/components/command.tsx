@@ -40,9 +40,8 @@ import type { MenuShortcutProps } from "./menu.tsx";
 // The search is Base UI's own: it finds the typed words anywhere in the label or in a keyword
 // of an action, whatever their case or their accents. The rows keep the order the caller gave.
 //
-// The label of a group, the row and the separator are the Menu's, from the classes of a list.
-// The highlighted row here has the wash of the ink, where the row of the Menu takes the Electric
-// Blue field.
+// The label of a group, the row and the separator are the Menu's, from the classes of a list,
+// and the highlighted row takes the Electric Blue field of the Menu's row.
 
 // One action of the command: its words, what it does, and what else finds it.
 export type ActionForCommand = {
@@ -88,12 +87,12 @@ const textOf = function textOf(action: ActionForCommand): string {
   return action.label;
 };
 
-// A row is the row of a list, as in the Menu. The row under the pointer or the keyboard has the
-// quiet wash of the ink, as in the Combo box: the two share one highlight, and that wash is the
-// focus mark of the row, since the focus itself stays in the input. The arrows still reach a
-// disabled row, as they reach a disabled row of the Menu (Base UI keeps both in reach), and
-// Enter on it does nothing.
-const row = `${listClasses.row} ${listClasses.rowInk} ${listClasses.rowWash}`;
+// A row is the row of a list, as in the Menu. The row under the pointer or the keyboard is the
+// solid field in Electric Blue, as in the Menu: the two share one highlight, and that field is
+// the focus mark of the row, since the focus itself stays in the input. Its words, its mark and
+// its keys take the letters of the field. The arrows still reach a disabled row, as they reach a
+// disabled row of the Menu (Base UI keeps both in reach), and Enter on it does nothing.
+const row = `${listClasses.row} ${listClasses.rowInk} ${listClasses.rowSolid}`;
 
 // The command standing in the page: the solid ground in a frame of the strong line, with the
 // corner of a control. The focus sits in its input, so the outline of the button goes around
@@ -455,10 +454,22 @@ export const SeparatorForCommand = function SeparatorForCommand({
 export type PropsForShortcutForCommand = MenuShortcutProps;
 
 // The keys of an action at the end of its row, drawn as the shortcut of the Menu: the code
-// type in the muted ink. It is only shown: the command binds no key. It is hidden from screen
+// type in the muted ink, and on the highlighted row the letters of its field, as in the Menu.
+// The row of a command is not a row of the Menu, so the keys read the highlight of the row
+// around them. They are only shown: the command binds no key. They are hidden from screen
 // readers, so the row names its keys with `aria-keyshortcuts`, from `shortcutNamed`.
-export const ShortcutForCommand = function ShortcutForCommand(
-  props: PropsForShortcutForCommand,
-) {
-  return <MenuShortcut data-slot="command-shortcut" {...props} />;
+export const ShortcutForCommand = function ShortcutForCommand({
+  className,
+  ...props
+}: PropsForShortcutForCommand) {
+  return (
+    <MenuShortcut
+      data-slot="command-shortcut"
+      className={classNames(
+        "in-data-highlighted:text-electric-blue-fill-ink",
+        className,
+      )}
+      {...props}
+    />
+  );
 };

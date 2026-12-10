@@ -5,14 +5,14 @@ import { test } from "node:test";
 import { Autocomplete } from "@base-ui/react/autocomplete";
 
 import { layout } from "../generated/layout.ts";
-import { contrastRatio, mixOnto } from "../source/color-math.ts";
+import { contrastRatio } from "../source/color-math.ts";
 import { measuresForCommand as measures } from "../source/components/command-measures.ts";
 import { listClasses } from "../source/components/list-classes.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { keyForShare, writeOutShared } from "./source-classes.ts";
+import { writeOutShared } from "./source-classes.ts";
 
 // The classes of the command, read from its source: a test can't draw the component itself.
 const read = function read(name: string) {
@@ -160,29 +160,24 @@ test("the measures hold the list: the tallest it stands, and its room", () => {
   assert.match(partSource("ListForCommand"), /aria-label=\{label\}/);
 });
 
-test("a row is the row of the Menu, with the wash of the ink where the Menu has its field", () => {
+test("a row is the row of the Menu, with the Menu's Electric Blue field under the pointer or the keyboard", () => {
   assert.equal(pixelsOf(row, "h"), measures.row.height);
   assert.equal(pixelsOf(row, "px"), measures.row.padding);
   assert.equal(pixelsOf(row, "gap"), measures.row.gap);
-  // The row of a list, its ink, and the wash, picked by name.
+  // The row of a list, its ink, and the solid field, picked by name.
   assert.match(
     written,
-    /const row = `\$\{listClasses\.row\} \$\{listClasses\.rowInk\} \$\{listClasses\.rowWash\}`;/,
+    /const row = `\$\{listClasses\.row\} \$\{listClasses\.rowInk\} \$\{listClasses\.rowSolid\}`;/,
   );
-  // Every class of the Menu's ordinary row but its group name and its Electric Blue field. Where
-  // the Menu keeps the colors of the ordinary row apart from its base, they count too.
-  const wash = `data-highlighted:bg-ink/${keyForShare(measures.wash)}`;
+  // Every class of the Menu's ordinary row but its group name, its field included. Where the
+  // Menu keeps the colors of the ordinary row apart from its base, they count too.
   const menuRow = [
     ...classesOf(menu, "rowBase"),
     ...classesOf(menu, "rowDefault"),
-  ].filter(
-    (name) =>
-      name !== "group/menu-item" && !name.startsWith("data-highlighted:"),
-  );
-  const own = row.filter((name) => name !== wash);
-  assert.deepEqual(own.toSorted(), menuRow.toSorted());
-  assert.ok(row.includes(wash));
-  assert.doesNotMatch(source, /electric-blue/);
+  ].filter((name) => name !== "group/menu-item");
+  assert.deepEqual(row.toSorted(), menuRow.toSorted());
+  assert.ok(row.includes("data-highlighted:bg-electric-blue-fill"));
+  assert.ok(!row.some((name) => /bg-ink\//.test(name)));
   assert.ok(!row.some((name) => name.startsWith("pointer-coarse")));
   assert.match(partSource("ItemForCommand"), /classNames\(row, className\)/);
 });
@@ -204,7 +199,7 @@ test("the label of a group and the separator are the Menu's", () => {
 test("the shortcut is drawn as the Menu's, and only shown", () => {
   assert.match(
     partSource("ShortcutForCommand"),
-    /<MenuShortcut data-slot="command-shortcut"/,
+    /<MenuShortcut\s+data-slot="command-shortcut"/,
   );
   assert.match(
     partSource("ItemForCommand"),
@@ -328,39 +323,49 @@ const floor = 4.5;
 const floorForMarks = 3;
 
 // The words of a row, the label of a group, the shortcut and the words for nothing found stand
-// on the ground, and those of the highlighted row on the wash of the ink over it.
-test("the words read at AA on the ground and on the wash of the highlighted row, in both themes", () => {
+// on the ground, and the words, the mark and the keys of the highlighted row take the letters of
+// its Electric Blue field.
+test("the words read at AA on the ground and on the field of the highlighted row, in both themes", () => {
   for (const theme of themes) {
     const document = themeDocument(theme);
     const ground = resolveColor(document, "role.ground").hex;
     const ink = resolveColor(document, "role.ink").hex;
     const muted = resolveColor(document, "role.muted-ink").hex;
-    const wash = mixOnto(ink, ground, measures.wash / 100);
-    for (const [name, field] of [
-      ["ground", ground],
-      ["wash", wash],
-    ] as const) {
-      const words = contrastRatio(ink, field);
-      const quiet = contrastRatio(muted, field);
-      assert.ok(words >= floor, `${theme} ink on ${name}: ${words.toFixed(2)}`);
-      assert.ok(
-        quiet >= floor,
-        `${theme} muted on ${name}: ${quiet.toFixed(2)}`,
-      );
-    }
+    const words = contrastRatio(ink, ground);
+    const quiet = contrastRatio(muted, ground);
+    assert.ok(words >= floor, `${theme} ink on ground: ${words.toFixed(2)}`);
+    assert.ok(quiet >= floor, `${theme} muted on ground: ${quiet.toFixed(2)}`);
+    const fill = resolveColor(document, "role.electric-blue-fill").hex;
+    const letters = resolveColor(document, "role.electric-blue-fill-ink").hex;
+    const highlighted = contrastRatio(letters, fill);
+    assert.ok(
+      highlighted >= floor,
+      `${theme} letters on the field: ${highlighted.toFixed(2)}`,
+    );
   }
 });
 
-test("the search mark and the mark of a row, in the muted ink, read at three to one, in both themes", () => {
+test("the keys of the highlighted row take the letters of its field, as the Menu's do", () => {
+  const shortcut = partSource("ShortcutForCommand");
+  assert.match(shortcut, /<MenuShortcut/);
+  assert.match(shortcut, /"in-data-highlighted:text-electric-blue-fill-ink"/);
+  assert.match(
+    shortcut,
+    /classNames\(\s*"in-data-highlighted:[^"]+",\s*className,\s*\)/,
+  );
+});
+
+test("the search mark and the mark of a row read at three to one, at rest and highlighted, in both themes", () => {
   for (const theme of themes) {
     const document = themeDocument(theme);
     const ground = resolveColor(document, "role.ground").hex;
-    const ink = resolveColor(document, "role.ink").hex;
     const muted = resolveColor(document, "role.muted-ink").hex;
-    const wash = mixOnto(ink, ground, measures.wash / 100);
-    for (const field of [ground, wash]) {
-      const ratio = contrastRatio(muted, field);
-      assert.ok(ratio >= floorForMarks, `${theme}: ${ratio.toFixed(2)}`);
-    }
+    const ratio = contrastRatio(muted, ground);
+    assert.ok(ratio >= floorForMarks, `${theme}: ${ratio.toFixed(2)}`);
+    // On the highlighted row the mark takes the letters of the Electric Blue field.
+    const fill = resolveColor(document, "role.electric-blue-fill").hex;
+    const letters = resolveColor(document, "role.electric-blue-fill-ink").hex;
+    const onField = contrastRatio(letters, fill);
+    assert.ok(onField >= floorForMarks, `${theme}: ${onField.toFixed(2)}`);
   }
 });
