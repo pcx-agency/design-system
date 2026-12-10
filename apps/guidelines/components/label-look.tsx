@@ -8,11 +8,11 @@ import { Section } from "./section";
 
 // The label by itself, then with its control, then dimmed. The label that stands inside
 // something disabled dims with it, so the pair reads as one.
-export const LooksForLabel = function LooksForLabel() {
+export const AppearanceForLabel = function AppearanceForLabel() {
   return (
     <Section
-      id="looks"
-      title="Looks"
+      id="look"
+      title="Look"
       text="Small, semi-bold text in the ink. It names a control, and it can't be selected, so a press never starts a selection.">
       <ul className="grid grid-cols-3 gap-x-6 gap-y-8 max-narrow:grid-cols-1">
         {factsForLabel.map((fact) => (
@@ -38,7 +38,7 @@ export const LooksForLabel = function LooksForLabel() {
         <Row
           width="field-large"
           name="Inside something disabled"
-          description="The label dims to half opacity and takes no press inside something that is disabled. The wrapper takes data-disabled, and the label follows it."
+          description="The label turns half as strong and takes no press inside something that is disabled. The wrapper takes data-disabled, and the label follows it."
           code="data-disabled">
           <div data-disabled="" className="grid w-full gap-2">
             <Label for="label-disabled-input">{projectStory.name.label}</Label>

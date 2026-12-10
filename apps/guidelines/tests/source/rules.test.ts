@@ -142,9 +142,9 @@ test("the Label page dims the label inside something disabled, as the part does"
   const isFromAncestor = partText("label").includes("in-data-disabled:");
   noBreach(
     isFromAncestor &&
-      /its control is disabled/i.test(sourceText("components/label-looks.tsx"))
+      /its control is disabled/i.test(sourceText("components/label-look.tsx"))
       ? [
-          "components/label-looks.tsx: the label dims inside something marked disabled, not with its control.",
+          "components/label-look.tsx: the label dims inside something marked disabled, not with its control.",
         ]
       : [],
   );

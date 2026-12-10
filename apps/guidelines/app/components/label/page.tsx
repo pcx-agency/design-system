@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { LooksForLabel } from "../../../components/label-looks";
+import { InUseForLabel } from "../../../components/label-in-use";
+import { AppearanceForLabel } from "../../../components/label-look";
 import { OpeningForLabel } from "../../../components/label-opening";
 import { RulesForLabel } from "../../../components/label-rules";
 import { PageFrame } from "../../../components/page-frame";
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { id: "looks", name: "Looks" },
+  { id: "look", name: "Look" },
+  { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
 ];
 
@@ -20,7 +22,8 @@ const PageForLabel = function PageForLabel() {
     <PageFrame current="/components" links={links}>
       <OpeningForLabel />
       <Band />
-      <LooksForLabel />
+      <AppearanceForLabel />
+      <InUseForLabel />
       <RulesForLabel />
     </PageFrame>
   );
