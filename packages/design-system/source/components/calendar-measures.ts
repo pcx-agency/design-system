@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
+import { layout } from "../../generated/layout.ts";
+
 import { buttonMeasures } from "./button-measures.ts";
 
 export const calendarMeasures = {
@@ -36,7 +38,10 @@ export const calendarMeasures = {
   // The wash of the ink under the pointer and between the ends of a range.
   wash: buttonMeasures.washes.quiet,
   // How far the focus outline stands inside a day, and inside a chosen day.
-  focus: { inside: 2, chosen: 4 },
+  focus: {
+    inside: layout.focus.insets["2"].pixels,
+    chosen: layout.focus.insets["4"].pixels,
+  },
   // How long a day takes to change color.
   motion: buttonMeasures.motion,
   // The count of exported parts.

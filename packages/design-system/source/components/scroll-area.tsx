@@ -27,7 +27,7 @@ const classesForThumb =
 // on the content or is cut by the edge. A link inside the content keeps its own outline.
 const classesForArea = classNames(
   "relative min-w-0 rounded-control border border-line",
-  "outline-focus has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-(length:--line-strong) has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-offset-3",
+  "outline-focus has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-(length:--line-strong) has-[>[data-slot=scroll-area-viewport]:focus-visible]:outline-offset-focus",
 );
 
 // The viewport is the part that scrolls. The caller gives the root a height, or a greatest

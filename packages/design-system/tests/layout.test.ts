@@ -8,6 +8,7 @@ import {
   frameMeasures,
   frameWidth,
   durations,
+  focusRoom,
   layoutDocument,
   lineMeasures,
   measureAt,
@@ -219,6 +220,31 @@ test("the theme gives every layout token its variable", () => {
         `--transition-duration-${duration.key}: ${duration.milliseconds}ms;`,
       ),
       `duration.${duration.key}`,
+    );
+  }
+});
+
+test("the theme and the data module hold the room of the focus outline", () => {
+  const css = themeCss();
+  const room = focusRoom(layoutDocument());
+  const data = layoutData();
+  assert.ok(css.includes(`--outline-offset-focus: ${room.offset}px;`));
+  assert.equal(data.focus.offset, room.offset);
+  assert.equal(data.focus.utility, "outline-offset-focus");
+  assert.ok(room.insets.length > 0);
+  for (const inset of room.insets) {
+    // The name of an inset is its size in pixels, as the name of a step of space is.
+    assert.equal(inset.key, String(inset.pixels));
+    assert.ok(
+      css.includes(
+        `--outline-offset-focus-in-${inset.key}: -${inset.pixels}px;`,
+      ),
+      inset.key,
+    );
+    assert.equal(data.focus.insets[inset.key]?.pixels, inset.pixels);
+    assert.equal(
+      data.focus.insets[inset.key]?.utility,
+      `outline-offset-focus-in-${inset.key}`,
     );
   }
 });

@@ -3,6 +3,8 @@ import { cva } from "class-variance-authority";
 
 import { classNames } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
+
 // The look of a field a person types in, as classes. A multi-line input, a select and a group
 // around an input take them too, so every field has one line, one corner and one height.
 //
@@ -26,9 +28,11 @@ import { classNames } from "../class-names.ts";
 // A search field draws no mark of the browser's own. Only some browsers draw one, so a field
 // would look different from one browser to the next, and a group around the field brings its
 // own button to clear it.
-export const inputVariants = cva(
-  "h-10 w-full min-w-0 rounded-control border border-field-line bg-transparent px-4 text-body text-ink transition-colors duration-motion outline-focus placeholder:text-muted-ink focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-error-ink data-invalid:border-error-ink in-data-[status=success]:border-success-ink in-data-[status=warning]:border-warning-ink data-disabled:pointer-events-none data-disabled:opacity-50 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
-);
+export const inputVariants = cva([
+  buttonClasses.focus,
+  buttonClasses.disabled,
+  "h-10 w-full min-w-0 rounded-control border border-field-line bg-transparent px-4 text-body text-ink transition-colors duration-motion placeholder:text-muted-ink disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-error-ink data-invalid:border-error-ink in-data-[status=success]:border-success-ink in-data-[status=warning]:border-warning-ink [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
+]);
 
 // The `size` of HTML, a width in characters, is left out: a width comes from a class.
 export type InputProps = Omit<InputPrimitive.Props, "className" | "size"> & {

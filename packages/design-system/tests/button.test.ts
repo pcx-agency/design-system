@@ -9,6 +9,8 @@ import { buttonMeasures as measures } from "../source/components/button-measures
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the button, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/button.tsx", import.meta.url),
@@ -23,7 +25,7 @@ const lineColor = /^border-(transparent|ring|\(color:)/;
 // A link takes the classes of the button without a merge. Two colors for one line would then
 // stand on one element, and the stylesheet would pick one by its own order.
 test("every look of the button names the color of its own line, and the base names none", () => {
-  const [, base = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
+  const base = baseOf(source);
   const baseNames = base.split(" ");
   assert.ok(
     baseNames.includes("border"),
@@ -41,7 +43,7 @@ test("every look of the button names the color of its own line, and the base nam
   }
 });
 
-const [, baseText = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
+const baseText = baseOf(source);
 const base = baseText.split(" ");
 
 test("the classes other parts take from the button are the button's own", () => {
@@ -267,7 +269,7 @@ test("the focus outline, the line, the motion, the nudge and the disabled look a
   for (const name of [
     "outline-focus",
     "focus-visible:outline-(length:--line-strong)",
-    "focus-visible:outline-offset-3",
+    "focus-visible:outline-offset-focus",
     "border",
     layout.durations.motion.utility,
     "data-disabled:pointer-events-none",

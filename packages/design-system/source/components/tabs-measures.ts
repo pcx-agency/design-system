@@ -1,3 +1,5 @@
+import { layout } from "../../generated/layout.ts";
+
 import { menuMeasures } from "./menu-measures.ts";
 import { toggleGroupMeasures } from "./toggle-group-measures.ts";
 
@@ -22,7 +24,7 @@ export const tabsMeasures = {
   // How long the line takes to slide to the current tab.
   motion: menuMeasures.motion,
   // How far the focus outline of a tab stands inside it, so the scrolling list never clips it.
-  focusInset: 4,
+  focusInset: layout.focus.insets["4"].pixels,
   // The press a touch screen takes, each way, from the button's unseen box. In a column the
   // box doesn't grow past the tab, so the boxes of stacked tabs never overlap.
   touch: 44,

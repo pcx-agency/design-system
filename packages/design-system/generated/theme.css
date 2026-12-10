@@ -286,7 +286,7 @@
   font-family: var(--font-mono);
 }
 
-/* Layout: the widths where the layout changes, the frame, the corners, the lines and the times of motion. */
+/* Layout: the widths where the layout changes, the frame, the corners, the lines, the room of the focus outline and the times of motion. */
 /* These widths replace Tailwind's breakpoints: two sets in two units would sort badly. */
 @theme static {
   --breakpoint-*: initial;
@@ -304,6 +304,10 @@
   --line-hairline: 1px;
   --line-strong: 2px;
   --line-dash: 6px;
+  --outline-offset-focus: 3px;
+  --outline-offset-focus-in-2: -2px;
+  --outline-offset-focus-in-4: -4px;
+  --outline-offset-focus-in-6: -6px;
   --transition-duration-motion: 140ms;
   --transition-duration-slide: 280ms;
 }

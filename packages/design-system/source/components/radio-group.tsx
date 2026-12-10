@@ -5,6 +5,8 @@ import type { VariantProps } from "class-variance-authority";
 
 import { classNames } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
+
 // The look of a radio group, as classes. The group lays its items in a column with 12 pixels
 // between them, or in a row when it is horizontal.
 //
@@ -88,8 +90,12 @@ export const RadioGroup = function RadioGroup({
 //
 // On a line of words the item stands on the middle of the line, as the check box does, so it
 // never jumps as it is chosen.
-export const radioItemClasses =
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex size-5 shrink-0 align-middle items-center justify-center rounded-full border transition-colors duration-motion select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus data-disabled:pointer-events-none data-disabled:opacity-50 data-invalid:[--radio-fill:var(--role-error-fill)] data-invalid:[--radio-fill-ink:var(--role-error-fill-ink)] data-invalid:[--radio-fill-strong:var(--role-error-fill-strong)] data-invalid:[--radio-ink:var(--role-error-ink)] in-aria-invalid:[--radio-fill:var(--role-error-fill)] in-aria-invalid:[--radio-fill-ink:var(--role-error-fill-ink)] in-aria-invalid:[--radio-fill-strong:var(--role-error-fill-strong)] in-aria-invalid:[--radio-ink:var(--role-error-ink)] data-unchecked:border-(color:--radio-ink) data-unchecked:bg-transparent data-unchecked:hover:border-(color:--radio-ink) data-unchecked:hover:bg-(color:--radio-ink)/10 data-checked:border-(color:--radio-ink) data-checked:bg-(color:--radio-fill) data-checked:hover:border-(color:--radio-ink) data-checked:hover:bg-(color:--radio-fill-strong)";
+export const radioItemClasses = classNames(
+  buttonClasses.touch,
+  buttonClasses.focus,
+  buttonClasses.disabled,
+  "inline-flex size-5 shrink-0 align-middle items-center justify-center rounded-full border transition-colors duration-motion select-none data-invalid:[--radio-fill:var(--role-error-fill)] data-invalid:[--radio-fill-ink:var(--role-error-fill-ink)] data-invalid:[--radio-fill-strong:var(--role-error-fill-strong)] data-invalid:[--radio-ink:var(--role-error-ink)] in-aria-invalid:[--radio-fill:var(--role-error-fill)] in-aria-invalid:[--radio-fill-ink:var(--role-error-fill-ink)] in-aria-invalid:[--radio-fill-strong:var(--role-error-fill-strong)] in-aria-invalid:[--radio-ink:var(--role-error-ink)] data-unchecked:border-(color:--radio-ink) data-unchecked:bg-transparent data-unchecked:hover:border-(color:--radio-ink) data-unchecked:hover:bg-(color:--radio-ink)/10 data-checked:border-(color:--radio-ink) data-checked:bg-(color:--radio-fill) data-checked:hover:border-(color:--radio-ink) data-checked:hover:bg-(color:--radio-fill-strong)",
+);
 
 export type RadioGroupItemProps = Omit<
   RadioPrimitive.Root.Props,

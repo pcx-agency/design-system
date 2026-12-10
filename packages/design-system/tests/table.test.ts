@@ -141,10 +141,10 @@ test("the region scrolls sideways, and its focus outline is the button's, drawn 
   );
   assert.ok(
     regionFocus.includes(
-      "has-[>[data-slot=table-container]:focus-visible]:outline-offset-3",
+      "has-[>[data-slot=table-container]:focus-visible]:outline-offset-focus",
     ),
   );
-  assert.ok(buttonClasses.focus.includes("focus-visible:outline-offset-3"));
+  assert.ok(buttonClasses.focus.includes("focus-visible:outline-offset-focus"));
   assert.ok(frame.includes("rounded-control"));
   // The table is the width of its column, and neither box takes a width of the page.
   assert.ok(classesWith(wrapper, "border-separate").includes("w-full"));
@@ -275,7 +275,7 @@ test("the sort button is as tall as the small button, with the focus outline and
   assert.ok(heading.includes("buttonClasses.touch"));
   assert.equal(measures.touch, buttonMeasures.touch);
   // The outline stands inside the button, so the region never clips it.
-  assert.ok(sortClasses.includes("focus-visible:-outline-offset-2"));
+  assert.ok(sortClasses.includes("focus-visible:outline-offset-focus-in-2"));
   assert.ok(sortClasses.includes("rounded-control"));
   assert.ok(sortClasses.includes("hover:bg-ink/10"));
   assert.ok(sortClasses.includes("hover:text-ink"));

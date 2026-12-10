@@ -8,6 +8,8 @@ import { sliderMeasures as measures } from "../source/components/slider-measures
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf, classesOf as classesIn } from "./source-classes.ts";
+
 const read = function read(name: string) {
   return readFileSync(
     new URL(`../source/components/${name}.tsx`, import.meta.url),
@@ -35,8 +37,10 @@ const slot = function slot(name: string): string[] {
 };
 
 // The classes of the root, which a call of the merge holds as a string.
-const root = (
-  /sliderVariants\(\{ color \}\),\s*"([^"]+)"/.exec(source)?.[1] ?? ""
+const root = classesIn(
+  /sliderVariants\(\{ color \}\),\s*((?:buttonClasses\.\w+,\s*)*"[^"]+")/.exec(
+    source,
+  )?.[1] ?? "",
 ).split(" ");
 
 const colorKeys = [
@@ -62,7 +66,7 @@ const classesOf = function classesOf(key: string) {
 };
 
 // The first argument of the `cva` call: what every color shares, which is the error theme.
-const [, base = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
+const base = baseOf(source);
 const baseClasses = base.split(" ");
 
 test("the slider has the seven colors of the button, and electric blue is the default", () => {
@@ -207,7 +211,7 @@ test("the thumb shows the focus outline of the button, and the touch target of 4
   for (const name of [
     "outline-focus",
     "has-focus-visible:outline-(length:--line-strong)",
-    "has-focus-visible:outline-offset-3",
+    "has-focus-visible:outline-offset-focus",
     "pointer-coarse:after:absolute",
     "pointer-coarse:after:size-full",
     "pointer-coarse:after:min-h-11",
@@ -221,7 +225,7 @@ test("the thumb shows the focus outline of the button, and the touch target of 4
 // `position: absolute` in its own style, which already holds the unseen box.
 test("the touch target of the thumb is the recipe of the button, without relative", () => {
   const thumb = slot("slider-thumb");
-  const [, buttonBase = ""] = /cva\(\s*"([^"]+)"/.exec(button) ?? [];
+  const buttonBase = baseOf(button);
   const recipe = buttonBase
     .split(" ")
     .filter((name) => name.startsWith("pointer-coarse:after:"));
@@ -234,10 +238,8 @@ test("the touch target of the thumb is the recipe of the button, without relativ
 });
 
 test("a disabled slider is at half opacity and takes no pointer events", () => {
-  assert.match(
-    source,
-    /"[^"]*data-disabled:pointer-events-none data-disabled:opacity-50[^"]*"/,
-  );
+  assert.ok(root.includes("data-disabled:pointer-events-none"));
+  assert.ok(root.includes("data-disabled:opacity-50"));
 });
 
 test("a thumb takes its name from the prop, and none inside a field, so the field's label stands", () => {

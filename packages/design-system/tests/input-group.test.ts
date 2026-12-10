@@ -10,6 +10,8 @@ import { inputMeasures } from "../source/components/input-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the input group, read from its source: a test can't run the components
 // themselves.
 const read = function read(name: string) {
@@ -52,7 +54,7 @@ const pixelsOf = function pixelsOf(classes: string, prefix: string) {
 };
 
 const group = constant("groupLook");
-const inputBase = /cva\(\s*"([^"]+)"/.exec(input)?.[1] ?? "";
+const inputBase = baseOf(input);
 
 // The pixels a variable of the group holds, such as 16 for `[--input-group-mark:--spacing(4)]`.
 const variableOf = function variableOf(name: string) {
@@ -115,10 +117,10 @@ test("the group holds the focus outline of the button, from whatever has the foc
   // The control and a button inside both count, so the outline is around the whole group.
   const inside = "has-[:focus-visible]";
   assert.ok(group.includes(`${inside}:outline-(length:--line-strong)`));
-  assert.ok(group.includes(`${inside}:outline-offset-3`));
+  assert.ok(group.includes(`${inside}:outline-offset-focus`));
   assert.ok(!group.some((name) => name.includes("input-group-control]:focus")));
-  const buttonBase = /cva\(\s*"([^"]+)"/.exec(button)?.[1] ?? "";
-  assert.ok(buttonBase.includes("focus-visible:outline-offset-3"));
+  const buttonBase = baseOf(button);
+  assert.ok(buttonBase.includes("focus-visible:outline-offset-focus"));
   assert.ok(
     buttonBase.includes("focus-visible:outline-(length:--line-strong)"),
   );
@@ -280,7 +282,7 @@ test("the input of the group is the control the group reads", () => {
 // stands 4 pixels from the line, so its outline crossed the line of the group.
 test("a button of the group that has the focus draws its line inside its own edge, in the color of its letters", () => {
   const part = partSource("InputGroupButton");
-  assert.ok(part.includes("focus-visible:-outline-offset-2!"));
+  assert.ok(part.includes("focus-visible:outline-offset-focus-in-2!"));
   assert.ok(part.includes("outline-current!"));
 });
 

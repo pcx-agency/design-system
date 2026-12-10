@@ -10,13 +10,15 @@ import { inputMeasures as measures } from "../source/components/input-measures.t
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the input, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/input.tsx", import.meta.url),
   "utf8",
 );
 
-const [, baseText = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
+const baseText = baseOf(source);
 const base = baseText.split(" ");
 
 test("the measures hold the height and the room at the sides", () => {
@@ -58,7 +60,7 @@ test("the input has the focus outline of the button, named at all times", () => 
   for (const name of [
     "outline-focus",
     "focus-visible:outline-(length:--line-strong)",
-    "focus-visible:outline-offset-3",
+    "focus-visible:outline-offset-focus",
   ]) {
     assert.ok(base.includes(name), name);
   }

@@ -6,6 +6,7 @@ import type { ReactElement, ReactNode } from "react";
 
 import { classNames } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
 import { IconError, IconSuccess, IconWarning } from "./icons.tsx";
 import { classesForLabel } from "./label.tsx";
 
@@ -54,12 +55,16 @@ const layouts = {
 >;
 
 // The description under a control. A disabled field dims it with the label.
-const descriptionClasses =
-  "text-small text-muted-ink data-disabled:pointer-events-none data-disabled:opacity-50";
+const descriptionClasses = classNames(
+  buttonClasses.disabled,
+  "text-small text-muted-ink",
+);
 
 // A message: the mark at its start, centered on the first line, then the words.
-const messageClasses =
-  "flex gap-1.5 text-small data-disabled:pointer-events-none data-disabled:opacity-50";
+const messageClasses = classNames(
+  buttonClasses.disabled,
+  "flex gap-1.5 text-small",
+);
 
 // The mark at the start of a message, in a box one line high, so it is centered on the first
 // line however many lines the words take.
@@ -297,7 +302,10 @@ export const Fieldset = function Fieldset({
         <div className="flex flex-col gap-1">
           <FieldsetPrimitive.Legend
             data-slot="fieldset-legend"
-            className="text-sub-heading text-ink data-disabled:pointer-events-none data-disabled:opacity-50">
+            className={classNames(
+              buttonClasses.disabled,
+              "text-sub-heading text-ink",
+            )}>
             {legend}
           </FieldsetPrimitive.Legend>
           {description ? (

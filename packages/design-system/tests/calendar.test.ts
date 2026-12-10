@@ -213,11 +213,11 @@ test("a disabled day takes the button's disabled look and no pointer", () => {
 
 test("the focus outline is the button's, inside the day, and a ring inside a chosen day", () => {
   assert.match(dayButton, /buttonClasses\.focus/);
-  assert.match(dayButton, /focus-visible:-outline-offset-2/);
+  assert.match(dayButton, /focus-visible:outline-offset-focus-in-2/);
   assert.equal(measures.focus.inside, 2);
   assert.match(
     dayButton,
-    /group-data-\[look=chosen\]\/day:focus-visible:-outline-offset-4/,
+    /group-data-\[look=chosen\]\/day:focus-visible:outline-offset-focus-in-4/,
   );
   assert.equal(measures.focus.chosen, 4);
   assert.match(

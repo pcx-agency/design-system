@@ -120,7 +120,7 @@ export const ChartContainer = function ChartContainer({
       <div
         data-slot="chart"
         className={classNames(
-          "relative aspect-video w-full min-w-0 overflow-hidden rounded-control text-small text-ink tabular-nums outline-focus has-focus-visible:outline-(length:--line-strong) has-focus-visible:outline-offset-3 [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-well [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-none [&_.recharts-surface]:outline-hidden",
+          "relative aspect-video w-full min-w-0 overflow-hidden rounded-control text-small text-ink tabular-nums outline-focus has-focus-visible:outline-(length:--line-strong) has-focus-visible:outline-offset-focus [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-well [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-none [&_.recharts-surface]:outline-hidden",
           className,
         )}
         style={{ ...colors, ...style } as CSSProperties}

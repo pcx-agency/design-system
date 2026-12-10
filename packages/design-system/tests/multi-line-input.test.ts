@@ -6,6 +6,8 @@ import { layout } from "../generated/layout.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
 import { multiLineInputMeasures as measures } from "../source/components/multi-line-input-measures.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 const read = function read(name: string) {
   return readFileSync(
     new URL(`../source/components/${name}.tsx`, import.meta.url),
@@ -70,7 +72,7 @@ test("the first line starts where the input's letters do", () => {
 });
 
 test("the multi-line input takes the text style of the input's letters", () => {
-  const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(input) ?? [];
+  const inputBase = baseOf(input);
   assert.ok(inputBase.split(" ").includes("text-body"));
 });
 
@@ -78,7 +80,7 @@ test("the motion is the measure, the field's: the multi-line input draws no dura
   // It sets no duration in its own classes, so the one it draws is the input's.
   assert.doesNotMatch(source, /\bduration-/);
   assert.match(source, /inputVariants\(\)/);
-  const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(input) ?? [];
+  const inputBase = baseOf(input);
   assert.ok(inputBase.split(" ").includes(layout.durations.motion.utility));
   assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.equal(measures.motion, inputMeasures.motion);

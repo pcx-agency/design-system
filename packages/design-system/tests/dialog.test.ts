@@ -100,7 +100,9 @@ test("a long dialog scrolls in its body, and its head and its actions keep their
   assert.match(part, /tabIndex=\{tabIndex\}/);
   assert.match(part, /buttonClasses\.focus/);
   assert.ok(
-    body.includes(`focus-visible:-outline-offset-${measures.body.focusInset}`),
+    body.includes(
+      `focus-visible:outline-offset-focus-in-${measures.body.focusInset}`,
+    ),
   );
 });
 

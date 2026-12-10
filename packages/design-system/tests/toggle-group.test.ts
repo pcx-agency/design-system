@@ -4,9 +4,12 @@ import { test } from "node:test";
 
 import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
+import { buttonClasses } from "../source/components/button-classes.ts";
 import { toggleGroupMeasures as measures } from "../source/components/toggle-group-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
+
+import { baseOf } from "./source-classes.ts";
 
 // The classes of the toggle group, read from its source and from the toggle's, whose constants
 // it takes: a test can't run the components themselves.
@@ -36,12 +39,16 @@ for (const name of ["toggle", "toggle-group"]) {
     constants.set(key, value);
   }
 }
+// The classes a source takes from the button by name, such as `buttonClasses.disabled`.
+for (const [key, value] of Object.entries(buttonClasses)) {
+  constants.set(`buttonClasses.${key}`, value);
+}
 
 // A source with every `${name}` replaced by the string of that constant, so a check sees the
 // classes the component really takes.
 const expand = function expand(source: string): string {
   const next = source.replace(
-    /\$\{(\w+)\}/g,
+    /\$\{([\w.]+)\}/g,
     (whole, key: string) => constants.get(key) ?? whole,
   );
   return next === source ? source : expand(next);
@@ -136,7 +143,7 @@ const shared = [
 ];
 
 test("both looks of a group item hold the focus outline, the disabled look and the touch target", () => {
-  const buttonBase = basesOf(button)[0] ?? "";
+  const buttonBase = baseOf(button);
   for (const [name, classes] of [
     ["item", itemBase],
     ["pill item", `${itemBase} ${entry(items, "pill")}`],
@@ -242,7 +249,7 @@ test("the measures hold the inset of the focus outline, the motion and the touch
   assert.ok(
     entry(items, "outline")
       .split(" ")
-      .includes(`focus-visible:-outline-offset-${measures.inset}`),
+      .includes(`focus-visible:outline-offset-focus-in-${measures.inset}`),
   );
   assert.ok(itemBase.split(" ").includes(layout.durations.motion.utility));
   assert.equal(measures.motion, layout.durations.motion.milliseconds);

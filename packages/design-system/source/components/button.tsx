@@ -4,6 +4,8 @@ import type { VariantProps } from "class-variance-authority";
 
 import { classNames } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
+
 // The look of a button, as classes. A link that should look like a button takes them too.
 //
 // A color gives the button four values, each one a role, so the button follows the theme:
@@ -26,7 +28,12 @@ import { classNames } from "../class-names.ts";
 // clear as its word. It names both of its states, so it wins over the fade whatever the order
 // of the two rules.
 export const buttonVariants = cva(
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-control border font-semi-bold whitespace-nowrap transition-colors duration-motion select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus active:not-aria-[haspopup]:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 data-waiting:data-disabled:opacity-100 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  [
+    buttonClasses.touch,
+    buttonClasses.focus,
+    buttonClasses.disabled,
+    "inline-flex shrink-0 items-center justify-center rounded-control border font-semi-bold whitespace-nowrap transition-colors duration-motion select-none active:not-aria-[haspopup]:translate-y-px data-waiting:data-disabled:opacity-100 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  ],
   {
     variants: {
       color: {

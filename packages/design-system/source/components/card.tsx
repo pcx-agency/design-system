@@ -170,7 +170,7 @@ export const AnchorForCard = function AnchorForCard({
     props: mergeProps<"a">(
       {
         className: classNames(
-          "outline-none outline-focus after:absolute after:-inset-px after:rounded-control after:outline-focus pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 hover:after:outline hover:after:-outline-offset-1 hover:after:outline-strong-line focus-visible:after:outline-(length:--line-strong) focus-visible:after:outline-offset-3 focus-visible:after:outline-focus",
+          "outline-none outline-focus after:absolute after:-inset-px after:rounded-control after:outline-focus pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 hover:after:outline hover:after:-outline-offset-1 hover:after:outline-strong-line focus-visible:after:outline-(length:--line-strong) focus-visible:after:outline-offset-focus focus-visible:after:outline-focus",
           className,
         ),
       },

@@ -8,6 +8,8 @@ import { themeDocument, themes } from "../source/outputs.ts";
 import { statuses } from "../source/statuses.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { classesOf, constantOf } from "./source-classes.ts";
+
 // The classes of the field, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/field.tsx", import.meta.url),
@@ -38,9 +40,7 @@ const layoutClasses = function layoutClasses(layout: string, key: string) {
 
 // The classes of a named constant.
 const constantClasses = function constantClasses(name: string) {
-  const [, classes = ""] =
-    new RegExp(`const ${name} =\\s*\\n?\\s*"([^"]+)"`).exec(source) ?? [];
-  return classes.split(" ");
+  return constantOf(source, name).split(" ");
 };
 
 // The pixels of the one class with this prefix, such as 8 for `gap-2`.
@@ -149,8 +149,11 @@ test("a description from outside joins the description of a fieldset, and never 
 
 test("the legend is a sub-heading in the ink, and its description is small and muted", () => {
   const fieldset = partSource("Fieldset");
-  const [, legend = ""] =
-    /FieldsetPrimitive\.Legend[^>]*className="([^"]+)"/.exec(fieldset) ?? [];
+  const legend = classesOf(
+    /FieldsetPrimitive\.Legend[^>]*?className=\{classNames\(([^)]+)\)\}/.exec(
+      fieldset,
+    )?.[1] ?? "",
+  );
   assert.ok(legend.split(" ").includes("text-sub-heading"));
   assert.ok(legend.split(" ").includes("text-ink"));
   const [, description = ""] =

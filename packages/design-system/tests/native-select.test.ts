@@ -10,6 +10,8 @@ import { nativeSelectMeasures as own } from "../source/components/native-select-
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the native select, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/native-select.tsx", import.meta.url),
@@ -40,9 +42,7 @@ const inputSource = readFileSync(
   new URL("../source/components/input.tsx", import.meta.url),
   "utf8",
 );
-const inputBase = (inputSource.match(/cva\(\s*"([^"]+)"/)?.[1] ?? "").split(
-  " ",
-);
+const inputBase = baseOf(inputSource).split(" ");
 const [, ownText = ""] =
   /const nativeSelectOwn =\s*"([^"]+)"/.exec(source) ?? [];
 const nativeOwn = ownText.split(" ");

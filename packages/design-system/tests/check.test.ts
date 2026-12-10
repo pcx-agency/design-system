@@ -8,6 +8,8 @@ import { measuresForCheck as measures } from "../source/components/check-measure
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the check box, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
   return readFileSync(
@@ -19,7 +21,7 @@ const source = read("check");
 const button = read("button");
 
 // The first argument of the first `cva` call, and the classes of a named constant.
-const [, base = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
+const base = baseOf(source);
 const names = base;
 const classes = names.split(" ");
 
@@ -84,7 +86,7 @@ test("the default color is electric blue", () => {
 // The focus outline, the touch target and the disabled look of the button, by class.
 const shared = [
   "focus-visible:outline-(length:--line-strong)",
-  "focus-visible:outline-offset-3",
+  "focus-visible:outline-offset-focus",
   "outline-focus",
   "pointer-coarse:after:absolute",
   "pointer-coarse:after:top-1/2",
@@ -98,7 +100,7 @@ const shared = [
 ];
 
 test("the check box has the focus outline, the touch target and the disabled look of the button", () => {
-  const [, buttonBase = ""] = /cva\(\s*"([^"]+)"/.exec(button) ?? [];
+  const buttonBase = baseOf(button);
   for (const name of shared) {
     assert.ok(classes.includes(name), name);
     assert.ok(buttonBase.split(" ").includes(name), `the button has ${name}`);

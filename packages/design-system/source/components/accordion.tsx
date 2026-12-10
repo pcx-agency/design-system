@@ -92,7 +92,7 @@ export const AccordionTrigger = function AccordionTrigger({
         className={classNames(
           buttonClasses.focus,
           buttonClasses.disabled,
-          "group/accordion-trigger -mx-4 flex min-h-14 flex-1 items-center justify-between gap-4 rounded-control px-4 py-4 text-start text-sub-heading text-ink focus-visible:-outline-offset-6",
+          "group/accordion-trigger -mx-4 flex min-h-14 flex-1 items-center justify-between gap-4 rounded-control px-4 py-4 text-start text-sub-heading text-ink focus-visible:outline-offset-focus-in-6",
           className,
         )}
         {...props}>

@@ -10,6 +10,8 @@ import { stateForPaginationLink } from "../source/components/pagination-state.ts
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the pagination, read from the source: a test can't run the component itself.
 const read = function read(name: string) {
   return readFileSync(
@@ -113,8 +115,8 @@ test("the link reads its decision from the state, and a disabled link has no tab
   assert.match(link, /disabled: state\.isDisabled/);
   assert.doesNotMatch(link, /tabIndex/);
   // The button draws the half opacity and the missing press of anything marked disabled.
-  assert.ok(button.includes("data-disabled:pointer-events-none"));
-  assert.ok(button.includes("data-disabled:opacity-50"));
+  assert.ok(baseOf(button).includes("data-disabled:pointer-events-none"));
+  assert.ok(baseOf(button).includes("data-disabled:opacity-50"));
 });
 
 test("a disabled previous and next keep their name below the phone width, where the word hides", () => {
@@ -187,7 +189,7 @@ test("the links take the look of the button, and the button takes a link only th
     "pointer-coarse:after:min-h-11",
     "pointer-coarse:after:min-w-11",
   ]) {
-    assert.ok(button.includes(name), name);
+    assert.ok(baseOf(button).includes(name), name);
   }
   assert.equal(measures.touch, 44);
   assert.equal(measures.motion, 140);

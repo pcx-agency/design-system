@@ -156,10 +156,9 @@ test("the viewport is a named region, and the outline of the button stands aroun
     const moved = name.replace("focus-visible:", onViewportFocus);
     assert.ok(area.includes(moved), moved);
   }
+  assert.equal(measures.focusOffset, layout.focus.offset);
   assert.ok(
-    buttonClasses.focus.includes(
-      `focus-visible:outline-offset-${measures.focusOffset}`,
-    ),
+    buttonClasses.focus.includes(`focus-visible:${layout.focus.utility}`),
   );
   // Only the viewport moves the outline, never a link inside the content, which has its own.
   assert.doesNotMatch(source, /has-focus-visible:/);

@@ -5,6 +5,7 @@ import type { VariantProps } from "class-variance-authority";
 
 import { classNames } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
 import { sliderVariants } from "./slider-classes.ts";
 
 type SliderValue = number | readonly number[];
@@ -73,7 +74,8 @@ export const Slider = function Slider<Value extends SliderValue = SliderValue>({
       data-slot="slider"
       className={classNames(
         sliderVariants({ color }),
-        "data-disabled:pointer-events-none data-disabled:opacity-50 data-[orientation=horizontal]:h-5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-5",
+        buttonClasses.disabled,
+        "data-[orientation=horizontal]:h-5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-5",
         className,
       )}
       defaultValue={defaultValue}
@@ -107,7 +109,7 @@ export const Slider = function Slider<Value extends SliderValue = SliderValue>({
             aria-label={names?.[index]}
             aria-describedby={descriptions}
             inputRef={isInvalid ? flagInvalid : undefined}
-            className="block size-5 shrink-0 rounded-full border border-(color:--slider-ink) bg-(color:--slider-fill) outline-focus transition-colors duration-motion select-none hover:bg-(color:--slider-fill-strong) has-focus-visible:outline-(length:--line-strong) has-focus-visible:outline-offset-3 data-dragging:bg-(color:--slider-fill-strong) pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2"
+            className="block size-5 shrink-0 rounded-full border border-(color:--slider-ink) bg-(color:--slider-fill) outline-focus transition-colors duration-motion select-none hover:bg-(color:--slider-fill-strong) has-focus-visible:outline-(length:--line-strong) has-focus-visible:outline-offset-focus data-dragging:bg-(color:--slider-fill-strong) pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2"
           />
         ))}
       </SliderPrimitive.Control>

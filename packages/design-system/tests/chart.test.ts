@@ -144,7 +144,7 @@ test("the drawing shows the focus outline of the button, and none of its own", (
   for (const name of [
     "outline-focus",
     "has-focus-visible:outline-(length:--line-strong)",
-    "has-focus-visible:outline-offset-3",
+    "has-focus-visible:outline-offset-focus",
     "[&_.recharts-surface]:outline-hidden",
   ]) {
     assert.ok(box.includes(name), name);

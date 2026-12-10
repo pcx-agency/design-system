@@ -152,7 +152,7 @@ test("the focus outline of the button stands around the whole card, and the link
   assert.ok(
     link.includes("focus-visible:after:outline-(length:--line-strong)"),
   );
-  assert.ok(link.includes("focus-visible:after:outline-offset-3"));
+  assert.ok(link.includes("focus-visible:after:outline-offset-focus"));
   assert.ok(link.includes("after:rounded-control"));
 });
 

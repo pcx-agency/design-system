@@ -92,7 +92,7 @@ test("the focus outline is rounded and stands inside the trigger, clear of the d
   assert.ok(triggerClasses.includes("rounded-control"));
   assert.ok(
     triggerClasses.includes(
-      `focus-visible:-outline-offset-${measures.focusInset}`,
+      `focus-visible:outline-offset-focus-in-${measures.focusInset}`,
     ),
   );
   // The trigger reaches past its words and takes the same room inside, so the words stay.

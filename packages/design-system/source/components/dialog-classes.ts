@@ -39,7 +39,7 @@ export const classesForDialog = {
   // dialog inside. A dashed line stands along its top and its bottom, so what scrolls ends on a
   // line, with 16 pixels between a line and the words. Its focus outline is drawn 2 pixels
   // inside it, where the dialog can't clip it.
-  body: "-mx-6 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 dash-top-bottom focus-visible:-outline-offset-2",
+  body: "-mx-6 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 dash-top-bottom focus-visible:outline-offset-focus-in-2",
   // The actions stand 32 pixels under the last element: the gap of the dialog and 16 more. So
   // they read as the end of the dialog, and not as one more line of what stands above them.
   footer: "mt-4",

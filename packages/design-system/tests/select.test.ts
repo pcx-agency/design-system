@@ -11,6 +11,8 @@ import { selectMeasures as own } from "../source/components/select-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the select, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
   return readFileSync(
@@ -249,7 +251,7 @@ test("the measures of the select are the classes that draw them", () => {
   const triggerClasses = source.match(/triggerOwn =\s*"([^"]+)"/)?.[1] ?? "";
   assert.equal(pixelsOf(triggerClasses.split(" "), "pr"), own.padding.end);
   // The room at the start and the height are the field's: the input draws them.
-  const inputBase = (input.match(/cva\(\s*"([^"]+)"/)?.[1] ?? "").split(" ");
+  const inputBase = baseOf(input).split(" ");
   assert.equal(pixelsOf(inputBase, "px"), own.padding.start);
   assert.equal(pixelsOf(inputBase, "h"), own.height);
   assert.ok(

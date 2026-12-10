@@ -26,7 +26,7 @@ const OneTimeCodeContext = createContext<OneTimeCodeContextValue>({
 // shows its focus as the Input does, and the outline never moves while the focus walks from one
 // character to the next. Each character gives up the outline the Input would draw on it.
 const oneTimeCodeFocus =
-  "outline-focus has-[[data-slot=one-time-code-input]:focus-visible]:outline-(length:--line-strong) has-[[data-slot=one-time-code-input]:focus-visible]:outline-offset-3 [&_[data-slot=one-time-code-input]:focus-visible]:outline-none";
+  "outline-focus has-[[data-slot=one-time-code-input]:focus-visible]:outline-(length:--line-strong) has-[[data-slot=one-time-code-input]:focus-visible]:outline-offset-focus [&_[data-slot=one-time-code-input]:focus-visible]:outline-none";
 
 export type OneTimeCodeProps = Omit<
   OTPField.Root.Props,

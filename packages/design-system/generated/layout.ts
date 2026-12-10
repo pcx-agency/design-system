@@ -261,6 +261,30 @@ export const layout = {
       "css": "var(--line-dash)"
     }
   ],
+  "focus": {
+    "offset": 3,
+    "utility": "outline-offset-focus",
+    "insets": {
+      "2": {
+        "key": "2",
+        "description": "Inside a row, a cell, an item or a day.",
+        "pixels": 2,
+        "utility": "outline-offset-focus-in-2"
+      },
+      "4": {
+        "key": "4",
+        "description": "Inside a tab of the line look, clear of its line, and inside a chosen day.",
+        "pixels": 4,
+        "utility": "outline-offset-focus-in-4"
+      },
+      "6": {
+        "key": "6",
+        "description": "Inside the trigger of an accordion, clear of the dashes above and below it.",
+        "pixels": 6,
+        "utility": "outline-offset-focus-in-6"
+      }
+    }
+  },
   "durations": {
     "motion": {
       "key": "motion",

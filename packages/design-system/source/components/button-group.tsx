@@ -18,7 +18,7 @@ import type { SeparatorProps } from "./separator.tsx";
 // The outline of the group, from a field that stands in it and has the focus. Its color is named
 // at all times, and only its line waits for the focus, as on a button.
 const outlineFromField =
-  "rounded-control outline-focus has-[>:is([data-slot=input],[data-slot=select-trigger]):focus-visible]:outline-(length:--line-strong) has-[>:is([data-slot=input],[data-slot=select-trigger]):focus-visible]:outline-offset-3 [&>:is([data-slot=input],[data-slot=select-trigger])]:outline-none";
+  "rounded-control outline-focus has-[>:is([data-slot=input],[data-slot=select-trigger]):focus-visible]:outline-(length:--line-strong) has-[>:is([data-slot=input],[data-slot=select-trigger]):focus-visible]:outline-offset-focus [&>:is([data-slot=input],[data-slot=select-trigger])]:outline-none";
 
 type ButtonGroupOrientation = NonNullable<
   VariantProps<typeof buttonGroupVariants>["orientation"]

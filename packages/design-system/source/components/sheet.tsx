@@ -170,7 +170,7 @@ export const SheetHeader = function SheetHeader({
 // stands along its top and its bottom, so what scrolls ends on a line. Its focus outline is
 // drawn 2 pixels inside it, where the sheet can't clip it.
 const classesForBody =
-  "-mx-6 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 dash-top-bottom focus-visible:-outline-offset-2";
+  "-mx-6 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 dash-top-bottom focus-visible:outline-offset-focus-in-2";
 
 export type SheetBodyProps = ComponentProps<"div">;
 
