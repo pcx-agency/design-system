@@ -261,7 +261,7 @@ test("the current page is a field of Electric Blue with the ink of that blue, an
   assert.ok(current.includes("aria-[current=page]:text-electric-blue-ink"));
   assert.match(
     partSource("SideBarLink"),
-    /aria-current=\{isCurrent \? "page" : undefined\}/,
+    /"aria-current": isCurrent \? "page" : undefined/,
   );
 });
 
@@ -389,12 +389,31 @@ test("a group label names its group for a screen reader, with its own ID or the 
 
 test("a link row keeps the ref of the caller and the ref of its hint", () => {
   const link = partSource("SideBarLink");
-  // Base UI merges the ref of an element given to `render`, never the refs `mergeProps` sees.
+  // Base UI merges the ref of an element given to `render`, never the refs `mergeProps` sees:
+  // the row is built as an element that keeps the caller's ref, and the hint takes it whole.
+  assert.match(link, /props: mergeProps<"a">\(props, closesSheet, \{/);
+  assert.match(link, /<HintTrigger render=\{row\} \/>/);
+  assert.doesNotMatch(link, /propsForTrigger/);
+});
+
+test("a link row is a plain link by default, and a link of a router through `render`", () => {
+  // Hard-wired to a plain link, every press on the side bar of a Next app loaded the whole page.
+  const link = partSource("SideBarLink");
+  assert.match(
+    source,
+    /^export type PropsForSideBarLink = useRender\.ComponentProps<"a"> & \{/m,
+  );
   assert.match(
     link,
-    /render=\{\n\s+<a\n\s+\{\.\.\.mergeProps<"a">\(props, closesSheet\)\}/,
+    /const row = useRender\(\{\n\s+defaultTagName: "a",\n\s+render,/,
   );
-  assert.doesNotMatch(link, /propsForTrigger/);
+  assert.match(link, /state: \{ slot: "side-bar-link" \}/);
+  assert.match(link, /"aria-current": isCurrent \? "page" : undefined,/);
+  assert.match(
+    link,
+    /classNames\(classesForRow, classesForCurrent, className\)/,
+  );
+  assert.match(source, /`render=\{<NextLink href="\/color" \/>\}`/);
 });
 
 test("a window that grows past the tablet width forgets the open sheet", () => {

@@ -247,7 +247,7 @@ test("the actions stand above the box of the link, 8 pixels apart", () => {
 
 test("the link is real, and its unseen box covers the row from 12 pixels past it, 4 clear of the lines", () => {
   const part = partSource("ItemLink");
-  assert.match(part, /<a\b/);
+  assert.match(part, /defaultTagName: "a"/);
   assert.ok(link.includes(`after:-inset-x-${measures.reach / measures.unit}`));
   assert.ok(
     link.includes(`after:inset-y-${measures.lineRoom / measures.unit}`),
@@ -259,6 +259,21 @@ test("the link is real, and its unseen box covers the row from 12 pixels past it
   assert.ok(!link.includes("relative"));
   assert.ok(!link.includes("absolute"));
   assert.doesNotMatch(source, /onClick|role="button"/);
+});
+
+test("the link is a plain link by default, and a link of a router through `render`", () => {
+  // Hard-wired to a plain link, a press on a linked row of a Next app loaded the whole page.
+  const part = partSource("ItemLink");
+  assert.match(
+    source,
+    /^export type PropsForItemLink = ClassNamed<useRender\.ComponentProps<"a">>;$/m,
+  );
+  assert.match(
+    part,
+    /return useRender\(\{\n\s+defaultTagName: "a",\n\s+render,/,
+  );
+  assert.match(part, /state: \{ slot: "item-link" \}/);
+  assert.match(source, /`render=\{<NextLink href="\/color" \/>\}`/);
 });
 
 test("the box takes the wash of the ink under the pointer and moves only its color", () => {
@@ -330,9 +345,13 @@ test("Innovation Yellow is drawn as the other colors are: its ink alone, with no
   assert.doesNotMatch(source, /light:(?:bg|border|text)-innovation-yellow/);
 });
 
-test("the part has no size, no render prop, no shadow and no ring", () => {
+test("the part has no size, no render prop but the link's, no shadow and no ring", () => {
   assert.doesNotMatch(source, /\bsize\b(?![-'])/);
-  assert.doesNotMatch(source, /useRender|render=|render\?/);
+  // Only the link takes `render`, for the link of a router.
+  const others = source
+    .replace(partSource("ItemLink"), "")
+    .replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(others, /render=|render\?/);
   assert.doesNotMatch(source, /shadow|ring-/);
   assert.doesNotMatch(source, /Header|Footer|Separator/);
 });
@@ -347,6 +366,6 @@ test("the measures count the exported parts, each with a type of its props and a
     const type = /[dfhlkb]$/.test(name) ? `PropsFor${name}` : `${name}Props`;
     assert.match(source, new RegExp(`^export type ${type}\\b`, "m"), name);
     assert.match(partSource(name), new RegExp(`\\b${type}\\b`), name);
-    assert.match(partSource(name), /data-slot="item/, name);
+    assert.match(partSource(name), /data-slot="item|slot: "item-/, name);
   }
 });

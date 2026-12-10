@@ -2,6 +2,7 @@
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import {
   Fragment,
   createContext,
@@ -707,7 +708,7 @@ const sideForHint = {
   right: "left",
 } as const satisfies Record<SideBarSide, SideBarSide>;
 
-export type PropsForSideBarLink = ComponentProps<"a"> & {
+export type PropsForSideBarLink = useRender.ComponentProps<"a"> & {
   // A mark of 16 pixels at the start of the row.
   mark?: ReactNode;
   // Something small at the end of the row: a `SideBarCount`.
@@ -719,12 +720,13 @@ export type PropsForSideBarLink = ComponentProps<"a"> & {
 // A row that is a real link. `isCurrent` marks the page a person is on: it writes
 // `aria-current="page"`, and the row takes the field of the current page. In the sheet of a
 // phone, a press on it closes the sheet. Narrowed to marks, a Hint shows its words beside it, so
-// its words must be plain text.
+// its words must be plain text. A link of a router passes its element to `render`, such as
+// `render={<NextLink href="/color" />}`, so a press moves to the page without loading it again.
 export const SideBarLink = function SideBarLink({
   mark,
   end,
   isCurrent = false,
-  href,
+  render,
   className,
   children,
   ...props
@@ -739,24 +741,26 @@ export const SideBarLink = function SideBarLink({
       }
     },
   };
+  // The row is an element, not a function, so Base UI merges the ref of the caller, which the
+  // element keeps, with the ref of the hint. `mergeProps` keeps only the last ref, and the hint
+  // would lose its row.
+  const row = useRender({
+    defaultTagName: "a",
+    render,
+    props: mergeProps<"a">(props, closesSheet, {
+      "aria-current": isCurrent ? "page" : undefined,
+      "className": classNames(classesForRow, classesForCurrent, className),
+      "children": (
+        <RowInside mark={mark} end={end}>
+          {children}
+        </RowInside>
+      ),
+    }),
+    state: { slot: "side-bar-link" },
+  });
   return (
     <Hint disabled={!isNarrowed}>
-      <HintTrigger
-        // The link is an element, not a function, so Base UI merges the ref of the caller with the
-        // ref of the hint. `mergeProps` keeps only the last ref, and the hint would lose its row.
-        render={
-          <a
-            {...mergeProps<"a">(props, closesSheet)}
-            href={href}
-            data-slot="side-bar-link"
-            aria-current={isCurrent ? "page" : undefined}
-            className={classNames(classesForRow, classesForCurrent, className)}>
-            <RowInside mark={mark} end={end}>
-              {children}
-            </RowInside>
-          </a>
-        }
-      />
+      <HintTrigger render={row} />
       <HintContent side={sideForHint[side]}>{children}</HintContent>
     </Hint>
   );

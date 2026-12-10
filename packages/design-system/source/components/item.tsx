@@ -1,5 +1,7 @@
 "use client";
 
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
 import { createContext, useContext } from "react";
@@ -244,7 +246,7 @@ export const ItemActions = function ItemActions({
   );
 };
 
-export type PropsForItemLink = ClassNamed<ComponentProps<"a">>;
+export type PropsForItemLink = ClassNamed<useRender.ComponentProps<"a">>;
 
 // Makes the whole row pressable the right way: a real link that stands inside the title, with
 // an unseen box that covers the row. Under the pointer the box takes the wash of the ink, and
@@ -254,21 +256,25 @@ export type PropsForItemLink = ClassNamed<ComponentProps<"a">>;
 // sides, and the words and the lines keep their place. The row that holds it must be an
 // `Item`, which is the frame of the box. Buttons in `ItemActions` stand above the box and stay
 // pressable. Never a `div` with a press handler. The outline of the link itself is off, because
-// the box draws it. A caller sets `rel="noreferrer"` on a link that opens a new tab.
+// the box draws it. A caller sets `rel="noreferrer"` on a link that opens a new tab. A link of a
+// router passes its element to `render`, such as `render={<NextLink href="/color" />}`.
 export const ItemLink = function ItemLink({
   className,
-  children,
+  render,
   ...props
 }: PropsForItemLink): ReactElement {
-  return (
-    <a
-      data-slot="item-link"
-      className={classNames(
-        "outline-hidden outline-focus after:absolute after:-inset-x-3 after:inset-y-1 after:rounded-control after:outline-focus after:transition-colors after:duration-140 hover:after:bg-ink/10 focus-visible:after:outline-(length:--line-strong) motion-reduce:after:transition-none pointer-coarse:after:min-h-11",
-        className,
-      )}
-      {...props}>
-      {children}
-    </a>
-  );
+  return useRender({
+    defaultTagName: "a",
+    render,
+    props: mergeProps<"a">(
+      {
+        className: classNames(
+          "outline-hidden outline-focus after:absolute after:-inset-x-3 after:inset-y-1 after:rounded-control after:outline-focus after:transition-colors after:duration-140 hover:after:bg-ink/10 focus-visible:after:outline-(length:--line-strong) motion-reduce:after:transition-none pointer-coarse:after:min-h-11",
+          className,
+        ),
+      },
+      props,
+    ),
+    state: { slot: "item-link" },
+  });
 };
