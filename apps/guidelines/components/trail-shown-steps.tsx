@@ -17,6 +17,8 @@ type ShownStepsProps = {
   steps: readonly StepForTrail[];
   // The name of the trail, which a screen reader says with the landmark.
   label?: string;
+  // What a press on a link does besides staying on the page, where the example reads it out.
+  onOpen?: (name: string) => void;
 };
 
 // A trail drawn from its steps, as every example of this page does: a link for each step with
@@ -25,6 +27,7 @@ type ShownStepsProps = {
 export const ShownSteps = function ShownSteps({
   steps,
   label,
+  onOpen,
 }: ShownStepsProps) {
   return (
     <Trail label={label}>
@@ -36,7 +39,12 @@ export const ShownSteps = function ShownSteps({
             ) : step.href === undefined ? (
               <PageForTrail>{step.name}</PageForTrail>
             ) : (
-              <AnchorForTrail href={step.href} onClick={stayOnPage}>
+              <AnchorForTrail
+                href={step.href}
+                onClick={(event) => {
+                  stayOnPage(event);
+                  onOpen?.(step.name);
+                }}>
                 {step.name}
               </AnchorForTrail>
             )}

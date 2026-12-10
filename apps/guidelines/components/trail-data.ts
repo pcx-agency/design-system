@@ -126,6 +126,6 @@ export const statesForTrail: readonly StateForTrail[] = [
     name: "Current page",
     description:
       "The last step is the page a person is on: the ink at the semi-bold weight, and no link, as it would lead back to itself.",
-    code: 'aria-current="page"',
+    code: "PageForTrail",
   },
 ];
