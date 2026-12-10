@@ -1,7 +1,6 @@
 // What the Input group pages say about the group. The classes themselves live with the part,
 // in the design system. The words come from the story of the project.
 
-import { editorName, nextEditorName, ownerName } from "./project-people";
 import { storyProjects } from "./project-story";
 
 const { studio, coffee, clinic, travel, recipe, city } = storyProjects;
@@ -69,7 +68,7 @@ export const inputGroupStatuses: readonly InputGroupRow[] = [
       "Any wrapper around the group takes data-status, and the line turns to the ink of a warning.",
     code: 'data-status="warning"',
     status: "warning",
-    message: "Another project of the team uses this address.",
+    message: "The old website of the studio still uses it.",
   },
   {
     key: "success",
@@ -78,7 +77,7 @@ export const inputGroupStatuses: readonly InputGroupRow[] = [
       "The same wrapper with the other value, and the line turns to the ink of a success.",
     code: 'data-status="success"',
     status: "success",
-    message: "This address is free for the project to use.",
+    message: "No other project of the team uses this address.",
   },
 ];
 
@@ -86,38 +85,38 @@ export const inputGroupStatuses: readonly InputGroupRow[] = [
 export const teamProjects = [
   {
     name: studio.name,
-    lead: ownerName,
-    state: "In review",
+    lead: studio.lead,
+    state: studio.state,
     updated: "May 14",
   },
   {
     name: coffee.name,
-    lead: editorName,
-    state: "In progress",
+    lead: coffee.lead,
+    state: coffee.state,
     updated: "May 12",
   },
   {
     name: clinic.name,
-    lead: nextEditorName,
-    state: "In progress",
+    lead: clinic.lead,
+    state: clinic.state,
     updated: "May 10",
   },
   {
     name: travel.name,
-    lead: editorName,
-    state: "On hold",
+    lead: travel.lead,
+    state: travel.state,
     updated: "April 18",
   },
   {
     name: recipe.name,
-    lead: editorName,
-    state: "Draft",
+    lead: recipe.lead,
+    state: recipe.state,
     updated: "April 28",
   },
   {
     name: city.name,
-    lead: nextEditorName,
-    state: "Draft",
+    lead: city.lead,
+    state: city.state,
     updated: "March 30",
   },
 ] as const;

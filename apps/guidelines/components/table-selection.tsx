@@ -41,7 +41,7 @@ const pagesInWords = function pagesInWords(count: number): string {
 // same through the box. A selected row takes the wash, and its box says the same in words, as a
 // table has no `aria-selected` for a row. The count is read out beside the table.
 export const TableSelection = function TableSelection() {
-  const [keys, setKeys] = useState<readonly string[]>(["pricing"]);
+  const [keys, setKeys] = useState<readonly string[]>(["work"]);
   const isEvery = keys.length === every.length;
   const change = function change(key: string, isOn: boolean) {
     setKeys(keysWith(every, keys, key, isOn));

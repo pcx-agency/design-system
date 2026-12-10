@@ -74,7 +74,7 @@ export const TableStates = function TableStates() {
               <TableRow
                 key={page.key}
                 isSelected={page.key === "about"}
-                className={page.key === "pricing" ? hoverHeld : undefined}>
+                className={page.key === "work" ? hoverHeld : undefined}>
                 <TableCell className="w-px">
                   <Check
                     aria-label={`Select ${page.name}`}

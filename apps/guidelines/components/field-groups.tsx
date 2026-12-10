@@ -42,11 +42,17 @@ export const GroupsForField = function GroupsForField() {
                 onValueChange={(next) => setSeen(String(next))}
               />
             }>
-            {access.choices.map((choice) => (
+            {/* The last choice shows its label alone, so the group shows a choice with a
+                description beside one without. */}
+            {access.choices.map((choice, index) => (
               <Choice
                 key={choice.value}
                 label={choice.label}
-                description={choice.description || undefined}>
+                description={
+                  index < access.choices.length - 1
+                    ? choice.description
+                    : undefined
+                }>
                 <RadioGroupItem value={choice.value} />
               </Choice>
             ))}

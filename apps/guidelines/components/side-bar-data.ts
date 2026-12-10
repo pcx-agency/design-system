@@ -3,8 +3,14 @@
 // its clients and its settings, in the tool the studio team works in.
 
 import { avatarPeople } from "./avatar-data";
+import { inWords } from "./opening-facts";
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory, storyProjects, typeName } from "./project-story";
+import {
+  projectStory,
+  storyProjects,
+  studioPages,
+  typeName,
+} from "./project-story";
 
 const { studio, coffee, clinic, travel } = storyProjects;
 
@@ -141,15 +147,24 @@ export const menuWords: Record<string, string> = {
 // The pages of the project edited last, in the page beside the side bar of each window of the
 // Collapse section. Three fit the window whole, so no row stands cut at its edge.
 export const projectPages = [
-  { name: "Home", detail: `Ready to review, edited by ${ownerName} today` },
-  { name: "About", detail: `In progress, edited by ${editorName} yesterday` },
-  { name: "Work", detail: `Started by ${nextEditorName} on Monday` },
+  {
+    name: studioPages.home.name,
+    detail: `Ready to review, edited by ${ownerName} today`,
+  },
+  {
+    name: studioPages.about.name,
+    detail: `In review, edited by ${editorName} yesterday`,
+  },
+  {
+    name: studioPages.work.name,
+    detail: `Started by ${nextEditorName} on Monday`,
+  },
 ] as const;
 
 // The head of the page beside the side bar of each window of the Collapse section.
 export const projectPageHead = {
   title: projectName,
-  line: "The three pages of the website edited last, the newest at the top.",
+  line: `The ${inWords(projectPages.length).toLowerCase()} pages of the website edited last, the newest at the top.`,
   action: "New page",
 } as const;
 
@@ -315,14 +330,18 @@ export type Destination = {
   rows: readonly { name: string; detail: string; end: string }[];
 };
 
+// How many projects of the team a person leads, as a line of a row.
+const leadsOf = function leadsOf(name: string): string {
+  const count = Object.values(storyProjects).filter(
+    (project) => project.lead === name,
+  ).length;
+  return `Leads ${inWords(count).toLowerCase()} projects of the team`;
+};
+
 const teamRows = [
   { name: ownerName, detail: "Owner of the studio account", end: "Owner" },
-  { name: editorName, detail: "Works on four projects at once", end: "Editor" },
-  {
-    name: nextEditorName,
-    detail: "Works on two projects at once",
-    end: "Editor",
-  },
+  { name: editorName, detail: leadsOf(editorName), end: "Editor" },
+  { name: nextEditorName, detail: leadsOf(nextEditorName), end: "Editor" },
 ] as const;
 
 const projectsDue = [studio, coffee, clinic, travel].map((project) => ({
@@ -359,7 +378,7 @@ const tasksOf: Record<
       end: "June 8",
     },
     { name: "Send the pages to the client", detail: ownerName, end: "June 10" },
-    { name: "Put the website live", detail: editorName, end: "June 12" },
+    { name: "Put the website live", detail: editorName, end: studio.due },
   ],
   coffee: [
     {
@@ -370,7 +389,7 @@ const tasksOf: Record<
     {
       name: "Test the payment on a phone",
       detail: nextEditorName,
-      end: "July 4",
+      end: coffee.due,
     },
   ],
   clinic: [
@@ -385,7 +404,7 @@ const tasksOf: Record<
       detail: ownerName,
       end: "August 14",
     },
-    { name: "Hand the application over", detail: ownerName, end: "August 20" },
+    { name: "Hand the application over", detail: ownerName, end: clinic.due },
   ],
   travel: [
     {
@@ -426,7 +445,7 @@ const tasksOf: Record<
     {
       name: "Send the application for review",
       detail: ownerName,
-      end: "September 8",
+      end: travel.due,
     },
   ],
 };

@@ -1,5 +1,5 @@
 import { editorName, projectPeople } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, studioPages } from "./project-story";
 import { sampleAddress } from "./sample-link";
 
 // What the page of the Trail shows. The classes live with the part. Every number comes from
@@ -69,7 +69,7 @@ export const roomForTrail = {
 export const pageForLongTrail = {
   line: `The first words of the home page of ${projectStory.name.value}.`,
   facts: [
-    { term: "State", value: "Draft" },
+    { term: "State", value: studioPages.home.state },
     { term: "Editor", value: editorName },
     { term: "Review", value: "Friday" },
   ],

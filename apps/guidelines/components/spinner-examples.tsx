@@ -61,7 +61,7 @@ const countOf = function countOf(total: number) {
   }
   const words = `${inWords(total)} projects match`;
   return total > rowsShown
-    ? `${words}, and the three due first stand below.`
+    ? `${words}, and the ${inWords(rowsShown).toLowerCase()} due first stand below.`
     : `${words}, the one due first at the top.`;
 };
 

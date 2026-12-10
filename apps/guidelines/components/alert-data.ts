@@ -3,11 +3,34 @@
 
 import type { StatusName } from "@pcx-agency/design-system/components/status-marks";
 
+import { inWords } from "./opening-facts";
 import { editorName } from "./project-people";
-import { projectStory, storyProjects } from "./project-story";
+import { projectStory, storyProjects, studioPages } from "./project-story";
 
 const { contact } = projectStory;
 const { studio } = storyProjects;
+const { home, about, work, contact: contactPage } = studioPages;
+
+// The pages of the screen in use, and which of them has a description yet.
+export type AlertPage = {
+  name: string;
+  path: string;
+  isDescribed: boolean;
+};
+
+export const alertPages: readonly AlertPage[] = [
+  { name: home.name, path: home.path, isDescribed: true },
+  { name: work.name, path: work.path, isDescribed: false },
+  { name: about.name, path: about.path, isDescribed: true },
+  { name: contactPage.name, path: contactPage.path, isDescribed: false },
+];
+
+// The pages that still have no description, in words, as a sentence names them.
+const pagesUndescribed = alertPages.filter((page) => !page.isDescribed);
+const countUndescribed = inWords(pagesUndescribed.length);
+const namesUndescribed = pagesUndescribed
+  .map((page) => page.name)
+  .join(" and ");
 
 // The words of one alert of an example: its title and the words under it.
 export type AlertWords = {
@@ -61,8 +84,8 @@ export const alertStatuses: readonly AlertStatusRow[] = [
     key: "warning",
     name: "Warning",
     words: {
-      title: "Two pages have no description",
-      text: "Search results show the first words of the Work and Contact pages until someone writes one.",
+      title: `${countUndescribed} pages have no description`,
+      text: `Search results show the first words of the ${namesUndescribed} pages until someone writes one.`,
     },
     description:
       "Nothing is wrong yet, but it may be soon. The shape takes the ink of Innovation Yellow, an amber in the light theme, and it stays rare on a page.",
@@ -209,29 +232,15 @@ export const alertForm = {
   message: `Type the address that gets the messages, such as ${contact.value}.`,
 } as const;
 
-// The pages of the screen in use, and which of them has a description yet.
-export type AlertPage = {
-  name: string;
-  path: string;
-  isDescribed: boolean;
-};
-
-export const alertPages: readonly AlertPage[] = [
-  { name: "Home", path: "/", isDescribed: true },
-  { name: "Work", path: "/work", isDescribed: false },
-  { name: "About", path: "/about", isDescribed: true },
-  { name: "Contact", path: "/contact", isDescribed: false },
-];
-
 // The screen of the example in use: the pages of the website, with a warning above the list.
 export const alertScreen = {
   title: "Pages",
   text: `${studio.name} is due on ${studio.due}, and ${editorName} checks every page before it goes live.`,
   action: "Publish website",
-  held: "Publishing waits for two descriptions",
+  held: `Publishing waits for ${countUndescribed.toLowerCase()} descriptions`,
   alert: alertStatuses[2]?.words ?? { title: "", text: "" },
   write: "Write them",
-  written: "Opened the descriptions of Work and Contact",
+  written: `Opened the descriptions of ${namesUndescribed}`,
   edit: "Edit",
   ready: "Ready",
   missing: "No description",

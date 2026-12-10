@@ -8,6 +8,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { inWords } from "./opening-facts";
+import { storyCounts } from "./project-story";
 import { Readouts } from "./readout";
 import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
@@ -70,7 +71,7 @@ export const SkeletonInUse = function SkeletonInUse() {
       }>
       <ScreenHead
         title="Projects"
-        text="Every project of the studio, with the person who looks after it and the day it is due.">
+        text={`${inWords(projectLines.length)} of the ${storyCounts.projects.words} projects of the studio, with the person who leads each and the day it is due.`}>
         <Button size="small" onClick={load}>
           Load again
         </Button>

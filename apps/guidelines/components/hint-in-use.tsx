@@ -19,7 +19,7 @@ import type { ReactNode } from "react";
 import { hintActions } from "./hint-data";
 import type { HintAction } from "./hint-data";
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStates, projectStory, studioPages } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { Facts, ScreenHead } from "./screen";
@@ -32,24 +32,25 @@ const icons: Record<HintAction["key"], ReactNode> = {
   close: <IconClose />,
 };
 
-// The pages of the project the bar steps through, with what is known of each.
+// The pages of the project the bar steps through, with what is known of each. Their names and
+// their states are the story's.
 const pages = [
   {
-    name: "About",
+    ...studioPages.about,
     editor: editorName,
     words: "420",
     comments: "2",
     review: "Friday",
   },
   {
-    name: "Work",
+    ...studioPages.work,
     editor: ownerName,
     words: "680",
     comments: "4",
     review: "Friday",
   },
   {
-    name: "Contact",
+    ...studioPages.contact,
     editor: nextEditorName,
     words: "140",
     comments: "None",
@@ -124,7 +125,7 @@ export const HintInUse = function HintInUse() {
         <Facts
           hasLineAbove
           items={[
-            { term: "State", value: isDone ? "Done" : "Draft" },
+            { term: "State", value: isDone ? projectStates.done : page.state },
             { term: "Words", value: page.words },
             { term: "Comments", value: page.comments },
             { term: "Review", value: page.review },

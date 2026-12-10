@@ -6,7 +6,7 @@ import type { PropsForContentForHoverCard } from "@pcx-agency/design-system/comp
 import { measuresForHoverCard as measures } from "@pcx-agency/design-system/measures/hover-card";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyCounts, storyProjects } from "./project-story";
 import { sampleAddress } from "./sample-link";
 
 type Side = NonNullable<PropsForContentForHoverCard["side"]>;
@@ -36,7 +36,7 @@ export const projectPreview: PreviewForHoverCard = {
   name: projectStory.name.value,
   line: "The new pages are in review until Friday morning.",
   facts: [
-    { label: "Lead", value: ownerName },
+    { label: "Lead", value: storyProjects.studio.lead },
     { label: "Team", value: projectStory.team.people },
   ],
 };
@@ -53,7 +53,7 @@ export const peopleForHoverCard: readonly PreviewForHoverCard[] = [
     name: ownerName,
     line: `As owner, ${firstName(ownerName)} signs off each page of the project.`,
     facts: [
-      { label: "Pages", value: "4" },
+      { label: "Pages", value: String(storyCounts.pages.value) },
       { label: "Last edit", value: "Today" },
     ],
   },
@@ -69,7 +69,7 @@ export const peopleForHoverCard: readonly PreviewForHoverCard[] = [
     name: nextEditorName,
     line: `As editor, ${firstName(nextEditorName)} reviews each draft and leaves notes.`,
     facts: [
-      { label: "Pages", value: "6" },
+      { label: "Pages", value: String(storyCounts.pages.value) },
       { label: "Last edit", value: "Yesterday" },
     ],
   },

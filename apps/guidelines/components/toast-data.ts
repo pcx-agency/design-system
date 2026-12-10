@@ -5,7 +5,12 @@ import { toastMeasures } from "@pcx-agency/design-system/measures/toast";
 
 import { inWords } from "./opening-facts";
 import { editorName, ownerName } from "./project-people";
-import { projectStory, storyProjects } from "./project-story";
+import {
+  projectStory,
+  storyCounts,
+  storyProjects,
+  studioPages,
+} from "./project-story";
 import type { ToastInExample } from "./toast-held";
 
 const { studio, coffee, clinic } = storyProjects;
@@ -126,9 +131,9 @@ export const statusesWords = {
 // The pages of the website, each published in turn by the example of the stack.
 export const pagesToPublish = {
   title: "Pages of the website",
-  line: `Four pages of ${projectName}, written and checked by the team.`,
+  line: `The ${storyCounts.pages.words} pages of ${projectName}, written and checked by the team.`,
   publish: "Publish all",
-  hint: "The four toasts come in here, one over the other, as each page goes live.",
+  hint: `The ${storyCounts.pages.words} toasts come in here, one over the other, as each page goes live.`,
   draft: "Draft",
   live: "Live",
   name: "Several toasts at once",
@@ -137,20 +142,24 @@ export const pagesToPublish = {
   // The room of time between two toasts, in milliseconds.
   pause: 600,
   pages: [
-    { key: "home", name: "Home", line: "The first page every visitor sees." },
+    {
+      key: "home",
+      name: studioPages.home.name,
+      line: "The first page every visitor sees.",
+    },
     {
       key: "about",
-      name: "About",
+      name: studioPages.about.name,
       line: "The story of the studio and its team.",
     },
     {
       key: "work",
-      name: "Work",
-      line: "Six projects, each with its own page.",
+      name: studioPages.work.name,
+      line: "The past projects of the studio.",
     },
     {
       key: "contact",
-      name: "Contact",
+      name: studioPages.contact.name,
       line: "The address and a short form to write.",
     },
   ],
@@ -230,8 +239,8 @@ export const toastsInStates: readonly ToastInExample[] = [
   },
   {
     status: "success",
-    title: "Page published",
-    description: `The Work page of ${projectName} is live for the client.`,
+    title: "Page shared",
+    description: `The ${studioPages.home.name} page of ${projectName} waits for the client.`,
   },
   {
     status: "note",

@@ -3,22 +3,21 @@
 import { Button } from "@pcx-agency/design-system/components/button";
 import { useState } from "react";
 
-import { inWords } from "./opening-facts";
 import {
   projectsForPagination,
   readoutForPagination,
   sizeForPagination,
 } from "./pagination-data";
 import { Run } from "./pagination-run";
+import { storyCounts } from "./project-story";
 import { Readout } from "./readout";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 const total = Math.ceil(projectsForPagination.length / sizeForPagination);
-const count = inWords(projectsForPagination.length).toLowerCase();
 
 // The projects screen of the sample tool: its head with an action, the projects of one page
-// in lines, each with the person who looks after it under its name and its state at the end,
+// in lines, each with the person who leads it under its name and its state at the end,
 // and the pagination in the middle under the list. The list changes with the page,
 // and the page is read out.
 export const PaginationInUse = function PaginationInUse() {
@@ -38,7 +37,7 @@ export const PaginationInUse = function PaginationInUse() {
       }>
       <ScreenHead
         title="Projects"
-        text={`The team has ${count} projects, and the one edited last stands at the top.`}>
+        text={`The ${storyCounts.projects.words} projects the team runs, then the ${storyCounts.pastProjects.words} it handed over.`}>
         <Button size="small">New project</Button>
       </ScreenHead>
       <ScreenList>

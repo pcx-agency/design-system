@@ -76,22 +76,17 @@ export const radioGroupStatuses: readonly ((typeof radioGroupStates)[number] & {
   },
 ];
 
-// The rows of the sharing screen: the shared words of the story, each with a second line that
-// says who finds the project.
-const { access } = projectStory;
-
-const whoFinds: Record<(typeof access.choices)[number]["value"], string> = {
-  me: "Nobody but you can find the project.",
-  team: `${editorName} and ${nextEditorName} can open every page of it.`,
-  link: "A client opens the website without an account.",
-};
-
+// The rows of the sharing screen: the choices of the story, each with the second line of the
+// story that says who finds the project. A row of this page has room for the whole team, so the
+// team's row names what the two people of the story can open, which the story's line implies.
 export const accessForRadioGroup = {
-  label: access.label,
-  description: access.description,
-  choices: access.choices.map((choice) => ({
-    value: choice.value,
-    label: choice.label,
-    description: whoFinds[choice.value],
-  })),
+  ...projectStory.access,
+  choices: projectStory.access.choices.map((choice) =>
+    choice.value === "team"
+      ? {
+          ...choice,
+          description: `${editorName} and ${nextEditorName} can open every page of it.`,
+        }
+      : choice,
+  ),
 };

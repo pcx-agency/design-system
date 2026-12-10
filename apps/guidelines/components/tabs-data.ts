@@ -9,7 +9,7 @@ import {
   ownerName,
   projectPeople,
 } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
 
 const { name, type, address, contact } = projectStory;
 
@@ -34,7 +34,7 @@ export const tabsProject: readonly WordsForTabsPanel[] = [
     lines: [
       { start: type.label, end: type.groups[0].choices[0].label },
       { start: "Owner", end: ownerName },
-      { start: "Due date", end: "June 12" },
+      { start: "Due date", end: storyProjects.studio.due },
     ],
   },
   {
@@ -91,7 +91,7 @@ export const tabsLong: readonly WordsForTabsPanel[] = [
     kind: "list",
     lines: [
       { start: "Deposit", end: "$4,000, paid on May 4" },
-      { start: "Design", end: "$4,000, due on June 12" },
+      { start: "Design", end: `$4,000, due on ${storyProjects.studio.due}` },
       { start: "Launch", end: "$4,000, due on July 10" },
     ],
   },

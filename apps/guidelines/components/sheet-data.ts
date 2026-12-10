@@ -5,8 +5,13 @@
 import type { SheetSide } from "@pcx-agency/design-system/components/sheet";
 import { sheetMeasures } from "@pcx-agency/design-system/measures/sheet";
 
-import { editorName, nextEditorName, ownerName } from "./project-people";
-import { projectStory, storyProjects, typeName } from "./project-story";
+import { inWords } from "./opening-facts";
+import {
+  projectStory,
+  storyCounts,
+  storyProjects,
+  typeName,
+} from "./project-story";
 import type { Fact } from "./screen";
 
 const { studio, coffee, clinic } = storyProjects;
@@ -40,7 +45,7 @@ export const contactTerm = "Email";
 export const sheetDetails: readonly Fact[] = [
   { term: projectStory.name.label, value: projectStory.name.value },
   { term: projectStory.type.label, value: projectKind },
-  { term: "Owner", value: ownerName },
+  { term: "Owner", value: studio.lead },
   { term: projectStory.team.label, value: projectStory.team.people },
   { term: projectStory.length.label, value: "Eight weeks" },
   { term: contactTerm, value: projectStory.contact.value },
@@ -107,7 +112,7 @@ export const sheetProjects: readonly {
   {
     name: studio.name,
     type: typeName(studio.type),
-    owner: ownerName,
+    owner: studio.lead,
     team: projectStory.team.people,
     contact: projectStory.contact.value,
     changed: "May 12",
@@ -115,7 +120,7 @@ export const sheetProjects: readonly {
   {
     name: coffee.name,
     type: typeName(coffee.type),
-    owner: editorName,
+    owner: coffee.lead,
     team: "Two people",
     contact: projectStory.contact.value,
     changed: "May 8",
@@ -123,8 +128,8 @@ export const sheetProjects: readonly {
   {
     name: clinic.name,
     type: typeName(clinic.type),
-    owner: nextEditorName,
-    team: "Six people",
+    owner: clinic.lead,
+    team: "Two people",
     contact: projectStory.contact.value,
     changed: "April 30",
   },
@@ -132,7 +137,7 @@ export const sheetProjects: readonly {
 
 export const sheetInUseWords = {
   heading: "Projects",
-  quiet: "Three projects in the workspace, with the newest change first.",
+  quiet: `${inWords(sheetProjects.length)} of the ${storyCounts.projects.words} projects of the team, the newest change first.`,
   trigger: "Details",
   description: "What the project is, who runs it and where its updates go.",
   close: "Close",

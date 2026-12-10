@@ -27,7 +27,7 @@ import { Readout } from "./readout";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
 
-// The six projects of the team, filtered by what is typed. The field starts with a word that
+// The projects of the team, filtered by what is typed. The field starts with a word that
 // no project holds, so the place shows at once. The count of the projects shown is read out
 // beside the list, and that read-out stays in the page, so a screen reader always hears it
 // change, down to "None". The place itself is a status too, which some screen readers announce

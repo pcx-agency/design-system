@@ -5,10 +5,8 @@
 
 import { menuBarMeasures as measures } from "@pcx-agency/design-system/measures/menu-bar";
 
-import { editorName, nextEditorName, ownerName } from "./project-people";
-import { storyProjects } from "./project-story";
-
-const { studio, coffee, clinic, travel } = storyProjects;
+import { inWords } from "./opening-facts";
+import { storyCounts, storyProjects } from "./project-story";
 
 export type BarRow = {
   name: string;
@@ -207,14 +205,11 @@ export const barStates: readonly BarState[] = [
   },
 ];
 
-// The projects of the tool in use, with who leads each and when it is due. The order is the
-// order of their due days, which the story keeps.
-export const studioProjects = [
-  { name: studio.name, lead: ownerName, due: studio.due },
-  { name: coffee.name, lead: editorName, due: coffee.due },
-  { name: clinic.name, lead: nextEditorName, due: clinic.due },
-  { name: travel.name, lead: editorName, due: travel.due },
-] as const;
+// The four projects of the tool in use due first, with who leads each and when it is due. The
+// order is the order of their due days, which the story keeps.
+export const studioProjects = Object.values(storyProjects)
+  .slice(0, 4)
+  .map(({ name, lead, due }) => ({ name, lead, due }));
 
 // The ways to sort the list of projects, from the View menu.
 export const sortings = ["Due day", "Name"] as const;
@@ -222,7 +217,7 @@ export const sortings = ["Due day", "Name"] as const;
 // The words of the tool in use.
 export const studioWords = {
   title: "Projects",
-  line: "Four projects are in progress. Sort them or show their due days from the View menu.",
+  line: `${inWords(studioProjects.length)} of the ${storyCounts.projects.words} projects. Sort them or show their due days from the View menu.`,
   action: "Save changes",
   showDue: "Show due days",
   sortBy: "Sort by",

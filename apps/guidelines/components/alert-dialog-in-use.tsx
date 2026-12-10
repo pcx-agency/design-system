@@ -93,7 +93,7 @@ const ProjectRow = function ProjectRow({
   );
 };
 
-// The projects of a workspace, as a screen: a head with the count, then a row for each project
+// Three projects of the team, as a screen: a head with the count, then a row for each project
 // with a button that deletes it. The count left is read out.
 export const AlertDialogInUse = function AlertDialogInUse() {
   const [projects, setProjects] = useState(alertProjects);
@@ -118,7 +118,7 @@ export const AlertDialogInUse = function AlertDialogInUse() {
       }>
       <ScreenHead
         title={inUseWords.heading}
-        text={`The workspace holds ${projects.length === 0 ? "no" : inWords(projects.length).toLowerCase()} ${projects.length === 1 ? "project" : "projects"}${inUseWords.line}`}
+        text={`This list holds ${projects.length === 0 ? "no" : inWords(projects.length).toLowerCase()} ${projects.length === 1 ? "project" : "projects"}${inUseWords.line}`}
         isLive>
         <Button
           variant="outline"

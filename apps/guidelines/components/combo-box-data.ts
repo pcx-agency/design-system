@@ -194,7 +194,7 @@ export type Task = {
 // The tasks of the In use block, each in the project it belongs to.
 export const studioTasks: readonly Task[] = [
   {
-    name: "Write the pricing page",
+    name: "Write the words of the work page",
     detail: `${ownerName}, due June 8`,
     project: "studio",
   },

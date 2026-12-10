@@ -15,7 +15,6 @@ import {
   IconShare,
 } from "@pcx-agency/design-system/components/icons";
 
-import { ownerName, editorName, nextEditorName } from "./project-people";
 import { projectStory, storyProjects, typeName } from "./project-story";
 
 const { studio, coffee, clinic, travel } = storyProjects;
@@ -287,13 +286,11 @@ export const inUseWords = {
   readout: "Last action",
 } as const;
 
-// The projects of the list in use, with who leads each and when it is due.
-export const projectRows = [
-  { name: studio.name, detail: `${ownerName}, due ${studio.due}` },
-  { name: coffee.name, detail: `${editorName}, due ${coffee.due}` },
-  { name: clinic.name, detail: `${nextEditorName}, due ${clinic.due}` },
-  { name: travel.name, detail: `${editorName}, due ${travel.due}` },
-] as const;
+// The four projects of the list in use due first, with who leads each and when it is due.
+export const projectRows = [studio, coffee, clinic, travel].map((project) => ({
+  name: project.name,
+  detail: `${project.lead}, due ${project.due}`,
+}));
 
 // The actions of the tool: go to a project, start one, or open the settings. A project is
 // also found by its type.

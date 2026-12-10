@@ -34,7 +34,7 @@ export const inputStatuses: readonly InputStatus[] = [
     code: 'data-status="warning"',
     description:
       "Any wrapper around the input takes data-status, and the line turns to the ink of a warning.",
-    message: "A project has this name already.",
+    message: "Another project of the team has this name.",
   },
   {
     key: "success",
@@ -42,7 +42,7 @@ export const inputStatuses: readonly InputStatus[] = [
     code: 'data-status="success"',
     description:
       "The same wrapper with the other value, and the line turns to the ink of a success.",
-    message: "This name is free to use.",
+    message: "No other project of the team has this name.",
   },
 ];
 

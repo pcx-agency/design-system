@@ -4,9 +4,8 @@
 
 import { aspectRatioMeasures } from "@pcx-agency/design-system/measures/aspect-ratio";
 
-import { storyProjects, typeName } from "./project-story";
-
-const { studio, coffee, clinic, travel, recipe } = storyProjects;
+import { inWords } from "./opening-facts";
+import { storyCounts, storyProjects, typeName } from "./project-story";
 
 export type ProjectForCarousel = {
   name: string;
@@ -16,39 +15,27 @@ export type ProjectForCarousel = {
   line: string;
 };
 
-// The five slides of every example, the one due first at the start.
-export const projectsForCarousel: readonly ProjectForCarousel[] = [
-  {
-    name: studio.name,
-    type: typeName(studio.type),
-    due: studio.due,
-    line: "Five pages that show the work of the studio and take new requests.",
-  },
-  {
-    name: coffee.name,
-    type: typeName(coffee.type),
-    due: coffee.due,
-    line: "An online store where a coffee shop sells beans and brewing gear.",
-  },
-  {
-    name: clinic.name,
-    type: typeName(clinic.type),
-    due: clinic.due,
-    line: "A booking tool where patients pick a time with their doctor.",
-  },
-  {
-    name: travel.name,
-    type: typeName(travel.type),
-    due: travel.due,
-    line: "A journal for the notes, places and days of every trip.",
-  },
-  {
-    name: recipe.name,
-    type: typeName(recipe.type),
-    due: recipe.due,
-    line: "A library of family recipes that anyone can search and save.",
-  },
-];
+// The line of each slide. A slide has room for a line of its own, longer than the sentence of
+// the story, so the slides keep their lines and each line keeps to the facts of the story.
+const slideLines: Record<string, string> = {
+  studio: `${inWords(storyCounts.pages.value)} pages that show the work of the studio and take new requests.`,
+  coffee: "An online store where a coffee shop sells beans and brewing gear.",
+  clinic: "A booking tool where patients pick a time with their doctor.",
+  travel: "A journal for the notes, places and days of every trip.",
+  recipe: "A library of family recipes that anyone can search and save.",
+};
+
+// The five slides of every example: the five projects due first, the one due first at the
+// start.
+export const projectsForCarousel: readonly ProjectForCarousel[] =
+  Object.entries(storyProjects)
+    .slice(0, 5)
+    .map(([key, project]) => ({
+      name: project.name,
+      type: typeName(project.type),
+      due: project.due,
+      line: slideLines[key] ?? project.about,
+    }));
 
 // The label of the figure, which names its carousel for a screen reader.
 export const figureLabel = "Projects of the team";
@@ -152,7 +139,7 @@ export const statesForCarousel: readonly StateForCarousel[] = [
 // The words of the screen in use, over the carousel.
 export const wordsForScreen = {
   title: "Projects due",
-  line: "Five projects of your team, with the day each one is due.",
+  line: `The ${inWords(projectsForCarousel.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} your team runs.`,
   action: "New project",
   label: "Projects due",
   readout: "Project in view",

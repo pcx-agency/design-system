@@ -6,6 +6,7 @@ import type { ToggleGroupProps } from "@pcx-agency/design-system/components/togg
 import { toggleGroupMeasures as measures } from "@pcx-agency/design-system/measures/toggle-group";
 
 import { partColors } from "./part-colors";
+import { projectStory } from "./project-story";
 
 export const toggleGroupColors = partColors;
 
@@ -27,8 +28,8 @@ export type ToggleGroupLook = {
   moments: readonly ToggleGroupMoment[];
 };
 
-// The range, the view and the phase of a project in the sample tool. The range and the view
-// stand in a row above the work. The phase stands in a column, as the steps of a project
+// The range, the view and the stage of a project in the sample tool. The range and the view
+// stand in a row above the work. The stage stands in a column, as the steps of a project
 // follow one another.
 const range = {
   key: "range",
@@ -54,16 +55,15 @@ const view = {
   on: "board",
 } as const;
 
-const phase = {
-  key: "phase",
-  label: "Phase",
+// The first three steps of a project, from the stages of the story.
+const stage = {
+  key: "stage",
+  label: projectStory.stage.label,
   orientation: "vertical",
-  items: [
-    { value: "brief", name: "Brief" },
-    { value: "design", name: "Design" },
-    { value: "build", name: "Build" },
-  ],
-  on: "design",
+  items: projectStory.stage.choices
+    .slice(0, 3)
+    .map((choice) => ({ value: choice.value, name: choice.label })),
+  on: projectStory.stage.value,
 } as const;
 
 // Each look in the ink of the theme and in two brand colors, so the color of its line, its
@@ -77,7 +77,7 @@ export const toggleGroupLooks: readonly ToggleGroupLook[] = [
     moments: [
       { ...range, color: "ink" },
       { ...view, color: "electric-blue" },
-      { ...phase, color: "deep-tech-purple" },
+      { ...stage, color: "deep-tech-purple" },
     ],
   },
   {
@@ -88,7 +88,7 @@ export const toggleGroupLooks: readonly ToggleGroupLook[] = [
     moments: [
       { ...range, color: "ink" },
       { ...view, color: "digital-pink" },
-      { ...phase, color: "electric-blue" },
+      { ...stage, color: "electric-blue" },
     ],
   },
 ];

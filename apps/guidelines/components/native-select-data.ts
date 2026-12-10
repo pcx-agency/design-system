@@ -2,7 +2,7 @@
 // statuses are the select's, so the two pages say the same.
 
 import { projectPeople } from "./project-people";
-import { projectStory } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
 import type { SelectRow } from "./select-data";
 
 export {
@@ -45,8 +45,8 @@ export type NativeSetting = {
   choices?: readonly { value: string; label: string }[];
 };
 
-// The settings of one project in the In use block, one native select each. The type takes the
-// rows of the story, and the owner takes the people of the sample project.
+// The settings of one project in the In use block, one native select each. The type and the
+// stage take the rows of the story, and the lead takes the people of the sample project.
 export const nativeSettings: readonly NativeSetting[] = [
   {
     label: projectStory.type.label,
@@ -54,24 +54,13 @@ export const nativeSettings: readonly NativeSetting[] = [
     value: "website",
   },
   {
-    label: "Owner",
+    label: "Lead",
     description: "The person who answers to the client for the project.",
-    value: projectPeople[0].name,
+    value: storyProjects.studio.lead,
     choices: projectPeople.map((person) => ({
       value: person.name,
       label: person.name,
     })),
   },
-  {
-    label: "Stage",
-    description: "Where the work stands this week, from the plan to launch.",
-    value: "design",
-    choices: [
-      { value: "plan", label: "Plan" },
-      { value: "design", label: "Design" },
-      { value: "build", label: "Build" },
-      { value: "review", label: "Review" },
-      { value: "live", label: "Live" },
-    ],
-  },
+  projectStory.stage,
 ];

@@ -2,7 +2,6 @@
 // its motion and its words. Every word of an example comes from the one story, and every number
 // from the measures of the part.
 
-import { ownerName } from "./project-people";
 import { projectStory, storyProjects } from "./project-story";
 import type { Fact } from "./screen";
 
@@ -14,14 +13,14 @@ const { studio, coffee, clinic, recipe, travel, city } = storyProjects;
 export const detailsProject = {
   name: name.value,
   about: `${type.groups[0].choices[0].label} for a team of ${team.words}, started on May 4`,
-  state: "In progress",
+  state: studio.state,
 } as const;
 
 // The details of the project, as terms and what they hold. The first ones always stand in the
 // list, and the rest wait in the panel, in the same list, still in the HTML.
 export const factsShown: readonly Fact[] = [
   { term: type.label, value: type.groups[0].choices[0].label },
-  { term: "Owner", value: ownerName },
+  { term: "Owner", value: studio.lead },
   { term: "Due date", value: studio.due },
 ];
 
@@ -49,15 +48,15 @@ export type CollapsibleProject = {
 
 // The projects of the list: the first ones always stand there, and the rest wait in the panel.
 export const projectsShown: readonly CollapsibleProject[] = [
-  { name: studio.name, state: "In review", changed: "May 14" },
-  { name: coffee.name, state: "In progress", changed: "May 12" },
-  { name: clinic.name, state: "In progress", changed: "May 10" },
+  { name: studio.name, state: studio.state, changed: "May 14" },
+  { name: coffee.name, state: coffee.state, changed: "May 12" },
+  { name: clinic.name, state: clinic.state, changed: "May 10" },
 ];
 
 export const projectsHeld: readonly CollapsibleProject[] = [
-  { name: recipe.name, state: "Draft", changed: "April 28" },
-  { name: travel.name, state: "On hold", changed: "April 18" },
-  { name: city.name, state: "Draft", changed: "March 30" },
+  { name: recipe.name, state: recipe.state, changed: "April 28" },
+  { name: travel.name, state: travel.state, changed: "April 18" },
+  { name: city.name, state: city.state, changed: "March 30" },
 ];
 
 export type CollapsibleState = {

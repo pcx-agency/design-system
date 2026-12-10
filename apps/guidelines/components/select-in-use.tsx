@@ -9,7 +9,8 @@ import {
 } from "@pcx-agency/design-system/components/select";
 import { useState } from "react";
 
-import { projectStory } from "./project-story";
+import { inWords } from "./opening-facts";
+import { projectStory, storyCounts } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList, ScreenRow } from "./screen";
@@ -42,7 +43,7 @@ export const SelectInUse = function SelectInUse() {
         }}>
         <ScreenHead
           title="Projects"
-          text="Four projects of your team, each with the type the client asked for.">
+          text={`The ${inWords(typeProjects.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} your team runs, each with its type.`}>
           <Button type="submit" size="small">
             {projectStory.change.save}
           </Button>
