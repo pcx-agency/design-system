@@ -7,14 +7,16 @@ import type { ComponentProps } from "react";
 import { classNames } from "../class-names.ts";
 import type { ClassNamed } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
 import { Button } from "./button.tsx";
 import { IconClose } from "./icons.tsx";
 import { closeButtonLook, layerClasses } from "./layer.ts";
 
 // A sheet is a dialog that stands at an edge of the window, on Base UI's dialog: the sheet holds
-// the state, the trigger opens it, and the content is the surface, with a head, a body and a
-// footer inside. It takes the page over: the focus moves in, the page stops scrolling, and
-// Escape or a press on the scrim closes it. Give it a `SheetTitle`, or it has no name.
+// the state, the trigger opens it, and the content is the surface, with a head, a body that
+// scrolls when it is long, and a footer inside. It takes the page over: the focus moves in, the
+// page stops scrolling, and Escape or a press on the scrim closes it. Give it a `SheetTitle`,
+// or it has no name.
 
 export type SheetSide = "top" | "right" | "bottom" | "left";
 
@@ -114,9 +116,10 @@ export type SheetContentProps = ClassNamed<SheetPrimitive.Popup.Props> & {
 };
 
 // The surface of the sheet, drawn over the scrim at its edge: the solid ground, with the strong
-// line and the corner on the edge that faces the page. Its words scroll inside it when they are
-// longer than the window. The button that closes it stands in the top corner at the end, and
-// the head keeps clear of it.
+// line and the corner on the edge that faces the page. Words longer than the window scroll in a
+// `SheetBody`, so the head, the button that closes the sheet and the actions keep their place.
+// A sheet without a body scrolls as a whole. The close button stands in the top corner at the
+// end, and the head keeps clear of it.
 export const SheetContent = function SheetContent({
   side = "right",
   hasCloseButton = true,
@@ -177,6 +180,37 @@ export const SheetHeader = function SheetHeader({
     <div
       data-slot="sheet-header"
       className={classNames(layerClasses.header, className)}
+      {...props}
+    />
+  );
+};
+
+// The body keeps the height of what it holds, and gets smaller where the sheet has no more
+// room: then it scrolls, and the head, the close button and the actions keep their place, as
+// in the Dialog. It never takes `flex-1`: Safari on a phone gives a block that grows from
+// nothing no height at all. It reaches both edges of the sheet, so its scroll bar stands on the
+// edge and not over the words, and it keeps the padding of the sheet inside. A dashed line
+// stands along its top and its bottom, so what scrolls ends on a line. Its focus outline is
+// drawn 2 pixels inside it, where the sheet can't clip it.
+const classesForBody =
+  "-mx-6 min-h-0 overflow-y-auto overscroll-contain px-6 py-4 dash-top-bottom focus-visible:-outline-offset-2";
+
+export type SheetBodyProps = ComponentProps<"div">;
+
+// The part of a long sheet that scrolls: a list or a text that is taller than the window. It
+// stands between the head and the footer. The body takes the keyboard, so the arrow keys scroll
+// it in every browser, and it shows the focus outline of the button. Where it holds a field or
+// a link, give it `tabIndex={-1}`, so the first focus of the sheet is that field or that link.
+export const SheetBody = function SheetBody({
+  className,
+  tabIndex = 0,
+  ...props
+}: SheetBodyProps) {
+  return (
+    <div
+      data-slot="sheet-body"
+      tabIndex={tabIndex}
+      className={classNames(buttonClasses.focus, classesForBody, className)}
       {...props}
     />
   );

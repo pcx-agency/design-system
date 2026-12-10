@@ -78,7 +78,7 @@ const room = tableBySide("classesForRoom");
 const motion = classesOf("classesForMotion");
 const sides = ["top", "right", "bottom", "left"] as const;
 
-test("the sheet exports its eight parts, each with the type of its props", () => {
+test("the sheet exports its nine parts, each with the type of its props", () => {
   const parts = [...source.matchAll(/^export const (\w+) = function/gm)].map(
     ([, name = ""]) => name,
   );
@@ -88,6 +88,7 @@ test("the sheet exports its eight parts, each with the type of its props", () =>
     "SheetClose",
     "SheetContent",
     "SheetHeader",
+    "SheetBody",
     "SheetFooter",
     "SheetTitle",
     "SheetDescription",
@@ -109,6 +110,7 @@ test("every piece carries a data slot", () => {
     "sheet-content",
     "sheet-close-button",
     "sheet-header",
+    "sheet-body",
     "sheet-footer",
     "sheet-title",
     "sheet-description",
@@ -160,6 +162,35 @@ test("the actions stand at the foot, at least 32 pixels under the last block", (
   assert.equal(pixels(ownRoom) + pixels(gap), measures.footerRoom);
   assert.equal(measures.footerRoom, dialogMeasures.footerRoom);
   assert.equal(measures.footerRoom, 2 * measures.gap);
+});
+
+test("a long sheet scrolls in its body, as the Dialog does, so the head, the close button and the actions stay", () => {
+  // The whole surface scrolled, with the close button placed in it, so in a sheet taller than
+  // the window the cross went out of sight with the head and the actions stood at the end.
+  const dialog = read("dialog-classes.ts");
+  const [, dialogBody = ""] = /\bbody: "([^"]+)"/.exec(dialog) ?? [];
+  assert.notEqual(dialogBody, "");
+  assert.equal(classesOf("classesForBody").join(" "), dialogBody);
+  const body = partSource("SheetBody");
+  assert.match(body, /tabIndex = 0,/);
+  assert.match(body, /tabIndex=\{tabIndex\}/);
+  assert.match(body, /buttonClasses\.focus, classesForBody, className/);
+  // The body reaches the edges of the sheet by its padding, and never grows.
+  assert.ok(
+    classesOf("classesForBody").includes(
+      `-mx-${measures.padding / measures.unit}`,
+    ),
+  );
+  assert.ok(!classesOf("classesForBody").includes("flex-1"));
+  // The body stands between the head and the footer, in the source as on the sheet.
+  assert.ok(
+    source.indexOf("export const SheetHeader") <
+      source.indexOf("export const SheetBody"),
+  );
+  assert.ok(
+    source.indexOf("export const SheetBody") <
+      source.indexOf("export const SheetFooter"),
+  );
 });
 
 test("the sheet holds its edge sizes once, in sheetClasses, for the Drawer to read", () => {

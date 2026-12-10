@@ -523,6 +523,8 @@ const withoutBoxForTouch: Record<string, string> = {
     "The area has no look of its own: the caller gives it a width and a height.",
   "dialog.tsx DialogBody":
     "The body takes the keyboard, so the arrow keys scroll it. It takes no press.",
+  "sheet.tsx SheetBody":
+    "The body takes the keyboard, so the arrow keys scroll it. It takes no press.",
   "tabs.tsx TabsContent":
     "A panel takes the focus because Base UI puts it in the tab order. It takes no press.",
   "multi-line-input.tsx MultiLineInput":
