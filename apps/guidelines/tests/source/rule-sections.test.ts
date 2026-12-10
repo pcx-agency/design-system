@@ -117,6 +117,7 @@ test('every Rules section opens with "A few rules the <part> already follows."',
 const foundations = [
   { page: "app/color/page.tsx", piece: "ColorRules" },
   { page: "app/devices/page.tsx", piece: "DevicesRules" },
+  { page: "app/iconography/page.tsx", piece: "IconographyRules" },
   { page: "app/layout/page.tsx", piece: "LayoutRules" },
   { page: "app/logo/page.tsx", piece: "LogoRules" },
   { page: "app/typography/page.tsx", piece: "TypeRules" },
