@@ -5,7 +5,6 @@ import { test } from "node:test";
 import { contrastRatio } from "../source/color-math.ts";
 import { measuresForField as measures } from "../source/components/field-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
-import { statuses } from "../source/statuses.ts";
 import { resolveColor } from "../source/tokens.ts";
 
 import { classesOf, constantOf } from "./source-classes.ts";
@@ -176,17 +175,27 @@ test("an inline control stands in a box one line of the label high", () => {
 
 const statusKeys = ["error", "warning", "success"] as const;
 
-// The ink and the mark each status names, as written in the source.
+// The ink and the mark each status names, as written in the marks of the statuses, which the
+// field reads.
+const statusMarksSource = readFileSync(
+  new URL("../source/components/status-marks.tsx", import.meta.url),
+  "utf8",
+);
 const looks = new Map(
   statusKeys.map((key) => {
     const [, ink = "", mark = ""] =
-      new RegExp(`\\b${key}: \\{ ink: "([^"]+)", mark: (\\w+),`).exec(source) ??
-      [];
+      new RegExp(`\\b${key}: \\{\\s*ink: "([^"]+)",\\s*mark: (\\w+),`).exec(
+        statusMarksSource,
+      ) ?? [];
     return [key, { ink, mark }];
   }),
 );
 
 test("every status names its ink and its mark", () => {
+  assert.match(
+    source,
+    /import \{ statusLooks \} from "\.\/status-marks\.tsx";/,
+  );
   const marks = {
     error: "IconError",
     warning: "IconWarning",
@@ -242,11 +251,13 @@ test("a select takes a label that isn't a native one", () => {
 });
 
 test("the word a screen reader hears before a message is the name of its status", () => {
+  // The word is read from the list of the statuses by the key of its own status.
   for (const key of statusKeys) {
-    const [, word = ""] =
-      new RegExp(`\\b${key}: \\{[^}]*word: "([^"]+)"`).exec(source) ?? [];
-    const named = statuses.find((status) => status.key === key)?.name;
-    assert.equal(word, named, key);
+    assert.match(
+      statusMarksSource,
+      new RegExp(`\\b${key}: \\{[^}]*word: nameForStatus\\("${key}"\\)`),
+      key,
+    );
   }
 });
 

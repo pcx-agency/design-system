@@ -9,7 +9,7 @@ import {
   themeDocument,
   themes,
 } from "../source/outputs.ts";
-import { statusWash, statuses } from "../source/statuses.ts";
+import { nameForStatus, statusWash, statuses } from "../source/statuses.ts";
 import { aliasTarget, resolveColor, tokenAt } from "../source/tokens.ts";
 
 const floor = 4.5;
@@ -27,6 +27,13 @@ test("the statuses are the four the owner picked colors for", () => {
     statuses.map((status) => status.key),
     Object.keys(picked),
   );
+});
+
+// A part says the word of a status by its key, and the word is the name the list holds.
+test("the word of every status is its name", () => {
+  for (const status of statuses) {
+    assert.equal(nameForStatus(status.key), status.name);
+  }
 });
 
 test("every status has a role in each theme, an alias of the ink of its color", () => {

@@ -17,7 +17,9 @@ export type Status = {
   use: string;
 };
 
-export const statuses: readonly Status[] = [
+// The keys are kept as they are typed, so a part that holds something for each status names
+// every key, and a fifth status added here is missing there until it is added.
+export const statuses = [
   {
     key: "error",
     name: "Error",
@@ -38,7 +40,15 @@ export const statuses: readonly Status[] = [
     name: "Note",
     use: "Something worth knowing, with no hurry.",
   },
-];
+] as const satisfies readonly Status[];
+
+// The key of a status, such as "error".
+export type StatusName = (typeof statuses)[number]["key"];
+
+// The name of a status, which is also the word a screen reader says for it.
+export const nameForStatus = function nameForStatus(key: StatusName): string {
+  return statuses.find((status) => status.key === key)?.name ?? key;
+};
 
 // The field behind a status is its ink at the quiet strength. It holds for every status in
 // every theme, with no exception: the owner ruled on 2026-12-07 that a warning in the light

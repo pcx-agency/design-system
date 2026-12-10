@@ -19,7 +19,6 @@ const read = function read(name: string) {
 };
 const source = read("alert.tsx");
 const marks = read("status-marks.tsx");
-const field = read("field.tsx");
 
 const { unit } = measures;
 
@@ -233,12 +232,17 @@ test("the alert says its status with a mark and an unseen word, never by color a
   // The tile draws the sign and the unseen word, and the test of the tile holds them.
   assert.match(body, /<StatusTile status=\{status\}/);
   assert.match(marks, /\.\.\.statusLooks/);
+  // The marks stand apart from the Field, so an Alert never loads the machinery of a form.
+  assert.doesNotMatch(marks, /from "\.\/field\.tsx"/);
+  // The word of each status is its name, read from the list of the statuses.
   for (const status of statuses) {
-    const [, word = ""] =
-      new RegExp(`${status.key}: \\{[^}]*word: "([^"]+)"`).exec(
-        status.key === "note" ? marks : field,
-      ) ?? [];
-    assert.equal(word, status.name, status.key);
+    assert.match(
+      marks,
+      new RegExp(
+        `${status.key}: \\{[^}]*word: nameForStatus\\("${status.key}"\\)`,
+      ),
+      status.key,
+    );
   }
 });
 
@@ -314,10 +318,9 @@ test("the sign reaches three to one on its tile for every status, in each theme"
 
 test("the ink class of each status is the role named after it", () => {
   for (const status of statuses) {
-    const text = status.key === "note" ? marks : field;
     assert.match(
-      text,
-      new RegExp(`${status.key}: \\{ ink: "text-${status.key}-ink"`),
+      marks,
+      new RegExp(`${status.key}: \\{\\s*ink: "text-${status.key}-ink"`),
       status.key,
     );
   }

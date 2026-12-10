@@ -1,10 +1,8 @@
 // What the Field page says about the field. The words of every example come from the one
 // story of the form parts, and the measures from the part.
 
-import type {
-  LayoutForField,
-  StatusKey,
-} from "@pcx-agency/design-system/components/field";
+import type { LayoutForField } from "@pcx-agency/design-system/components/field";
+import type { StatusKey } from "@pcx-agency/design-system/components/status-marks";
 
 import { projectStory } from "./project-story";
 
