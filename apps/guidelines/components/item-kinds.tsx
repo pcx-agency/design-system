@@ -29,7 +29,7 @@ type PropsForRowForKind = {
   index: number;
 };
 
-// What stands at the start of a row of one kind: nothing, a mark, a tile, an avatar or a
+// What stands at the start of a row of one kind: nothing, an icon, a tile, an avatar or a
 // picture.
 const MediaForKind = function MediaForKind({
   kind,

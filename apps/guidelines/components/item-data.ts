@@ -8,7 +8,12 @@ import { itemMeasures as measures } from "@pcx-agency/design-system/measures/ite
 
 import { avatarPeople } from "./avatar-data";
 import { projectPeople } from "./project-people";
-import { storyProjects, studioPages, typeName } from "./project-story";
+import {
+  projectStates,
+  storyProjects,
+  studioPages,
+  typeName,
+} from "./project-story";
 
 export type ItemProject = {
   name: string;
@@ -44,7 +49,7 @@ const { studio, coffee, clinic } = storyProjects;
 type TileColor = NonNullable<ItemMediaProps["color"]>;
 
 // The marks the examples draw, by name, so the data names a mark and the pieces draw it.
-export type NameForMark = "globe" | "bag" | "calendar" | "file" | "picture";
+export type NameForMark = "globe" | "calendar" | "file" | "picture";
 
 export type ProjectRow = {
   name: string;
@@ -53,7 +58,8 @@ export type ProjectRow = {
   // The day the team hands it over, at the end of the row.
   due: string;
   color: TileColor;
-  mark: NameForMark;
+  // The type of the project, whose mark the tile draws.
+  type: (typeof storyProjects)[keyof typeof storyProjects]["type"];
 };
 
 // The three projects due first, each in a tile of its own brand color with the mark of its type,
@@ -64,21 +70,21 @@ export const projectRows: readonly ProjectRow[] = [
     line: `${typeInSentence(studio.type)}, led by ${studio.lead}`,
     due: studio.due,
     color: "deep-tech-purple",
-    mark: "globe",
+    type: studio.type,
   },
   {
     name: coffee.name,
     line: `${typeInSentence(coffee.type)}, led by ${coffee.lead}`,
     due: coffee.due,
     color: "digital-pink",
-    mark: "bag",
+    type: coffee.type,
   },
   {
     name: clinic.name,
     line: `Online bookings, led by ${clinic.lead}`,
     due: clinic.due,
     color: "electric-blue",
-    mark: "calendar",
+    type: clinic.type,
   },
 ];
 
@@ -192,7 +198,7 @@ const emails: readonly RowForKind[] = [
 ];
 
 export type ItemKind = {
-  key: "plain" | "mark" | "tile" | "avatar" | "picture" | "control";
+  key: "plain" | "icon" | "tile" | "avatar" | "picture" | "control";
   name: string;
   description: string;
   code: string;
@@ -215,9 +221,9 @@ export const itemKinds: readonly ItemKind[] = [
     rows: steps,
   },
   {
-    key: "mark",
-    name: "Mark",
-    description: `A bare mark of ${media.mark} pixels in the muted ink. A value at the end, in the same muted ink, says how large each file is.`,
+    key: "icon",
+    name: "Icon",
+    description: `A bare icon of ${media.mark} pixels in the muted ink. A value at the end, in the same muted ink, says how large each file is.`,
     code: "ItemMedia",
     label: `Files of the ${studio.name}`,
     rows: files,
@@ -226,7 +232,7 @@ export const itemKinds: readonly ItemKind[] = [
     key: "tile",
     name: "Tile",
     description:
-      "The mark stands in a tile on a wash of a brand color. A tile in a brand color takes that color for its line, as the Avatar does.",
+      "The icon stands in a tile on a wash of a brand color. A tile in a brand color takes that color for its line, as the Avatar does.",
     code: 'variant="tile"',
     label: `Places of the ${studio.name}`,
     rows: places,
@@ -285,7 +291,7 @@ export const statesForLinks: readonly StateForLink[] = [
     name: "Focus",
     description:
       "From the keyboard, the outline of the button stands around the whole row, so a person sees what a press opens.",
-    code: "focus-visible:after:outline",
+    code: "outline-focus",
   },
 ];
 
@@ -300,18 +306,31 @@ export const holdingClasses: Record<StateForLink["key"], string> = {
 // under it.
 export const rowHeld = 1;
 
+// Where a page of the website stands in the list of pages: waiting for the review of the
+// client, a draft, or published.
+export type PageState = "review" | "draft" | "published";
+
 export type PageRow = {
   name: string;
-  isPublished: boolean;
+  // Where the page stands before a person uses the list: the state the story gives it.
+  state: PageState;
 };
 
-// The pages of the website in the sample tool, two published and two still drafts.
+// The state of the story a page starts in, as the list names it.
+const pageStateOf = function pageStateOf(
+  state: (typeof studioPages)[keyof typeof studioPages]["state"],
+): PageState {
+  return state === projectStates.review ? "review" : "draft";
+};
+
+// The pages of the website in the sample tool, each in the state the story gives it: none of
+// them is live yet.
 export const websitePages: readonly PageRow[] = [
-  { name: studioPages.home.name, isPublished: true },
-  { name: studioPages.work.name, isPublished: false },
-  { name: studioPages.contact.name, isPublished: false },
-  { name: studioPages.about.name, isPublished: true },
-];
+  studioPages.home,
+  studioPages.work,
+  studioPages.contact,
+  studioPages.about,
+].map((page) => ({ name: page.name, state: pageStateOf(page.state) }));
 
 // What a screen reader hears for the button that makes a page a draft again. The words of the
 // button stand in it, so a person who speaks to the page can press it by its name.
@@ -327,7 +346,7 @@ export const draftAgainDone = function draftAgainDone(name: string) {
 // The words of the list of pages in use.
 export const pageListWords = {
   title: "Pages",
-  line: `The pages of the ${studio.name}. A page stays a draft until the team publishes it.`,
+  line: `The pages of the ${studio.name}. A page stays off the website until the team publishes it.`,
   all: "Publish all",
   everyDone: "Published all pages",
   publish: "Publish",
@@ -335,8 +354,11 @@ export const pageListWords = {
   // The button of a published page, which makes it a draft again. A screen reader hears the
   // name of the page in it, and the read-out says what was done.
   draftAgain: "Back to draft",
-  // The line under the name of a page that is published, and of one that is a draft.
-  live: "Published and live on the website",
-  draft: "A draft, not yet live on the website",
+  // The line under the name of a page in each state.
+  lines: {
+    review: "In review, not yet live on the website",
+    draft: "A draft, not yet live on the website",
+    published: "Published and live on the website",
+  },
   label: "Last action",
 } as const;

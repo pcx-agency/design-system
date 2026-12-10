@@ -22,7 +22,7 @@ export const ItemOpening = function ItemOpening() {
   return (
     <Opening
       title="Item"
-      lead="One row of a list: a mark, a tile, an avatar or a picture at the start, a name over a second line, and a value, actions or a control at the end."
+      lead="One row of a list: an icon, a tile, an avatar or a picture at the start, a name over a second line, and a value, actions or a control at the end."
       facts={facts}
       figure={
         <PartFigure
