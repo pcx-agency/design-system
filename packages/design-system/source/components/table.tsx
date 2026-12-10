@@ -81,7 +81,7 @@ const startFixed =
 // fixed cell draws the fill of its row itself, over its ground and under its words: the same
 // color, by the same rule. It covers the hairline above the cell too, as the fill of the row does.
 const startFill =
-  "[&_tr>:first-child]:before:pointer-events-none [&_tr>:first-child]:before:absolute [&_tr>:first-child]:before:inset-0 [&_tr>:first-child]:before:-z-1 [&_tbody>tr:not(:first-child)>:first-child]:before:-top-px [&_tr[data-selected]>:first-child]:before:bg-electric-blue-ink/10 [@media(hover:hover)]:[&_tr[data-pressable]:not([data-selected]):hover>:first-child]:before:bg-ink/6";
+  "[&_tr>:first-child]:before:pointer-events-none [&_tr>:first-child]:before:absolute [&_tr>:first-child]:before:inset-0 [&_tr>:first-child]:before:-z-1 [&_tbody>tr:not(:first-child)>:first-child]:before:-top-px [&_tr[data-selected]>:first-child]:before:bg-electric-blue-ink/quiet [@media(hover:hover)]:[&_tr[data-pressable]:not([data-selected]):hover>:first-child]:before:bg-ink/faint";
 
 // A check box that stands alone in a cell is a block, so the middle of the cell places it, on
 // the middle of the row to the pixel. Left on the line of words it stands a pixel or two under
@@ -296,7 +296,7 @@ export const TableRow = function TableRow({
       data-selected={isSelected ? "" : undefined}
       data-pressable={props.onClick === undefined ? undefined : ""}
       className={classNames(
-        "data-pressable:cursor-pointer data-pressable:not-data-selected:hover:bg-ink/6 data-selected:bg-electric-blue-ink/10",
+        "data-pressable:cursor-pointer data-pressable:not-data-selected:hover:bg-ink/faint data-selected:bg-electric-blue-ink/quiet",
         className,
       )}
       {...props}
@@ -397,7 +397,7 @@ export const TableHeading = function TableHeading({
           className={classNames(
             buttonClasses.focus,
             buttonClasses.touch,
-            "group/sort -mx-2 inline-flex h-8 items-center gap-1.5 rounded-control px-2 uppercase hover:bg-ink/10 hover:text-ink focus-visible:outline-offset-focus-in-2 data-[sort=ascending]:text-ink data-[sort=descending]:text-ink",
+            "group/sort -mx-2 inline-flex h-8 items-center gap-1.5 rounded-control px-2 uppercase hover:bg-ink/quiet hover:text-ink focus-visible:outline-offset-focus-in-2 data-[sort=ascending]:text-ink data-[sort=descending]:text-ink",
           )}>
           {children}
           <span

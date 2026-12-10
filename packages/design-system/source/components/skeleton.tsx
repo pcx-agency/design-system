@@ -20,7 +20,7 @@ export const Skeleton = function Skeleton({
       data-slot="skeleton"
       aria-hidden="true"
       className={classNames(
-        "animate-pulse rounded-control bg-ink/10 motion-reduce:animate-none",
+        "animate-pulse rounded-control bg-ink/quiet motion-reduce:animate-none",
         className,
       )}
       {...props}

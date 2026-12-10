@@ -7,6 +7,8 @@ import { avatarMeasures as measures } from "../source/components/avatar-measures
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // The classes of the avatar, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/avatar.tsx", import.meta.url),
@@ -193,7 +195,7 @@ test("one letter stands large, a little under half the height of its avatar, at 
   // The field is the ink at the share of the wash, over the ground of a group or over nothing.
   assert.ok(
     base.includes(
-      `bg-[color-mix(in_oklab,var(--avatar-ink)_${measures.wash}%,var(--avatar-ground,transparent))]`,
+      `bg-[color-mix(in_oklab,var(--avatar-ink)_var(--opacity-${keyForShare(measures.wash)}),var(--avatar-ground,transparent))]`,
     ),
   );
   assert.ok(source.includes("text-(color:--avatar-ink)"));

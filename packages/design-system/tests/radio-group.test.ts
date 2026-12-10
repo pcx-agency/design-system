@@ -8,7 +8,7 @@ import { radioGroupMeasures as measures } from "../source/components/radio-group
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { baseOf, constantOf } from "./source-classes.ts";
+import { baseOf, constantOf, keyForShare } from "./source-classes.ts";
 
 // The classes of the radio group, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
@@ -113,7 +113,7 @@ test("off, the line is the ink of its color, and under the pointer the ground ta
     "data-unchecked:border-(color:--radio-ink)",
     "data-unchecked:bg-transparent",
     "data-unchecked:hover:border-(color:--radio-ink)",
-    `data-unchecked:hover:bg-(color:--radio-ink)/${measures.wash}`,
+    `data-unchecked:hover:bg-(color:--radio-ink)/${keyForShare(measures.wash)}`,
   ]) {
     assert.ok(classes.includes(name), name);
   }

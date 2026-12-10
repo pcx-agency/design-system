@@ -37,7 +37,7 @@ export const itemMediaVariants = cva(
     variants: {
       variant: {
         default: "w-10 text-muted-ink",
-        tile: "w-10 rounded-control border border-(color:--item-ink) bg-(color:--item-ink)/10 text-(color:--item-ink)",
+        tile: "w-10 rounded-control border border-(color:--item-ink) bg-(color:--item-ink)/quiet text-(color:--item-ink)",
         picture: "w-16 overflow-hidden rounded-control-in-1",
       },
       color: tileColors,

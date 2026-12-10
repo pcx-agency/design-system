@@ -22,7 +22,7 @@ const signs = {
 // theme, and at 24 in the dark one, where a wash of the same strength reads weaker. Its corner
 // is the corner of a control, one step of space smaller, so a small square does not turn round.
 const tileClasses =
-  "flex size-7 shrink-0 items-center justify-center rounded-control-in-1 bg-current/24 light:bg-current/16";
+  "flex size-7 shrink-0 items-center justify-center rounded-control-in-1 bg-current/24 light:bg-current/strong";
 
 // What stands in a tile is 16 pixels, in the ink of the tile: tone on tone.
 const classesInTile = "size-4";

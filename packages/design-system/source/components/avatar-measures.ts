@@ -2,6 +2,9 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels and strengths in percent.
+
+import { strengths } from "../strengths.ts";
+
 export const avatarMeasures = {
   // The unit of space, which the classes of the avatar count in.
   unit: 4,
@@ -15,7 +18,7 @@ export const avatarMeasures = {
   // The hairline around the field.
   line: 1,
   // The field of the letter: the ink of the color, at this share.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // The point of the badge at the end corner, at each size, and the line around it in the
   // color of the ground.
   point: { small: 8, default: 8, large: 12 },

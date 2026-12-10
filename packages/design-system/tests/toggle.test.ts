@@ -13,7 +13,7 @@ import { toggleMeasures } from "../source/components/toggle-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { baseOf } from "./source-classes.ts";
+import { baseOf, shareForKey } from "./source-classes.ts";
 
 // The classes of the toggle, read from its source: a test can't run the component itself. The
 // group has its own file, toggle-group.test.ts.
@@ -193,8 +193,9 @@ const colorRoles = [
     const [, value = ""] =
       new RegExp(`\\[--toggle-${name}:([^\\]]+)\\]`).exec(classes) ?? [];
     const [, role = ""] = /--role-([a-z-]+)/.exec(value) ?? [];
-    const [, strength = "100"] = /_(\d+)%/.exec(value) ?? [];
-    return { role, strength: Number(strength) / 100 };
+    const [, strength = "100"] =
+      /_(?:(\d+)%|var\(--opacity-(\w+)\))/.exec(value)?.filter(Boolean) ?? [];
+    return { role, strength: shareForKey(strength) / 100 };
   };
   return {
     key,
@@ -271,8 +272,8 @@ const mixOnto = function mixOnto(
 
 // The strength of the wash under the pointer, read from the classes.
 const [, hoverStrength = ""] =
-  /hover:bg-\(color:--toggle-ink\)\/(\d+)/.exec(toggle) ?? [];
-const wash = Number(hoverStrength) / 100;
+  /hover:bg-\(color:--toggle-ink\)\/(\w+)/.exec(toggle) ?? [];
+const wash = shareForKey(hoverStrength) / 100;
 
 // The two inks that stay the same in every theme stand on their own field, not on the ground.
 const standingField: Record<string, string> = {

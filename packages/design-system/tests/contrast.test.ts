@@ -18,6 +18,8 @@ import { pairsAllowed, pairsRefused } from "../source/pairs.ts";
 import { recipes } from "../source/recipes.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { shareForKey } from "./source-classes.ts";
+
 const floor = 4.5;
 
 test("the levels follow WCAG for normal text", () => {
@@ -125,8 +127,8 @@ const buttonSource = readFileSync(
 
 // The line of an outline is not behind any letters, so only the fills count.
 const washes = [
-  ...buttonSource.matchAll(/bg-\(color:--button-ink\)\/(\d+)/g),
-].map((match) => Number(match[1]) / 100);
+  ...buttonSource.matchAll(/bg-\(color:--button-ink\)\/(\w+)/g),
+].map((match) => shareForKey(match[1] ?? "") / 100);
 
 // The color of a wash over the ground: the ink at that strength, with the ground behind it.
 const mixOnto = function mixOnto(

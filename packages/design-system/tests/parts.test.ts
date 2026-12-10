@@ -738,8 +738,6 @@ const reasonForTrack =
   "An ink that stays the same in every theme draws the empty track from itself, as a wash of 20 percent, so the filled part reaches three to one against it.";
 
 const valuesApart: Record<string, string> = {
-  "avatar.tsx bg-[color-mix(in_oklab,var(--avatar-ink)_10%,var(--avatar-ground,transparent))]":
-    "The field is the ink at 10 percent over the ground of a group, where it must hide the avatar under it, and over nothing elsewhere.",
   "check.tsx rounded-[calc(var(--radius-control)/2)]":
     "The corner is half the corner of a control: no utility draws half of it.",
   "dialog-classes.ts max-h-[calc(100dvh-2rem)]": lessTheRoom,
@@ -779,8 +777,6 @@ const valuesApart: Record<string, string> = {
     reasonForTrack,
   "slider-classes.ts [--slider-track:color-mix(in_srgb,var(--role-*)_20%,transparent)]":
     reasonForTrack,
-  "toggle-classes.ts [--toggle-line:color-mix(in_srgb,var(--role-*)_40%,transparent)]":
-    "The line is the ink at 40 percent, as in the outline button.",
   "toggle-classes.ts [--toggle-quiet-ink:color-mix(in_srgb,var(--role-*)_72%,transparent)]":
     "The quiet ink of an ink that stays the same in every theme is that ink, thinned.",
   "toggle-group-classes.ts rounded-l-[calc(var(--radius-control)-1px)]":

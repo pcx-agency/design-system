@@ -36,6 +36,7 @@ import type { Pair } from "./pairs.ts";
 import { recipes, steps } from "./recipes.ts";
 import type { Recipe, Step } from "./recipes.ts";
 import { statusWash, statuses } from "./statuses.ts";
+import { strengths } from "./strengths.ts";
 import { tailwindcssVersion } from "./tailwind.ts";
 import {
   mergeDocuments,
@@ -292,6 +293,15 @@ export const themeCss = function themeCss(): string {
     "}",
     "@utility on-light-field {",
     "  --role-focus: var(--role-focus-on-light);",
+    "}",
+  );
+  lines.push(
+    "",
+    "/* The strengths of a color, named after the slash of a color utility, as in bg-ink/quiet. */",
+    "@theme static {",
+    ...Object.entries(strengths).map(
+      ([key, strength]) => `  --opacity-${key}: ${strength.percent}%;`,
+    ),
     "}",
   );
   lines.push("", ...typographyCss(), "", ...layoutCss());

@@ -10,6 +10,8 @@ import { menuMeasures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // The classes of the part, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/empty.tsx", import.meta.url),
@@ -113,7 +115,9 @@ test("the mark stands in a square tile of 48 with the corner of a control, a lin
   assert.ok(media.includes("rounded-control"));
   assert.ok(media.includes("border"));
   assert.ok(media.includes("border-(color:--empty-ink)"));
-  assert.ok(media.includes(`bg-(color:--empty-ink)/${measures.wash}`));
+  assert.ok(
+    media.includes(`bg-(color:--empty-ink)/${keyForShare(measures.wash)}`),
+  );
   assert.ok(media.includes("text-(color:--empty-ink)"));
   assert.ok(!media.includes("text-muted-ink"));
   // The field is the share the Avatar takes, so the three parts are one family.

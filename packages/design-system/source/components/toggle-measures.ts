@@ -4,6 +4,7 @@
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
 // The sizes are the button's, so they are read from the Button's data.
 import { layout } from "../../generated/layout.ts";
+import { strengths } from "../strengths.ts";
 
 import { buttonMeasures } from "./button-measures.ts";
 
@@ -20,9 +21,9 @@ export const toggleMeasures = {
   // The line around the toggle.
   line: 1,
   // The line of the outline look: its ink, at this share.
-  strength: 40,
+  strength: strengths.line.percent,
   // The wash under the pointer on a toggle that is off: its ink, at this share.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // A fixed ink draws its quiet letters from itself, at this share.
   quiet: 72,
   // How far the toggle moves down while it is pressed.

@@ -62,11 +62,11 @@ export const buttonVariants = cva(
         default:
           "border-ring bg-(color:--button-fill) text-(color:--button-fill-ink) hover:bg-(color:--button-fill-strong)",
         secondary:
-          "border-transparent bg-(color:--button-ink)/10 text-(color:--button-ink) hover:bg-(color:--button-ink)/16 aria-expanded:bg-(color:--button-ink)/16",
+          "border-transparent bg-(color:--button-ink)/quiet text-(color:--button-ink) hover:bg-(color:--button-ink)/strong aria-expanded:bg-(color:--button-ink)/strong",
         outline:
-          "border-(color:--button-ink)/40 text-(color:--button-ink) hover:bg-(color:--button-ink)/10 aria-expanded:bg-(color:--button-ink)/10",
+          "border-(color:--button-ink)/line text-(color:--button-ink) hover:bg-(color:--button-ink)/quiet aria-expanded:bg-(color:--button-ink)/quiet",
         ghost:
-          "border-transparent text-(color:--button-ink) hover:bg-(color:--button-ink)/10 aria-expanded:bg-(color:--button-ink)/10",
+          "border-transparent text-(color:--button-ink) hover:bg-(color:--button-ink)/quiet aria-expanded:bg-(color:--button-ink)/quiet",
         link: "border-transparent text-(color:--button-ink) underline-offset-4 hover:underline",
       },
       // The heights are multiples of the unit of space. An icon grows with its button.

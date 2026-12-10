@@ -9,6 +9,8 @@ import { menuMeasures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // The classes of the item, read from its source: a test can't run the component itself. Its
 // classes stand in a file of their own, which a server can call, and are read first.
 const itemClasses = readFileSync(
@@ -195,7 +197,9 @@ test("a tile is a square of 40 with the corner of a control, a line, a field and
   assert.ok(tile.includes("rounded-control"));
   assert.ok(tile.includes("border"));
   assert.ok(tile.includes("border-(color:--item-ink)"));
-  assert.ok(tile.includes(`bg-(color:--item-ink)/${measures.media.wash}`));
+  assert.ok(
+    tile.includes(`bg-(color:--item-ink)/${keyForShare(measures.media.wash)}`),
+  );
   assert.ok(tile.includes("text-(color:--item-ink)"));
   // The field is the share the Avatar takes, so the two parts are one family.
   assert.equal(measures.media.wash, avatarMeasures.wash);
@@ -283,7 +287,7 @@ test("the link is a plain link by default, and a link of a router through `rende
 
 test("the box takes the wash of the ink under the pointer and moves only its color", () => {
   assert.equal(measures.wash, 10);
-  assert.ok(link.includes(`hover:after:bg-ink/${measures.wash}`));
+  assert.ok(link.includes(`hover:after:bg-ink/${keyForShare(measures.wash)}`));
   assert.ok(link.includes("after:transition-colors"));
   assert.ok(link.includes("after:duration-motion"));
   assert.equal(menuMeasures.motion, 140);

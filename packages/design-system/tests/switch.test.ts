@@ -8,7 +8,7 @@ import { measuresForSwitch as measures } from "../source/components/switch-measu
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { baseOf } from "./source-classes.ts";
+import { baseOf, keyForShare } from "./source-classes.ts";
 
 // The classes of the switch, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
@@ -113,7 +113,7 @@ test("off, the line is the ink of its color, and under the pointer the ground ta
     "data-unchecked:border-(color:--switch-ink)",
     "data-unchecked:bg-transparent",
     "data-unchecked:hover:border-(color:--switch-ink)",
-    `data-unchecked:hover:bg-(color:--switch-ink)/${measures.wash}`,
+    `data-unchecked:hover:bg-(color:--switch-ink)/${keyForShare(measures.wash)}`,
   ]) {
     assert.ok(classes.includes(name), name);
   }

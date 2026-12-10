@@ -7,6 +7,8 @@ import { themeDocument, themes } from "../source/outputs.ts";
 import { statuses } from "../source/statuses.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // The classes of the tile, read from its source: a test can't run the component itself.
 // Comments are cut away, so a note about a rule is not a breach.
 const read = function read(name: string) {
@@ -39,8 +41,8 @@ const inTile = classesOf("classesInTile");
 test("the tile is a small square of 28 pixels, washed in the ink it is given", () => {
   for (const name of [
     `size-${measures.size / unit}`,
-    `bg-current/${measures.wash.dark}`,
-    `light:bg-current/${measures.wash.light}`,
+    `bg-current/${keyForShare(measures.wash.dark)}`,
+    `light:bg-current/${keyForShare(measures.wash.light)}`,
     "rounded-control-in-1",
     "shrink-0",
     "items-center",

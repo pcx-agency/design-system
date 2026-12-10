@@ -2,6 +2,7 @@
 // takes the touch box, the focus outline and the disabled look from `buttonClasses` by name, so
 // each name is read as the classes it stands for.
 import { buttonClasses } from "../source/components/button-classes.ts";
+import { strengths } from "../source/strengths.ts";
 
 // The text of a list of class texts: quoted texts, template texts and keys of `buttonClasses`,
 // joined by a space, in their order.
@@ -95,4 +96,20 @@ export const constantOf = function constantOf(
     }
   }
   return "";
+};
+
+// What a class writes after the slash for a share in percent: the name of the strength, such
+// as quiet for 10, or the number itself where no strength has a name.
+export const keyForShare = function keyForShare(percent: number): string {
+  const found = Object.entries(strengths).find(
+    ([, strength]) => strength.percent === percent,
+  );
+  return found?.[0] ?? String(percent);
+};
+
+// The share in percent of a strength that a class names after the slash, or of a number
+// written there.
+export const shareForKey = function shareForKey(name: string): number {
+  const strength = (strengths as Record<string, { percent: number }>)[name];
+  return strength === undefined ? Number(name) : strength.percent;
 };

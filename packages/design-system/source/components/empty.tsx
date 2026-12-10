@@ -81,7 +81,7 @@ export const EmptyMedia = function EmptyMedia({
       data-color={color}
       aria-hidden="true"
       className={classNames(
-        "mb-6 flex size-12 shrink-0 items-center justify-center rounded-control border border-(color:--empty-ink) bg-(color:--empty-ink)/10 text-(color:--empty-ink) [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-6",
+        "mb-6 flex size-12 shrink-0 items-center justify-center rounded-control border border-(color:--empty-ink) bg-(color:--empty-ink)/quiet text-(color:--empty-ink) [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-6",
         tileColors[color],
         className,
       )}

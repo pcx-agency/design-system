@@ -10,6 +10,8 @@ import { tableMeasures as measures } from "../source/components/table-measures.t
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // The classes of the part, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/table.tsx", import.meta.url),
@@ -277,7 +279,7 @@ test("the sort button is as tall as the small button, with the focus outline and
   // The outline stands inside the button, so the region never clips it.
   assert.ok(sortClasses.includes("focus-visible:outline-offset-focus-in-2"));
   assert.ok(sortClasses.includes("rounded-control"));
-  assert.ok(sortClasses.includes("hover:bg-ink/10"));
+  assert.ok(sortClasses.includes("hover:bg-ink/quiet"));
   assert.ok(sortClasses.includes("hover:text-ink"));
 });
 
@@ -331,11 +333,13 @@ test("a selected row takes Electric Blue at 10 percent, flat on the row, as the 
   assert.match(row, /isSelected = false/);
   assert.match(row, /data-selected=\{isSelected \? "" : undefined\}/);
   assert.ok(
-    rowClasses.includes(`data-selected:bg-electric-blue-ink/${measures.wash}`),
+    rowClasses.includes(
+      `data-selected:bg-electric-blue-ink/${keyForShare(measures.wash)}`,
+    ),
   );
   assert.ok(
     sideBar.includes(
-      `aria-[current=page]:bg-electric-blue-ink/${measures.wash}`,
+      `aria-[current=page]:bg-electric-blue-ink/${keyForShare(measures.wash)}`,
     ),
   );
   // The fill is the fill of the row itself. No cell draws a part of it, so it has no round end,
@@ -355,10 +359,10 @@ test("a row with a press answers the pointer in the ink at 6 percent, and a row 
   // which holds where a pointer can hover and never sticks after a touch.
   assert.ok(
     rowClasses.includes(
-      `data-pressable:not-data-selected:hover:bg-ink/${measures.hover}`,
+      `data-pressable:not-data-selected:hover:bg-ink/${keyForShare(measures.hover)}`,
     ),
   );
-  assert.ok(sideBar.includes(`hover:bg-ink/${measures.hover}`));
+  assert.ok(sideBar.includes(`hover:bg-ink/${keyForShare(measures.hover)}`));
   // No other fill: no stripe and nothing at rest.
   assert.equal(rowClasses.filter((name) => /(?:^|:)bg-/.test(name)).length, 2);
   assert.doesNotMatch(source, /\b(?:odd|even):/);
@@ -373,7 +377,7 @@ test("lines only, all hairlines of Slate: in full under the head and above the f
   assert.ok(body.includes("[&>tr:not(:first-child)>*]:border-t"));
   assert.ok(
     body.includes(
-      `[&>tr:not(:first-child)>*]:border-field-line/${measures.quiet}`,
+      `[&>tr:not(:first-child)>*]:border-field-line/${keyForShare(measures.quiet)}`,
     ),
   );
   // The lines never move: no state of a row hides one or gives it another color.
@@ -423,8 +427,8 @@ test("a side that hides more of a wide table shows the strong line, and a fixed 
     "[&_tr>:first-child]:before:-z-1",
     "[&_tr>:first-child]:before:pointer-events-none",
     "[&_tbody>tr:not(:first-child)>:first-child]:before:-top-px",
-    `[&_tr[data-selected]>:first-child]:before:bg-electric-blue-ink/${measures.wash}`,
-    `[@media(hover:hover)]:[&_tr[data-pressable]:not([data-selected]):hover>:first-child]:before:bg-ink/${measures.hover}`,
+    `[&_tr[data-selected]>:first-child]:before:bg-electric-blue-ink/${keyForShare(measures.wash)}`,
+    `[@media(hover:hover)]:[&_tr[data-pressable]:not([data-selected]):hover>:first-child]:before:bg-ink/${keyForShare(measures.hover)}`,
   ]) {
     assert.ok(startFill.includes(name), name);
   }

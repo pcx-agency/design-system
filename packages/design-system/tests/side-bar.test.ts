@@ -8,6 +8,8 @@ import { sideBarMeasures as measures } from "../source/components/side-bar-measu
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // The classes of the side bar, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/side-bar.tsx", import.meta.url),
@@ -239,9 +241,9 @@ test("a row is the small style at the semi-bold weight, muted, and takes the ink
     "font-semi-bold",
     "text-muted-ink",
     "hover:text-ink",
-    `hover:bg-ink/${measures.wash.hover}`,
-    `active:bg-ink/${measures.wash.pressed}`,
-    `data-popup-open:bg-ink/${measures.wash.hover}`,
+    `hover:bg-ink/${keyForShare(measures.wash.hover)}`,
+    `active:bg-ink/${keyForShare(measures.wash.pressed)}`,
+    `data-popup-open:bg-ink/${keyForShare(measures.wash.hover)}`,
   ]) {
     assert.ok(row.includes(name), name);
   }
@@ -256,7 +258,7 @@ test("a row is the small style at the semi-bold weight, muted, and takes the ink
 test("the current page is a field of Electric Blue with the ink of that blue, and says so", () => {
   assert.ok(
     current.includes(
-      `aria-[current=page]:bg-electric-blue-ink/${measures.wash.current}`,
+      `aria-[current=page]:bg-electric-blue-ink/${keyForShare(measures.wash.current)}`,
     ),
   );
   assert.ok(current.includes("aria-[current=page]:text-electric-blue-ink"));

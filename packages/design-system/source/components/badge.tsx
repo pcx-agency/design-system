@@ -54,8 +54,8 @@ export const badgeVariants = cva(
         //
         // The line around a fill is the ring, so the fill holds its shape on any ground.
         outline:
-          "border-(color:--badge-ink)/40 text-(color:--badge-ink) [--badge-dot:var(--badge-ink)] [&:is(a,button)]:hover:bg-(color:--badge-ink)/10",
-        soft: "border-transparent bg-(color:--badge-ink)/10 text-(color:--badge-ink) [--badge-dot:var(--badge-ink)] [&:is(a,button)]:hover:bg-(color:--badge-ink)/16",
+          "border-(color:--badge-ink)/line text-(color:--badge-ink) [--badge-dot:var(--badge-ink)] [&:is(a,button)]:hover:bg-(color:--badge-ink)/quiet",
+        soft: "border-transparent bg-(color:--badge-ink)/quiet text-(color:--badge-ink) [--badge-dot:var(--badge-ink)] [&:is(a,button)]:hover:bg-(color:--badge-ink)/strong",
         solid:
           "border-ring bg-(color:--badge-fill) text-(color:--badge-fill-ink) [--badge-dot:var(--badge-fill-ink)] [&:is(a,button)]:hover:bg-(color:--badge-fill-strong)",
       },

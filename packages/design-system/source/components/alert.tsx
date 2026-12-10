@@ -19,7 +19,7 @@ const headings = { 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
 // the description and the actions take a line each under it. The alert has no motion, so
 // reduced motion changes nothing.
 const classesForRoot =
-  "flex flex-wrap items-start gap-x-3 rounded-control border border-current/24 bg-current/10 p-5";
+  "flex flex-wrap items-start gap-x-3 rounded-control border border-current/24 bg-current/quiet p-5";
 
 // A warning is drawn as the other statuses are, in the ink of its role. In the light theme
 // that ink is the amber of Innovation Yellow, the dark tone that words can be read in, so the

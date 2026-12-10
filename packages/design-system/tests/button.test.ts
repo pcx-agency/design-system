@@ -9,7 +9,7 @@ import { buttonMeasures as measures } from "../source/components/button-measures
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { baseOf } from "./source-classes.ts";
+import { baseOf, keyForShare, shareForKey } from "./source-classes.ts";
 
 // The classes of the button, read from its source: a test can't run the component itself.
 const source = readFileSync(
@@ -197,14 +197,14 @@ test("the filled look reads the fill, and every quiet look reads the ink at the 
   const { quiet, strong } = measures.washes;
   const quietLooks: Record<string, string[]> = {
     secondary: [
-      `bg-(color:--button-ink)/${quiet}`,
-      `hover:bg-(color:--button-ink)/${strong}`,
+      `bg-(color:--button-ink)/${keyForShare(quiet)}`,
+      `hover:bg-(color:--button-ink)/${keyForShare(strong)}`,
     ],
     outline: [
-      `border-(color:--button-ink)/${measures.strength}`,
-      `hover:bg-(color:--button-ink)/${quiet}`,
+      `border-(color:--button-ink)/${keyForShare(measures.strength)}`,
+      `hover:bg-(color:--button-ink)/${keyForShare(quiet)}`,
     ],
-    ghost: [`hover:bg-(color:--button-ink)/${quiet}`],
+    ghost: [`hover:bg-(color:--button-ink)/${keyForShare(quiet)}`],
     link: ["hover:underline"],
   };
   for (const [look, names] of Object.entries(quietLooks)) {
@@ -216,8 +216,8 @@ test("the filled look reads the fill, and every quiet look reads the ink at the 
   }
   // Every share of the ink the button draws is one of the measures.
   const shares = new Set(
-    [...source.matchAll(/--button-ink\)\/(\d+)/g)].map((match) =>
-      Number(match[1]),
+    [...source.matchAll(/--button-ink\)\/(\w+)/g)].map((match) =>
+      shareForKey(match[1] ?? ""),
     ),
   );
   assert.deepEqual(
