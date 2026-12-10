@@ -334,6 +334,8 @@ const notParts: Record<string, string> = {
     "the classes of the Button group, which a server can call",
   "dialog-classes.ts":
     "the classes of the Dialog and the Alert dialog, which a server can use",
+  "icon-measures.ts":
+    "the sizes of an icon and the line of each, which the stylesheet of the components draws",
   "icons.tsx": "the marks the parts draw, which no part names as its own",
   "item-classes.ts": "the classes of the Item, which a server can call",
   "layer.ts": "the classes that every layer shares",

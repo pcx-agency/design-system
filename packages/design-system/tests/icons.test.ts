@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { iconMeasures } from "../source/components/icon-measures.ts";
+
 // The marks of the package, read from their source: a test can't run the component itself.
 // Comments are cut away, so a note about a rule is not a breach.
 const source = readFileSync(
@@ -169,4 +171,132 @@ test("the marks of a status are four different icons, and none of them is a tria
     ],
   );
   assert.match(code, /style=\{\{ rotate: "180deg", \.\.\.props\.style \}\}/);
+});
+
+// The rule of the line: an icon comes in three sizes, and its line is fixed by its rendered
+// size, 1.5 pixels at 16 and at 20, and 2 pixels at 24. The size comes from a class on the icon
+// or on the part around it, so the stylesheet draws the rule: each icon is a container, and its
+// shapes draw a line that no scale changes when the icon is one of the three sizes.
+const stylesheet = readFileSync(
+  new URL("../source/components.css", import.meta.url),
+  "utf8",
+).replace(/\/\*[\s\S]*?\*\//g, "");
+
+test("the measures of an icon are the three sizes, each with its line and its class", () => {
+  assert.deepEqual(iconMeasures.sizes, { small: 16, medium: 20, large: 24 });
+  assert.deepEqual(iconMeasures.lines, { small: 1.5, medium: 1.5, large: 2 });
+  assert.equal(iconMeasures.grid, 24);
+  // An icon with no size class is the small size, and draws the set's line there.
+  assert.equal(iconMeasures.size, iconMeasures.sizes.small);
+  assert.match(code, new RegExp(`const sizeInSet = ${iconMeasures.size};`));
+  assert.match(
+    code,
+    new RegExp(`const strokeInSet = ${iconMeasures.lines.small};`),
+  );
+  // A class of Tailwind counts in steps of 4 pixels.
+  for (const [key, name] of Object.entries(iconMeasures.classes)) {
+    const step = Number(/^size-(\d+)$/.exec(name)?.[1]);
+    assert.equal(
+      step * 4,
+      iconMeasures.sizes[key as keyof typeof iconMeasures.sizes],
+    );
+  }
+});
+
+test("the stylesheet fixes the line of an icon at each of the three sizes, and nowhere else", () => {
+  assert.match(
+    stylesheet,
+    /svg\.lucide \{\s*container-type: inline-size;\s*\}/,
+  );
+  const blocks = [
+    ...stylesheet.matchAll(
+      /@container ([^{]+)\{\s*svg\.lucide > \* \{\s*stroke-width: ([\d.]+)px;\s*vector-effect: non-scaling-stroke;\s*\}\s*\}/g,
+    ),
+  ];
+  assert.equal(blocks.length, 2);
+  // Each size the stylesheet names, with the line it draws there. A size is a range of one
+  // pixel around it, so a size of 16 still matches when the browser lands half a pixel off.
+  const drawn: Record<number, number> = {};
+  for (const [, query = "", line = ""] of blocks) {
+    const ranges = [
+      ...query.matchAll(/\(([\d.]+)px <= width <= ([\d.]+)px\)/g),
+    ];
+    assert.ok(ranges.length > 0, query);
+    for (const [, low = "", high = ""] of ranges) {
+      assert.equal(Number(high) - Number(low), 1, query);
+      drawn[Number(low) + 0.5] = Number(line);
+    }
+  }
+  const { sizes, lines } = iconMeasures;
+  assert.deepEqual(drawn, {
+    [sizes.small]: lines.small,
+    [sizes.medium]: lines.medium,
+    [sizes.large]: lines.large,
+  });
+  // The fixed line stands only in those two blocks: at any other size an icon keeps the line
+  // it was given, scaled with it.
+  assert.equal(stylesheet.match(/vector-effect/g)?.length, 2);
+});
+
+// The places of the package that draw an icon at a size other than the three, each with the
+// reason. A record that no longer applies fails too, so the list stays true.
+const otherSizes: Record<string, string> = {
+  "combo-box.tsx: IconClose size-3":
+    "the cross in a chip, 12 pixels, with the line of 2 that the chip passes",
+  "table.tsx: IconChevron size-3":
+    "the two chevrons of a sort, 12 pixels each, with the line of 2 that the head passes",
+};
+
+test("a part draws an icon at one of the three sizes, or the place is recorded", () => {
+  const sizes = new Set(Object.values(iconMeasures.sizes));
+  const folder = new URL("../source/components/", import.meta.url);
+  const found = new Map<string, number>();
+  for (const name of readdirSync(folder)) {
+    if (!/\.tsx?$/.test(name) || name === "icons.tsx") continue;
+    const text = readFileSync(new URL(name, folder), "utf8").replace(
+      /^\s*\/\/.*$/gm,
+      "",
+    );
+    // A size the part gives every icon in it, such as `[&_svg:not([class*='size-'])]:size-4`.
+    // A size from a variable of the part counts as the step it is set to.
+    for (const [, step = "", variable = ""] of text.matchAll(
+      /\[&[_>]svg[^\s"`]*\]:size-(?:(\d+(?:\.\d+)?)|\((--[\w-]+)\))/g,
+    )) {
+      const steps =
+        step === ""
+          ? Number(
+              new RegExp(`\\[${variable}:--spacing\\(([\\d.]+)\\)\\]`).exec(
+                text,
+              )?.[1],
+            )
+          : Number(step);
+      found.set(`${name}: [&_svg]:size-${step || variable}`, steps * 4);
+    }
+    // A size an icon is given by its own class.
+    for (const [, icon = "", step = ""] of text.matchAll(
+      /<(Icon[A-Z]\w*)\b[^>]*?className="[^"]*\bsize-(\d+(?:\.\d+)?)\b/g,
+    )) {
+      found.set(`${name}: ${icon} size-${step}`, Number(step) * 4);
+    }
+  }
+  assert.ok(found.size > 20);
+  const breaches = new Map(
+    [...found]
+      .filter(([, pixels]) => !sizes.has(pixels as 16 | 20 | 24))
+      .map(([place, pixels]) => [
+        place,
+        `${place}: draws an icon at ${pixels} pixels. Use 16, 20 or 24, or record the place.`,
+      ]),
+  );
+  const messages = [
+    ...[...breaches]
+      .filter(([key]) => !Object.hasOwn(otherSizes, key))
+      .map(([, message]) => message),
+    ...Object.keys(otherSizes)
+      .filter((key) => !breaches.has(key))
+      .map(
+        (key) => `${key}: recorded, but it draws one of the three sizes now.`,
+      ),
+  ];
+  assert.deepEqual(messages, []);
 });

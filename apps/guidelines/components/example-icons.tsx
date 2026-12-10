@@ -39,10 +39,11 @@ import type { LucideProps } from "lucide-react";
 // (search, close, check, the chevron, globe, bag, calendar, share, settings, invite), an example
 // takes that mark from the package and never borrows one.
 //
-// The set draws a line of 1.5 on a grid of 16, and Lucide draws on a grid of 24, so a borrowed
-// icon takes a line of 1.5 times 24 over 16, as the set's own marks do. The line scales with the
-// size of the icon as the set's does, so the two draw the same line at every size. The size and
-// the color come from the part that holds the icon, as for a mark of the set.
+// A borrowed icon takes the props of the set's own marks: a line of 1.5 on a grid of 16, which
+// on Lucide's grid of 24 is 1.5 times 24 over 16. It carries the class `lucide`, as they do, so
+// the stylesheet of the components fixes its line at the three sizes as it fixes theirs: 1.5
+// pixels at 16 and at 20, and 2 pixels at 24. The size and the color come from the part that
+// holds the icon, as for a mark of the set.
 const strokeInSet = 1.5;
 const sizeInSet = 16;
 const lucideSize = 24;
