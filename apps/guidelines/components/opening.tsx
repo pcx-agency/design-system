@@ -120,11 +120,11 @@ export const PartFigure = function PartFigure({
 
 type HighlightProps = { children: ReactNode };
 
-// A few words of a lead, underlined with a dash in the highlight color. They never break
-// across two lines, so the dash reads as one mark.
+// A few words of a lead, with the underline of emphasis: thin dashes in the highlight color,
+// drawn by the package. They never break across two lines, so the dashes read as one mark.
 export const Highlight = function Highlight({ children }: HighlightProps) {
   return (
-    <mark className="bg-transparent whitespace-nowrap text-ink underline decoration-highlight decoration-dashed decoration-1 underline-offset-3">
+    <mark className="bg-transparent whitespace-nowrap text-ink underline-dash">
       {children}
     </mark>
   );
