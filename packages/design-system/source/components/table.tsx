@@ -94,7 +94,7 @@ const loneCheck =
 // pixels clear of the lines of the table. Inside the region a fixed column would cover it. Only the
 // focus of the region itself draws it, never the focus of a control in a cell.
 const regionFocus =
-  "outline-focus has-[>[data-slot=table-container]:focus-visible]:outline-(length:--line-strong) has-[>[data-slot=table-container]:focus-visible]:outline-offset-3";
+  "outline-focus has-[>[data-slot=table-container]:focus-visible]:outline-(length:--line-strong) has-[>[data-slot=table-container]:focus-visible]:outline-offset-focus";
 
 // A real table, exactly as wide as its column: its lines and the fill of a row start where the
 // column starts and end where it ends, and nothing of it reaches further. Its words stand 12
@@ -397,7 +397,7 @@ export const TableHeading = function TableHeading({
           className={classNames(
             buttonClasses.focus,
             buttonClasses.touch,
-            "group/sort -mx-2 inline-flex h-8 items-center gap-1.5 rounded-control px-2 uppercase hover:bg-ink/10 hover:text-ink focus-visible:-outline-offset-2 data-[sort=ascending]:text-ink data-[sort=descending]:text-ink",
+            "group/sort -mx-2 inline-flex h-8 items-center gap-1.5 rounded-control px-2 uppercase hover:bg-ink/10 hover:text-ink focus-visible:outline-offset-focus-in-2 data-[sort=ascending]:text-ink data-[sort=descending]:text-ink",
           )}>
           {children}
           <span

@@ -1,3 +1,5 @@
+import { layout } from "../../generated/layout.ts";
+
 import { menuMeasures } from "./menu-measures.ts";
 
 // What the Scroll area measures, as data: the numbers the guidelines page shows. It has no
@@ -15,7 +17,7 @@ export const measuresForScroll = {
   // minimum, whatever the length of the content.
   thumb: { width: 4, minimum: 16 },
   // How far the focus outline stands outside the frame of the area: the Button's own room.
-  focusOffset: 3,
+  focusOffset: layout.focus.offset,
   // How long the thumb takes to change color.
   motion: menuMeasures.motion,
   // The count of exported parts.

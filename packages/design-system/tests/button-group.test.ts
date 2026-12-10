@@ -9,6 +9,8 @@ import { inputMeasures } from "../source/components/input-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the button group, read from its source: a test can't run the components
 // themselves.
 const read = function read(name: string) {
@@ -175,7 +177,7 @@ test("a field that has the focus gives its outline to the whole group, and draws
   // inside it.
   const whenFocused = `has-[>${field}:focus-visible]`;
   assert.ok(focus.includes(`${whenFocused}:outline-(length:--line-strong)`));
-  assert.ok(focus.includes(`${whenFocused}:outline-offset-3`));
+  assert.ok(focus.includes(`${whenFocused}:outline-offset-focus`));
   // The outline follows the corner of a control, and its color is named at all times.
   assert.ok(focus.includes("rounded-control"));
   assert.ok(focus.includes("outline-focus"));
@@ -227,7 +229,7 @@ test("the cell of words is built from inputVariants, so it has the line, the cor
   );
   assert.ok(part.includes("text-muted-ink"));
   assert.doesNotMatch(part, /\b(?:border|rounded-control|px-\d|h-\d+)\b/);
-  const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(read("input")) ?? [];
+  const inputBase = baseOf(read("input"));
   const [, sizes = ""] =
     /buttonGroupTextVariants = cva\("", \{\s*variants: \{\s*size: \{([^}]+)\}/.exec(
       source,
@@ -253,14 +255,14 @@ test("the measures are the numbers the classes draw", () => {
     measures.directions,
   );
   const button = read("button");
-  assert.ok(button.includes("pointer-coarse:after:min-h-11"));
+  assert.ok(baseOf(button).includes("pointer-coarse:after:min-h-11"));
   assert.equal(11 * measures.unit, measures.touch);
   // The cell of words takes the motion of a field: the group sets no duration in its own
   // classes, so the one the cell draws is the input's.
   assert.doesNotMatch(source, /\bduration-/);
   assert.match(partSource("ButtonGroupText"), /inputVariants\(\)/);
   assert.equal(measures.motion, inputMeasures.motion);
-  const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(read("input")) ?? [];
+  const inputBase = baseOf(read("input"));
   assert.ok(inputBase.split(" ").includes(layout.durations.motion.utility));
   assert.equal(measures.motion, layout.durations.motion.milliseconds);
 });

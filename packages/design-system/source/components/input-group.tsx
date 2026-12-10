@@ -31,7 +31,7 @@ import type { InputProps } from "./input.tsx";
 // read, so each is written once: the side room is the padding of the field, and a mark is 16
 // pixels. A project that draws a taller group sets them again in its own classes.
 const groupLook =
-  "group/input-group relative flex items-center px-0 [--input-group-mark:--spacing(4)] [--input-group-padding:--spacing(4)] has-[>[data-align=inline-start]]:[&>[data-slot=input-group-control]]:pl-2 has-[>[data-align=inline-end]]:[&>[data-slot=input-group-control]]:pr-2 has-[:focus-visible]:outline-(length:--line-strong) has-[:focus-visible]:outline-offset-3 has-[[data-slot=input-group-control][aria-invalid=true]]:border-error-ink has-[[data-slot=input-group-control][data-invalid]]:border-error-ink has-[[data-slot=input-group-control]:disabled]:pointer-events-none has-[[data-slot=input-group-control]:disabled]:opacity-50 has-[[data-slot=input-group-control][data-disabled]]:pointer-events-none has-[[data-slot=input-group-control][data-disabled]]:opacity-50";
+  "group/input-group relative flex items-center px-0 [--input-group-mark:--spacing(4)] [--input-group-padding:--spacing(4)] has-[>[data-align=inline-start]]:[&>[data-slot=input-group-control]]:pl-2 has-[>[data-align=inline-end]]:[&>[data-slot=input-group-control]]:pr-2 has-[:focus-visible]:outline-(length:--line-strong) has-[:focus-visible]:outline-offset-focus has-[[data-slot=input-group-control][aria-invalid=true]]:border-error-ink has-[[data-slot=input-group-control][data-invalid]]:border-error-ink has-[[data-slot=input-group-control]:disabled]:pointer-events-none has-[[data-slot=input-group-control]:disabled]:opacity-50 has-[[data-slot=input-group-control][data-disabled]]:pointer-events-none has-[[data-slot=input-group-control][data-disabled]]:opacity-50";
 
 // What the group hands to its parts: whether it is disabled, so the control and the buttons
 // read one value.
@@ -179,7 +179,7 @@ export const InputGroupButton = function InputGroupButton({
       size={inputGroupButtonSizes[size]}
       disabled={isDisabled || disabled}
       className={classNames(
-        "rounded-control-in-1! outline-current! focus-visible:-outline-offset-2!",
+        "rounded-control-in-1! outline-current! focus-visible:outline-offset-focus-in-2!",
         // The group dims everything inside it at once, so its own buttons don't dim again.
         isDisabled && "[&[data-slot][data-disabled]]:opacity-100",
         className,

@@ -233,7 +233,7 @@ const icons: SonnerProps["icons"] = {
 // The toasts of the list, while the list itself holds the focus, as after F6: each shows the
 // focus outline, so the keyboard always shows where it is.
 const listClasses =
-  "focus-visible:*:outline-(length:--line-strong) focus-visible:*:outline-offset-3";
+  "focus-visible:*:outline-(length:--line-strong) focus-visible:*:outline-offset-focus";
 
 // The width of a toast, and at most the room it stands in.
 const width = `min(${String(measures.width)}px, 100%)`;

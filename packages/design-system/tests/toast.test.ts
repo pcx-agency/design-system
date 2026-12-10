@@ -123,7 +123,7 @@ test("a toast is a stop of the keyboard with the focus outline of the button", (
   );
   assert.match(
     code,
-    /focus-visible:\*:outline-\(length:--line-strong\) focus-visible:\*:outline-offset-3/,
+    /focus-visible:\*:outline-\(length:--line-strong\) focus-visible:\*:outline-offset-focus/,
   );
 });
 

@@ -28,7 +28,7 @@ export const toggleGroupMeasures = {
   // The line around the group, and between the items of the outline look.
   line: 1,
   // How far inside an item of the outline look its focus outline stands.
-  inset: 2,
+  inset: layout.focus.insets["2"].pixels,
   // How long an item takes to change color.
   motion: layout.durations.motion.milliseconds,
   // The press a touch screen takes, in height in a row.

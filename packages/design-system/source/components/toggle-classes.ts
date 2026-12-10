@@ -4,6 +4,8 @@
 
 import { cva } from "class-variance-authority";
 
+import { buttonClasses } from "./button-classes.ts";
+
 // What a toggle and the items of a toggle group have in common: the touch target, the
 // focus outline without its offset, the disabled look and the press nudge of the button.
 // The width of the line and the corners are left to the part that uses it.
@@ -15,8 +17,7 @@ import { cva } from "class-variance-authority";
 //
 // The color of the focus outline is named at all times, as in the button, so the outline
 // never fades in from the ink of the letters.
-export const toggleBase =
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center font-semi-bold whitespace-nowrap transition-colors duration-motion select-none focus-visible:outline-(length:--line-strong) outline-focus active:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+export const toggleBase = `${buttonClasses.disabled} relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center font-semi-bold whitespace-nowrap transition-colors duration-motion select-none focus-visible:outline-(length:--line-strong) outline-focus active:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0`;
 
 // What a toggle that is pressed looks like: its fill with the letters of its fill, under the
 // pointer too. The line around a fill is the ring, so the fill holds its shape on any ground,
@@ -71,7 +72,7 @@ export const toggleColors = {
 // Every look names the color of its own line, and the base names none. The sizes are the
 // button's, so a toggle stands beside a button at the same height.
 export const toggleVariants = cva(
-  `${toggleBase} rounded-control border pointer-coarse:after:min-w-11 focus-visible:outline-offset-3`,
+  `${toggleBase} rounded-control border pointer-coarse:after:min-w-11 focus-visible:outline-offset-focus`,
   {
     variants: {
       color: toggleColors,

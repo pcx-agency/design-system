@@ -164,10 +164,10 @@ test("a tab and a panel read the touch target, the focus outline and the disable
 
 // The offset of an outline is written in pixels, not in units of space.
 test("the focus outline stands inside the tab, because the scrolling list would clip one outside", () => {
-  assert.equal(measures.focusInset, 4);
+  assert.equal(measures.focusInset, layout.focus.insets["4"].pixels);
   assert.ok(
     triggerLine.includes(
-      `focus-visible:-outline-offset-${measures.focusInset}`,
+      `focus-visible:outline-offset-focus-in-${measures.focusInset}`,
     ),
   );
 });

@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { buttonClasses } from "../source/components/button-classes.ts";
+
 // Every file of a part is read from the folder, so a new part is held to the same rules on the
 // day it is added. The comments are cut away first, so a note about a rule is not a breach.
 const folder = new URL("../source/components/", import.meta.url);
@@ -151,9 +153,20 @@ test("no part names the color of its focus outline only on focus", () => {
   assert.deepEqual(breaches, []);
 });
 
+// A text that a part joins with `buttonClasses.disabled`, in a list or in a call, takes the
+// disabled look from it, so the two are read as one.
+const inlineDisableClasses = function inlineDisableClasses(
+  code: string,
+): string {
+  return code.replaceAll(
+    /buttonClasses\.disabled,\s*"/g,
+    `"${buttonClasses.disabled} `,
+  );
+};
+
 test("every disabled look takes no pointer events and half opacity", () => {
   const breaches = files.flatMap(({ name, code }) =>
-    strings(code)
+    strings(inlineDisableClasses(code))
       .filter((text) => text.includes("data-disabled:"))
       .filter(
         (text) =>
@@ -172,6 +185,45 @@ test("no part types a time of motion", () => {
     found(/(?:^|[\s"'`:])duration-(?!0(?=[\s"'`]|$))\d+\S*/),
     [],
   );
+});
+
+// A part that draws the touch box, the focus outline or the disabled look of the button takes it
+// from `buttonClasses` by name, and never types the classes again. The parts of a list keep
+// their own copy for now: another change takes their rows to one shared place.
+const listParts = new Set([
+  "combo-box.tsx",
+  "command.tsx",
+  "context-menu.tsx",
+  "menu-bar.tsx",
+  "menu.tsx",
+  "navigation-menu.tsx",
+  "select.tsx",
+]);
+
+test("no part types the touch box, the focus outline or the disabled look of the button again", () => {
+  const breaches = files
+    .filter(({ name }) => name !== "button-classes.ts" && !listParts.has(name))
+    .flatMap(({ name, code }) =>
+      strings(code).flatMap((text) => {
+        const names = text.split(/\s+/);
+        return Object.entries(buttonClasses)
+          .filter(([, classes]) =>
+            classes.split(" ").every((one) => names.includes(one)),
+          )
+          .map(([key]) => `${name}: types buttonClasses.${key}`);
+      }),
+    );
+  assert.deepEqual(breaches, []);
+});
+
+// The focus outline stands outside a part by the offset of the tokens, or inside it by one of
+// their insets, each a utility such as outline-offset-focus-in-2. The pill tab and the item of
+// the toggle group keep their own offsets of 1 and 0, which their files explain.
+test("no part types the offset or an inset of the focus outline", () => {
+  const typed = found(/(?:^|[\s"'`:])-?outline-offset-[2-9]\S*/).filter(
+    (line) => !listParts.has(line.slice(0, line.indexOf(":"))),
+  );
+  assert.deepEqual(typed, []);
 });
 
 test("every part is a named function expression", () => {

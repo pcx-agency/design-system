@@ -1,5 +1,5 @@
 {
-  "$description": "Layout: the steps of space, the widths where the layout changes, the frame of a page, the corners, the lines and the times of motion. Written by hand. The unit of space and the steps of the corners are Tailwind's own. They are read from the installed tailwindcss package into tailwind.tokens.json, so they are never typed here.",
+  "$description": "Layout: the steps of space, the widths where the layout changes, the frame of a page, the corners, the lines, the room of the focus outline and the times of motion. Written by hand. The unit of space and the steps of the corners are Tailwind's own. They are read from the installed tailwindcss package into tailwind.tokens.json, so they are never typed here.",
   "space": {
     "$type": "dimension",
     "$description": "The steps of space the pages use. Each one is a whole number of Tailwind's units of space, so each has its Tailwind utilities. The name of a step is its size in pixels.",
@@ -317,6 +317,46 @@
       "$extensions": {
         "pcx-agency.design-system": {
           "name": "Dash"
+        }
+      }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "$description": "The room of the focus outline. It stands outside a part by the offset. Where a part would clip it, as in a list that scrolls, it stands inside by one of the insets, whose name is its size in pixels.",
+    "offset": {
+      "$description": "Outside every part that takes the focus, clear of its edge.",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Offset"
+        }
+      }
+    },
+    "inset": {
+      "$description": "Inside a part that would clip the outline.",
+      "2": {
+        "$description": "Inside a row, a cell, an item or a day.",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "4": {
+        "$description": "Inside a tab of the line look, clear of its line, and inside a chosen day.",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "6": {
+        "$description": "Inside the trigger of an accordion, clear of the dashes above and below it.",
+        "$value": {
+          "value": 6,
+          "unit": "px"
         }
       }
     }

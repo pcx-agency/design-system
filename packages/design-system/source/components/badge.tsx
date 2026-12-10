@@ -5,6 +5,8 @@ import type { VariantProps } from "class-variance-authority";
 
 import { classNames } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
+
 // The look of a badge, as classes.
 //
 // A color gives the badge four values, each one a role, the same as a button's: its fill, that
@@ -20,7 +22,11 @@ import { classNames } from "../class-names.ts";
 // The color of the focus outline is named at all times, as in the button, so the outline
 // never fades in from the ink of the letters.
 export const badgeVariants = cva(
-  "relative pointer-coarse:[&:is(a,button)]:after:absolute pointer-coarse:[&:is(a,button)]:after:top-1/2 pointer-coarse:[&:is(a,button)]:after:left-1/2 pointer-coarse:[&:is(a,button)]:after:size-full pointer-coarse:[&:is(a,button)]:after:min-h-11 pointer-coarse:[&:is(a,button)]:after:min-w-11 pointer-coarse:[&:is(a,button)]:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-pill border text-label whitespace-nowrap uppercase transition-colors duration-motion focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  [
+    buttonClasses.focus,
+    buttonClasses.disabled,
+    "relative pointer-coarse:[&:is(a,button)]:after:absolute pointer-coarse:[&:is(a,button)]:after:top-1/2 pointer-coarse:[&:is(a,button)]:after:left-1/2 pointer-coarse:[&:is(a,button)]:after:size-full pointer-coarse:[&:is(a,button)]:after:min-h-11 pointer-coarse:[&:is(a,button)]:after:min-w-11 pointer-coarse:[&:is(a,button)]:after:-translate-1/2 inline-flex shrink-0 items-center justify-center rounded-pill border text-label whitespace-nowrap uppercase transition-colors duration-motion disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  ],
   {
     variants: {
       color: {

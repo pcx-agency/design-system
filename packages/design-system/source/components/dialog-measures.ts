@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels and times in milliseconds.
+import { layout } from "../../generated/layout.ts";
+
 import { buttonMeasures } from "./button-measures.ts";
 import { menuMeasures } from "./menu-measures.ts";
 
@@ -25,7 +27,7 @@ export const dialogMeasures = {
   footerRoom: 32,
   // The body, which scrolls: the room between its lines and its words, and how far inside it
   // its focus outline is drawn.
-  body: { padding: 16, focusInset: 2 },
+  body: { padding: 16, focusInset: layout.focus.insets["2"].pixels },
   // The button that closes it: its height, and its room from the top and the end corner.
   close: { size: buttonMeasures.heights.small, room: 12 },
   // The room kept at the end of the head, so a long name never runs under the close button.

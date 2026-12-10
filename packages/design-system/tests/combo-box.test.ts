@@ -12,6 +12,8 @@ import { menuMeasures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the combo box, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
   return readFileSync(
@@ -304,10 +306,12 @@ test("the field of several choices reads an error from aria-invalid and data-inv
   // The look of a field draws the error of the field itself, and the disabled look.
   assert.match(input, /\baria-invalid:border-error-ink\b/);
   assert.match(input, /\bdata-invalid:border-error-ink\b/);
-  assert.match(
-    input,
-    /data-disabled:pointer-events-none data-disabled:opacity-50/,
-  );
+  for (const name of [
+    "data-disabled:pointer-events-none",
+    "data-disabled:opacity-50",
+  ]) {
+    assert.ok(baseOf(input).split(" ").includes(name), name);
+  }
 });
 
 test("the focus outline goes around the field of several choices while its input has the keyboard", () => {
@@ -317,7 +321,7 @@ test("the focus outline goes around the field of several choices while its input
       "has-[[data-slot=combo-box-chips-input]:focus-visible]:outline-(length:--line-strong)",
     ),
   );
-  assert.match(input, /\boutline-focus\b/);
+  assert.ok(baseOf(input).split(" ").includes("outline-focus"));
   assert.ok(wordsOf(partSource("ComboBoxChipsInput")).includes("outline-none"));
 });
 

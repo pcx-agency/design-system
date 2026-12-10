@@ -1,6 +1,8 @@
 // What the Accordion measures, as data: the numbers the guidelines page shows. It has no
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together. Sizes are in pixels and times in milliseconds.
+import { layout } from "../../generated/layout.ts";
+
 import { menuMeasures } from "./menu-measures.ts";
 
 export const accordionMeasures = {
@@ -18,7 +20,7 @@ export const accordionMeasures = {
   reach: 16,
   // How far the focus outline stands inside the trigger. Its line is 2 pixels, so 4 stay clear
   // of the dashes above and below, and 10 between the outline and the words.
-  focusInset: 6,
+  focusInset: layout.focus.insets["6"].pixels,
   // The press a person can make on a touch screen: the trigger is taller than this already, so
   // it needs no unseen box.
   touch: 44,

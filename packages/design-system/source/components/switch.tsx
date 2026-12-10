@@ -4,6 +4,8 @@ import type { VariantProps } from "class-variance-authority";
 
 import { classNames } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
+
 // The look of a switch, as classes: a track of 40 by 24 pixels with a thumb of 16 inside, three
 // pixels from the line on every side.
 //
@@ -22,7 +24,12 @@ import { classNames } from "../class-names.ts";
 //
 // The outline and the touch target are the button's.
 export const variantsForSwitch = cva(
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex h-6 w-10 shrink-0 items-center rounded-pill border p-0.75 transition-colors duration-motion select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:[--switch-fill:var(--role-error-fill)] aria-invalid:[--switch-fill-ink:var(--role-error-fill-ink)] aria-invalid:[--switch-fill-strong:var(--role-error-fill-strong)] aria-invalid:[--switch-ink:var(--role-error-ink)] data-invalid:[--switch-fill:var(--role-error-fill)] data-invalid:[--switch-fill-ink:var(--role-error-fill-ink)] data-invalid:[--switch-fill-strong:var(--role-error-fill-strong)] data-invalid:[--switch-ink:var(--role-error-ink)] data-unchecked:border-(color:--switch-ink) data-unchecked:bg-transparent data-unchecked:hover:border-(color:--switch-ink) data-unchecked:hover:bg-(color:--switch-ink)/10 data-checked:border-(color:--switch-ink) data-checked:bg-(color:--switch-fill) data-checked:hover:border-(color:--switch-ink) data-checked:hover:bg-(color:--switch-fill-strong)",
+  [
+    buttonClasses.touch,
+    buttonClasses.focus,
+    buttonClasses.disabled,
+    "inline-flex h-6 w-10 shrink-0 items-center rounded-pill border p-0.75 transition-colors duration-motion select-none aria-invalid:[--switch-fill:var(--role-error-fill)] aria-invalid:[--switch-fill-ink:var(--role-error-fill-ink)] aria-invalid:[--switch-fill-strong:var(--role-error-fill-strong)] aria-invalid:[--switch-ink:var(--role-error-ink)] data-invalid:[--switch-fill:var(--role-error-fill)] data-invalid:[--switch-fill-ink:var(--role-error-fill-ink)] data-invalid:[--switch-fill-strong:var(--role-error-fill-strong)] data-invalid:[--switch-ink:var(--role-error-ink)] data-unchecked:border-(color:--switch-ink) data-unchecked:bg-transparent data-unchecked:hover:border-(color:--switch-ink) data-unchecked:hover:bg-(color:--switch-ink)/10 data-checked:border-(color:--switch-ink) data-checked:bg-(color:--switch-fill) data-checked:hover:border-(color:--switch-ink) data-checked:hover:bg-(color:--switch-fill-strong)",
+  ],
   {
     variants: {
       color: {

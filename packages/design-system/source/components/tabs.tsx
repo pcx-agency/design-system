@@ -101,7 +101,7 @@ const classesForTrigger = classNames(
 // outline stands inside the tab, because the scrolling list would clip one outside it, and it
 // keeps clear of the line of the current tab.
 const classesForTriggerLine =
-  "h-10 rounded-control data-active:text-ink focus-visible:-outline-offset-4";
+  "h-10 rounded-control data-active:text-ink focus-visible:outline-offset-focus-in-4";
 
 // The pill look: a tab is a pill, 32 pixels tall, 8 pixels under its list, as an item of the
 // Toggle group is. The current tab takes the letters of the fill behind it, under the pointer

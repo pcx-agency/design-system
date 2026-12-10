@@ -15,9 +15,18 @@ export const classNames = createCn({
       "radius": layout.radii.map((radius) => radius.key),
       "spacing": layout.frame.measures.map((measure) => `frame-${measure.key}`),
     },
-    // A time of motion is named, such as duration-motion, so the merge has to know it is a time.
+    // A time of motion and the room of the focus outline are named, such as duration-motion
+    // and outline-offset-focus, so the merge has to know what each of them sets.
     classGroups: {
-      duration: [{ duration: Object.keys(layout.durations) }],
+      "duration": [{ duration: Object.keys(layout.durations) }],
+      "outline-offset": [
+        {
+          "outline-offset": [
+            "focus",
+            ...Object.keys(layout.focus.insets).map((key) => `focus-in-${key}`),
+          ],
+        },
+      ],
     },
   },
 });

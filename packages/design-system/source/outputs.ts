@@ -19,6 +19,7 @@ import {
   breakpoints,
   continuousScale,
   durations,
+  focusRoom,
   frameMeasures,
   frameWidth,
   layoutDocument,
@@ -395,7 +396,7 @@ const layoutCss = function layoutCss(): string[] {
   const widths = breakpoints(document);
   const measures = frameMeasures(document);
   const css: string[] = [
-    "/* Layout: the widths where the layout changes, the frame, the corners, the lines and the times of motion. */",
+    "/* Layout: the widths where the layout changes, the frame, the corners, the lines, the room of the focus outline and the times of motion. */",
     "/* These widths replace Tailwind's breakpoints: two sets in two units would sort badly. */",
     "@theme static {",
     "  --breakpoint-*: initial;",
@@ -409,6 +410,13 @@ const layoutCss = function layoutCss(): string[] {
   }
   for (const line of lineMeasures(document)) {
     css.push(`  --line-${line.key}: ${line.pixels}px;`);
+  }
+  // The room of the focus outline as utilities of Tailwind: outline-offset-focus outside a
+  // part, and an inset such as outline-offset-focus-in-2, which stands 2 pixels inside it.
+  const room = focusRoom(document);
+  css.push(`  --outline-offset-focus: ${room.offset}px;`);
+  for (const inset of room.insets) {
+    css.push(`  --outline-offset-focus-in-${inset.key}: -${inset.pixels}px;`);
   }
   // Each time of motion is a utility of Tailwind, such as duration-motion.
   for (const duration of durations(document)) {
@@ -735,6 +743,7 @@ export const layoutData = function layoutData() {
   const unit = spaceUnit(document);
   const widths = breakpoints(document);
   const measures = frameMeasures(document);
+  const room = focusRoom(document);
   return {
     unit,
     spaces: spaces(document).map((space) => {
@@ -781,6 +790,18 @@ export const layoutData = function layoutData() {
       ...line,
       css: `var(--line-${line.key})`,
     })),
+    // The room of the focus outline, and each inset by its name, so a part's measures read one
+    // as `focus.insets[2]`.
+    focus: {
+      offset: room.offset,
+      utility: "outline-offset-focus",
+      insets: Object.fromEntries(
+        room.insets.map((inset) => [
+          inset.key,
+          { ...inset, utility: `outline-offset-focus-in-${inset.key}` },
+        ]),
+      ),
+    },
     // The times of motion by their name, so a part's measures read one as `durations.motion`.
     durations: Object.fromEntries(
       durations(document).map((duration) => [

@@ -4,6 +4,7 @@ import type { VariantProps } from "class-variance-authority";
 
 import { classNames } from "../class-names.ts";
 
+import { buttonClasses } from "./button-classes.ts";
 import { IconCheck } from "./icons.tsx";
 
 // The look of a check box, as classes.
@@ -36,7 +37,12 @@ import { IconCheck } from "./icons.tsx";
 // the shape of a radio. No utility draws half of it, so the class names the radius, and the
 // continuous shape that `rounded-control` brings by itself, so the box still matches a control.
 export const variantsForCheck = cva(
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 pointer-coarse:after:-translate-1/2 inline-flex size-5 shrink-0 align-middle items-center justify-center rounded-[calc(var(--radius-control)/2)] border [corner-shape:squircle] transition-colors duration-motion select-none focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 outline-focus data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:[--check-fill:var(--role-error-fill)] aria-invalid:[--check-fill-ink:var(--role-error-fill-ink)] aria-invalid:[--check-fill-strong:var(--role-error-fill-strong)] aria-invalid:[--check-ink:var(--role-error-ink)] data-invalid:[--check-fill:var(--role-error-fill)] data-invalid:[--check-fill-ink:var(--role-error-fill-ink)] data-invalid:[--check-fill-strong:var(--role-error-fill-strong)] data-invalid:[--check-ink:var(--role-error-ink)] data-unchecked:border-(color:--check-ink) data-unchecked:bg-transparent data-unchecked:hover:border-(color:--check-ink) data-unchecked:hover:bg-(color:--check-ink)/10 data-checked:border-(color:--check-ink) data-checked:bg-(color:--check-fill) data-checked:text-(color:--check-fill-ink) data-checked:hover:border-(color:--check-ink) data-checked:hover:bg-(color:--check-fill-strong) data-indeterminate:border-(color:--check-ink) data-indeterminate:bg-(color:--check-fill) data-indeterminate:text-(color:--check-fill-ink) data-indeterminate:hover:border-(color:--check-ink) data-indeterminate:hover:bg-(color:--check-fill-strong)",
+  [
+    buttonClasses.touch,
+    buttonClasses.focus,
+    buttonClasses.disabled,
+    "inline-flex size-5 shrink-0 align-middle items-center justify-center rounded-[calc(var(--radius-control)/2)] border [corner-shape:squircle] transition-colors duration-motion select-none aria-invalid:[--check-fill:var(--role-error-fill)] aria-invalid:[--check-fill-ink:var(--role-error-fill-ink)] aria-invalid:[--check-fill-strong:var(--role-error-fill-strong)] aria-invalid:[--check-ink:var(--role-error-ink)] data-invalid:[--check-fill:var(--role-error-fill)] data-invalid:[--check-fill-ink:var(--role-error-fill-ink)] data-invalid:[--check-fill-strong:var(--role-error-fill-strong)] data-invalid:[--check-ink:var(--role-error-ink)] data-unchecked:border-(color:--check-ink) data-unchecked:bg-transparent data-unchecked:hover:border-(color:--check-ink) data-unchecked:hover:bg-(color:--check-ink)/10 data-checked:border-(color:--check-ink) data-checked:bg-(color:--check-fill) data-checked:text-(color:--check-fill-ink) data-checked:hover:border-(color:--check-ink) data-checked:hover:bg-(color:--check-fill-strong) data-indeterminate:border-(color:--check-ink) data-indeterminate:bg-(color:--check-fill) data-indeterminate:text-(color:--check-fill-ink) data-indeterminate:hover:border-(color:--check-ink) data-indeterminate:hover:bg-(color:--check-fill-strong)",
+  ],
   {
     variants: {
       color: {

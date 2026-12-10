@@ -8,9 +8,12 @@ import {
   contrastRatio,
   hexFromChannels,
 } from "../source/color-math.ts";
+import { buttonClasses } from "../source/components/button-classes.ts";
 import { toggleMeasures } from "../source/components/toggle-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
+
+import { baseOf } from "./source-classes.ts";
 
 // The classes of the toggle, read from its source: a test can't run the component itself. The
 // group has its own file, toggle-group.test.ts.
@@ -40,12 +43,16 @@ for (const name of ["toggle"]) {
     constants.set(key, value);
   }
 }
+// The classes a source takes from the button by name, such as `buttonClasses.disabled`.
+for (const [key, value] of Object.entries(buttonClasses)) {
+  constants.set(`buttonClasses.${key}`, value);
+}
 
 // A source with every `${name}` replaced by the string of that constant, so a check sees the
 // classes the component really takes.
 const expand = function expand(source: string): string {
   const next = source.replace(
-    /\$\{(\w+)\}/g,
+    /\$\{([\w.]+)\}/g,
     (whole, key: string) => constants.get(key) ?? whole,
   );
   return next === source ? source : expand(next);
@@ -141,7 +148,7 @@ const shared = [
 ];
 
 test("the toggle holds the focus outline, the disabled look and the touch target", () => {
-  const buttonBase = basesOf(button)[0] ?? "";
+  const buttonBase = baseOf(button);
   const names = toggleBase.split(" ");
   for (const required of shared) {
     assert.ok(names.includes(required), `toggle: ${required}`);

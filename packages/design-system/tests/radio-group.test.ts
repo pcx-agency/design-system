@@ -8,6 +8,8 @@ import { radioGroupMeasures as measures } from "../source/components/radio-group
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf, constantOf } from "./source-classes.ts";
+
 // The classes of the radio group, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
   return readFileSync(
@@ -19,8 +21,8 @@ const source = read("radio-group");
 const button = read("button");
 
 // The first argument of the first `cva` call, and the classes of a named constant.
-const [, base = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
-const [, item = ""] = /radioItemClasses =\s*\n?\s*"([^"]+)"/.exec(source) ?? [];
+const base = baseOf(source);
+const item = constantOf(source, "radioItemClasses");
 const names = [...base.split(" "), ...item.split(" ")].join(" ");
 const classes = names.split(" ");
 
@@ -85,7 +87,7 @@ test("the default color is electric blue", () => {
 // The focus outline, the touch target and the disabled look of the button, by class.
 const shared = [
   "focus-visible:outline-(length:--line-strong)",
-  "focus-visible:outline-offset-3",
+  "focus-visible:outline-offset-focus",
   "outline-focus",
   "pointer-coarse:after:absolute",
   "pointer-coarse:after:top-1/2",
@@ -99,7 +101,7 @@ const shared = [
 ];
 
 test("the radio group has the focus outline, the touch target and the disabled look of the button", () => {
-  const [, buttonBase = ""] = /cva\(\s*"([^"]+)"/.exec(button) ?? [];
+  const buttonBase = baseOf(button);
   for (const name of shared) {
     assert.ok(classes.includes(name), name);
     assert.ok(buttonBase.split(" ").includes(name), `the button has ${name}`);
@@ -166,7 +168,7 @@ test("an item is a circle with a dot in the ink of its fill, both read from the 
 });
 
 test("a group is a column with its gap between its items, and a row when it is horizontal", () => {
-  const [, group = ""] = /cva\(\s*"([^"]+)"/.exec(source) ?? [];
+  const group = baseOf(source);
   assert.ok(group.split(" ").includes(`gap-${measures.gap / measures.unit}`));
   assert.match(source, /vertical: "flex-col"/);
   assert.match(source, /horizontal: "flex-row/);

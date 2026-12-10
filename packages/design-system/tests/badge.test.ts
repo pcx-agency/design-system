@@ -12,6 +12,8 @@ import { badgeMeasures as measures } from "../source/components/badge-measures.t
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { baseOf } from "./source-classes.ts";
+
 // The classes of the badge, read from its source: a test can't run the component itself.
 const source = readFileSync(
   new URL("../source/components/badge.tsx", import.meta.url),
@@ -43,7 +45,7 @@ const colorKeys = [
   "light-ink",
 ];
 
-const base = (/cva\(\s*"([^"]+)"/.exec(source)?.[1] ?? "").split(" ");
+const base = baseOf(source).split(" ");
 
 test("the base of the badge names no color for the line or the letters", () => {
   assert.ok(base.includes("border"), "the base sets the width of the line");
@@ -291,7 +293,7 @@ test("the focus outline is the button's, its color named at all times", () => {
   for (const name of [
     "outline-focus",
     "focus-visible:outline-(length:--line-strong)",
-    "focus-visible:outline-offset-3",
+    "focus-visible:outline-offset-focus",
   ]) {
     assert.ok(base.includes(name), name);
   }

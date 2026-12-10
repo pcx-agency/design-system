@@ -179,7 +179,7 @@ test("an action shows under the pointer, with the focus, while its menu is open 
     "data-popup-open:opacity-100",
     "pointer-coarse:opacity-100",
     "group-data-narrowed/side-bar:hidden",
-    "focus-visible:-outline-offset-2",
+    "focus-visible:outline-offset-focus-in-2",
   ]) {
     assert.ok(action.includes(name), name);
   }
@@ -246,7 +246,7 @@ test("a row is the small style at the semi-bold weight, muted, and takes the ink
     assert.ok(row.includes(name), name);
   }
   // The outline stands inside the row, because the body of the side bar and an inner list clip.
-  assert.ok(row.includes("focus-visible:-outline-offset-2"));
+  assert.ok(row.includes("focus-visible:outline-offset-focus-in-2"));
   assert.match(
     source,
     /buttonClasses\.touch,\n\s+buttonClasses\.focus,\n\s+buttonClasses\.disabled,/,
