@@ -241,6 +241,14 @@ test("a value is the small style in the muted ink, with figures of one width, un
   assert.equal(pixelsOf(value, "gap"), measures.actions);
   // A press on the value opens the row, so the value never stands above the box.
   assert.ok(!value.some((name) => /^(?:relative|z-)/.test(name)));
+  // An icon in the value, such as the chevron, is the chevron's size where it sets none, and is
+  // never squeezed, as in the other slots that hold an icon.
+  assert.ok(value.includes("[&_svg]:shrink-0"));
+  assert.ok(
+    value.includes(
+      `[&_svg:not([class*='size-'])]:size-${measures.chevron / measures.unit}`,
+    ),
+  );
   assert.equal(measures.chevron, 16);
 });
 

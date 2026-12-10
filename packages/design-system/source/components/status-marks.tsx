@@ -1,7 +1,7 @@
 import { nameForStatus } from "../statuses.ts";
 import type { StatusName } from "../statuses.ts";
 
-import { IconError, IconNote, IconSuccess, IconWarning } from "./icons.tsx";
+import { IconError, IconSuccess, IconWarning } from "./icons.tsx";
 
 export type { StatusName };
 
@@ -31,11 +31,12 @@ export const statusLooks = {
   },
 } as const satisfies Record<StatusKey, StatusLook>;
 
-// The ink, the mark and the word of each of the four statuses: the three a field shows, and
-// the note. A part that tells how something went reads them here, so every part draws a
+// The ink and the word of each of the four statuses: the three a field shows, with their marks,
+// and the note. A part that tells how something went reads them here, so every part draws a
 // status the same way, and never by its color alone. Each key of `statuses` is here, or the
-// types fail.
+// types fail. The note has no mark here, because only a message of a field draws the circled
+// mark, and a field never shows a note: the Alert and the Toast draw a status in its tile.
 export const statusMarks = {
   ...statusLooks,
-  note: { ink: "text-note-ink", mark: IconNote, word: nameForStatus("note") },
-} as const satisfies Record<StatusName, StatusLook>;
+  note: { ink: "text-note-ink", word: nameForStatus("note") },
+} as const satisfies Record<StatusName, Omit<StatusLook, "mark">>;

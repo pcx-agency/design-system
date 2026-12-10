@@ -166,8 +166,9 @@ export type ItemValueProps = ClassNamed<ComponentProps<"div">>;
 
 // A value at the end of an item, in words, such as a due day or how large a file is: the small
 // style in the muted ink, with figures of one width. On a linked row a chevron of 16 pixels
-// follows it, and says the row opens. It is no control, so it stands under the box of an
-// `ItemLink`, and a press on it opens the row.
+// follows it, and says the row opens. An icon in it is 16 pixels unless it sets its own, and is
+// never squeezed, as an icon in a button or in a row of a menu. It is no control, so it stands
+// under the box of an `ItemLink`, and a press on it opens the row.
 export const ItemValue = function ItemValue({
   className,
   ...props
@@ -176,7 +177,7 @@ export const ItemValue = function ItemValue({
     <div
       data-slot="item-value"
       className={classNames(
-        `flex h-10 shrink-0 items-center gap-2 text-small whitespace-nowrap text-muted-ink tabular-nums ${besideWords} [&_svg]:pointer-events-none`,
+        `flex h-10 shrink-0 items-center gap-2 text-small whitespace-nowrap text-muted-ink tabular-nums ${besideWords} [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`,
         className,
       )}
       {...props}
