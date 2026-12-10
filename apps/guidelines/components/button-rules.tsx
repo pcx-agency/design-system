@@ -1,3 +1,5 @@
+import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
+
 import { buttonSizes } from "./button-data";
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";
@@ -14,7 +16,7 @@ const rules = [
   "No gradient, no glow and no shadow, in any state.",
   "The focus outline is the strong line, in the focus color. On a field that stays dark or light, it takes the blue of that theme.",
   "Beside an icon, the padding of a button is one unit of space smaller.",
-  "On a touch screen, a button takes a press within 44 pixels each way, whatever its height.",
+  `On a touch screen, a button takes a press within ${buttonMeasures.touch} pixels each way, whatever its height.`,
 ];
 
 export const ButtonRules = function ButtonRules() {

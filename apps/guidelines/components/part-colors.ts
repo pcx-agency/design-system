@@ -18,7 +18,8 @@ export type PartColor = {
   field?: string;
 };
 
-// What a page says about each color. The shades are the ones the theme tokens name.
+// What a page says about each color, for a part with letters on its fill, such as the button.
+// The shades are the ones the theme tokens name.
 const notes: Record<ColorKey, string> = {
   "deep-tech-purple": "Light letters on the brand purple.",
   "electric-blue":
@@ -61,3 +62,25 @@ export const partColors: readonly PartColor[] = [
     field: "bg-dark-ink on-dark-field",
   },
 ];
+
+// The colors of a part that holds a mark on its fill and no letters, such as the check of a
+// Check box, the dot of a radio or the thumb of a switch. The mark takes the letters of the
+// button on the same fill, so the notes name the mark in their place.
+export const colorsForMark = function colorsForMark(
+  mark: string,
+): readonly PartColor[] {
+  const notesForMark: Record<ColorKey, string> = {
+    "deep-tech-purple": `A light ${mark} on the brand purple, as on the button.`,
+    "electric-blue": `A light ${mark} on Electric Blue 600, as on the button.`,
+    "digital-pink": `A light ${mark} on Digital Pink 600, as on the button.`,
+    "innovation-yellow": `A dark ${mark} on the brand yellow, as on the button.`,
+    "ink": notes.ink,
+    "dark-ink": notes["dark-ink"],
+    "light-ink": notes["light-ink"],
+  };
+
+  return partColors.map((entry) => ({
+    ...entry,
+    note: notesForMark[entry.key],
+  }));
+};

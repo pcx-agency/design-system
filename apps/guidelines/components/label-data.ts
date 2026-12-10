@@ -15,6 +15,6 @@ export const factsForLabel = [
   {
     key: "dim",
     name: "When disabled",
-    detail: "Half as strong, and a press on it does nothing.",
+    detail: "Half as strong inside something disabled, and it takes no press.",
   },
 ] as const;

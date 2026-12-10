@@ -41,7 +41,7 @@ export const StatusColors = function StatusColors() {
           The field behind a status is its ink at 10 percent, in every theme.
         </strong>{" "}
         Each level is measured on that field. In the light theme, the ink of
-        Innovation Yellow is a brown, so a warning reads brown there.
+        Innovation Yellow is a deep amber, so a warning reads amber on beige.
       </p>
     </Section>
   );

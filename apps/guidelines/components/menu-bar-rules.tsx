@@ -19,7 +19,7 @@ export const MenuBarRules = function MenuBarRules() {
     "While a menu is open, the page behind it takes no press and no scroll, and the bar stays within reach. A bar inside an area that scrolls turns this off with the modal prop.",
     "On a phone a menu bar belongs in a Sheet or in one Menu, because its words wrap onto a second line and a wrapped bar is slow to use.",
     "The keys at the end of a row are only shown. The bar binds no key, so the tool binds each one, and the row names it for a screen reader with aria-keyshortcuts.",
-    `The panel moves and fades in ${motion} milliseconds, and it only appears with reduced motion. It has no shadow. A row that deletes has no look in the Menu yet, so the bar has none.`,
+    `The panel moves and fades in ${motion} milliseconds, and it only appears with reduced motion. It has no shadow. A row that deletes is the Menu's deleting row, in the error ink.`,
   ];
 
   return (

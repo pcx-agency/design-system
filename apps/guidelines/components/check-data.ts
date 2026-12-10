@@ -5,10 +5,10 @@ import { measuresForCheck as measures } from "@pcx-agency/design-system/measures
 
 import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
-import { partColors } from "./part-colors";
+import { colorsForMark } from "./part-colors";
 import { projectStory } from "./project-story";
 
-export const colorsForCheck = partColors;
+export const colorsForCheck = colorsForMark("check");
 
 export type StateForCheck = {
   key: string;

@@ -13,8 +13,8 @@ const facts = [
   { term: "Gap", detail: `${measures.gap}px` },
 ];
 
-// The figure holds three keys of the keyboard, live, in the middle of its guides: a group, a
-// word and a letter.
+// The figure holds four keys of the keyboard, live, in the middle of its guides: a shortcut of
+// two keys in a group, a word and a letter.
 export const KeyOpening = function KeyOpening() {
   return (
     <Opening
@@ -22,7 +22,7 @@ export const KeyOpening = function KeyOpening() {
       lead="A key of the keyboard, drawn as a real kbd element. It shows a shortcut in the flow of a sentence, in a hint or at the end of a row of a menu."
       facts={facts}
       figure={
-        <PartFigure caption="Three keys, on their guides">
+        <PartFigure caption="A shortcut and two keys, on their guides">
           <div className="flex items-center gap-6">
             <KeyGroup>
               <Key sign="command" />

@@ -13,7 +13,7 @@ const rules = [
   "Under the pointer and while it is dragged, the thumb takes the strong fill.",
   "An error is set with aria-invalid on the slider, and it reaches every thumb. The filled part and the thumb then take the error color. The empty part stays the quiet line, so the value still reads against it. A mark and words say it too.",
   "A slider has as many thumbs as its value holds: one for a number, two for a range.",
-  "Every thumb needs a name for a screen reader, given in accessibleNames.",
+  "Every thumb needs a name: the label of its Field, or accessibleNames outside one.",
   "A value a person changes is read out beside the slider, in text.",
   "The focus outline is the strong line, in the focus color, around the thumb.",
   `On a touch screen, a thumb takes a press within ${sliderMeasures.touch} pixels each way.`,
