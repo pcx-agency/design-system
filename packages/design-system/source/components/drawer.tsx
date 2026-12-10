@@ -1,7 +1,7 @@
 "use client";
 
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useMemo } from "react";
 import type { ComponentProps } from "react";
 
 import { classNames } from "../class-names.ts";
@@ -109,8 +109,13 @@ export const Drawer = function Drawer({
   ...props
 }: DrawerProps) {
   const hasSnapPoints = (props.snapPoints?.length ?? 0) > 0;
+  // One object while the options stay the same, so the pieces that read them don't draw again.
+  const options = useMemo(
+    () => ({ modal, hasSnapPoints, direction: swipeDirection }),
+    [modal, hasSnapPoints, swipeDirection],
+  );
   return (
-    <DrawerOptions value={{ modal, hasSnapPoints, direction: swipeDirection }}>
+    <DrawerOptions value={options}>
       <DrawerPrimitive.Root
         data-slot="drawer"
         modal={modal}

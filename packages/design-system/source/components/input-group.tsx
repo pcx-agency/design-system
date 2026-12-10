@@ -2,7 +2,7 @@
 
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useMemo } from "react";
 import type { ComponentProps, MouseEvent } from "react";
 
 import { classNames } from "../class-names.ts";
@@ -62,8 +62,10 @@ export const InputGroup = function InputGroup({
   disabled = false,
   ...props
 }: InputGroupProps) {
+  // One object while the state stays the same, so the control and the buttons don't draw again.
+  const state = useMemo(() => ({ isDisabled: disabled }), [disabled]);
   return (
-    <InputGroupContext.Provider value={{ isDisabled: disabled }}>
+    <InputGroupContext.Provider value={state}>
       <div
         data-slot="input-group"
         data-disabled={disabled ? "" : undefined}
