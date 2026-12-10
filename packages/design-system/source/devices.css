@@ -200,6 +200,21 @@
   border-radius: 50%;
 }
 
+/* Point, as a dot: the filled twin of the ring, for a value that is chosen or that moves. It
+   takes the current text color. It is drawn as a border half as thick as the dot is wide, with
+   nothing left inside: a system that forces its own colors takes every background, and keeps
+   a border. A ring of the ground stands around it, so the lines it stands on stop short of it.
+   The ring has hard edges: it is no shadow and no glow. A figure on another ground sets
+   --point-ground. */
+@utility point-dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: calc(12px / 2) solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--point-ground, var(--role-ground));
+}
+
 /* Inner ring: a hairline inside the edge of a color field, so it holds its shape on any ground. */
 @utility inner-ring {
   box-shadow: inset 0 0 0 var(--line-hairline) var(--role-ring);
