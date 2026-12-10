@@ -307,16 +307,9 @@ test("no part types the label in capitals again", () => {
 
 // The focus outline stands outside a part by the offset of the tokens, or inside it by one of
 // their insets, each a utility such as outline-offset-focus-in-2. The pill tab and the item of
-// the toggle group keep their own offsets of 1 and 0, which their files explain. The Combo box
-// and the Command still type the offset of the outline around their field, which another change
-// takes to the token.
-const offsetTyped = new Set(["combo-box.tsx", "command.tsx"]);
-
+// the toggle group keep their own offsets of 1 and 0, which their files explain.
 test("no part types the offset or an inset of the focus outline", () => {
-  const typed = found(/(?:^|[\s"'`:])-?outline-offset-[2-9]\S*/).filter(
-    (line) => !offsetTyped.has(line.slice(0, line.indexOf(":"))),
-  );
-  assert.deepEqual(typed, []);
+  assert.deepEqual(found(/(?:^|[\s"'`:])-?outline-offset-[2-9]\S*/), []);
 });
 
 test("every part is a named function expression", () => {
