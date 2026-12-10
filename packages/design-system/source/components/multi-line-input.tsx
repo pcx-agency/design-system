@@ -18,6 +18,8 @@ export type MultiLineInputProps = Omit<
 > & {
   // Classes from outside win over the multi-line input's own.
   className?: string;
+  // Called with the new text at each change, as the input's is.
+  onValueChange?: InputPrimitive.Props["onValueChange"];
 };
 
 // A multi-line input on Base UI, for more than one line of text. It has one size, as every
@@ -25,13 +27,31 @@ export type MultiLineInputProps = Omit<
 // own. It is the control of Base UI drawn as the element of HTML for many lines, so inside a
 // `Field` it takes the label, the description and the message of the field by itself, as an
 // input does. Outside a field it needs a `Label` with `for`, or an `aria-label`.
+//
+// The ID, the name, the value, the state of being disabled and the ref go to the control, which
+// joins them with the field's: a caller's ID then stays the one the label points to. The rest
+// are attributes of the element.
 export const MultiLineInput = function MultiLineInput({
   className,
+  id,
+  name,
+  value,
+  defaultValue,
+  disabled,
+  onValueChange,
+  ref,
   ...props
 }: MultiLineInputProps) {
   return (
     <InputPrimitive
       data-slot="multi-line-input"
+      id={id}
+      name={name}
+      value={value}
+      defaultValue={defaultValue}
+      disabled={disabled}
+      onValueChange={onValueChange}
+      ref={ref}
       render={<textarea {...props} />}
       className={classNames(inputVariants(), multiLineInputOwn, className)}
     />
