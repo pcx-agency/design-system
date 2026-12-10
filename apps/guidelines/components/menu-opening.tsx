@@ -7,7 +7,7 @@ import {
 import { menuMeasures as measures } from "@pcx-agency/design-system/measures/menu";
 
 import { projectPointed, projectRows } from "./menu-data";
-import { MenuShown } from "./menu-shown";
+import { MenuShown, rowPointed } from "./menu-shown";
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
@@ -21,10 +21,6 @@ const facts = [
   { term: "Panel", detail: `${panel.minimumWidth}px` },
   { term: "Motion", detail: `${motion}ms` },
 ];
-
-// The field of the row under the pointer, held on in the picture, so the figure shows it.
-const pointed =
-  "bg-electric-blue-fill text-electric-blue-fill-ink [&_svg]:text-electric-blue-fill-ink";
 
 // The figure holds the menu of a project open under its trigger, alone in the middle of its
 // guides, with the pointer on a row. The trigger is live and opens the same menu.
@@ -43,7 +39,7 @@ export const MenuOpening = function MenuOpening() {
                   key={entry.name}
                   aria-keyshortcuts={entry.keysNamed}
                   className={
-                    container && entry.name === projectPointed ? pointed : ""
+                    container && entry.name === projectPointed ? rowPointed : ""
                   }>
                   {entry.name}
                   {entry.keys === undefined ? null : (

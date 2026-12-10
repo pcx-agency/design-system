@@ -8,7 +8,14 @@ type CopyButtonProps = {
   // The side the button lines up with. Its padding hangs out on that side, so the code aligns.
   // The end side moves to the start where a chip stacks its facts. The right side never moves.
   align?: "start" | "end" | "right";
+  // True for a code longer than a line of a phone, such as the render of a trigger. Where its
+  // row is narrower than it, the code breaks at a space into lines of even length, from the
+  // start of the row, and it never runs past the row.
+  isWrapping?: boolean;
 };
+
+const wrapping =
+  "shrink justify-start text-start text-balance whitespace-normal";
 
 const alignment = {
   start: "-ml-2",
@@ -22,6 +29,7 @@ type Outcome = "idle" | "copied" | "failed";
 export const CopyButton = function CopyButton({
   code,
   align = "end",
+  isWrapping = false,
 }: CopyButtonProps) {
   const [outcome, setOutcome] = useState<Outcome>("idle");
   const timer = useRef<number | undefined>(undefined);
@@ -64,7 +72,7 @@ export const CopyButton = function CopyButton({
         size="small"
         onClick={copy}
         aria-label={`Copy ${code}`}
-        className={`h-auto border-0 px-2 py-1 text-code font-medium select-text ${alignment[align]}`}>
+        className={`h-auto border-0 px-2 py-1 text-code font-medium select-text ${alignment[align]} ${isWrapping ? wrapping : ""}`}>
         {words[outcome]}
       </Button>
       <span role="status" className="sr-only">

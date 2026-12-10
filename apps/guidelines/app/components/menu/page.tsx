@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 
 import { MenuChoices } from "../../../components/menu-choices";
 import { MenuDeleting } from "../../../components/menu-deleting";
-import { MenuDisabled } from "../../../components/menu-disabled";
+import { MenuInUse } from "../../../components/menu-in-use";
 import { MenuInnerMenu } from "../../../components/menu-inner-menu";
 import { MenuLooks } from "../../../components/menu-looks";
 import { MenuOpening } from "../../../components/menu-opening";
 import { MenuRules } from "../../../components/menu-rules";
 import { MenuSections } from "../../../components/menu-sections";
+import { MenuStates } from "../../../components/menu-states";
 import { PageFrame } from "../../../components/page-frame";
 import { Band } from "../../../components/section";
 
@@ -21,7 +22,8 @@ const links = [
   { id: "choices", name: "Choices" },
   { id: "inner-menu", name: "Inner menu" },
   { id: "deleting", name: "Deleting" },
-  { id: "disabled", name: "Disabled" },
+  { id: "states", name: "States" },
+  { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
 ];
 
@@ -35,7 +37,8 @@ const MenuPage = function MenuPage() {
       <MenuChoices />
       <MenuInnerMenu />
       <MenuDeleting />
-      <MenuDisabled />
+      <MenuStates />
+      <MenuInUse />
       <MenuRules />
     </PageFrame>
   );

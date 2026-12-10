@@ -48,6 +48,8 @@ type RowProps = {
   level?: 3 | 4;
   // A code to copy, at the end of the row.
   code?: string;
+  // True for a code longer than a line of a phone, which breaks at a space there.
+  isCodeWrapping?: boolean;
   // A measure at the end of the row, such as a height, with the code under it.
   value?: string;
   // The label of a field, over its control.
@@ -81,6 +83,7 @@ export const Row = function Row({
   description,
   level = 3,
   code,
+  isCodeWrapping = false,
   value,
   above,
   belowControl,
@@ -128,7 +131,7 @@ export const Row = function Row({
         {belowDescription}
         {isCodeBelow ? (
           <div className="mt-3 flex">
-            <CopyButton code={code} align="start" />
+            <CopyButton code={code} align="start" isWrapping={isCodeWrapping} />
           </div>
         ) : null}
       </div>
@@ -138,7 +141,11 @@ export const Row = function Row({
           <p className="text-heading numeral text-ink">{value}</p>
           {code === undefined ? null : (
             <div className="flex max-narrow:-ml-2">
-              <CopyButton code={code} align="right" />
+              <CopyButton
+                code={code}
+                align="right"
+                isWrapping={isCodeWrapping}
+              />
             </div>
           )}
         </div>
@@ -146,7 +153,7 @@ export const Row = function Row({
       {value === undefined && code !== undefined && !isCodeBelow ? (
         // Where the code moves under the name, it lines up with it on the left.
         <div className={`flex max-narrow:-ml-2 ${end}`}>
-          <CopyButton code={code} align="right" />
+          <CopyButton code={code} align="right" isWrapping={isCodeWrapping} />
         </div>
       ) : null}
     </li>
