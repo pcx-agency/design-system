@@ -104,7 +104,7 @@ export const SliderValues = function SliderValues() {
         <Row
           width="field-large"
           name="Disabled"
-          description="At half strength, the slider takes no press and no drag."
+          description="Half as strong, the slider takes no press and no drag."
           code="disabled">
           <div className="grid w-full gap-3">
             <SliderReadout
