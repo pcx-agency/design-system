@@ -80,13 +80,13 @@
 }
 
 /* The line of an icon. Every icon is a Lucide icon, with the class `lucide`, drawn on a grid of
-   24. An icon comes in three sizes, and its line is fixed by its rendered size, not scaled with
-   it: 1.5 pixels at 16 and at 20, and 2 pixels at 24. The size comes from a class on the icon or
-   on the part around it, so only the browser knows it. Each icon is a container, its shapes ask
-   it for its width, and at one of the three sizes they draw a line of fixed pixels that no scale
-   of the drawing changes. At any other size, such as the 12 pixels of a small cross, the icon
-   keeps the line it was given, scaled with it. The numbers are those of `iconMeasures`, and a
-   test holds the two together.
+   24. An icon comes in four sizes, and its line is fixed by its rendered size, not scaled with
+   it: 1.5 pixels at 12, 16 and 20, and 2 pixels at 24. The 12 is only for a tight place inside a
+   part. The size comes from a class on the icon or on the part around it, so only the browser
+   knows it. Each icon is a container, its shapes ask it for its width, and at one of the four
+   sizes they draw a line of fixed pixels that no scale of the drawing changes. At any other
+   size, such as a drawing of a page shown large, the icon keeps the line it was given, scaled
+   with it. The numbers are those of `iconMeasures`, and a test holds the two together.
 
    The rules stand in the base layer, so a utility on an icon still wins. */
 @layer base {
@@ -94,7 +94,8 @@
     container-type: inline-size;
   }
 
-  @container (15.5px <= width <= 16.5px) or (19.5px <= width <= 20.5px) {
+  @container (11.5px <= width <= 12.5px) or (15.5px <= width <= 16.5px) or
+    (19.5px <= width <= 20.5px) {
     svg.lucide > * {
       stroke-width: 1.5px;
       vector-effect: non-scaling-stroke;

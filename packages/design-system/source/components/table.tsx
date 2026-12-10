@@ -364,7 +364,8 @@ export type TableHeadingProps = ClassNamed<ComponentProps<"th">> & {
 // with `onSort` holds a real button, as tall as the small button, with the touch target of the
 // Button. Its mark always stands after the words: at rest two chevrons in the muted ink, one up
 // and one down, which say the column sorts; in order, the one chevron of that order in Electric
-// Blue, up for ascending and down for descending.
+// Blue, up for ascending and down for descending. Each chevron is of the tight size, 12 pixels,
+// whose line the stylesheet fixes at a pixel and a half.
 export const TableHeading = function TableHeading({
   className,
   children,
@@ -404,14 +405,8 @@ export const TableHeading = function TableHeading({
           <span
             data-slot="table-sort-mark"
             className="relative size-4 shrink-0 text-muted-ink group-data-[sort=ascending]/sort:text-electric-blue-ink group-data-[sort=descending]/sort:text-electric-blue-ink">
-            <IconChevron
-              strokeWidth={2}
-              className="absolute inset-0.5 size-3 -translate-y-1 -rotate-90 group-data-[sort=ascending]/sort:translate-y-0 group-data-[sort=descending]/sort:hidden"
-            />
-            <IconChevron
-              strokeWidth={2}
-              className="absolute inset-0.5 size-3 translate-y-1 rotate-90 group-data-[sort=ascending]/sort:hidden group-data-[sort=descending]/sort:translate-y-0"
-            />
+            <IconChevron className="absolute inset-0.5 size-3 -translate-y-1 -rotate-90 group-data-[sort=ascending]/sort:translate-y-0 group-data-[sort=descending]/sort:hidden" />
+            <IconChevron className="absolute inset-0.5 size-3 translate-y-1 rotate-90 group-data-[sort=ascending]/sort:hidden group-data-[sort=descending]/sort:translate-y-0" />
           </span>
         </button>
       )}
