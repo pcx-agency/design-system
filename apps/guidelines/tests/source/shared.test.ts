@@ -126,3 +126,19 @@ test("the dialog that invites a person holds what one piece draws", () => {
     ),
   );
 });
+
+test("the underline of emphasis is drawn by the package, and no file types its dashes again", () => {
+  noBreach([
+    ...writtenOnce(
+      "components/opening.tsx",
+      /\bunderline-dash\b/,
+      "the underline of emphasis",
+    ),
+    ...codeFiles
+      .filter((file) => /\bdecoration-dashed\b/.test(sourceText(file)))
+      .map(
+        (file) =>
+          `${file}: a dashed underline is typed here. Emphasis takes the Highlight of components/opening.tsx.`,
+      ),
+  ]);
+});
