@@ -13,9 +13,9 @@ const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: inWords(radioGroupColors.length) },
-  { term: "Circle", detail: `${measures.circle} pixels` },
+  { term: "Circle", detail: `${measures.circle}px` },
   { term: "States", detail: inWords(radioGroupStates.length) },
-  { term: "Touch", detail: `${measures.touch} pixels` },
+  { term: "Touch", detail: `${measures.touch}px` },
 ];
 
 export const RadioGroupOpening = function RadioGroupOpening() {
