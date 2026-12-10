@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
 import { calendarMeasures as measures } from "../source/components/calendar-measures.ts";
@@ -252,7 +253,8 @@ test("the caption with lists is left out, so no half look of a native select sta
 });
 
 test("a day changes color in the time of the button, and not at all with reduced motion", () => {
-  assert.match(dayButton, new RegExp(`duration-${measures.motion}\\b`));
+  assert.match(dayButton, new RegExp(`${layout.durations.motion.utility}\\b`));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.equal(measures.motion, buttonMeasures.motion);
   assert.match(dayButton, /motion-reduce:transition-none/);
   assert.match(source, /transition-colors/);

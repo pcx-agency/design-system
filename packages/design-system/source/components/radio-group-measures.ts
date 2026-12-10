@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
+import { layout } from "../../generated/layout.ts";
+
 export const radioGroupMeasures = {
   // The unit of space, which the classes of the radio group count in.
   unit: 4,
@@ -15,7 +17,7 @@ export const radioGroupMeasures = {
   // The wash under the pointer on a control that is off: its ink, at this share.
   wash: 10,
   // How long the item takes to change color.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
   // The count of exported parts.
   parts: 2,
 } as const;

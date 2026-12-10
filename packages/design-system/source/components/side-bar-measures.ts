@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
+import { layout } from "../../generated/layout.ts";
+
 export const sideBarMeasures = {
   // The unit of space, which the classes of the side bar count in.
   unit: 4,
@@ -29,7 +31,7 @@ export const sideBarMeasures = {
   // The washes: under the pointer, pressed, and the field of the current page in Electric Blue.
   wash: { hover: 6, pressed: 10, current: 10 },
   // How long the width and the colors take to change.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
   // The press a touch screen takes, each way.
   touch: 44,
   // The count of exported parts, the hook included.

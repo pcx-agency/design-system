@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
 import { dialogMeasures as measures } from "../source/components/dialog-measures.ts";
@@ -231,7 +232,8 @@ test("the scrim stands under the popup and above the page, and the layers stand 
 
 test("the dialog fades and rises 4 pixels, over the motion of the layers, and stops for reduced motion", () => {
   assert.ok(motion.includes("transition-[opacity,translate]"));
-  assert.ok(motion.includes(`duration-${measures.motion}`));
+  assert.ok(motion.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(motion.includes("motion-reduce:transition-none"));
   assert.ok(motion.includes("data-starting-style:opacity-0"));
   assert.ok(motion.includes("data-ending-style:opacity-0"));

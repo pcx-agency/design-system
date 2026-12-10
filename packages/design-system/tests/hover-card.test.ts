@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { measuresForHoverCard as measures } from "../source/components/hover-card-measures.ts";
 import { layerClasses } from "../source/components/layer.ts";
 
@@ -59,7 +60,8 @@ test("the card is the panel of the menu, taken from the layer and never retyped"
   }
   assert.ok(layerClasses.panel.includes(`backdrop-blur-[${measures.blur}px]`));
   assert.ok(layerClasses.panel.includes(`bg-ground/${measures.wash}`));
-  assert.ok(layerClasses.motion.includes(`duration-${measures.motion}`));
+  assert.ok(layerClasses.motion.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
 });
 
 test("the measures hold the card: its width and its room, 8 pixels from its link and from the window", () => {

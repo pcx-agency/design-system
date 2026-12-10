@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { sideBarMeasures as measures } from "../source/components/side-bar-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
@@ -275,12 +276,13 @@ test("the side bar is the solid ground with the strong line on the edge that fac
 
 test("the width, the colors and the chevron move over the motion of the measures, and jump with reduced motion", () => {
   assert.ok(column.includes("transition-[width]"));
-  assert.ok(column.includes(`duration-${measures.motion}`));
+  assert.ok(column.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(column.includes("motion-reduce:transition-none"));
   assert.ok(row.includes("motion-reduce:transition-none"));
   assert.match(
     source,
-    /"text-muted-ink transition-transform duration-140 group-aria-expanded\/side-bar-row:rotate-90 motion-reduce:transition-none"/,
+    /"text-muted-ink transition-transform duration-motion group-aria-expanded\/side-bar-row:rotate-90 motion-reduce:transition-none"/,
   );
   assert.ok(
     partClasses("SideBarAction").includes("motion-reduce:transition-none"),

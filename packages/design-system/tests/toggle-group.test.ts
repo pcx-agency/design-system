@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { toggleGroupMeasures as measures } from "../source/components/toggle-group-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
@@ -243,7 +244,8 @@ test("the measures hold the inset of the focus outline, the motion and the touch
       .split(" ")
       .includes(`focus-visible:-outline-offset-${measures.inset}`),
   );
-  assert.ok(itemBase.split(" ").includes(`duration-${measures.motion}`));
+  assert.ok(itemBase.split(" ").includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(
     itemBase
       .split(" ")

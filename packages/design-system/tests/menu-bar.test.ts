@@ -7,6 +7,7 @@ import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 
+import { layout } from "../generated/layout.ts";
 import { classNames } from "../source/class-names.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { buttonClasses } from "../source/components/button-classes.ts";
@@ -151,7 +152,8 @@ test("a trigger takes a press of 44 pixels on a touch screen, and the focus and 
 
 test("a trigger changes its color in the time of the motion, and with reduced motion it jumps", () => {
   assert.ok(trigger.includes("transition-colors"));
-  assert.ok(trigger.includes(`duration-${measures.motion}`));
+  assert.ok(trigger.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(trigger.includes("motion-reduce:transition-none"));
   assert.doesNotMatch(source, /\bscale-|\banimate-|zoom-in|fade-in|slide-in/);
 });

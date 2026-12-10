@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { typography } from "../generated/typography.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
@@ -296,7 +297,8 @@ test("the motion is the Menu's, and the panel stands still with reduced motion",
       (name) => !name.includes("data-[side="),
     ),
   );
-  assert.ok(motion.includes(`duration-${measures.motion}`));
+  assert.ok(motion.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(motion.includes("motion-reduce:transition-none"));
 });
 

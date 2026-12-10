@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { typography } from "../generated/typography.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
@@ -106,7 +107,8 @@ test("the line at rest reaches three to one against the ground, in both themes",
 });
 
 test("the motion and the line are the measures, read from the classes", () => {
-  assert.ok(base.includes(`duration-${measures.motion}`));
+  assert.ok(base.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(base.includes("border"));
   assert.equal(measures.line, 1, "a class `border` draws one pixel");
 });

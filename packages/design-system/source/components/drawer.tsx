@@ -77,18 +77,18 @@ const classesForPlaces =
 // strength of the swipe. While a finger drags it, it moves with no delay. With reduced motion it
 // only appears, and still follows the finger.
 const classesForMotion =
-  "transform-(--drawer-rest) transition-transform duration-280 ease-out motion-reduce:transition-none data-starting-style:transform-(--drawer-away) data-ending-style:transform-(--drawer-away) data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*280ms)] data-swiping:duration-0";
+  "transform-(--drawer-rest) transition-transform duration-slide ease-out motion-reduce:transition-none data-starting-style:transform-(--drawer-away) data-ending-style:transform-(--drawer-away) data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*var(--transition-duration-slide))] data-swiping:duration-0";
 
 // The scrim fades as the drawer is dragged toward its edge, and goes with the drawer at the
 // same speed after a swipe.
 const classesForScrimMotion =
-  "opacity-[calc(1-var(--drawer-swipe-progress,0))] data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*280ms)] data-swiping:duration-0";
+  "opacity-[calc(1-var(--drawer-swipe-progress,0))] data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*var(--transition-duration-slide))] data-swiping:duration-0";
 
 // A drawer with snap points keeps its scrim at every snap point. Base UI counts the progress of
 // a swipe from the full height, so at rest at half its height the drawer would stand on no scrim
 // at all, with the page behind it as bright as before. Its scrim goes only as the drawer closes.
 const classesForScrimKept =
-  "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*280ms)]";
+  "data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*var(--transition-duration-slide))]";
 
 // A band of the ground beyond the edge of the window, so a drag past the open place never shows
 // the page under the drawer. At the top and the bottom the band carries the two side lines of

@@ -73,6 +73,20 @@ export const pixelsOf = function pixelsOf(
   return value.value;
 };
 
+export const millisecondsOf = function millisecondsOf(
+  value: unknown,
+  where: string,
+): number {
+  if (
+    !isGroup(value) ||
+    typeof value.value !== "number" ||
+    value.unit !== "ms"
+  ) {
+    throw new Error(`${where} must be a duration in milliseconds.`);
+  }
+  return value.value;
+};
+
 // The last name of the token an alias points at, such as bold for {font.weight.bold}.
 export const keyOf = function keyOf(reference: unknown, where: string): string {
   const target = aliasTarget(reference);

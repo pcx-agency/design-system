@@ -358,7 +358,7 @@ export const ComboBoxChip = function ComboBoxChip({
         data-slot="combo-box-chip-remove"
         aria-label={name}
         className={classNames(
-          "flex size-5 shrink-0 items-center justify-center rounded-control-in-1 text-muted-ink transition-colors duration-140 hover:bg-ink/10 hover:text-ink motion-reduce:transition-none",
+          "flex size-5 shrink-0 items-center justify-center rounded-control-in-1 text-muted-ink transition-colors duration-motion hover:bg-ink/10 hover:text-ink motion-reduce:transition-none",
           buttonClasses.touch,
           buttonClasses.focus,
           buttonClasses.disabled,

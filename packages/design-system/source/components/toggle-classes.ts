@@ -16,7 +16,7 @@ import { cva } from "class-variance-authority";
 // The color of the focus outline is named at all times, as in the button, so the outline
 // never fades in from the ink of the letters.
 export const toggleBase =
-  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center font-semi-bold whitespace-nowrap transition-colors duration-140 select-none focus-visible:outline-(length:--line-strong) outline-focus active:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+  "relative pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-1/2 inline-flex shrink-0 items-center justify-center font-semi-bold whitespace-nowrap transition-colors duration-motion select-none focus-visible:outline-(length:--line-strong) outline-focus active:translate-y-px data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 // What a toggle that is pressed looks like: its fill with the letters of its fill, under the
 // pointer too. The line around a fill is the ring, so the fill holds its shape on any ground,

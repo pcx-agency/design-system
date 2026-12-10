@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { buttonClasses } from "../source/components/button-classes.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
@@ -125,7 +126,8 @@ test("the classes read the attribute Base UI writes, data-orientation", () => {
 
 test("the thumb changes color over the motion, and only appears with reduced motion", () => {
   assert.equal(measures.motion, menuMeasures.motion);
-  assert.ok(thumb.includes(`duration-${measures.motion}`));
+  assert.ok(thumb.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(thumb.includes("transition-colors"));
   assert.ok(thumb.includes("motion-reduce:transition-none"));
 });

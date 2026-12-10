@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { typography } from "../generated/typography.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { hintMeasures as measures } from "../source/components/hint-measures.ts";
@@ -83,7 +84,8 @@ test("the hint is a flat field in the ink with the ground as its letters, with n
 test("the motion is the motion of the layers, 140 milliseconds, and stops for reduced motion", () => {
   assert.match(content, /layerClasses\.motion/);
   assert.match(source, /import \{ layerClasses \} from "\.\/layer\.ts"/);
-  assert.ok(layerClasses.motion.includes(`duration-${measures.motion}`));
+  assert.ok(layerClasses.motion.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.match(layerClasses.motion, /motion-reduce:transition-none/);
 });
 

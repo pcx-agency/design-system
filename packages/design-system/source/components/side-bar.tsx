@@ -247,7 +247,7 @@ export const SideBarProvider = function SideBarProvider({
 // row it stands in, so a box of fixed height holds it. The width moves over 140 milliseconds,
 // the one motion here that is not opacity or translate, and it jumps with reduced motion.
 const classesForColumn =
-  "sticky top-0 h-dvh max-h-full w-(--side-bar-width) shrink-0 self-start overflow-hidden border-strong-line bg-ground text-ink transition-[width] duration-140 [--side-bar-width:--spacing(64)] motion-reduce:transition-none";
+  "sticky top-0 h-dvh max-h-full w-(--side-bar-width) shrink-0 self-start overflow-hidden border-strong-line bg-ground text-ink transition-[width] duration-motion [--side-bar-width:--spacing(64)] motion-reduce:transition-none";
 
 // What each kind does when it closes. Away, the column is no width and no line, and its `nav`,
 // as wide as when it was open, slides out past the edge of the window. Narrowed, it is 64
@@ -622,7 +622,7 @@ const classesForRow = classNames(
   buttonClasses.touch,
   buttonClasses.focus,
   buttonClasses.disabled,
-  "flex h-10 w-full min-w-0 items-center gap-2 rounded-control-in-1 px-3 text-start text-small font-semi-bold text-muted-ink transition-colors duration-140 select-none hover:bg-ink/6 hover:text-ink focus-visible:-outline-offset-2 active:bg-ink/10 active:text-ink data-popup-open:bg-ink/6 data-popup-open:text-ink motion-reduce:transition-none group-data-narrowed/side-bar:justify-center group-data-narrowed/side-bar:gap-0 group-data-narrowed/side-bar:px-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "flex h-10 w-full min-w-0 items-center gap-2 rounded-control-in-1 px-3 text-start text-small font-semi-bold text-muted-ink transition-colors duration-motion select-none hover:bg-ink/6 hover:text-ink focus-visible:-outline-offset-2 active:bg-ink/10 active:text-ink data-popup-open:bg-ink/6 data-popup-open:text-ink motion-reduce:transition-none group-data-narrowed/side-bar:justify-center group-data-narrowed/side-bar:gap-0 group-data-narrowed/side-bar:px-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 );
 
 // The large row of the head and the foot: 48 pixels tall, for a tile or an Avatar of 32 and two
@@ -692,7 +692,7 @@ const RowInside = function RowInside({
           <IconChevron
             className={
               chevron === "list"
-                ? "text-muted-ink transition-transform duration-140 group-aria-expanded/side-bar-row:rotate-90 motion-reduce:transition-none"
+                ? "text-muted-ink transition-transform duration-motion group-aria-expanded/side-bar-row:rotate-90 motion-reduce:transition-none"
                 : "rotate-90 text-muted-ink in-data-[slot=side-bar-footer]:-rotate-90"
             }
           />
@@ -863,7 +863,7 @@ export const SideBarAction = function SideBarAction({
         buttonClasses.touch,
         buttonClasses.focus,
         buttonClasses.disabled,
-        "absolute end-2 top-1.5 flex size-7 items-center justify-center rounded-control-in-2 text-muted-ink opacity-0 transition-[opacity,background-color,color] duration-140 group-focus-within/side-bar-item:opacity-100 group-hover/side-bar-item:opacity-100 group-data-narrowed/side-bar:hidden hover:bg-ink/10 hover:text-ink focus-visible:-outline-offset-2 data-popup-open:bg-ink/10 data-popup-open:text-ink data-popup-open:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4",
+        "absolute end-2 top-1.5 flex size-7 items-center justify-center rounded-control-in-2 text-muted-ink opacity-0 transition-[opacity,background-color,color] duration-motion group-focus-within/side-bar-item:opacity-100 group-hover/side-bar-item:opacity-100 group-data-narrowed/side-bar:hidden hover:bg-ink/10 hover:text-ink focus-visible:-outline-offset-2 data-popup-open:bg-ink/10 data-popup-open:text-ink data-popup-open:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4",
         className,
       )}
       {...props}

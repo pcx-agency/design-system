@@ -23,7 +23,7 @@ import { menuMeasures } from "./menu-measures.ts";
 // What a trigger and a link of the bar share. The chevron of a trigger is 16 pixels.
 const classesForItem = classNames(
   buttonClasses.touch,
-  "inline-flex h-10 shrink-0 items-center gap-1 rounded-control px-3 text-small font-semi-bold whitespace-nowrap text-ink transition-colors duration-140 select-none hover:bg-ink/10 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex h-10 shrink-0 items-center gap-1 rounded-control px-3 text-small font-semi-bold whitespace-nowrap text-ink transition-colors duration-motion select-none hover:bg-ink/10 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   buttonClasses.focus,
   buttonClasses.disabled,
 );
@@ -34,7 +34,7 @@ const classesForItem = classNames(
 // would cover the row beside it. The panel has 8 pixels of padding, so the corner of a row is
 // the corner of the panel less those 8 pixels (`rounded-control-in-2`).
 const classesForRow = classNames(
-  "flex min-h-10 flex-col justify-center rounded-control-in-2 px-3 py-2 text-small text-ink transition-colors duration-140 hover:bg-ink/10 motion-reduce:transition-none",
+  "flex min-h-10 flex-col justify-center rounded-control-in-2 px-3 py-2 text-small text-ink transition-colors duration-motion hover:bg-ink/10 motion-reduce:transition-none",
   buttonClasses.focus,
 );
 
@@ -54,7 +54,7 @@ const classesForPopup =
 // The links of a panel fade, and move 4 pixels from the side of the trigger that opened them,
 // while the popup changes its size. With reduced motion they only appear.
 const classesForMotion =
-  "transition-[opacity,translate] duration-140 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[activation-direction=right]:data-starting-style:translate-x-1 data-[activation-direction=right]:data-ending-style:-translate-x-1 data-[activation-direction=left]:data-starting-style:-translate-x-1 data-[activation-direction=left]:data-ending-style:translate-x-1";
+  "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[activation-direction=right]:data-starting-style:translate-x-1 data-[activation-direction=right]:data-ending-style:-translate-x-1 data-[activation-direction=left]:data-starting-style:-translate-x-1 data-[activation-direction=left]:data-ending-style:translate-x-1";
 
 // True inside a panel, so a link knows whether it is an item of the bar or a row of a panel.
 const InsideContent = createContext(false);

@@ -1,5 +1,5 @@
 {
-  "$description": "Layout: the steps of space, the widths where the layout changes, the frame of a page, the corners and the lines. Written by hand. The unit of space and the steps of the corners are Tailwind's own. They are read from the installed tailwindcss package into tailwind.tokens.json, so they are never typed here.",
+  "$description": "Layout: the steps of space, the widths where the layout changes, the frame of a page, the corners, the lines and the times of motion. Written by hand. The unit of space and the steps of the corners are Tailwind's own. They are read from the installed tailwindcss package into tailwind.tokens.json, so they are never typed here.",
   "space": {
     "$type": "dimension",
     "$description": "The steps of space the pages use. Each one is a whole number of Tailwind's units of space, so each has its Tailwind utilities. The name of a step is its size in pixels.",
@@ -317,6 +317,34 @@
       "$extensions": {
         "pcx-agency.design-system": {
           "name": "Dash"
+        }
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "$description": "The times of motion. A part that moves or changes its colors takes one of them, and with reduced motion it takes none. The name of a time is what it is for.",
+    "motion": {
+      "$description": "Every change of color, and every panel and surface that opens or closes.",
+      "$value": {
+        "value": 140,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Motion"
+        }
+      }
+    },
+    "slide": {
+      "$description": "A drawer, which travels its own length. A swipe makes it shorter.",
+      "$value": {
+        "value": 280,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "pcx-agency.design-system": {
+          "name": "Slide"
         }
       }
     }

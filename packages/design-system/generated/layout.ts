@@ -260,7 +260,25 @@ export const layout = {
       "pixels": 6,
       "css": "var(--line-dash)"
     }
-  ]
+  ],
+  "durations": {
+    "motion": {
+      "key": "motion",
+      "name": "Motion",
+      "description": "Every change of color, and every panel and surface that opens or closes.",
+      "milliseconds": 140,
+      "utility": "duration-motion",
+      "css": "var(--transition-duration-motion)"
+    },
+    "slide": {
+      "key": "slide",
+      "name": "Slide",
+      "description": "A drawer, which travels its own length. A swipe makes it shorter.",
+      "milliseconds": 280,
+      "utility": "duration-slide",
+      "css": "var(--transition-duration-slide)"
+    }
+  }
 } as const;
 
 export type LayoutData = typeof layout;

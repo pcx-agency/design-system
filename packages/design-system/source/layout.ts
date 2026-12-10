@@ -1,6 +1,7 @@
 // Reading the layout token file: the steps of space, the widths where the layout changes, the
-// frame, the corners and the lines. Tailwind's own unit of space and its corners join the
-// document from the installed tailwindcss package, so the tokens here can point at them.
+// frame, the corners, the lines and the times of motion. Tailwind's own unit of space and its
+// corners join the document from the installed tailwindcss package, so the tokens here can point
+// at them.
 
 import { tailwindcssVersion, tailwindcssScales } from "./tailwind.ts";
 import { aliasTarget, mergeDocuments, parseTokenFile } from "./tokens.ts";
@@ -12,6 +13,7 @@ import {
   groupAt,
   isGroup,
   keyOf,
+  millisecondsOf,
   pixelsOf,
   resolveValue,
 } from "./values.ts";
@@ -58,6 +60,13 @@ export type Line = {
   name: string;
   description: string;
   pixels: number;
+};
+
+export type Duration = {
+  key: string;
+  name: string;
+  description: string;
+  milliseconds: number;
 };
 
 /* Tailwind's own scales, as a token file */
@@ -210,6 +219,18 @@ export const lineMeasures = function lineMeasures(document: Group): Line[] {
     name: nameOf(token, key),
     description: String(token.$description ?? ""),
     pixels: pixelsAt(document, `line.${key}`),
+  }));
+};
+
+export const durations = function durations(document: Group): Duration[] {
+  return childrenOf(groupAt(document, "duration")).map(([key, token]) => ({
+    key,
+    name: nameOf(token, key),
+    description: String(token.$description ?? ""),
+    milliseconds: millisecondsOf(
+      resolveValue(document, `duration.${key}`),
+      `duration.${key}`,
+    ),
   }));
 };
 

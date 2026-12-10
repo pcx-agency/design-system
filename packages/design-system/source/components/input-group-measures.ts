@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in
 // its classes, and a test holds the two together, so a number here that the component no
 // longer draws fails `pnpm test`. Sizes are in pixels and times in milliseconds.
+import { layout } from "../../generated/layout.ts";
+
 export const inputGroupMeasures = {
   // The unit of space, which the classes of the group count in.
   unit: 4,
@@ -22,7 +24,7 @@ export const inputGroupMeasures = {
   // The role of the line at rest, which is the field's.
   lineRole: "field-line",
   // How long the line takes to change color, which is the field's.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
   // The count of exported parts, and of places for an add-on.
   parts: 5,
   places: 2,

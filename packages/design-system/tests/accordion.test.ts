@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { accordionMeasures as measures } from "../source/components/accordion-measures.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 
@@ -130,7 +131,8 @@ test("the panel is the body style in the muted ink, with 16 pixels under it", ()
 
 test("the panel moves its height over 140 milliseconds, as every layer, and stands still with reduced motion", () => {
   assert.equal(measures.motion, menuMeasures.motion);
-  assert.ok(contentClasses.includes(`duration-${measures.motion}`));
+  assert.ok(contentClasses.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(contentClasses.includes("transition-[height]"));
   assert.ok(contentClasses.includes("motion-reduce:transition-none"));
   assert.ok(contentClasses.includes("h-(--accordion-panel-height)"));

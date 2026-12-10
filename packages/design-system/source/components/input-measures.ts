@@ -1,6 +1,8 @@
 // What the Input measures, as data: the numbers the guidelines page shows. It has no
 // "use client", so a page on the server reads it too. The input draws these numbers in its
 // classes, and a test holds the two together. Sizes are in pixels and times in milliseconds.
+import { layout } from "../../generated/layout.ts";
+
 export const inputMeasures = {
   // The unit of space, which the classes of the input count in.
   unit: 4,
@@ -17,5 +19,5 @@ export const inputMeasures = {
   // The least ratio of the line at rest against the ground.
   lineContrast: 3,
   // How long the line takes to change color.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
 } as const;

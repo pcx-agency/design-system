@@ -124,7 +124,7 @@ export const AccordionContent = function AccordionContent({
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
       className={classNames(
-        "-mx-2 h-(--accordion-panel-height) overflow-hidden px-2 text-body text-muted-ink transition-[height] duration-140 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
+        "-mx-2 h-(--accordion-panel-height) overflow-hidden px-2 text-body text-muted-ink transition-[height] duration-motion data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
         className,
       )}
       {...props}>

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { buttonClasses } from "../source/components/button-classes.ts";
 import { buttonMeasures as measures } from "../source/components/button-measures.ts";
@@ -268,12 +269,13 @@ test("the focus outline, the line, the motion, the nudge and the disabled look a
     "focus-visible:outline-(length:--line-strong)",
     "focus-visible:outline-offset-3",
     "border",
-    `duration-${measures.motion}`,
+    layout.durations.motion.utility,
     "data-disabled:pointer-events-none",
     "data-disabled:opacity-50",
   ]) {
     assert.ok(base.includes(name), name);
   }
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.equal(measures.line, 1, "a class `border` draws one pixel");
   // The nudge is a pixel, and a button that opens a menu stays still.
   assert.equal(measures.nudge, 1);

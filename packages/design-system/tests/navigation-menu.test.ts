@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { typography } from "../generated/typography.ts";
 import { classNames } from "../source/class-names.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
@@ -223,7 +224,8 @@ test("the popup follows the size of its content, in the time of the motion, and 
   ).split(" ");
   assert.ok(popup.includes("transition-[opacity,translate,width,height]"));
   assert.ok(!popup.includes("transition-[opacity,translate]"));
-  assert.ok(popup.includes(`duration-${measures.motion}`));
+  assert.ok(popup.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(popup.includes("motion-reduce:transition-none"));
   for (const name of layerClasses.panel.split(" ")) {
     assert.ok(popup.includes(name), name);
@@ -234,7 +236,8 @@ test("the popup follows the size of its content, in the time of the motion, and 
   assert.ok(popup.includes("max-h-(--available-height)"));
   assert.ok(popup.includes("origin-(--transform-origin)"));
   const motion = classesOf("classesForMotion");
-  assert.ok(motion.includes(`duration-${measures.motion}`));
+  assert.ok(motion.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(motion.includes("motion-reduce:transition-none"));
   assert.ok(
     !motion.some((name) =>

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 import { paginationMeasures as measures } from "../source/components/pagination-measures.ts";
@@ -190,7 +191,8 @@ test("the links take the look of the button, and the button takes a link only th
   }
   assert.equal(measures.touch, 44);
   assert.equal(measures.motion, 140);
-  assert.ok(button.includes(`duration-${measures.motion}`));
+  assert.ok(button.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
 });
 
 test("the pagination is a named nav, and no piece has a size prop", () => {

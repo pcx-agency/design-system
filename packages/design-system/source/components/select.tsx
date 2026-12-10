@@ -31,7 +31,7 @@ const rowBase = `relative flex h-10 cursor-default items-center gap-2 rounded-co
 
 // The panel moves in from the side of its trigger, and fades. With reduced motion it only appears.
 const motionPanel =
-  "transition-[opacity,translate] duration-140 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1";
+  "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=bottom]:data-ending-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=top]:data-ending-style:translate-y-1";
 
 // The mark column of a row: 16 pixels wide, at the start, so the words of every row line up
 // whether it is chosen or not.

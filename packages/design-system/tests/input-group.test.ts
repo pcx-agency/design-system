@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
 import { inputGroupMeasures as measures } from "../source/components/input-group-measures.ts";
@@ -217,7 +218,8 @@ test("the measures are the numbers the classes draw", () => {
   assert.doesNotMatch(source, /\bduration-/);
   assert.match(source, /inputVariants\(\)/);
   assert.equal(measures.motion, inputMeasures.motion);
-  assert.ok(inputBase.split(" ").includes(`duration-${measures.motion}`));
+  assert.ok(inputBase.split(" ").includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.equal(
     (source.match(/export const InputGroup\w*\s*=/g) ?? []).length,
     measures.parts,

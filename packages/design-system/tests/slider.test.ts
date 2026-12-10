@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { sliderMeasures as measures } from "../source/components/slider-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
@@ -399,7 +400,8 @@ test("the slider sets the invalid mark only when it is wrong itself, so the mark
 });
 
 test("the motion is the measure, read from the classes of the thumb", () => {
-  assert.ok(slot("slider-thumb").includes(`duration-${measures.motion}`));
+  assert.ok(slot("slider-thumb").includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
 });
 
 test("the slider exports its look, as every part does with its main variants", () => {

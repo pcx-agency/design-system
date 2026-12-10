@@ -27,7 +27,7 @@ import { classNames } from "../class-names.ts";
 // would look different from one browser to the next, and a group around the field brings its
 // own button to clear it.
 export const inputVariants = cva(
-  "h-10 w-full min-w-0 rounded-control border border-field-line bg-transparent px-4 text-body text-ink transition-colors duration-140 outline-focus placeholder:text-muted-ink focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-error-ink data-invalid:border-error-ink in-data-[status=success]:border-success-ink in-data-[status=warning]:border-warning-ink data-disabled:pointer-events-none data-disabled:opacity-50 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
+  "h-10 w-full min-w-0 rounded-control border border-field-line bg-transparent px-4 text-body text-ink transition-colors duration-motion outline-focus placeholder:text-muted-ink focus-visible:outline-(length:--line-strong) focus-visible:outline-offset-3 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-error-ink data-invalid:border-error-ink in-data-[status=success]:border-success-ink in-data-[status=warning]:border-warning-ink data-disabled:pointer-events-none data-disabled:opacity-50 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
 );
 
 // The `size` of HTML, a width in characters, is left out: a width comes from a class.

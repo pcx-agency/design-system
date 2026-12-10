@@ -48,7 +48,7 @@ const classesForRoom = {
 
 // The sheet fades and moves in 16 pixels from its edge. With reduced motion it only appears.
 const classesForMotion =
-  "transition-[opacity,translate] duration-140 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=right]:data-starting-style:translate-x-4 data-[side=right]:data-ending-style:translate-x-4 data-[side=left]:data-starting-style:-translate-x-4 data-[side=left]:data-ending-style:-translate-x-4 data-[side=bottom]:data-starting-style:translate-y-4 data-[side=bottom]:data-ending-style:translate-y-4 data-[side=top]:data-starting-style:-translate-y-4 data-[side=top]:data-ending-style:-translate-y-4";
+  "transition-[opacity,translate] duration-motion motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0 data-[side=right]:data-starting-style:translate-x-4 data-[side=right]:data-ending-style:translate-x-4 data-[side=left]:data-starting-style:-translate-x-4 data-[side=left]:data-ending-style:-translate-x-4 data-[side=bottom]:data-starting-style:translate-y-4 data-[side=bottom]:data-ending-style:translate-y-4 data-[side=top]:data-starting-style:-translate-y-4 data-[side=top]:data-ending-style:-translate-y-4";
 
 export type SheetProps = SheetPrimitive.Root.Props;
 

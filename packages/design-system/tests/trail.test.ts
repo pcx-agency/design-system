@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 import { measuresForTrail as measures } from "../source/components/trail-measures.ts";
@@ -71,7 +72,8 @@ test("a long trail wraps onto a second line, and never scrolls the page", () => 
 
 test("a link is muted and takes the ink under the pointer", () => {
   assert.ok(link.includes("hover:text-ink"));
-  assert.ok(link.includes(`duration-${measures.motion}`));
+  assert.ok(link.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(link.includes("motion-reduce:transition-none"));
 });
 

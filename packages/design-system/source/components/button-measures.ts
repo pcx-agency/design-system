@@ -2,6 +2,8 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
+import { layout } from "../../generated/layout.ts";
+
 export const buttonMeasures = {
   // The unit of space, which the classes of the button count in.
   unit: 4,
@@ -26,7 +28,7 @@ export const buttonMeasures = {
   // How far the button moves down while it is pressed.
   nudge: 1,
   // How long the button takes to change color.
-  motion: 140,
+  motion: layout.durations.motion.milliseconds,
   // The press a touch screen takes, each way.
   touch: 44,
 } as const;

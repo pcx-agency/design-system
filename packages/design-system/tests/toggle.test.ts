@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import {
   channelsFromHex,
   contrastRatio,
@@ -377,7 +378,8 @@ test("the line, its share, the wash and the quiet letters of a fixed ink are the
 
 test("the motion, the nudge and the touch target are the measures, read from the classes", () => {
   const names = toggleBase.split(" ");
-  assert.ok(names.includes(`duration-${toggleMeasures.motion}`));
+  assert.ok(names.includes(layout.durations.motion.utility));
+  assert.equal(toggleMeasures.motion, layout.durations.motion.milliseconds);
   assert.equal(toggleMeasures.nudge, 1);
   assert.ok(names.includes("active:translate-y-px"));
   for (const side of ["h", "w"]) {

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
 import { comboBoxMeasures as own } from "../source/components/combo-box-measures.ts";
@@ -322,7 +323,8 @@ test("the focus outline goes around the field of several choices while its input
 
 test("the panel moves as every panel does, and stands still with reduced motion", () => {
   const motion = layerClasses.motion.split(" ");
-  assert.ok(motion.includes(`duration-${own.motion}`));
+  assert.ok(motion.includes(layout.durations.motion.utility));
+  assert.equal(own.motion, layout.durations.motion.milliseconds);
   assert.ok(motion.includes("motion-reduce:transition-none"));
   assert.ok(
     motion
@@ -333,7 +335,7 @@ test("the panel moves as every panel does, and stands still with reduced motion"
   const remove = partSource("ComboBoxChip");
   assert.match(
     remove,
-    /transition-colors duration-140 [^"]*motion-reduce:transition-none/,
+    /transition-colors duration-motion [^"]*motion-reduce:transition-none/,
   );
   assert.equal(own.motion, menuMeasures.motion);
 });

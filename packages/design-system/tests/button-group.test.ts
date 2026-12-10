@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { buttonGroupMeasures as measures } from "../source/components/button-group-measures.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
@@ -260,7 +261,8 @@ test("the measures are the numbers the classes draw", () => {
   assert.match(partSource("ButtonGroupText"), /inputVariants\(\)/);
   assert.equal(measures.motion, inputMeasures.motion);
   const [, inputBase = ""] = /cva\(\s*"([^"]+)"/.exec(read("input")) ?? [];
-  assert.ok(inputBase.split(" ").includes(`duration-${measures.motion}`));
+  assert.ok(inputBase.split(" ").includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
 });
 
 test("the group exports its look, as every part does with its main variants", () => {

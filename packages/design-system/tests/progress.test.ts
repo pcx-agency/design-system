@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { progressMeasures as measures } from "../source/components/progress-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
@@ -166,7 +167,8 @@ test("8 pixels stand between the words and the track", () => {
 test("the width of the indicator moves over the measure, and with reduced motion it jumps", () => {
   const indicator = slot("progress-indicator");
   assert.ok(indicator.includes("transition-[width]"));
-  assert.ok(indicator.includes(`duration-${measures.motion}`));
+  assert.ok(indicator.includes(layout.durations.motion.utility));
+  assert.equal(measures.motion, layout.durations.motion.milliseconds);
   assert.ok(indicator.includes("motion-reduce:transition-none"));
 });
 

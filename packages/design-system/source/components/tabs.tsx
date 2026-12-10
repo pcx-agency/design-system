@@ -56,7 +56,7 @@ const tabsListVariants = cva(classesForList, {
 // tab by the position and the size that Base UI sets in its variables, and with reduced motion
 // it only appears in its new place.
 const classesForIndicator =
-  "pointer-events-none absolute rounded-pill transition-[translate,width,height] duration-140 motion-reduce:transition-none";
+  "pointer-events-none absolute rounded-pill transition-[translate,width,height] duration-motion motion-reduce:transition-none";
 
 // The line look: a line of 2 pixels, in Electric Blue, with round ends, as every line of the
 // package that ends in the open has: the handle of the drawer and the track of the slider. A
@@ -94,7 +94,7 @@ const classesForTrigger = classNames(
   buttonClasses.touch,
   buttonClasses.focus,
   buttonClasses.disabled,
-  "data-[orientation=vertical]:pointer-coarse:after:min-h-0 inline-flex shrink-0 items-center gap-2 px-4 text-small font-semi-bold whitespace-nowrap text-muted-ink transition-colors duration-140 select-none hover:text-ink data-[orientation=vertical]:justify-start data-[orientation=horizontal]:justify-center motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "data-[orientation=vertical]:pointer-coarse:after:min-h-0 inline-flex shrink-0 items-center gap-2 px-4 text-small font-semi-bold whitespace-nowrap text-muted-ink transition-colors duration-motion select-none hover:text-ink data-[orientation=vertical]:justify-start data-[orientation=horizontal]:justify-center motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 );
 
 // The line look: a tab is 40 pixels tall, and takes the ink when it is current. The focus

@@ -49,7 +49,7 @@ export const MenuBar = function MenuBar({
 // (Base UI writes `data-popup-open`), and the Button's press, focus and disabled look.
 const classesForTrigger = classNames(
   buttonClasses.touch,
-  "inline-flex h-10 shrink-0 items-center gap-2 rounded-control px-3 text-small font-semi-bold whitespace-nowrap text-ink transition-colors duration-140 select-none hover:bg-ink/10 data-popup-open:bg-ink/10 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex h-10 shrink-0 items-center gap-2 rounded-control px-3 text-small font-semi-bold whitespace-nowrap text-ink transition-colors duration-motion select-none hover:bg-ink/10 data-popup-open:bg-ink/10 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   buttonClasses.focus,
   buttonClasses.disabled,
 );
