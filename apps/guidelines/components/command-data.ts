@@ -7,15 +7,9 @@ import type {
   ActionForCommand,
   ActionGroupForCommand,
 } from "@pcx-agency/design-system/components/command";
-import {
-  IconExport,
-  IconInvite,
-  IconNewPage,
-  IconSettings,
-  IconShare,
-} from "@pcx-agency/design-system/components/icons";
 
 import { projectStory, storyProjects, typeName } from "./project-story";
+import { actionIcons } from "./story-marks";
 
 const { studio, coffee, clinic, travel } = storyProjects;
 
@@ -86,13 +80,14 @@ export const projectActions: readonly WordsForAction[] = [
   filesExported,
 ];
 
-// The mark of each action that has one, which says the action at one look.
+// The mark of each action that has one, which says the action at one look, from the icons of
+// the actions of the story.
 const marks = {
-  "add-page": IconNewPage,
-  "share-preview": IconShare,
-  "export-files": IconExport,
-  "invite-team": IconInvite,
-  "open-settings": IconSettings,
+  "add-page": actionIcons["add-page"],
+  "share-preview": actionIcons.share,
+  "export-files": actionIcons.export,
+  "invite-team": actionIcons.invite,
+  "open-settings": actionIcons.settings,
 } as const;
 
 // The same actions with the mark of each at the start of its row.
@@ -218,7 +213,7 @@ export const contentsForCommand: readonly ContentForCommand[] = [
     key: "icons",
     name: "Icons",
     description:
-      "A mark at the start of each row says its action at one look, and the words of all rows start on one line. Keys may still close the row.",
+      "An icon at the start of each row says its action at one look, and the words of all rows start on one line. Keys may still close the row.",
     code: "icon",
   },
   {
