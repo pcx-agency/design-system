@@ -8,7 +8,6 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "PCX brand guidelines",
-  icons: { icon: "data:," },
 };
 
 export const viewport: Viewport = {
