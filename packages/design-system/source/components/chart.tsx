@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useId } from "react";
+import { createContext, useContext, useId, useMemo } from "react";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import {
   Area as AreaPrimitive,
@@ -116,8 +116,14 @@ export const ChartContainer = function ChartContainer({
       colorRoles[entry.color],
     ]),
   );
+  // One object while the config, the label and the summary stay the same, so the series and the
+  // axes under the chart don't draw again when only the container does.
+  const context = useMemo(
+    () => ({ config, label, summaryId }),
+    [config, label, summaryId],
+  );
   return (
-    <ChartContext value={{ config, label, summaryId }}>
+    <ChartContext value={context}>
       <div
         data-slot="chart"
         className={classNames(

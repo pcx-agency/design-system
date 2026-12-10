@@ -5,13 +5,20 @@ import type { UseEmblaCarouselType } from "embla-carousel-react";
 import {
   Children,
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
-import type { ComponentProps, CSSProperties, KeyboardEvent } from "react";
+import type {
+  ComponentProps,
+  CSSProperties,
+  KeyboardEvent,
+  ReactNode,
+} from "react";
 
 import { classNames } from "../class-names.ts";
 import type { ClassNamed } from "../class-names.ts";
@@ -211,12 +218,38 @@ export const Carousel = function Carousel({
   const startIndex = options?.startIndex ?? 0;
   const isBackwards = options?.direction === "rtl";
 
-  const goToPrevious = function goToPrevious() {
+  // The two moves stay the same functions while the package does, so the buttons that call
+  // them don't draw again for nothing.
+  const goToPrevious = useCallback(() => {
     api?.scrollPrev();
-  };
-  const goToNext = function goToNext() {
+  }, [api]);
+  const goToNext = useCallback(() => {
     api?.scrollNext();
-  };
+  }, [api]);
+  // One object while what it holds stays the same, so every slide and button under the
+  // carousel draws again only when something it reads has changed.
+  const context = useMemo(
+    () => ({
+      ...snapshot,
+      orientation,
+      startIndex,
+      isBackwards,
+      viewportRef,
+      api,
+      goToPrevious,
+      goToNext,
+    }),
+    [
+      snapshot,
+      orientation,
+      startIndex,
+      isBackwards,
+      viewportRef,
+      api,
+      goToPrevious,
+      goToNext,
+    ],
+  );
 
   const handleKeyDown = function handleKeyDown(
     event: KeyboardEvent<HTMLDivElement>,
@@ -253,17 +286,7 @@ export const Carousel = function Carousel({
   };
 
   return (
-    <ContextForCarousel
-      value={{
-        ...snapshot,
-        orientation,
-        startIndex,
-        isBackwards,
-        viewportRef,
-        api,
-        goToPrevious,
-        goToNext,
-      }}>
+    <ContextForCarousel value={context}>
       {/* The region takes no focus and no press. It hears the arrow keys pressed on its buttons,
           which reach it as they rise, because a disabled button at an end calls no handler. */}
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
@@ -286,6 +309,21 @@ export const Carousel = function Carousel({
 };
 
 export type PropsForContentForCarousel = ClassNamed<ComponentProps<"div">>;
+
+// Hands a slide its place, one object while the place and the count stay the same, so a slide
+// draws again only when its place or the count of slides changes.
+const SlideInPlace = function SlideInPlace({
+  index,
+  count,
+  children,
+}: {
+  index: number;
+  count: number;
+  children: ReactNode;
+}) {
+  const place = useMemo(() => ({ index, count }), [index, count]);
+  return <SlidePlace value={place}>{children}</SlidePlace>;
+};
 
 // The window the slides move in, which clips them. Its children are the slides, each an
 // `ItemForCarousel` that stands right inside it, never inside a fragment or another element,
@@ -349,9 +387,9 @@ export const ContentForCarousel = function ContentForCarousel({
               : "@container [&:not([style*=transform])>*]:translate-x-(--start-of-carousel)",
         )}>
         {Children.map(slides, (slide, index) => (
-          <SlidePlace value={{ index, count: slides.length }}>
+          <SlideInPlace index={index} count={slides.length}>
             {slide}
-          </SlidePlace>
+          </SlideInPlace>
         ))}
       </div>
     </div>

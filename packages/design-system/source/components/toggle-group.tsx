@@ -3,7 +3,7 @@
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 import type { VariantProps } from "class-variance-authority";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useMemo } from "react";
 
 import { classNames } from "../class-names.ts";
 
@@ -43,6 +43,11 @@ export const ToggleGroup = function ToggleGroup<Value extends string = string>({
   children,
   ...props
 }: ToggleGroupProps<Value>) {
+  // One object while the variant stays the same, so the items don't draw again for nothing.
+  const look = useMemo(
+    () => ({ variant: variant ?? defaultLook.variant }),
+    [variant],
+  );
   return (
     <ToggleGroupPrimitive
       data-slot="toggle-group"
@@ -52,8 +57,7 @@ export const ToggleGroup = function ToggleGroup<Value extends string = string>({
         className,
       )}
       {...props}>
-      <ToggleGroupContext.Provider
-        value={{ variant: variant ?? defaultLook.variant }}>
+      <ToggleGroupContext.Provider value={look}>
         {children}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>

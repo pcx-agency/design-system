@@ -216,6 +216,13 @@ test("no part types the touch box, the focus outline or the disabled look of the
   assert.deepEqual(breaches, []);
 });
 
+// What a part hands down through a context is one object while what it holds stays the same,
+// kept with `useMemo`, so every piece that reads it draws again only when something it reads has
+// changed. An object or a list built in the value itself is new at every render.
+test("no part builds the value of a context at every render", () => {
+  assert.deepEqual(found(/\bvalue=\{\s*[{[]/), []);
+});
+
 // A label in capitals takes `textClasses.capitals`, and never types the label style and the
 // capitals again. The parts of a list keep their own copy for now.
 test("no part types the label in capitals again", () => {
