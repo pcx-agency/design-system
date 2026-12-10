@@ -3,6 +3,21 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { classNames } from "../class-names.ts";
 
+import {
+  IconKeyBackspace,
+  IconKeyCommand,
+  IconKeyControl,
+  IconKeyDown,
+  IconKeyEnter,
+  IconKeyEscape,
+  IconKeyLeft,
+  IconKeyOption,
+  IconKeyRight,
+  IconKeyShift,
+  IconKeyTab,
+  IconKeyUp,
+} from "./icons.tsx";
+
 // The keys that show a sign in place of a word. A caller names the key, and the Key draws its
 // sign and gives a screen reader its name, so nobody types a sign by hand or forgets the name.
 export type KeySign =
@@ -19,56 +34,21 @@ export type KeySign =
   | "left"
   | "right";
 
-// Each sign with the name a screen reader says, and its drawing on the grid of 16 of the icons.
-// A font draws these signs thin and small, and each system draws them from another font, or
-// not at all, so the Key draws them itself. The drawing of a sign stands about 10 pixels tall,
-// the height of a capital of the code font beside it, with the stroke of the icons.
-const signs: Record<KeySign, { name: string; path: string }> = {
-  // Four loops around a square, the sign of the Command key of a Mac.
-  command: {
-    name: "Command",
-    path: "M9.75 4.5v7a1.75 1.75 0 1 0 1.75-1.75h-7a1.75 1.75 0 1 0 1.75 1.75v-7a1.75 1.75 0 1 0-1.75 1.75h7a1.75 1.75 0 1 0-1.75-1.75",
-  },
-  // A hollow arrow that points up.
-  shift: {
-    name: "Shift",
-    path: "M8 2.75 13 8.25h-2.75v5h-4.5v-5H3z",
-  },
-  // A line that turns down from the top to the bottom, beside a short line at the top.
-  option: {
-    name: "Option",
-    path: "M2.75 3.25h3.5l3.5 9.5h3.5M9.5 3.25h3.75",
-  },
-  // A chevron that points up.
-  control: {
-    name: "Control",
-    path: "M3.25 10.5 8 5l4.75 5.5",
-  },
-  // A line that comes down and turns back to the start, with its arrow.
-  enter: {
-    name: "Enter",
-    path: "M13.25 3.25V8a1.5 1.5 0 0 1-1.5 1.5h-9M5.75 6.5l-3 3 3 3",
-  },
-  // A key that points to the start, with a cross in it.
-  backspace: {
-    name: "Backspace",
-    path: "M5.5 3.25h7a1.5 1.5 0 0 1 1.5 1.5v6.5a1.5 1.5 0 0 1-1.5 1.5h-7L2 8zM7.75 6l4 4M11.75 6l-4 4",
-  },
-  // An arrow that points to the end, up against a bar.
-  tab: {
-    name: "Tab",
-    path: "M2.75 8h8.5M8 4.75 11.25 8 8 11.25M13.25 3.25v9.5",
-  },
-  // A broken circle, with an arrow out of its gap to the top start corner.
-  escape: {
-    name: "Escape",
-    path: "M8.75 3.75a4.75 4.75 0 1 1-5 5M2.75 6V2.75H6M3 3l5 5",
-  },
-  // The four arrows.
-  up: { name: "Up arrow", path: "M8 13.25V2.75M3.75 7 8 2.75 12.25 7" },
-  down: { name: "Down arrow", path: "M8 2.75v10.5M3.75 9 8 13.25 12.25 9" },
-  left: { name: "Left arrow", path: "M13.25 8H2.75M7 3.75 2.75 8 7 12.25" },
-  right: { name: "Right arrow", path: "M2.75 8h10.5M9 3.75 13.25 8 9 12.25" },
+// Each sign with the name a screen reader says, and its mark, which the set of icons draws on
+// its grid of 16 with the stroke of every mark.
+const signs: Record<KeySign, { name: string; mark: typeof IconKeyCommand }> = {
+  command: { name: "Command", mark: IconKeyCommand },
+  shift: { name: "Shift", mark: IconKeyShift },
+  option: { name: "Option", mark: IconKeyOption },
+  control: { name: "Control", mark: IconKeyControl },
+  enter: { name: "Enter", mark: IconKeyEnter },
+  backspace: { name: "Backspace", mark: IconKeyBackspace },
+  tab: { name: "Tab", mark: IconKeyTab },
+  escape: { name: "Escape", mark: IconKeyEscape },
+  up: { name: "Up arrow", mark: IconKeyUp },
+  down: { name: "Down arrow", mark: IconKeyDown },
+  left: { name: "Left arrow", mark: IconKeyLeft },
+  right: { name: "Right arrow", mark: IconKeyRight },
 };
 
 export type KeyProps = Omit<ComponentProps<"kbd">, "children"> &
@@ -99,6 +79,8 @@ export const Key = function Key({
   children,
   ...props
 }: KeyProps) {
+  const shown = sign === undefined ? undefined : signs[sign];
+  const Sign = shown?.mark;
   return (
     <kbd
       data-slot="key"
@@ -107,28 +89,15 @@ export const Key = function Key({
         className,
       )}
       {...props}>
-      {sign === undefined ? (
+      {shown === undefined || Sign === undefined ? (
         children
       ) : (
         <Fragment>
           {/* The box of a sign is the box of an icon, 16 pixels, whose drawing keeps clear of
               its edges, so the box gives back 4 pixels at each side and a key of one sign is a
               square, as a key of one letter is. */}
-          <svg
-            data-slot="key-sign"
-            width={16}
-            height={16}
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="-mx-1 shrink-0">
-            <path d={signs[sign].path} />
-          </svg>
-          <span className="sr-only">{signs[sign].name}</span>
+          <Sign data-slot="key-sign" className="-mx-1 shrink-0" />
+          <span className="sr-only">{shown.name}</span>
         </Fragment>
       )}
     </kbd>

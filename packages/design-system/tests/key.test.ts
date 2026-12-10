@@ -37,6 +37,12 @@ const pixelsOf = function pixelsOf(classes: string[], prefix: string) {
 };
 
 const key = partSource("Key");
+
+// The set of icons, which draws the signs of the keys on the props every mark shares.
+const icons = readFileSync(
+  new URL("../source/components/icons.tsx", import.meta.url),
+  "utf8",
+);
 const group = partSource("KeyGroup");
 const keyClasses = key.split(/[\s"]+/);
 const groupClasses = group.split(/[\s"]+/);
@@ -107,11 +113,15 @@ test("a key is named by its sign, and the key draws the sign and reads its name"
   assert.match(source, /sign: KeySign;\s+children\?: never;/);
   assert.match(source, /sign\?: undefined;/);
   assert.doesNotMatch(source, /\blabel\b/);
-  assert.match(key, /<svg\b[\s\S]*?aria-hidden="true"/);
+  // The sign is a mark of the set, hidden from a screen reader as every mark is, and the name
+  // stands beside it, unseen.
   assert.match(
     key,
-    /<span className="sr-only">\{signs\[sign\]\.name\}<\/span>/,
+    /<Sign data-slot="key-sign" className="-mx-1 shrink-0" \/>/,
   );
+  assert.match(icons, /"aria-hidden": true,/);
+  assert.match(key, /<span className="sr-only">\{shown\.name\}<\/span>/);
+  assert.doesNotMatch(source, /<svg\b|<path\b/);
   // No sign is typed as text anywhere in the part.
   assert.doesNotMatch(source, /[\u2190-\u21ff\u2300-\u23ff]/);
 });
@@ -143,29 +153,34 @@ test("every sign a tool needs is drawn, with a name a screen reader says", () =>
     assert.match(
       source,
       new RegExp(
-        `\\b${name}: \\{\\s*name: "[A-Z][a-z]+(?: arrow)?",\\s*path: "M[^"]+",?\\s*\\}`,
+        `\\b${name}: \\{\\s*name: "[A-Z][a-z]+(?: arrow)?",\\s*mark: IconKey[A-Z][a-z]+,?\\s*\\}`,
       ),
       name,
     );
   }
 });
 
+// The marks of the signs in the set: each one's code, from its line to the next mark.
+const signMarks = [
+  ...icons.matchAll(
+    /^export const (IconKey\w+) = function \1[\s\S]*?(?=^\/\/|(?![\s\S]))/gm,
+  ),
+].map(([code = "", name = ""]) => ({ name, code }));
+
 test("a sign is drawn on the grid of the icons, with their stroke, at the height of a capital", () => {
-  const icons = readFileSync(
-    new URL("../source/components/icons.tsx", import.meta.url),
-    "utf8",
-  );
   const { box, stroke, giveBack } = measures.sign;
+  // The props every mark shares hold the box and the stroke, and each sign takes them whole.
+  assert.match(icons, new RegExp(`"width": ${box},`));
+  assert.match(icons, new RegExp(`"height": ${box},`));
+  assert.match(icons, new RegExp(`"viewBox": "0 0 ${box} ${box}"`));
   assert.match(icons, new RegExp(`"strokeWidth": ${stroke},`));
-  assert.match(icons, /"viewBox": "0 0 16 16"/);
-  assert.match(key, new RegExp(`width=\\{${box}\\}`));
-  assert.match(key, new RegExp(`height=\\{${box}\\}`));
-  assert.match(key, new RegExp(`viewBox="0 0 ${box} ${box}"`));
-  assert.match(key, new RegExp(`strokeWidth=\\{${stroke}\\}`));
-  assert.match(key, /strokeLinecap="round"/);
-  assert.match(key, /strokeLinejoin="round"/);
-  assert.match(key, /stroke="currentColor"/);
-  assert.match(key, /fill="none"/);
+  assert.match(icons, /"strokeLinecap": "round",/);
+  assert.match(icons, /"strokeLinejoin": "round",/);
+  assert.equal(signMarks.length, measures.sign.count);
+  for (const { name, code } of signMarks) {
+    assert.match(code, /<svg \{\.\.\.propsMark\} \{\.\.\.props\}>/, name);
+    assert.match(source, new RegExp(`mark: ${name}\\b`), name);
+  }
   // The box gives back its room at each side, so a key of one sign is a square.
   assert.ok(keyClasses.includes(`-mx-${giveBack / measures.unit}`));
   assert.ok(
@@ -173,7 +188,11 @@ test("a sign is drawn on the grid of the icons, with their stroke, at the height
       measures.width,
   );
   // Every point of a drawing stays inside the box, clear of its edge by the half stroke.
-  for (const [, path = ""] of source.matchAll(/path: "([^"]+)"/g)) {
+  const paths = signMarks.flatMap(({ code }) =>
+    [...code.matchAll(/<path d="([^"]+)"/g)].map(([, path = ""]) => path),
+  );
+  assert.equal(paths.length, measures.sign.count);
+  for (const path of paths) {
     let x = 0;
     let y = 0;
     for (const [, command = "", list = ""] of path.matchAll(
