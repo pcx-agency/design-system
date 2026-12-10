@@ -83,21 +83,21 @@ export const accordionStates: readonly AccordionState[] = [
     name: "Open",
     description:
       "The chevron points up and takes the ink, and the answer takes the height of its words.",
-    code: "defaultValue",
+    code: `defaultValue={["${firstQuestion.value}"]}`,
   },
   {
     key: "hover",
     name: "Hover",
     description:
       "No fill appears under the pointer: the chevron takes the ink, and it is the only change.",
-    code: "hover",
+    code: "AccordionTrigger",
   },
   {
     key: "focus",
     name: "Focus",
     description:
       "The trigger draws a rounded outline in the focus color inside the row, clear of its words.",
-    code: "focus-visible",
+    code: "outline-focus",
   },
   {
     key: "disabled",

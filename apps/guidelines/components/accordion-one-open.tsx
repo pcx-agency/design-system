@@ -26,7 +26,7 @@ export const AccordionOneOpen = function AccordionOneOpen() {
         </Readout>
       }>
       <Accordion value={value} onValueChange={setValue}>
-        <AccordionQuestions />
+        <AccordionQuestions sectionId="one-open" />
       </Accordion>
     </Section>
   );
