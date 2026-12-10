@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { DrawerDirections } from "../../../components/drawer-directions";
 import { DrawerInUse } from "../../../components/drawer-in-use";
 import { DrawerOpening } from "../../../components/drawer-opening";
 import { DrawerRules } from "../../../components/drawer-rules";
+import { DrawerSides } from "../../../components/drawer-sides";
 import { DrawerSnapPoints } from "../../../components/drawer-snap-points";
 import { DrawerStates } from "../../../components/drawer-states";
 import { PageFrame } from "../../../components/page-frame";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { id: "directions", name: "Directions" },
+  { id: "sides", name: "Sides" },
   { id: "snap-points", name: "Snap points" },
   { id: "states", name: "States" },
   { id: "in-use", name: "In use" },
@@ -26,7 +26,7 @@ const DrawerPage = function DrawerPage() {
     <PageFrame current="/components" links={links}>
       <DrawerOpening />
       <Band />
-      <DrawerDirections />
+      <DrawerSides />
       <DrawerSnapPoints />
       <DrawerStates />
       <DrawerInUse />
