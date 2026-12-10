@@ -5,4 +5,7 @@ export const deviceMeasures = {
   hatch: { tile: 10 },
   // The width of a ring or a dot, and of the ring of the ground around a dot, in pixels.
   point: { size: 12, ring: 3 },
+  // In units of space: the room between two strokes, and the height of a long stroke. Every
+  // long stroke is the fifth.
+  tick: { units: 2, height: 3, long: 5 },
 } as const;

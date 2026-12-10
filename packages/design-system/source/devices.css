@@ -2,8 +2,8 @@
    Each one reads the role variables from theme.css, so it follows the theme.
    The weight of a line and the length of a dash come from the layout tokens in theme.css.
    Import this file after tailwindcss and theme.css.
-   No gradient is used for color: the only gradients here have hard stops and draw a dash or a
-   hatch. */
+   No gradient is used for color: the only gradients here have hard stops and draw a dash, a
+   hatch or a tick. */
 
 /* Hatch: thin diagonal strokes over the margin fill. Fixed to the window, so
    the margins and the bands share one pattern as the page scrolls.
@@ -236,5 +236,30 @@
   );
   background-size: var(--line-hairline) var(--line-dash);
   background-repeat: repeat-y;
+  background-position: left top;
+}
+
+/* Tick: short strokes that hang from a line that measures, one at every second unit of space,
+   and a long one at every fifth step. It goes on a block right under the line. The block is
+   three units of space tall: a long stroke takes all of it, and a short one half.
+   A figure may set --tick-step, the room between two strokes, and --tick-color.
+   The gradients are plain ones that repeat as tiles, as the dash is drawn. */
+@utility ticks {
+  height: calc(var(--spacing) * 3);
+  background-image:
+    linear-gradient(
+      to right,
+      var(--tick-color, var(--role-frame-ink)) var(--line-hairline),
+      transparent 0
+    ),
+    linear-gradient(
+      to right,
+      var(--tick-color, var(--role-strong-line)) var(--line-hairline),
+      transparent 0
+    );
+  background-size:
+    calc(var(--tick-step, calc(var(--spacing) * 2)) * 5) 100%,
+    var(--tick-step, calc(var(--spacing) * 2)) 50%;
+  background-repeat: repeat-x;
   background-position: left top;
 }

@@ -20,6 +20,8 @@ const rulesOf = function rulesOf(name: string) {
   return stylesheet.slice(start, stylesheet.indexOf("\n}", start));
 };
 
+const unit = "var(--spacing)";
+
 test("the tile of the hatch is its measure", () => {
   const { tile } = deviceMeasures.hatch;
   assert.ok(rulesOf("hatch").includes(`background-size: ${tile}px ${tile}px;`));
@@ -42,6 +44,15 @@ test("the ring and the dot are one size, and the dot stands in a ring of the gro
   // The fill of the dot is a border, which a system that forces its colors keeps.
   assert.ok(dot.includes(`border: calc(${size}px / 2) solid currentColor;`));
   assert.doesNotMatch(dot, /background/);
+});
+
+test("a tick stands at every step of its measure, and every fifth is long", () => {
+  const { units, height, long } = deviceMeasures.tick;
+  const rules = rulesOf("ticks");
+  const step = `var(--tick-step, calc(${unit} * ${units}))`;
+  assert.ok(rules.includes(`height: calc(${unit} * ${height});`));
+  assert.ok(rules.includes(`calc(${step} * ${long}) 100%,`));
+  assert.ok(rules.includes(`${step} 50%;`));
 });
 
 test("no device has a glow or a soft shadow: a ring has hard edges", () => {
