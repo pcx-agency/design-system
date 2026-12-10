@@ -108,6 +108,20 @@ test("a circle is the pill and a square is the corner of a control", () => {
   assert.ok(!source.includes("rounded-full"));
 });
 
+test("the picture and the letter take the corner of the avatar whole, its radius and its shape", () => {
+  // A square avatar is a squircle with a larger radius where the browser draws one. A picture
+  // that took the radius alone was drawn nearly round inside it, and the ground showed at its
+  // corners. Every piece that takes the radius of the avatar takes its shape with it.
+  const inherited = source.match(/rounded-\[inherit\]/g) ?? [];
+  assert.equal(inherited.length, 2);
+  for (const part of ["AvatarImage", "AvatarFallback"]) {
+    const start = source.indexOf(`export const ${part} =`);
+    const block = source.slice(start, source.indexOf("\nexport ", start + 1));
+    assert.match(block, /rounded-\[inherit\]/, part);
+    assert.match(block, /\[corner-shape:inherit\]/, part);
+  }
+});
+
 test("a hairline stands around the field, with no ring and no blend mode", () => {
   assert.equal(measures.line, 1, "a class `border` draws one pixel");
   assert.ok(base.includes("border"));

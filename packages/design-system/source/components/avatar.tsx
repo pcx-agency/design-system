@@ -140,7 +140,9 @@ export type AvatarImageProps = Omit<
 // The picture of the person. Base UI loads it off-screen and puts it in only once it has
 // loaded, so the letter stands until then and stays if it fails. Its text for a screen reader
 // is empty by default, because the avatar names the person; a caller who uses it alone passes
-// `alt`.
+// `alt`. It takes the corner of the avatar whole, its radius and its shape: where the browser
+// draws a squircle, a square avatar has a larger radius, and a picture that took that radius
+// alone would be drawn nearly round inside it.
 export const AvatarImage = function AvatarImage({
   className,
   ...props
@@ -150,7 +152,7 @@ export const AvatarImage = function AvatarImage({
       data-slot="avatar-image"
       alt=""
       className={classNames(
-        "aspect-square size-full rounded-[inherit] object-cover",
+        "aspect-square size-full rounded-[inherit] object-cover [corner-shape:inherit]",
         className,
       )}
       {...props}
@@ -170,6 +172,7 @@ export type PropsForAvatarFallback = Omit<
 // capital, such as "L". One letter reads at every size, and two crowd a circle of 32 pixels. It
 // stands in the middle of the field of the avatar, the ink at 10 percent, which holds it at AA
 // in both themes. It is hidden from a screen reader, which hears the name of the avatar instead.
+// It takes the corner of the avatar whole, its radius and its shape, as the picture does.
 export const AvatarFallback = function AvatarFallback({
   className,
   ...props
@@ -179,7 +182,7 @@ export const AvatarFallback = function AvatarFallback({
       data-slot="avatar-fallback"
       aria-hidden="true"
       className={classNames(
-        "flex size-full items-center justify-center rounded-[inherit]",
+        "flex size-full items-center justify-center rounded-[inherit] [corner-shape:inherit]",
         letterClasses,
         toneClasses,
         className,
