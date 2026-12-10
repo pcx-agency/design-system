@@ -2,6 +2,9 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels.
+
+import { strengths } from "../strengths.ts";
+
 import { menuMeasures } from "./menu-measures.ts";
 
 export const emptyMeasures = {
@@ -21,7 +24,7 @@ export const emptyMeasures = {
   tile: 48,
   mark: 24,
   // The field of the tile: the ink of its color, at this share, as on the Avatar and the Item.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // The brand colors a tile takes.
   colors: 4,
   // The dashed hairline of the outline variant.

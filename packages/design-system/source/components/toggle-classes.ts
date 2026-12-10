@@ -36,7 +36,7 @@ export const toggleInk = "text-(color:--toggle-ink)";
 
 // The wash of the ink of the color under the pointer, which a pressed toggle doesn't take.
 export const toggleWash =
-  "hover:bg-(color:--toggle-ink)/10 data-pressed:hover:bg-(color:--toggle-fill)";
+  "hover:bg-(color:--toggle-ink)/quiet data-pressed:hover:bg-(color:--toggle-fill)";
 
 // The quiet ink of a toggle that stands on the ground of the theme: the muted ink.
 const quietOnGround = "[--toggle-quiet-ink:var(--role-muted-ink)]";
@@ -53,18 +53,18 @@ const quietOnGround = "[--toggle-quiet-ink:var(--role-muted-ink)]";
 // They come from the color, not from the theme, so a toggle on a field that stays dark or
 // light keeps its letters and its line in reach of that field.
 export const toggleColors = {
-  "deep-tech-purple": `[--toggle-fill:var(--role-deep-tech-purple-fill)] [--toggle-fill-ink:var(--role-deep-tech-purple-fill-ink)] [--toggle-ink:var(--role-deep-tech-purple-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-deep-tech-purple-ink)_40%,transparent)]`,
-  "electric-blue": `[--toggle-fill:var(--role-electric-blue-fill)] [--toggle-fill-ink:var(--role-electric-blue-fill-ink)] [--toggle-ink:var(--role-electric-blue-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-electric-blue-ink)_40%,transparent)]`,
-  "digital-pink": `[--toggle-fill:var(--role-digital-pink-fill)] [--toggle-fill-ink:var(--role-digital-pink-fill-ink)] [--toggle-ink:var(--role-digital-pink-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-digital-pink-ink)_40%,transparent)]`,
-  "innovation-yellow": `[--toggle-fill:var(--role-innovation-yellow-fill)] [--toggle-fill-ink:var(--role-innovation-yellow-fill-ink)] [--toggle-ink:var(--role-innovation-yellow-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-innovation-yellow-ink)_40%,transparent)]`,
+  "deep-tech-purple": `[--toggle-fill:var(--role-deep-tech-purple-fill)] [--toggle-fill-ink:var(--role-deep-tech-purple-fill-ink)] [--toggle-ink:var(--role-deep-tech-purple-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-deep-tech-purple-ink)_var(--opacity-line),transparent)]`,
+  "electric-blue": `[--toggle-fill:var(--role-electric-blue-fill)] [--toggle-fill-ink:var(--role-electric-blue-fill-ink)] [--toggle-ink:var(--role-electric-blue-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-electric-blue-ink)_var(--opacity-line),transparent)]`,
+  "digital-pink": `[--toggle-fill:var(--role-digital-pink-fill)] [--toggle-fill-ink:var(--role-digital-pink-fill-ink)] [--toggle-ink:var(--role-digital-pink-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-digital-pink-ink)_var(--opacity-line),transparent)]`,
+  "innovation-yellow": `[--toggle-fill:var(--role-innovation-yellow-fill)] [--toggle-fill-ink:var(--role-innovation-yellow-fill-ink)] [--toggle-ink:var(--role-innovation-yellow-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-innovation-yellow-ink)_var(--opacity-line),transparent)]`,
   // The ink of the theme: light in the dark theme, dark in the light one.
-  "ink": `[--toggle-fill:var(--role-ink)] [--toggle-fill-ink:var(--role-ground)] [--toggle-ink:var(--role-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-ink)_40%,transparent)]`,
+  "ink": `[--toggle-fill:var(--role-ink)] [--toggle-fill-ink:var(--role-ground)] [--toggle-ink:var(--role-ink)] ${quietOnGround} [--toggle-line:color-mix(in_srgb,var(--role-ink)_var(--opacity-line),transparent)]`,
   // The two inks that stay the same in every theme, for a toggle on a color field. Their
   // quiet ink is the ink itself, thinned.
   "dark-ink":
-    "[--toggle-fill:var(--role-dark-ink)] [--toggle-fill-ink:var(--role-light-ink)] [--toggle-ink:var(--role-dark-ink)] [--toggle-quiet-ink:color-mix(in_srgb,var(--role-dark-ink)_72%,transparent)] [--toggle-line:color-mix(in_srgb,var(--role-dark-ink)_40%,transparent)]",
+    "[--toggle-fill:var(--role-dark-ink)] [--toggle-fill-ink:var(--role-light-ink)] [--toggle-ink:var(--role-dark-ink)] [--toggle-quiet-ink:color-mix(in_srgb,var(--role-dark-ink)_72%,transparent)] [--toggle-line:color-mix(in_srgb,var(--role-dark-ink)_var(--opacity-line),transparent)]",
   "light-ink":
-    "[--toggle-fill:var(--role-light-ink)] [--toggle-fill-ink:var(--role-dark-ink)] [--toggle-ink:var(--role-light-ink)] [--toggle-quiet-ink:color-mix(in_srgb,var(--role-light-ink)_72%,transparent)] [--toggle-line:color-mix(in_srgb,var(--role-light-ink)_40%,transparent)]",
+    "[--toggle-fill:var(--role-light-ink)] [--toggle-fill-ink:var(--role-dark-ink)] [--toggle-ink:var(--role-light-ink)] [--toggle-quiet-ink:color-mix(in_srgb,var(--role-light-ink)_72%,transparent)] [--toggle-line:color-mix(in_srgb,var(--role-light-ink)_var(--opacity-line),transparent)]",
 } as const;
 
 // The look of a toggle, as classes.

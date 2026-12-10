@@ -8,6 +8,8 @@ import { themeDocument, themes } from "../source/outputs.ts";
 import { statuses } from "../source/statuses.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // The classes of the alert, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
   return readFileSync(
@@ -84,7 +86,7 @@ const shapeOf = function shapeOf(theme: (typeof themes)[number], key: string) {
 };
 
 test("the shape is a field of the ink at 10 percent, a hairline at 24, and the corner of a control", () => {
-  assert.ok(root.includes(`bg-current/${measures.field.wash}`));
+  assert.ok(root.includes(`bg-current/${keyForShare(measures.field.wash)}`));
   assert.ok(root.includes("border"));
   assert.ok(root.includes(`border-current/${measures.field.line}`));
   assert.ok(root.includes("rounded-control"));
@@ -113,7 +115,7 @@ test("the status stands in the tile that the Toast shares, first in the row", ()
   );
   assert.ok(
     shared.includes(
-      `bg-current/${measures.tile.wash.dark} light:bg-current/${measures.tile.wash.light}`,
+      `bg-current/${keyForShare(measures.tile.wash.dark)} light:bg-current/${keyForShare(measures.tile.wash.light)}`,
     ),
   );
   assert.equal(pixelsOf(root, "gap-x"), measures.tile.gap);

@@ -82,7 +82,7 @@ const edgeOf = function edgeOf(
 // class carries the continuous shape of the corner, which a class for one side does not.
 const classesForDay = classNames(
   buttonClasses.disabled,
-  "group/day relative size-10 p-0 text-center data-[look=between]:before:absolute data-[look=between]:before:inset-x-0 data-[look=between]:before:inset-y-0.5 data-[look=between]:before:bg-ink/10 data-edge:before:absolute data-edge:before:inset-y-0.5 data-edge:before:w-1/2 data-edge:before:bg-ink/10 data-[edge=end]:before:start-0 data-[edge=end]:first:before:hidden data-[edge=start]:before:end-0 data-[edge=start]:last:before:hidden",
+  "group/day relative size-10 p-0 text-center data-[look=between]:before:absolute data-[look=between]:before:inset-x-0 data-[look=between]:before:inset-y-0.5 data-[look=between]:before:bg-ink/quiet data-edge:before:absolute data-edge:before:inset-y-0.5 data-edge:before:w-1/2 data-edge:before:bg-ink/quiet data-[edge=end]:before:start-0 data-[edge=end]:first:before:hidden data-[edge=start]:before:end-0 data-[edge=start]:last:before:hidden",
   "data-[look=between]:first:before:rounded-control data-[look=between]:first:before:rounded-e-none data-[look=between]:last:before:rounded-control data-[look=between]:last:before:rounded-s-none",
   "data-[look=between]:has-[+[data-hidden]]:before:rounded-control data-[look=between]:has-[+[data-hidden]]:before:rounded-s-none [[data-hidden]+&]:data-[look=between]:before:rounded-control [[data-hidden]+&]:data-[look=between]:before:rounded-e-none",
   "data-[edge=start]:has-[+[data-hidden]]:before:hidden [[data-hidden]+&]:data-[edge=end]:before:hidden",
@@ -104,8 +104,8 @@ const classesForDay = classNames(
 const classesForDayButton = classNames(
   buttonClasses.focus,
   "relative mx-auto flex size-9 items-center justify-center rounded-control text-small text-ink tabular-nums transition-colors duration-motion select-none before:absolute before:-inset-0.5 focus-visible:outline-offset-focus-in-2 motion-reduce:transition-none [--day-mark:var(--role-electric-blue-ink)]",
-  "group-data-[look=rest]/day:hover:bg-ink/10 group-data-[look=between]/day:hover:bg-ink/10",
-  "group-data-[look=outside]/day:text-muted-ink group-data-[look=outside]/day:hover:bg-ink/10",
+  "group-data-[look=rest]/day:hover:bg-ink/quiet group-data-[look=between]/day:hover:bg-ink/quiet",
+  "group-data-[look=outside]/day:text-muted-ink group-data-[look=outside]/day:hover:bg-ink/quiet",
   "group-data-[look=chosen]/day:bg-electric-blue-fill group-data-[look=chosen]/day:text-electric-blue-fill-ink group-data-[look=chosen]/day:outline-electric-blue-fill-ink group-data-[look=chosen]/day:hover:bg-electric-blue-fill-strong group-data-[look=chosen]/day:focus-visible:outline-offset-focus-in-4 group-data-[look=chosen]/day:[--day-mark:var(--role-electric-blue-fill-ink)]",
   "after:pointer-events-none after:absolute after:inset-x-2.5 after:bottom-1.5 after:hidden after:h-0.5 after:rounded-pill after:bg-(--day-mark) group-data-today/day:font-semi-bold group-data-today/day:after:block",
 );

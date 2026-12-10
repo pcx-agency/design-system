@@ -2,6 +2,9 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels and strengths in percent.
+
+import { strengths } from "../strengths.ts";
+
 import { menuMeasures } from "./menu-measures.ts";
 
 export const itemMeasures = {
@@ -27,14 +30,14 @@ export const itemMeasures = {
     tile: 40,
     picture: 64,
     // The field of a tile: the ink of its color, at this share.
-    wash: 10,
+    wash: strengths.quiet.percent,
   },
   // The chevron after a value on a linked row.
   chevron: 16,
   // The room between two actions, or between a value and its chevron.
   actions: 8,
   // The wash of the ink under the pointer, on a row that is a link.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // How far the wash of a linked row reaches past the row at each side, and how far it keeps
   // from the dashed lines above and below: 12 pixels of room stand around what the row holds on
   // every side.

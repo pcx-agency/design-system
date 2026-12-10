@@ -51,7 +51,7 @@ const avatarColors = {
 // color of the ground, which the group names in `--avatar-ground`: there the field is solid, so
 // an avatar hides the part of the one under it, and no line shows through its field.
 export const avatarVariants = cva(
-  "group/avatar relative inline-flex shrink-0 items-center justify-center border bg-[color-mix(in_oklab,var(--avatar-ink)_10%,var(--avatar-ground,transparent))] align-middle select-none",
+  "group/avatar relative inline-flex shrink-0 items-center justify-center border bg-[color-mix(in_oklab,var(--avatar-ink)_var(--opacity-quiet),var(--avatar-ground,transparent))] align-middle select-none",
   {
     variants: {
       color: avatarColors,

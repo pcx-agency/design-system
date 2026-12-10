@@ -177,7 +177,7 @@ test("a chosen day is filled in Electric Blue with the corner of a control, and 
   );
   // The days between the ends take the wash behind their tile: as wide as the cell, as tall
   // as the tile, so a week of them is one bar.
-  assert.match(day, /data-\[look=between\]:before:bg-ink\/10/);
+  assert.match(day, /data-\[look=between\]:before:bg-ink\/quiet/);
   assert.match(day, /data-\[look=between\]:before:inset-x-0/);
   assert.match(day, /data-\[look=between\]:before:inset-y-0\.5/);
   assert.match(day, /data-edge:before:inset-y-0\.5/);

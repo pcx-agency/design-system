@@ -581,7 +581,7 @@ const classesForActionItem = classNames(
   "pointer-coarse:[&:has(>[data-slot=side-bar-action])>[data-slot=side-bar-link]_[data-slot=side-bar-end]]:opacity-100",
   "pointer-coarse:[&:has(>[data-slot=side-bar-action])>[data-slot=side-bar-link]]:pe-10",
   "[&:has(>[data-slot=side-bar-action])>[data-slot=side-bar-link]:not(:has([data-slot=side-bar-end]))]:pe-10",
-  "[&:has(>[data-slot=side-bar-action]:is(:hover,[data-popup-open]))>[data-slot=side-bar-link]:not([aria-current=page])]:bg-ink/6",
+  "[&:has(>[data-slot=side-bar-action]:is(:hover,[data-popup-open]))>[data-slot=side-bar-link]:not([aria-current=page])]:bg-ink/faint",
   "[&:has(>[data-slot=side-bar-action]:is(:hover,[data-popup-open]))>[data-slot=side-bar-link]]:text-ink",
 );
 
@@ -622,7 +622,7 @@ const classesForRow = classNames(
   buttonClasses.touch,
   buttonClasses.focus,
   buttonClasses.disabled,
-  "flex h-10 w-full min-w-0 items-center gap-2 rounded-control-in-1 px-3 text-start text-small font-semi-bold text-muted-ink transition-colors duration-motion select-none hover:bg-ink/6 hover:text-ink focus-visible:outline-offset-focus-in-2 active:bg-ink/10 active:text-ink data-popup-open:bg-ink/6 data-popup-open:text-ink motion-reduce:transition-none group-data-narrowed/side-bar:justify-center group-data-narrowed/side-bar:gap-0 group-data-narrowed/side-bar:px-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "flex h-10 w-full min-w-0 items-center gap-2 rounded-control-in-1 px-3 text-start text-small font-semi-bold text-muted-ink transition-colors duration-motion select-none hover:bg-ink/faint hover:text-ink focus-visible:outline-offset-focus-in-2 active:bg-ink/quiet active:text-ink data-popup-open:bg-ink/faint data-popup-open:text-ink motion-reduce:transition-none group-data-narrowed/side-bar:justify-center group-data-narrowed/side-bar:gap-0 group-data-narrowed/side-bar:px-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 );
 
 // The large row of the head and the foot: 48 pixels tall, for a tile or an Avatar of 32 and two
@@ -637,7 +637,7 @@ const classesForLarge =
 // its mark in the ink of Electric Blue. It is told at one look, and not by color alone: it is
 // the one row with a field at rest, and it says so to a screen reader too.
 const classesForCurrent =
-  "aria-[current=page]:bg-electric-blue-ink/10 aria-[current=page]:text-electric-blue-ink aria-[current=page]:hover:bg-electric-blue-ink/10 aria-[current=page]:hover:text-electric-blue-ink aria-[current=page]:active:bg-electric-blue-ink/16";
+  "aria-[current=page]:bg-electric-blue-ink/quiet aria-[current=page]:text-electric-blue-ink aria-[current=page]:hover:bg-electric-blue-ink/quiet aria-[current=page]:hover:text-electric-blue-ink aria-[current=page]:active:bg-electric-blue-ink/strong";
 
 // The box at the end of a row, where a count, an action or a chevron stands: 28 pixels, 8 from
 // the end of the row, so the three line up down the side bar, whichever a row has.
@@ -863,7 +863,7 @@ export const SideBarAction = function SideBarAction({
         buttonClasses.touch,
         buttonClasses.focus,
         buttonClasses.disabled,
-        "absolute end-2 top-1.5 flex size-7 items-center justify-center rounded-control-in-2 text-muted-ink opacity-0 transition-[opacity,background-color,color] duration-motion group-focus-within/side-bar-item:opacity-100 group-hover/side-bar-item:opacity-100 group-data-narrowed/side-bar:hidden hover:bg-ink/10 hover:text-ink focus-visible:outline-offset-focus-in-2 data-popup-open:bg-ink/10 data-popup-open:text-ink data-popup-open:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4",
+        "absolute end-2 top-1.5 flex size-7 items-center justify-center rounded-control-in-2 text-muted-ink opacity-0 transition-[opacity,background-color,color] duration-motion group-focus-within/side-bar-item:opacity-100 group-hover/side-bar-item:opacity-100 group-data-narrowed/side-bar:hidden hover:bg-ink/quiet hover:text-ink focus-visible:outline-offset-focus-in-2 data-popup-open:bg-ink/quiet data-popup-open:text-ink data-popup-open:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100 [&_svg]:pointer-events-none [&_svg]:size-4",
         className,
       )}
       {...props}

@@ -2,6 +2,9 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes and its props, and a test holds the two together, so a number here that the
 // component no longer draws fails `pnpm test`. Sizes are in pixels and strengths in percent.
+
+import { strengths } from "../strengths.ts";
+
 export const chartMeasures = {
   // The unit of space, which the classes of the chart count in.
   unit: 4,
@@ -20,7 +23,7 @@ export const chartMeasures = {
   // The square of a series in the legend and in the hint.
   mark: 8,
   // The wash under the line of an area.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // The room around the drawing, so a point at an edge stands whole.
   margin: 8,
   // The column of the axis up the start.

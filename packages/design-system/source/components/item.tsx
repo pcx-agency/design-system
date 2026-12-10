@@ -227,7 +227,7 @@ export const ItemLink = function ItemLink({
     props: mergeProps<"a">(
       {
         className: classNames(
-          "outline-hidden outline-focus after:absolute after:-inset-x-3 after:inset-y-1 after:rounded-control after:outline-focus after:transition-colors after:duration-motion hover:after:bg-ink/10 focus-visible:after:outline-(length:--line-strong) motion-reduce:after:transition-none pointer-coarse:after:min-h-11",
+          "outline-hidden outline-focus after:absolute after:-inset-x-3 after:inset-y-1 after:rounded-control after:outline-focus after:transition-colors after:duration-motion hover:after:bg-ink/quiet focus-visible:after:outline-(length:--line-strong) motion-reduce:after:transition-none pointer-coarse:after:min-h-11",
           className,
         ),
       },

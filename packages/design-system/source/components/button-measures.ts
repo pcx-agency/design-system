@@ -3,6 +3,7 @@
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
 import { layout } from "../../generated/layout.ts";
+import { strengths } from "../strengths.ts";
 
 export const buttonMeasures = {
   // The unit of space, which the classes of the button count in.
@@ -21,10 +22,10 @@ export const buttonMeasures = {
   // The line around the button.
   line: 1,
   // The line of the outline look: its ink, at this share.
-  strength: 40,
+  strength: strengths.line.percent,
   // The wash of the ink: under the pointer on a quiet look and at rest on the secondary look,
   // then the secondary look under the pointer.
-  washes: { quiet: 10, strong: 16 },
+  washes: { quiet: strengths.quiet.percent, strong: strengths.strong.percent },
   // How far the button moves down while it is pressed.
   nudge: 1,
   // How long the button takes to change color.

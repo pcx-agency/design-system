@@ -12,7 +12,7 @@ import { badgeMeasures as measures } from "../source/components/badge-measures.t
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { baseOf } from "./source-classes.ts";
+import { baseOf, keyForShare, shareForKey } from "./source-classes.ts";
 
 // The classes of the badge, read from its source: a test can't run the component itself.
 const source = readFileSync(
@@ -145,8 +145,8 @@ const mixOnto = function mixOnto(
 
 // The strengths of the washes the badge names for its ink: at rest in the soft look, and
 // under the pointer in the soft and outline looks.
-const washes = [...source.matchAll(/bg-\(color:--badge-ink\)\/(\d+)/g)].map(
-  (match) => Number(match[1]) / 100,
+const washes = [...source.matchAll(/bg-\(color:--badge-ink\)\/(\w+)/g)].map(
+  (match) => shareForKey(match[1] ?? "") / 100,
 );
 
 // The two inks that stay the same in every theme stand on their own field, not on the ground.
@@ -180,7 +180,7 @@ test("the soft look of each color reaches AA on its wash, in each theme", () => 
 
 test("the outline of every color reads its ink for the line, the letters and the dot", () => {
   const outline = classesOf("outline");
-  assert.ok(outline.includes("border-(color:--badge-ink)/40"));
+  assert.ok(outline.includes("border-(color:--badge-ink)/line"));
   assert.ok(outline.includes("text-(color:--badge-ink)"));
   assert.ok(outline.includes("[--badge-dot:var(--badge-ink)]"));
   for (const name of ["--badge-line", "--badge-quiet-ink", "--badge-dot-ink"]) {
@@ -272,18 +272,20 @@ test("the line of the outline look and the washes are the shares of the measures
   assert.equal(measures.line, 1, "a class `border` draws one pixel");
   assert.ok(
     classesOf("outline").includes(
-      `border-(color:--badge-ink)/${measures.strength}`,
+      `border-(color:--badge-ink)/${keyForShare(measures.strength)}`,
     ),
   );
-  assert.ok(classesOf("soft").includes(`bg-(color:--badge-ink)/${quiet}`));
+  assert.ok(
+    classesOf("soft").includes(`bg-(color:--badge-ink)/${keyForShare(quiet)}`),
+  );
   assert.ok(
     classesOf("soft").includes(
-      `[&:is(a,button)]:hover:bg-(color:--badge-ink)/${strong}`,
+      `[&:is(a,button)]:hover:bg-(color:--badge-ink)/${keyForShare(strong)}`,
     ),
   );
   assert.ok(
     classesOf("outline").includes(
-      `[&:is(a,button)]:hover:bg-(color:--badge-ink)/${quiet}`,
+      `[&:is(a,button)]:hover:bg-(color:--badge-ink)/${keyForShare(quiet)}`,
     ),
   );
 });

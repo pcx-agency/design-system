@@ -3,6 +3,7 @@
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
 import { layout } from "../../generated/layout.ts";
+import { strengths } from "../strengths.ts";
 
 export const measuresForCheck = {
   // The unit of space, which the classes of the check box count in.
@@ -16,7 +17,7 @@ export const measuresForCheck = {
   // The press a touch screen takes, each way.
   touch: 44,
   // The wash under the pointer on a control that is off: its ink, at this share.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // How long the box takes to change color.
   motion: layout.durations.motion.milliseconds,
 } as const;

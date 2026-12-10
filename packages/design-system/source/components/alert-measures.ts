@@ -2,14 +2,22 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, shares in percent and contrast in a ratio to one.
+
+import { strengths } from "../strengths.ts";
+
 export const alertMeasures = {
   // The unit of space, which the classes of the alert count in.
   unit: 4,
   // The shape: the room inside it, the field and the hairline as shares of the ink of the status.
-  field: { padding: 20, wash: 10, line: 24 },
+  field: { padding: 20, wash: strengths.quiet.percent, line: 24 },
   // The tile of the status, the sign in it, the wash of the tile as a share of the ink of the
   // status in each theme, and the room between the tile and the title.
-  tile: { size: 28, mark: 16, wash: { light: 16, dark: 24 }, gap: 12 },
+  tile: {
+    size: 28,
+    mark: 16,
+    wash: { light: strengths.strong.percent, dark: 24 },
+    gap: 12,
+  },
   // The room above and below the title, so one line is as tall as the tile, and the room
   // between the title and the description.
   titleRoom: 2,

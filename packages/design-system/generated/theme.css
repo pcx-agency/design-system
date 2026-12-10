@@ -231,6 +231,14 @@
   --role-focus: var(--role-focus-on-light);
 }
 
+/* The strengths of a color, named after the slash of a color utility, as in bg-ink/quiet. */
+@theme static {
+  --opacity-faint: 6%;
+  --opacity-quiet: 10%;
+  --opacity-strong: 16%;
+  --opacity-line: 40%;
+}
+
 /* Typography: the families, the weights and one utility per text style, such as text-title. */
 @theme static {
   --font-sans: "Gilroy", ui-sans-serif, system-ui, sans-serif;

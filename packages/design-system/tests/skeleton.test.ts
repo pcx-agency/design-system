@@ -7,6 +7,8 @@ import { skeletonMeasures as measures } from "../source/components/skeleton-meas
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 const source = readFileSync(
   new URL("../source/components/skeleton.tsx", import.meta.url),
   "utf8",
@@ -20,7 +22,7 @@ const classes = text.split(" ");
 const code = source.replaceAll(/^\s*\/\/.*$/gm, "");
 
 test("the skeleton is a flat field in the ink at 10 percent, with the corner of a control", () => {
-  assert.ok(classes.includes(`bg-ink/${measures.wash}`));
+  assert.ok(classes.includes(`bg-ink/${keyForShare(measures.wash)}`));
   assert.ok(classes.includes("rounded-control"));
   assert.ok(!classes.includes("bg-muted"));
 });

@@ -3,6 +3,7 @@
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels, times in milliseconds and strengths in percent.
 import { layout } from "../../generated/layout.ts";
+import { strengths } from "../strengths.ts";
 
 export const badgeMeasures = {
   // The unit of space, which the classes of the badge count in.
@@ -20,10 +21,10 @@ export const badgeMeasures = {
   // The line around the badge.
   line: 1,
   // The line of the outline look: its ink, at this share.
-  strength: 40,
+  strength: strengths.line.percent,
   // The wash of the ink: at rest on the soft look and under the pointer on the outline look,
   // then the soft look under the pointer.
-  washes: { quiet: 10, strong: 16 },
+  washes: { quiet: strengths.quiet.percent, strong: strengths.strong.percent },
   // How long a badge that is a link or a button takes to change color.
   motion: layout.durations.motion.milliseconds,
   // The press a touch screen takes, each way, on a badge that is a link or a button.

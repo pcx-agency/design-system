@@ -2,6 +2,9 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels and strengths in percent.
+
+import { strengths } from "../strengths.ts";
+
 import { buttonMeasures } from "./button-measures.ts";
 
 export const tableMeasures = {
@@ -29,9 +32,9 @@ export const tableMeasures = {
   // The width of every line of the table: under the head, above the foot and between two rows.
   line: 1,
   // The wash of Electric Blue under a selected row, as under the current page of the Side bar.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // The wash of the ink under a row that answers the pointer, as under a row of the Side bar.
-  hover: 6,
+  hover: strengths.faint.percent,
   // The quiet line between two rows: Slate at 24 percent. The line of the head is Slate in full.
   quiet: 24,
   sort: {

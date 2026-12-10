@@ -7,6 +7,8 @@ import { chartMeasures as measures } from "../source/components/chart-measures.t
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
+import { keyForShare } from "./source-classes.ts";
+
 // Written against Recharts 3.8.0, with `react-is` 19.3.1 beside it. Recharts has its own names
 // for its elements and draws its own attributes, which the table of `parts.test.ts` can't see:
 // this test holds what the chart passes to it. The classes and the props are read from the
@@ -203,7 +205,12 @@ test("an area is its line with the wash of its color under it", () => {
   const area = partSource("Area");
   assert.match(area, /\{\.\.\.useLine\(dataKey\)\}/);
   assert.match(area, /fill=\{colorOf\(dataKey\)\}/);
-  assert.match(area, new RegExp(`fillOpacity=\\{${measures.wash / 100}\\}`));
+  assert.match(
+    area,
+    new RegExp(
+      `fillOpacity=\\{strengths\\.${keyForShare(measures.wash)}\\.percent / 100\\}`,
+    ),
+  );
   assert.doesNotMatch(source, /linearGradient|Gradient/);
 });
 

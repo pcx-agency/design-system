@@ -19,6 +19,7 @@ import {
 import type { TooltipContentProps } from "recharts";
 
 import { classNames } from "../class-names.ts";
+import { strengths } from "../strengths.ts";
 
 import { layerClasses } from "./layer.ts";
 
@@ -272,14 +273,15 @@ export type AreaProps = Omit<
   dataKey: string;
 };
 
-// A series drawn as its line, with the wash of its color under it: the color at 10 percent.
+// A series drawn as its line, with the wash of its color under it: the color at the quiet
+// strength.
 export const Area = function Area({ dataKey, ...props }: AreaProps) {
   return (
     <AreaPrimitive
       data-slot="chart-area"
       {...useLine(dataKey)}
       fill={colorOf(dataKey)}
-      fillOpacity={0.1}
+      fillOpacity={strengths.quiet.percent / 100}
       {...props}
       {...still}
     />

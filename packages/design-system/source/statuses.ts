@@ -8,6 +8,8 @@
 // Pink, a warning takes Innovation Yellow, a success takes Deep Tech Purple and a note takes
 // Electric Blue.
 
+import { strengths } from "./strengths.ts";
+
 export type Status = {
   key: string;
   name: string;
@@ -38,7 +40,7 @@ export const statuses: readonly Status[] = [
   },
 ];
 
-// The field behind a status is its ink at this strength. It holds for every status in every
-// theme, with no exception: the owner ruled on 2026-12-07 that a warning in the light theme
-// follows it too, though its ink there is a brown and its field is no longer yellow.
-export const statusWash = 0.1;
+// The field behind a status is its ink at the quiet strength. It holds for every status in
+// every theme, with no exception: the owner ruled on 2026-12-07 that a warning in the light
+// theme follows it too, though its ink there is a brown and its field is no longer yellow.
+export const statusWash = strengths.quiet.percent / 100;
