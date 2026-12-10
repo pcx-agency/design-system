@@ -87,7 +87,7 @@ export const collapsibleStates: readonly CollapsibleState[] = [
     name: "Focus",
     description:
       "The trigger is whatever the caller renders, so it draws its own focus outline. A Button draws the strong line in the focus color.",
-    code: "focus-visible",
+    code: "outline-focus",
   },
   {
     key: "disabled",
