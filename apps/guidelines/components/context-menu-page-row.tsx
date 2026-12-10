@@ -16,7 +16,7 @@ export const pageRowOpen = "bg-ink/10";
 type PropsForPageRow = {
   page: ProjectPage;
   className?: string;
-} & Pick<ContextMenuTriggerProps, "tabIndex">;
+} & Pick<ContextMenuTriggerProps, "tabIndex" | "onKeyDown">;
 
 // One page of the project, as the area a press opens a menu on: its name, and who changed it
 // last at the end.
@@ -24,10 +24,12 @@ export const PageRow = function PageRow({
   page,
   className = "",
   tabIndex,
+  onKeyDown,
 }: PropsForPageRow) {
   return (
     <ContextMenuTrigger
       tabIndex={tabIndex}
+      onKeyDown={onKeyDown}
       className={`${pageRowClasses} ${className}`}>
       <span className="text-body text-ink">{page.name}</span>
       <span className="text-small text-muted-ink">{page.edited}</span>
