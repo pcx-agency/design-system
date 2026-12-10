@@ -25,6 +25,9 @@ export const oneTimeCodeMeasures = {
   // The length of the separator between two groups, and the room on each side of it.
   separator: 8,
   gap: 8,
+  // The height of the press a touch screen takes on a character, the touch target of the system.
+  // The character keeps its width, so the target grows up and down only.
+  touch: buttonMeasures.touch,
   // How long the line takes to change color.
   motion: inputMeasures.motion,
   // The count of exported parts.

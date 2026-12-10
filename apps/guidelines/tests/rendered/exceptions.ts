@@ -183,7 +183,7 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
     page: "/components/one-time-code",
     match: "<input one-time-code-input>",
     reason:
-      "A character of a code is a field, 40 pixels high by decision, and the characters stand edge on edge.",
+      "A character of a code is a field, 40 pixels wide and high by decision. Its group takes a press above and below it, which this check doesn't count.",
   },
 ];
 
