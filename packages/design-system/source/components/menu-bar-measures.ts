@@ -6,6 +6,8 @@
 // Each menu of the bar is the Menu, so the unit, the panel, the room between the panel and its
 // trigger, the room to the edge of the window and the time of its motion are read from the
 // Menu's measures, never typed twice.
+import { strengths } from "../strengths.ts";
+
 import { menuMeasures } from "./menu-measures.ts";
 
 export const menuBarMeasures = {
@@ -16,7 +18,7 @@ export const menuBarMeasures = {
   // The room between two triggers, and between two lines of a bar that wraps.
   gap: 4,
   // The wash of the ink under the pointer and while its menu is open, in percent.
-  wash: 10,
+  wash: strengths.quiet.percent,
   // The press a touch screen takes on a trigger, each way.
   touch: 44,
   // The panel of a menu, which is the Menu's.

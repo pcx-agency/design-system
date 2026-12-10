@@ -2,6 +2,7 @@
 // takes the touch box, the focus outline and the disabled look from `buttonClasses` by name, so
 // each name is read as the classes it stands for.
 import { buttonClasses } from "../source/components/button-classes.ts";
+import { listClasses } from "../source/components/list-classes.ts";
 import { textClasses } from "../source/components/text-classes.ts";
 import { strengths } from "../source/strengths.ts";
 
@@ -15,10 +16,14 @@ const shared: Record<string, string> = Object.fromEntries([
     `textClasses.${key}`,
     value,
   ]),
+  ...Object.entries(listClasses).map(([key, value]) => [
+    `listClasses.${key}`,
+    value,
+  ]),
 ]);
 
 // A name of shared classes in a source, such as `textClasses.capitals`.
-const patternForShared = /\b(?:buttonClasses|textClasses)\.\w+\b/;
+const patternForShared = /\b(?:buttonClasses|textClasses|listClasses)\.\w+\b/;
 
 // The text of a list of class texts: quoted texts, template texts and names of shared classes,
 // joined by a space, in their order.
@@ -46,12 +51,12 @@ export const classesOf = function classesOf(code: string): string {
 export const writeOutShared = function writeOutShared(source: string): string {
   return source
     .replaceAll(
-      /`((?:[^`$]|\$\{textClasses\.\w+\})*)`/g,
+      /`((?:[^`$]|\$\{(?:textClasses|listClasses)\.\w+\})*)`/g,
       (whole, inner: string) =>
         inner.includes("${") ? `"${classesOf(whole)}"` : whole,
     )
     .replaceAll(
-      /(?<![\w.])textClasses\.\w+\b(?![\w}])/g,
+      /(?<![\w.])(?:textClasses|listClasses)\.\w+\b(?![\w}])/g,
       (name) => `"${shared[name] ?? name}"`,
     );
 };

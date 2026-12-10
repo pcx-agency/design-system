@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { buttonClasses } from "../source/components/button-classes.ts";
+import { listClasses } from "../source/components/list-classes.ts";
 
 // Every file of a part is read from the folder, so a new part is held to the same rules on the
 // day it is added. The comments are cut away first, so a note about a rule is not a breach.
@@ -188,21 +189,10 @@ test("no part types a time of motion", () => {
 });
 
 // A part that draws the touch box, the focus outline or the disabled look of the button takes it
-// from `buttonClasses` by name, and never types the classes again. The parts of a list keep
-// their own copy for now: another change takes their rows to one shared place.
-const listParts = new Set([
-  "combo-box.tsx",
-  "command.tsx",
-  "context-menu.tsx",
-  "menu-bar.tsx",
-  "menu.tsx",
-  "navigation-menu.tsx",
-  "select.tsx",
-]);
-
+// from `buttonClasses` by name, and never types the classes again, the parts of a list too.
 test("no part types the touch box, the focus outline or the disabled look of the button again", () => {
   const breaches = files
-    .filter(({ name }) => name !== "button-classes.ts" && !listParts.has(name))
+    .filter(({ name }) => name !== "button-classes.ts")
     .flatMap(({ name, code }) =>
       strings(code).flatMap((text) => {
         const names = text.split(/\s+/);
@@ -264,11 +254,46 @@ test("no part builds the value of a context at every render", () => {
   assert.deepEqual(found(/\bvalue=\{\s*[{[]/), []);
 });
 
+// The Menu, the Select, the Combo box and the Command take the row, the label, the column of
+// marks and the separator of a list from `listClasses` by name, and no file types a set of them
+// again, in any order and with any classes beside them.
+test("no part types a set of the classes of a list again", () => {
+  const sets = Object.entries(listClasses)
+    .map(([key, classes]) => ({ key, names: classes.split(" ") }))
+    .filter((set) => set.names.length >= 3);
+  const breaches = files
+    .filter(({ name }) => name !== "list-classes.ts")
+    .flatMap(({ name, code }) =>
+      strings(code).flatMap((text) => {
+        const typed = new Set(text.split(/\s+/));
+        return sets
+          .filter((set) => set.names.every((one) => typed.has(one)))
+          .map((set) => `${name}: types listClasses.${set.key}`);
+      }),
+    );
+  assert.deepEqual(breaches, []);
+  for (const name of [
+    "menu.tsx",
+    "select.tsx",
+    "combo-box.tsx",
+    "command.tsx",
+  ]) {
+    const code = files.find((file) => file.name === name)?.code ?? "";
+    for (const key of ["row", "rowInk", "label", "columnMark", "separator"]) {
+      assert.match(
+        code,
+        new RegExp(`\\blistClasses\\.${key}\\b`),
+        `${name} ${key}`,
+      );
+    }
+  }
+});
+
 // A label in capitals takes `textClasses.capitals`, and never types the label style and the
-// capitals again. The parts of a list keep their own copy for now.
+// capitals again, the parts of a list too, which take it through their label.
 test("no part types the label in capitals again", () => {
   const breaches = files
-    .filter(({ name }) => name !== "text-classes.ts" && !listParts.has(name))
+    .filter(({ name }) => name !== "text-classes.ts")
     .flatMap(({ name, code }) =>
       strings(code)
         .filter((text) => {
@@ -282,10 +307,14 @@ test("no part types the label in capitals again", () => {
 
 // The focus outline stands outside a part by the offset of the tokens, or inside it by one of
 // their insets, each a utility such as outline-offset-focus-in-2. The pill tab and the item of
-// the toggle group keep their own offsets of 1 and 0, which their files explain.
+// the toggle group keep their own offsets of 1 and 0, which their files explain. The Combo box
+// and the Command still type the offset of the outline around their field, which another change
+// takes to the token.
+const offsetTyped = new Set(["combo-box.tsx", "command.tsx"]);
+
 test("no part types the offset or an inset of the focus outline", () => {
   const typed = found(/(?:^|[\s"'`:])-?outline-offset-[2-9]\S*/).filter(
-    (line) => !listParts.has(line.slice(0, line.indexOf(":"))),
+    (line) => !offsetTyped.has(line.slice(0, line.indexOf(":"))),
   );
   assert.deepEqual(typed, []);
 });
@@ -312,6 +341,8 @@ const notParts: Record<string, string> = {
   "icons.tsx": "the marks the parts draw, which no part names as its own",
   "item-classes.ts": "the classes of the Item, which a server can call",
   "layer.ts": "the classes that every layer shares",
+  "list-classes.ts":
+    "the classes of the row, the label and the separator of a list, which a server can use",
   "one-time-code-classes.ts":
     "the classes of the One-time code, which a server can use",
   "pagination-state.ts":

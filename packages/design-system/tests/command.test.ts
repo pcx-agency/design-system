@@ -7,9 +7,12 @@ import { Autocomplete } from "@base-ui/react/autocomplete";
 import { layout } from "../generated/layout.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import { measuresForCommand as measures } from "../source/components/command-measures.ts";
+import { listClasses } from "../source/components/list-classes.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
+
+import { keyForShare, writeOutShared } from "./source-classes.ts";
 
 // The classes of the command, read from its source: a test can't draw the component itself.
 const read = function read(name: string) {
@@ -18,8 +21,10 @@ const read = function read(name: string) {
     "utf8",
   );
 };
-const source = read("command.tsx");
-const menu = read("menu.tsx");
+// The part as it is written, and with the classes it takes by name written out.
+const written = read("command.tsx");
+const source = writeOutShared(written);
+const menu = writeOutShared(read("menu.tsx"));
 const dialogSource = read("dialog-classes.ts");
 
 // The classes of a named constant of a source.
@@ -159,26 +164,36 @@ test("a row is the row of the Menu, with the wash of the ink where the Menu has 
   assert.equal(pixelsOf(row, "h"), measures.row.height);
   assert.equal(pixelsOf(row, "px"), measures.row.padding);
   assert.equal(pixelsOf(row, "gap"), measures.row.gap);
+  // The row of a list, its ink, and the wash, picked by name.
+  assert.match(
+    written,
+    /const row = `\$\{listClasses\.row\} \$\{listClasses\.rowInk\} \$\{listClasses\.rowWash\}`;/,
+  );
   // Every class of the Menu's ordinary row but its group name and its Electric Blue field. Where
   // the Menu keeps the colors of the ordinary row apart from its base, they count too.
+  const wash = `data-highlighted:bg-ink/${keyForShare(measures.wash)}`;
   const menuRow = [
     ...classesOf(menu, "rowBase"),
     ...classesOf(menu, "rowDefault"),
-  ].filter((name) => name !== "group/menu-item" && !name.startsWith("${"));
-  const own = row.filter(
-    (name) => name !== `data-highlighted:bg-ink/${measures.wash}`,
+  ].filter(
+    (name) =>
+      name !== "group/menu-item" && !name.startsWith("data-highlighted:"),
   );
+  const own = row.filter((name) => name !== wash);
   assert.deepEqual(own.toSorted(), menuRow.toSorted());
-  assert.ok(row.includes(`data-highlighted:bg-ink/${measures.wash}`));
+  assert.ok(row.includes(wash));
   assert.doesNotMatch(source, /electric-blue/);
   assert.ok(!row.some((name) => name.startsWith("pointer-coarse")));
   assert.match(partSource("ItemForCommand"), /classNames\(row, className\)/);
 });
 
 test("the label of a group and the separator are the Menu's", () => {
-  const label = classNameOf("GroupForCommand");
+  // The label and the separator are the label and the separator of a list, as in the Menu.
+  assert.match(written, /className=\{listClasses\.label\}/);
+  assert.match(written, /classNames\(listClasses\.separator, className\)/);
+  const label = listClasses.label.split(" ");
   assert.equal(pixelsOf(label, "h"), measures.label.height);
-  assert.ok(menu.includes(`"${label.join(" ")}`));
+  assert.ok(menu.includes(`"${listClasses.label}"`));
   assert.match(
     partSource("SeparatorForCommand"),
     /-mx-1 my-1 h-\(--line-hairline\) bg-line/,
@@ -199,9 +214,9 @@ test("the shortcut is drawn as the Menu's, and only shown", () => {
 
 test("the mark of a row stands in the Menu's column of 16 pixels, in the muted ink, unheard", () => {
   assert.match(source, /^\s+icon\?: ComponentType<IconProps>;$/m);
-  // The column is the Menu's own, at the size of the measures.
-  const column = classesOf(source, "columnMark");
-  assert.deepEqual(column, classesOf(menu, "columnMark"));
+  // The column is the column of a list, which the Menu takes too, at the size of the measures.
+  assert.match(written, /className=\{listClasses\.columnMark\}/);
+  const column = listClasses.columnMark.split(" ");
   assert.ok(column.includes(`size-${measures.icon / measures.unit}`));
   assert.ok(column.includes("shrink-0"));
   // The row draws every mark in it at 16 pixels, in the muted ink.
@@ -221,7 +236,7 @@ test("the mark of a row stands in the Menu's column of 16 pixels, in the muted i
   );
   assert.match(
     item,
-    /data-slot="command-item-mark"\s+aria-hidden="true"\s+className=\{columnMark\}/,
+    /data-slot="command-item-mark"\s+aria-hidden="true"\s+className=\{listClasses\.columnMark\}/,
   );
 });
 

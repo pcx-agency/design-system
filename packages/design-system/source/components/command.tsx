@@ -26,6 +26,7 @@ import type { DialogContentProps, DialogProps } from "./dialog.tsx";
 import { IconSearch } from "./icons.tsx";
 import type { IconProps } from "./icons.tsx";
 import { layerClasses } from "./layer.ts";
+import { listClasses } from "./list-classes.ts";
 import { MenuShortcut } from "./menu.tsx";
 import type { MenuShortcutProps } from "./menu.tsx";
 
@@ -39,10 +40,9 @@ import type { MenuShortcutProps } from "./menu.tsx";
 // The search is Base UI's own: it finds the typed words anywhere in the label or in a keyword
 // of an action, whatever their case or their accents. The rows keep the order the caller gave.
 //
-// The label of a group, the row and the separator are written again from the Menu's, because
-// `menu.tsx` doesn't export them, and they are not whole copies: the highlighted row here has
-// the wash of the ink, where the row of the Menu takes the Electric Blue field. A change to a
-// row or a label of the Menu must be made here too, until both take them from one shared place.
+// The label of a group, the row and the separator are the Menu's, from the classes of a list.
+// The highlighted row here has the wash of the ink, where the row of the Menu takes the Electric
+// Blue field.
 
 // One action of the command: its words, what it does, and what else finds it.
 export type ActionForCommand = {
@@ -88,16 +88,12 @@ const textOf = function textOf(action: ActionForCommand): string {
   return action.label;
 };
 
-// A row is 40 pixels tall, as the row of the Menu, with its padding, its gap, its mark of 16
-// pixels in the muted ink and its words in the small style at the semi-bold weight. Rows stand
-// stacked with no room between them, so they keep their height on a touch screen. The row under
-// the pointer or the keyboard has the wash of the ink at 10 percent: the two share one
-// highlight, and that wash is the focus mark of the row, since the focus itself stays in the
-// input. A disabled row is half as strong and takes no pointer. The arrows still reach it, as
-// they reach a disabled row of the Menu (Base UI keeps both in reach), and Enter on it does
-// nothing.
-const row =
-  "relative flex h-10 cursor-default items-center gap-2 rounded-control-in-1 px-3 text-small font-semi-bold text-ink outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-ink/10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-ink";
+// A row is the row of a list, as in the Menu. The row under the pointer or the keyboard has the
+// quiet wash of the ink, as in the Combo box: the two share one highlight, and that wash is the
+// focus mark of the row, since the focus itself stays in the input. The arrows still reach a
+// disabled row, as they reach a disabled row of the Menu (Base UI keeps both in reach), and
+// Enter on it does nothing.
+const row = `${listClasses.row} ${listClasses.rowInk} ${listClasses.rowWash}`;
 
 // The command standing in the page: the solid ground in a frame of the strong line, with the
 // corner of a control. The focus sits in its input, so the outline of the button goes around
@@ -107,10 +103,6 @@ const standing =
 
 // The command inside its dialog: the dialog is its frame, and the focus is in it by force.
 const inDialog = "flex min-h-0 flex-col text-ink";
-
-// The column of the mark at the start of a row: 16 pixels wide, as the mark column of the Menu,
-// so the words of every row with a mark start on one line.
-const columnMark = "flex size-4 shrink-0 items-center justify-center";
 
 export type PropsForCommand = ClassNamed<
   Omit<ComponentProps<"div">, "defaultValue">
@@ -354,7 +346,7 @@ export const GroupForCommand = function GroupForCommand({
       {...props}>
       <AutocompletePrimitive.GroupLabel
         data-slot="command-group-label"
-        className="flex h-8 items-center px-3 text-label text-muted-ink uppercase">
+        className={listClasses.label}>
         {group.label}
       </AutocompletePrimitive.GroupLabel>
       <AutocompletePrimitive.Collection>
@@ -402,7 +394,7 @@ export const ItemForCommand = function ItemForCommand({
             <span
               data-slot="command-item-mark"
               aria-hidden="true"
-              className={columnMark}>
+              className={listClasses.columnMark}>
               <Mark />
             </span>
           )}
@@ -454,10 +446,7 @@ export const SeparatorForCommand = function SeparatorForCommand({
   return (
     <AutocompletePrimitive.Separator
       data-slot="command-separator"
-      className={classNames(
-        "-mx-1 my-1 h-(--line-hairline) bg-line",
-        className,
-      )}
+      className={classNames(listClasses.separator, className)}
       {...props}
     />
   );

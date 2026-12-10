@@ -4,9 +4,12 @@ import { test } from "node:test";
 
 import { layout } from "../generated/layout.ts";
 import { contrastRatio } from "../source/color-math.ts";
+import { listClasses } from "../source/components/list-classes.ts";
 import { menuMeasures as measures } from "../source/components/menu-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
+
+import { shareForKey, writeOutShared } from "./source-classes.ts";
 
 // The classes of the menu, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
@@ -15,7 +18,9 @@ const read = function read(name: string) {
     "utf8",
   );
 };
-const source = read("menu.tsx");
+// The part as it is written, and with the classes it takes by name written out.
+const written = read("menu.tsx");
+const source = writeOutShared(written);
 const icons = read("icons.tsx");
 
 // The classes of a named constant in the source.
@@ -140,11 +145,20 @@ const classesInLook = function classesInLook(
       : [className],
   );
 };
-const defaultLook = classesInLook("rowDefault", "rowHighlighted");
+// The ordinary row takes its colors from the classes of a list, picked by name, so they read
+// as those classes.
+const defaultLook = [
+  ...listClasses.rowInk.split(" "),
+  ...listClasses.rowSolid.split(" "),
+];
 const deletingLook = classesInLook("rowDeleting", "rowDeletingHighlighted");
 
 test("the default row names the Electric Blue field and its letters, for text, icon and shortcut", () => {
-  const highlighted = classesOf("rowHighlighted");
+  assert.match(
+    written,
+    /const rowDefault = `\$\{listClasses\.rowInk\} \$\{listClasses\.rowSolid\}`;/,
+  );
+  const highlighted = listClasses.rowSolid.split(" ");
   assert.deepEqual(highlighted.toSorted(), [
     "data-highlighted:[&_svg]:text-electric-blue-fill-ink",
     "data-highlighted:bg-electric-blue-fill",
@@ -236,17 +250,24 @@ test("a link row closes the menu by default, and the shortcut is hidden from scr
 
 test("the choice rows keep a mark column, the label, the separator and the shortcut follow their tokens", () => {
   assert.ok(
-    classesOf("columnMark").includes(`size-${measures.icon / measures.unit}`),
+    listClasses.columnMark
+      .split(" ")
+      .includes(`size-${measures.icon / measures.unit}`),
+  );
+  assert.equal(
+    written.match(/className=\{listClasses\.columnMark\}/g)?.length,
+    2,
   );
   assert.match(source, /<IconCheck \/>/);
-  assert.match(source, /px-3 text-label text-muted-ink uppercase/);
+  assert.match(source, /px-3 text-muted-ink text-label uppercase/);
   assert.match(source, /-mx-1 my-1 h-\(--line-hairline\) bg-line/);
   assert.match(source, /font-mono text-code text-muted-ink/);
 });
 
 test("the inner menu trigger ends with a chevron and has the ink at 10 percent while open", () => {
   assert.match(source, /<IconChevron className="ml-auto" \/>/);
-  assert.match(source, /data-popup-open:not-data-highlighted:bg-ink\/10/);
+  assert.match(source, /data-popup-open:not-data-highlighted:bg-ink\/quiet/);
+  assert.equal(shareForKey("quiet"), 10);
 });
 
 test("the panel stands still with reduced motion", () => {

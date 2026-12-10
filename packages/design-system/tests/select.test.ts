@@ -6,12 +6,13 @@ import { layout } from "../generated/layout.ts";
 import { typography } from "../generated/typography.ts";
 import { contrastRatio } from "../source/color-math.ts";
 import { inputMeasures } from "../source/components/input-measures.ts";
+import { listClasses } from "../source/components/list-classes.ts";
 import { menuMeasures as measures } from "../source/components/menu-measures.ts";
 import { selectMeasures as own } from "../source/components/select-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { baseOf } from "./source-classes.ts";
+import { baseOf, writeOutShared } from "./source-classes.ts";
 
 // The classes of the select, read from its source: a test can't run the component itself.
 const read = function read(name: string) {
@@ -20,8 +21,8 @@ const read = function read(name: string) {
     "utf8",
   );
 };
-const source = read("select.tsx");
-const menu = read("menu.tsx");
+const source = writeOutShared(read("select.tsx"));
+const menu = writeOutShared(read("menu.tsx"));
 const input = read("input.tsx");
 const button = read("button.tsx");
 
@@ -110,7 +111,7 @@ test("the rows of the list have the weight of the value", () => {
   const heavy = typography.weights.find((weight) => weight.key === "semi-bold");
   assert.match(
     source,
-    new RegExp(`rowBase = \`[^\`]*\\b${heavy?.utility ?? ""}\\b`),
+    new RegExp(`rowBase = "[^"]*\\b${heavy?.utility ?? ""}\\b`),
   );
 });
 
@@ -235,7 +236,7 @@ test("the label of a group is the Menu's label", () => {
   const label = partSource("SelectGroupLabel");
   assert.ok(label.includes(`h-${measures.label.height / measures.unit} `));
   assert.equal(own.label.height, measures.label.height);
-  assert.match(label, /px-3 text-label text-muted-ink uppercase/);
+  assert.match(label, /px-3 text-muted-ink text-label uppercase/);
   assert.match(label, /SelectPrimitive\.GroupLabel/);
 });
 
@@ -283,10 +284,11 @@ test("the measures of the select are the classes that draw them", () => {
 test("a chosen row shows the check in a column of 16 pixels at the start", () => {
   const item = partSource("SelectItem");
   assert.ok(
-    classesOf(source, "columnMark").includes(
-      `size-${measures.icon / measures.unit}`,
-    ),
+    listClasses.columnMark
+      .split(" ")
+      .includes(`size-${measures.icon / measures.unit}`),
   );
+  assert.match(item, /<span className=\{listClasses\.columnMark\}/);
   assert.match(item, /<SelectPrimitive\.ItemIndicator>\s*<IconCheck \/>/);
   assert.ok(item.indexOf("columnMark") < item.indexOf("ItemText"));
 });
