@@ -1,8 +1,6 @@
 // Everything the generator writes, computed in memory: the raw token files, the Tailwind CSS
 // theme and the data modules the website reads. The tests compare it with the files on disk.
 
-import { readFileSync } from "node:fs";
-
 import colors from "tailwindcss/colors";
 
 import {
@@ -31,6 +29,7 @@ import {
   tailwindcssTokens,
   spaceUnit,
 } from "./layout.ts";
+import { constructLogo, logoFile } from "./logo.ts";
 import { pairGroups, pairsRefused, usageRatio } from "./pairs.ts";
 import type { Pair } from "./pairs.ts";
 import { recipes, steps } from "./recipes.ts";
@@ -661,19 +660,9 @@ export const colorData = function colorData() {
 
 /* The logo */
 
+// The mark is built from its construction, so the data and the file hold the same shape.
 export const logoData = function logoData() {
-  const text = readFileSync(
-    new URL("assets/pcx-logo.svg", packageRoot),
-    "utf8",
-  );
-  const viewBox = /viewBox="([^"]+)"/.exec(text)?.[1];
-  const path = /\sd="([^"]+)"/.exec(text)?.[1];
-  if (!viewBox || !path) {
-    throw new Error("The logo file has no viewBox or no path.");
-  }
-  const [left = 0, top = 0, width = 0, height = 0] = viewBox
-    .split(/\s+/)
-    .map(Number);
+  const { viewBox, left, top, width, height, path } = constructLogo();
   return { viewBox, left, top, width, height, path };
 };
 
@@ -851,6 +840,7 @@ export const outputs = function outputs(): Map<string, string> {
     ["generated/color.ts", colorModule()],
     ["generated/typography.ts", typographyModule()],
     ["generated/layout.ts", layoutModule()],
+    ["assets/pcx-logo.svg", logoFile()],
   ]);
 };
 

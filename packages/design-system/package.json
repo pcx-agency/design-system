@@ -17,6 +17,7 @@
     "./typography": "./generated/typography.ts",
     "./layout": "./generated/layout.ts",
     "./devices": "./source/devices.ts",
+    "./logo": "./source/logo.ts",
     "./tokens/*": "./tokens/*",
     "./package.json": "./package.json"
   },
