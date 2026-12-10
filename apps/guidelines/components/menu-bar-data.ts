@@ -195,7 +195,7 @@ export const barStates: readonly BarState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "A menu with nothing to offer keeps its trigger at half the strength. The trigger takes no press, so its menu never opens.",
+      "A menu with nothing to offer keeps its trigger half as strong. The trigger takes no press, so its menu never opens.",
     code: "<MenuBarTrigger disabled>",
   },
 ];
