@@ -1,8 +1,6 @@
-import { after, before, describe, test } from "node:test";
+import type { Page } from "playwright-core";
 
-import type { Browser, Page } from "playwright-core";
-
-import { assertNoBreaches, openBrowser, openPage, pagePaths } from "./pages.ts";
+import type { Measure } from "../visits.ts";
 
 // The roles a person acts on. Each needs a name a screen reader can say.
 const rolesToName = new Set([
@@ -172,30 +170,20 @@ const measureStructure = function measureStructure() {
   return found;
 };
 
-let browser: Browser;
-before(async () => {
-  browser = await openBrowser();
-});
-after(async () => {
-  await browser.close();
-});
-
-describe("the structure of a page holds", { concurrency: 4 }, () => {
-  for (const pagePath of pagePaths) {
-    test(pagePath, async () => {
-      const context = await browser.newContext({
-        viewport: { width: 1440, height: 900 },
-      });
-      const page = await openPage(context, pagePath);
-      const breaches = await page.evaluate(measureStructure);
-      breaches.push(...(await nodesWithoutName(page)));
-      if (!(await firstStopSkips(page))) {
-        breaches.push(
-          "the first stop of the keyboard does not skip to the content",
-        );
-      }
-      await context.close();
-      assertNoBreaches(breaches, pagePath);
-    });
-  }
-});
+export const structure: Measure = {
+  name: "the structure of a page holds",
+  viewport: "broad",
+  label: (pagePath) => pagePath,
+  read: async (page) => [
+    ...(await page.evaluate(measureStructure)),
+    ...(await nodesWithoutName(page)),
+  ],
+  // Tab reaches the first stop only on a page nothing has touched, so it acts first.
+  act: {
+    turn: 1,
+    run: async (page) =>
+      (await firstStopSkips(page))
+        ? []
+        : ["the first stop of the keyboard does not skip to the content"],
+  },
+};

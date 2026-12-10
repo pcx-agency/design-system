@@ -1,9 +1,6 @@
-import { after, before, describe, test } from "node:test";
+import type { Page } from "playwright-core";
 
-import type { Browser, Page } from "playwright-core";
-
-import { unrecorded } from "./exceptions.ts";
-import { assertNoBreaches, openBrowser, openPage, pagePaths } from "./pages.ts";
+import type { Measure } from "../visits.ts";
 
 // The surfaces whose description fills a line or two of them, so it is a full sentence too.
 const surfaces = [
@@ -92,25 +89,13 @@ const thinSentencesInSurfaces = async function thinSentencesInSurfaces(
   return found;
 };
 
-let browser: Browser;
-before(async () => {
-  browser = await openBrowser();
-});
-after(async () => {
-  await browser.close();
-});
-
-describe("the wording of a page is full", { concurrency: 4 }, () => {
-  for (const pagePath of pagePaths) {
-    test(pagePath, async () => {
-      const context = await browser.newContext({
-        viewport: { width: 1440, height: 900 },
-      });
-      const page = await openPage(context, pagePath);
-      const breaches = await thinSentences(page, "main");
-      breaches.push(...(await thinSentencesInSurfaces(page)));
-      await context.close();
-      assertNoBreaches(unrecorded("wording", pagePath, breaches), pagePath);
-    });
-  }
-});
+export const wording: Measure = {
+  name: "the wording of a page is full",
+  viewport: "broad",
+  exceptions: "wording",
+  label: (pagePath) => pagePath,
+  read: (page) => thinSentences(page, "main"),
+  // It closes each surface it opens and rests the pointer in the corner of the window, so it
+  // acts before the measure that leaves the pointer on a control.
+  act: { turn: 2, run: thinSentencesInSurfaces },
+};

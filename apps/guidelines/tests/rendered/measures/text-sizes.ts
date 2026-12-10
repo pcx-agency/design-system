@@ -1,9 +1,5 @@
-import { after, before, describe, test } from "node:test";
-
-import type { Browser } from "playwright-core";
-
-import { unrecorded } from "./exceptions.ts";
-import { assertNoBreaches, openBrowser, openPage, pagePaths } from "./pages.ts";
+import { viewports } from "../visits.ts";
+import type { Measure, ViewportName } from "../visits.ts";
 
 // No text a person sees is under 12 pixels, and a sentence of the page is not under the body
 // size, 16 pixels.
@@ -65,33 +61,15 @@ const measureSizes = function measureSizes() {
   return found;
 };
 
-let browser: Browser;
-before(async () => {
-  browser = await openBrowser();
-});
-after(async () => {
-  await browser.close();
-});
+const textSizesAt = function textSizesAt(viewport: ViewportName): Measure {
+  const { width } = viewports[viewport];
+  return {
+    name: `the text of a page is large enough at ${width} pixels`,
+    viewport,
+    exceptions: "text sizes",
+    label: (pagePath) => `${pagePath} at ${width} pixels`,
+    read: (page) => page.evaluate(measureSizes),
+  };
+};
 
-for (const width of [1440, 360]) {
-  describe(
-    `the text of a page is large enough at ${width} pixels`,
-    { concurrency: 4 },
-    () => {
-      for (const pagePath of pagePaths) {
-        test(pagePath, async () => {
-          const context = await browser.newContext({
-            viewport: { width, height: 900 },
-          });
-          const page = await openPage(context, pagePath);
-          const breaches = await page.evaluate(measureSizes);
-          await context.close();
-          assertNoBreaches(
-            unrecorded("text sizes", pagePath, breaches),
-            `${pagePath} at ${width} pixels`,
-          );
-        });
-      }
-    },
-  );
-}
+export const textSizes = [textSizesAt("broad"), textSizesAt("phone360")];

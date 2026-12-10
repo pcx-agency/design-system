@@ -1,16 +1,6 @@
-import { after, before, describe, test } from "node:test";
+import type { Page } from "playwright-core";
 
-import type { Browser, Page } from "playwright-core";
-
-import { unrecorded } from "./exceptions.ts";
-import {
-  assertNoBreaches,
-  openBrowser,
-  openPage,
-  pagePaths,
-  servesGilroy,
-  skipsWithoutGilroy,
-} from "./pages.ts";
+import type { Measure } from "../visits.ts";
 
 // The examples of a section and the rows of its lists: where they stand in their room.
 const measurePlaces = function measurePlaces() {
@@ -205,42 +195,15 @@ const measureSteadySections = async function measureSteadySections(page: Page) {
   return found;
 };
 
-let browser: Browser;
-let isGilroyServed = false;
-before(async () => {
-  browser = await openBrowser();
-  isGilroyServed = await servesGilroy(browser);
-});
-after(async () => {
-  await browser.close();
-});
-
 // Where an example stands and how high a section is depend on the width of its words, so the
 // room is only measured in Gilroy.
-describe(
-  "the examples of a page stand well in their room",
-  { concurrency: 4 },
-  () => {
-    for (const pagePath of pagePaths) {
-      test(pagePath, async (testContext) => {
-        if (
-          skipsWithoutGilroy(
-            isGilroyServed,
-            testContext,
-            "the room of an example",
-          )
-        ) {
-          return;
-        }
-        const context = await browser.newContext({
-          viewport: { width: 1440, height: 900 },
-        });
-        const page = await openPage(context, pagePath);
-        const breaches = await page.evaluate(measurePlaces);
-        breaches.push(...(await measureSteadySections(page)));
-        await context.close();
-        assertNoBreaches(unrecorded("room", pagePath, breaches), pagePath);
-      });
-    }
-  },
-);
+export const room: Measure = {
+  name: "the examples of a page stand well in their room",
+  viewport: "broad",
+  withoutGilroy: "the room of an example",
+  exceptions: "room",
+  label: (pagePath) => pagePath,
+  read: (page) => page.evaluate(measurePlaces),
+  // The pointer and the focus stay on the last control it moved through, so it acts last.
+  act: { turn: 3, run: measureSteadySections },
+};
