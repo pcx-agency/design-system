@@ -351,8 +351,8 @@ test("a selected row takes Electric Blue at 10 percent, flat on the row, as the 
   assert.doesNotMatch(uncommented, /data-\[state=selected\]|aria-selected/);
 });
 
-test("a row with a press answers the pointer in the ink at 6 percent, and a row without none", () => {
-  assert.equal(measures.hover, 6);
+test("a row with a press answers the pointer in the ink at 10 percent, and a row without none", () => {
+  assert.equal(measures.hover, 10);
   assert.match(
     row,
     /data-pressable=\{props\.onClick === undefined \? undefined : ""\}/,

@@ -30,7 +30,7 @@ const rows = [...pagesForTable].sort((first, second) =>
 // The row under the pointer takes the wash of the ink that the part gives it; the heading in
 // focus takes the outline of the button inside its sort button. Every class is written out in
 // full, so Tailwind finds it.
-const hoverHeld = "bg-ink/6";
+const hoverHeld = "bg-ink/quiet";
 const focusHeld =
   "[&_[data-slot=table-sort]]:outline-(length:--line-strong) [&_[data-slot=table-sort]]:-outline-offset-2";
 

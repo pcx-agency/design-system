@@ -82,7 +82,7 @@ const startFixed =
 // fixed cell draws the fill of its row itself, over its ground and under its words: the same
 // color, by the same rule. It covers the hairline above the cell too, as the fill of the row does.
 const startFill =
-  "[&_tr>:first-child]:before:pointer-events-none [&_tr>:first-child]:before:absolute [&_tr>:first-child]:before:inset-0 [&_tr>:first-child]:before:-z-1 [&_tbody>tr:not(:first-child)>:first-child]:before:-top-px [&_tr[data-selected]>:first-child]:before:bg-electric-blue-ink/quiet [@media(hover:hover)]:[&_tr[data-pressable]:not([data-selected]):hover>:first-child]:before:bg-ink/faint";
+  "[&_tr>:first-child]:before:pointer-events-none [&_tr>:first-child]:before:absolute [&_tr>:first-child]:before:inset-0 [&_tr>:first-child]:before:-z-1 [&_tbody>tr:not(:first-child)>:first-child]:before:-top-px [&_tr[data-selected]>:first-child]:before:bg-electric-blue-ink/quiet [@media(hover:hover)]:[&_tr[data-pressable]:not([data-selected]):hover>:first-child]:before:bg-ink/quiet";
 
 // A check box that stands alone in a cell is a block, so the middle of the cell places it, on
 // the middle of the row to the pixel. Left on the line of words it stands a pixel or two under
@@ -282,7 +282,7 @@ export type TableRowProps = ClassNamed<ComponentProps<"tr">> & {
 
 // One row of the table, with no fill at rest and no stripe. A fill is flat and fills the row from
 // one end of its lines to the other, with square ends. A row with `onClick` answers the pointer
-// as every row of the system does, in the ink at 6 percent, and only where a pointer can hover;
+// as every row of the system does, in the ink at 10 percent, and only where a pointer can hover;
 // a selected row keeps its own wash under the pointer. Such a row only repeats what a control
 // inside it does, such as its check box, so the keyboard reaches the same through that control,
 // and the caller ignores a press that lands on a control of the row.
@@ -297,7 +297,7 @@ export const TableRow = function TableRow({
       data-selected={isSelected ? "" : undefined}
       data-pressable={props.onClick === undefined ? undefined : ""}
       className={classNames(
-        "data-pressable:cursor-pointer data-pressable:not-data-selected:hover:bg-ink/faint data-selected:bg-electric-blue-ink/quiet",
+        "data-pressable:cursor-pointer data-pressable:not-data-selected:hover:bg-ink/quiet data-selected:bg-electric-blue-ink/quiet",
         className,
       )}
       {...props}
