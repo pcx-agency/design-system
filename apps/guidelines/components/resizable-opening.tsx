@@ -9,9 +9,9 @@ const { parts, line, grip, target } = measures;
 const facts = [
   { term: "Parts", detail: inWords(parts) },
   { term: "Source", detail: "ShadCN" },
-  { term: "Primitives", detail: "One package" },
+  { term: "Package", detail: "Resizable Panels" },
   { term: "Line", detail: `${line}px` },
-  { term: "Grip", detail: `${grip.thickness} by ${grip.length}` },
+  { term: "Grip", detail: `${grip.thickness} by ${grip.length}px` },
   { term: "Touch", detail: `${target.coarse}px` },
 ];
 
