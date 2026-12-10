@@ -10,11 +10,11 @@ import { inWords } from "./opening-facts";
 import { progressColors, shownValue, uploads } from "./progress-data";
 
 const facts = [
+  { term: "Parts", detail: inWords(progressMeasures.parts) },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: inWords(progressColors.length) },
   { term: "Track", detail: `${progressMeasures.track.thickness}px` },
-  { term: "Pieces", detail: inWords(progressMeasures.parts) },
   { term: "Motion", detail: `${progressMeasures.motion}ms` },
 ];
 
