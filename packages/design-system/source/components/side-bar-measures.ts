@@ -7,7 +7,7 @@ import { strengths } from "../strengths.ts";
 
 export const sideBarMeasures = {
   // The unit of space, which the classes of the side bar count in.
-  unit: 4,
+  unit: layout.unit,
   // The width of the side bar when it is open, and when it is narrowed to its marks.
   width: { open: 256, narrowed: 64 },
   // The room inside the side bar, at every side of the head, the body and the foot.

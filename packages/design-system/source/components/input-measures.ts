@@ -5,7 +5,7 @@ import { layout } from "../../generated/layout.ts";
 
 export const inputMeasures = {
   // The unit of space, which the classes of the input count in.
-  unit: 4,
+  unit: layout.unit,
   // The height, which is the height of the default button.
   height: 40,
   // The room at each side of the letters.

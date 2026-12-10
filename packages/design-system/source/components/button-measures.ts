@@ -7,7 +7,7 @@ import { strengths } from "../strengths.ts";
 
 export const buttonMeasures = {
   // The unit of space, which the classes of the button count in.
-  unit: 4,
+  unit: layout.unit,
   // The heights of each size, which a toggle takes too, and a field takes the default one. A
   // button with only an icon is a square of the same height.
   heights: { small: 32, default: 40, large: 48 },

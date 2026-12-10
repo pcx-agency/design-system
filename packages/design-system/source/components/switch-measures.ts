@@ -7,7 +7,7 @@ import { strengths } from "../strengths.ts";
 
 export const measuresForSwitch = {
   // The unit of space, which the classes of the switch count in.
-  unit: 4,
+  unit: layout.unit,
   // The track.
   width: 40,
   height: 24,

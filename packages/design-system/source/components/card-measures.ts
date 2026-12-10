@@ -2,9 +2,11 @@
 // client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails its test. Sizes are in pixels.
+import { layout } from "../../generated/layout.ts";
+
 export const measuresForCard = {
   // The unit of space, which the classes of the card count in.
-  unit: 4,
+  unit: layout.unit,
   // The room inside the card at every side, and between its blocks.
   padding: 24,
   gap: 16,

@@ -2,9 +2,11 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in
 // its classes, and a test holds the two together, so a number here that the component no
 // longer draws fails `pnpm test`. Sizes are in pixels.
+import { layout } from "../../generated/layout.ts";
+
 export const measuresForField = {
   // The unit of space, which the classes of the field count in.
-  unit: 4,
+  unit: layout.unit,
   gaps: {
     // Between the label, the control, the description and the message of a stacked field.
     stacked: 8,

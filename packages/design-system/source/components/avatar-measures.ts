@@ -2,12 +2,12 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels and strengths in percent.
-
+import { layout } from "../../generated/layout.ts";
 import { strengths } from "../strengths.ts";
 
 export const avatarMeasures = {
   // The unit of space, which the classes of the avatar count in.
-  unit: 4,
+  unit: layout.unit,
   // The heights of each size, which are the heights of the Button. The avatar is as wide as it
   // is tall.
   heights: { small: 32, default: 40, large: 48 },

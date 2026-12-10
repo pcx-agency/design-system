@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -323,4 +323,14 @@ test("the data module shows the frame at every width, for every measure", () => 
   for (const step of data.spaces) {
     assert.equal(step.units * data.unit, step.pixels, step.key);
   }
+});
+
+test("every measures file that counts in the unit of space reads it from the tokens", () => {
+  const folder = new URL("../source/components/", import.meta.url);
+  const typed = readdirSync(folder)
+    .filter((name) => name.endsWith("-measures.ts"))
+    .filter((name) =>
+      /^\s*unit: \d/m.test(readFileSync(new URL(name, folder), "utf8")),
+    );
+  assert.deepEqual(typed, []);
 });

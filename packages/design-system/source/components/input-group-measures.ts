@@ -6,7 +6,7 @@ import { layout } from "../../generated/layout.ts";
 
 export const inputGroupMeasures = {
   // The unit of space, which the classes of the group count in.
-  unit: 4,
+  unit: layout.unit,
   // The height of the group, which is the height of the default button.
   height: 40,
   // The size of a mark inside an add-on.

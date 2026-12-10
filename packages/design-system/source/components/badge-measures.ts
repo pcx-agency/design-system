@@ -7,7 +7,7 @@ import { strengths } from "../strengths.ts";
 
 export const badgeMeasures = {
   // The unit of space, which the classes of the badge count in.
-  unit: 4,
+  unit: layout.unit,
   // The heights of each size.
   heights: { default: 24, large: 28 },
   // The room at each side of the words.

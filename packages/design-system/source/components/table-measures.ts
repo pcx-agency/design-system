@@ -2,14 +2,14 @@
 // "use client", so a page on the server reads it too. The component draws these numbers in its
 // classes, and a test holds the two together, so a number here that the component no longer
 // draws fails `pnpm test`. Sizes are in pixels and strengths in percent.
-
+import { layout } from "../../generated/layout.ts";
 import { strengths } from "../strengths.ts";
 
 import { buttonMeasures } from "./button-measures.ts";
 
 export const tableMeasures = {
   // The unit of space, which the classes of the table count in.
-  unit: 4,
+  unit: layout.unit,
   row: {
     // The height of a row of one line, which holds an Avatar of 32 as well. A row grows where a
     // cell holds two lines.
