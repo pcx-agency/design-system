@@ -4,6 +4,7 @@ import {
   ButtonGroupSeparator,
   ButtonGroupText,
 } from "@pcx-agency/design-system/components/button-group";
+import { IconChevron } from "@pcx-agency/design-system/components/icons";
 import { Input } from "@pcx-agency/design-system/components/input";
 import { Label } from "@pcx-agency/design-system/components/label";
 import {
@@ -12,7 +13,6 @@ import {
   MenuItem,
   MenuTrigger,
 } from "@pcx-agency/design-system/components/menu";
-import { ChevronDown } from "lucide-react";
 
 import { projectStory } from "./project-story";
 import { Row } from "./row";
@@ -50,14 +50,14 @@ export const ButtonGroupKinds = function ButtonGroupKinds() {
           width="panel"
           name="A filled button and a menu"
           description="The main action, with a menu of the other ways to do it. Two fills would run together, so a separator stands between them."
-          code="<ButtonGroupSeparator>">
+          code="<ButtonGroupSeparator />">
           <ButtonGroup aria-label={send}>
             <Button>{send}</Button>
             <ButtonGroupSeparator />
             <Menu>
               <MenuTrigger
                 render={<Button size="icon" aria-label="More ways to save" />}>
-                <ChevronDown aria-hidden="true" />
+                <IconChevron className="rotate-90" />
               </MenuTrigger>
               <MenuContent align="end">
                 <MenuItem>Save as a draft</MenuItem>

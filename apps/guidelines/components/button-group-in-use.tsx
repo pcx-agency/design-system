@@ -5,21 +5,23 @@ import {
   ButtonGroup,
   ButtonGroupSeparator,
 } from "@pcx-agency/design-system/components/button-group";
+import { IconChevron } from "@pcx-agency/design-system/components/icons";
 import {
   Menu,
   MenuContent,
   MenuItem,
   MenuTrigger,
 } from "@pcx-agency/design-system/components/menu";
-import { ChevronDown, Redo2, Share2, Undo2 } from "lucide-react";
 import { useState } from "react";
 
+import { ExampleIconRedo, ExampleIconUndo } from "./example-icons";
 import { ownerName } from "./project-people";
 import { projectStory, storyProjects } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { Facts, ScreenHead } from "./screen";
 import { Section } from "./section";
+import { actionIcons } from "./story-marks";
 
 const { send } = projectStory;
 
@@ -29,7 +31,7 @@ const facts = {
   line: `Last edited by ${ownerName} on May 14`,
   rows: [
     { label: "Owner", value: ownerName },
-    { label: "Status", value: "In review" },
+    { label: "State", value: "In review" },
     { label: "Due", value: storyProjects.studio.due },
     { label: "Pages", value: "12" },
   ],
@@ -61,21 +63,21 @@ export const ButtonGroupInUse = function ButtonGroupInUse() {
               size="icon"
               aria-label="Undo"
               onClick={run("Undo")}>
-              <Undo2 aria-hidden="true" />
+              <ExampleIconUndo />
             </Button>
             <Button
               variant="outline"
               size="icon"
               aria-label="Redo"
               onClick={run("Redo")}>
-              <Redo2 aria-hidden="true" />
+              <ExampleIconRedo />
             </Button>
           </ButtonGroup>
           {/* On a phone the share button keeps only its icon, so the toolbar stays on one
               line. Each form is a group of its own, so the group rounds its corners. */}
           <ButtonGroup aria-label="Share" className="max-narrow:hidden">
             <Button variant="outline" onClick={run("Share")}>
-              <Share2 data-icon="inline-start" aria-hidden="true" />
+              <actionIcons.share data-icon="inline-start" />
               Share
             </Button>
           </ButtonGroup>
@@ -85,7 +87,7 @@ export const ButtonGroupInUse = function ButtonGroupInUse() {
               size="icon"
               aria-label="Share"
               onClick={run("Share")}>
-              <Share2 aria-hidden="true" />
+              <actionIcons.share />
             </Button>
           </ButtonGroup>
           <ButtonGroup aria-label="Save">
@@ -94,7 +96,7 @@ export const ButtonGroupInUse = function ButtonGroupInUse() {
             <Menu>
               <MenuTrigger
                 render={<Button size="icon" aria-label="More ways to save" />}>
-                <ChevronDown aria-hidden="true" />
+                <IconChevron className="rotate-90" />
               </MenuTrigger>
               <MenuContent align="end">
                 <MenuItem onClick={run("Save as a draft")}>
