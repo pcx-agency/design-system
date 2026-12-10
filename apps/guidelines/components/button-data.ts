@@ -72,3 +72,13 @@ export const buttonSizes: readonly ButtonSize[] = [
       "The one main action at the top of a page, such as a home page.",
   },
 ];
+
+// The words of the settings screen the In use section shows: the name of the project, which
+// the main action saves and the ghost action puts back, and the row that deletes the project.
+export const inUseForButton = {
+  text: "The name of the project, and the way to delete it with all it holds.",
+  deleteName: "Delete the project",
+  readout: "Last action",
+  saved: "Changes saved",
+  undone: "Changes undone",
+} as const;
