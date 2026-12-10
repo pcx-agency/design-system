@@ -25,7 +25,7 @@ export type HintProps = TooltipPrimitive.Root.Props;
 // The hint itself. It draws nothing: it holds whether the hint is open, and its trigger
 // and its content stand inside it.
 export const Hint = function Hint(props: HintProps) {
-  return <TooltipPrimitive.Root data-slot="hint" {...props} />;
+  return <TooltipPrimitive.Root {...props} />;
 };
 
 export type HintTriggerProps = TooltipPrimitive.Trigger.Props;

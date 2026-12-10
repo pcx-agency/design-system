@@ -16,7 +16,7 @@ export type PropsForHoverCard = PrimitiveForPreviewCard.Root.Props;
 // and its content stand inside it. It opens for a pointer and for the keyboard focus, never
 // for a touch.
 export const HoverCard = function HoverCard(props: PropsForHoverCard) {
-  return <PrimitiveForPreviewCard.Root data-slot="hover-card" {...props} />;
+  return <PrimitiveForPreviewCard.Root {...props} />;
 };
 
 export type PropsForTriggerForHoverCard =

@@ -59,7 +59,7 @@ export type SheetProps = SheetPrimitive.Root.Props;
 export const Sheet = function Sheet({ modal = true, ...props }: SheetProps) {
   return (
     <SheetModality value={modal}>
-      <SheetPrimitive.Root data-slot="sheet" modal={modal} {...props} />
+      <SheetPrimitive.Root modal={modal} {...props} />
     </SheetModality>
   );
 };

@@ -117,7 +117,6 @@ export const Drawer = function Drawer({
   return (
     <DrawerOptions value={options}>
       <DrawerPrimitive.Root
-        data-slot="drawer"
         modal={modal}
         swipeDirection={swipeDirection}
         {...props}

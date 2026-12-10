@@ -64,7 +64,7 @@ export type MenuProps = MenuPrimitive.Root.Props;
 // The menu itself. It draws nothing: it holds whether the menu is open, and its trigger and its
 // content stand inside it.
 export const Menu = function Menu(props: MenuProps) {
-  return <MenuPrimitive.Root data-slot="menu" {...props} />;
+  return <MenuPrimitive.Root {...props} />;
 };
 
 export type MenuTriggerProps = MenuPrimitive.Trigger.Props;
@@ -195,7 +195,7 @@ export type MenuInnerProps = MenuPrimitive.SubmenuRoot.Props;
 // An inner menu, which opens from a row of its parent. It draws nothing: its trigger, a
 // `MenuInnerTrigger`, and its content, a `MenuInnerContent`, stand inside it.
 export const MenuInner = function MenuInner(props: MenuInnerProps) {
-  return <MenuPrimitive.SubmenuRoot data-slot="menu-inner" {...props} />;
+  return <MenuPrimitive.SubmenuRoot {...props} />;
 };
 
 export type MenuInnerTriggerProps =

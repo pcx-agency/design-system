@@ -50,7 +50,7 @@ export const ComboBox = function ComboBox<
   Value,
   Multiple extends boolean | undefined = false,
 >(props: ComboBoxProps<Value, Multiple>) {
-  return <ComboboxPrimitive.Root data-slot="combo-box" {...props} />;
+  return <ComboboxPrimitive.Root {...props} />;
 };
 
 // The `size` of HTML, a width in characters, is left out: a width comes from a class.

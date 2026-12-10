@@ -104,9 +104,10 @@ test("the sheet exports its nine parts, each with the type of its props", () => 
   }
 });
 
-test("every piece carries a data slot", () => {
+// The sheet itself draws nothing, so it sets no slot: every other piece does.
+test("every piece that draws an element carries a data slot", () => {
+  assert.doesNotMatch(source, /data-slot="sheet"/);
   for (const slot of [
-    "sheet",
     "sheet-trigger",
     "sheet-close",
     "sheet-scrim",

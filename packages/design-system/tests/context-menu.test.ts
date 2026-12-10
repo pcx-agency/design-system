@@ -141,6 +141,11 @@ test("the measures count the exported parts, each with a type of its props", () 
   for (const name of parts) {
     assert.match(source, new RegExp(`^export type ${name}Props\\b`, "m"), name);
     assert.match(partSource(name), new RegExp(`\\b${name}Props\\b`), name);
-    assert.match(partSource(name), /data-slot="context-menu/, name);
+    // The context menu itself draws nothing, so it sets no slot.
+    if (name === "ContextMenu") {
+      assert.doesNotMatch(partSource(name), /data-slot=/);
+    } else {
+      assert.match(partSource(name), /data-slot="context-menu/, name);
+    }
   }
 });
