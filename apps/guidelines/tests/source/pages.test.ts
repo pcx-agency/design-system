@@ -43,7 +43,7 @@ const idsForTitles: Partial<Record<string, { id: string; reason: string }>> = {
 
 // The pages of a part that have no "In use" section yet. They are open points: each one ends
 // with its rules, and a page that is not on this list ends with "In use" and then "Rules".
-const pagesWithout = new Set(["badge", "button", "label", "menu"]);
+const pagesWithout = new Set(["button", "label", "menu"]);
 
 const slugOf = function slugOf(title: string): string {
   return title

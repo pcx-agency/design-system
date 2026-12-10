@@ -6,6 +6,7 @@ import { badgeMeasures as measures } from "@pcx-agency/design-system/measures/ba
 
 import { partColors } from "./part-colors";
 import type { PartColor } from "./part-colors";
+import { projectStates, storyProjects } from "./project-story";
 
 type ColorKey = PartColor["key"];
 
@@ -76,3 +77,56 @@ export const badgeSizes: readonly BadgeSize[] = [
     description: "Under a title, where a label stands alone.",
   },
 ];
+
+// A state a project of the team can be in: in progress, in review or done.
+export type ProjectState =
+  | typeof projectStates.progress
+  | typeof projectStates.review
+  | typeof projectStates.done;
+
+// What the button of a row says in each state of its project, and the state it moves the project
+// to: a project in progress goes to review, a project in review is approved and done, and a
+// project that is done can be opened again.
+export const projectSteps: Record<
+  ProjectState,
+  { action: string; next: ProjectState }
+> = {
+  [projectStates.progress]: {
+    action: "Send for review",
+    next: projectStates.review,
+  },
+  [projectStates.review]: { action: "Approve", next: projectStates.done },
+  [projectStates.done]: { action: "Reopen", next: projectStates.progress },
+};
+
+// The words of the list of projects in use.
+export const projectListWords = {
+  title: "Projects",
+  line: "Every project the team runs, the one due first at the top.",
+  label: "Last change",
+} as const;
+
+// What the read-out says once a project has moved, such as "Studio website is in review".
+export const projectMoved = function projectMoved(
+  name: string,
+  state: ProjectState,
+) {
+  return `${name} is ${state.toLowerCase()}`;
+};
+
+export type ProjectForBadge = {
+  name: string;
+  // The day it is due and the person who leads it, under its name.
+  line: string;
+  // The state the story gives it.
+  state: ProjectState;
+};
+
+// The projects the team runs, the one due first at the top.
+export const projectsForBadge: readonly ProjectForBadge[] = Object.values(
+  storyProjects,
+).map((project) => ({
+  name: project.name,
+  line: `Due ${project.due}, led by ${project.lead}`,
+  state: project.state,
+}));
