@@ -2,28 +2,58 @@
 // takes the touch box, the focus outline and the disabled look from `buttonClasses` by name, so
 // each name is read as the classes it stands for.
 import { buttonClasses } from "../source/components/button-classes.ts";
+import { textClasses } from "../source/components/text-classes.ts";
 import { strengths } from "../source/strengths.ts";
 
-// The text of a list of class texts: quoted texts, template texts and keys of `buttonClasses`,
+// The shared classes a part reads by name, such as `buttonClasses.focus`.
+const shared: Record<string, string> = Object.fromEntries([
+  ...Object.entries(buttonClasses).map(([key, value]) => [
+    `buttonClasses.${key}`,
+    value,
+  ]),
+  ...Object.entries(textClasses).map(([key, value]) => [
+    `textClasses.${key}`,
+    value,
+  ]),
+]);
+
+// A name of shared classes in a source, such as `textClasses.capitals`.
+const patternForShared = /\b(?:buttonClasses|textClasses)\.\w+\b/;
+
+// The text of a list of class texts: quoted texts, template texts and names of shared classes,
 // joined by a space, in their order.
 export const classesOf = function classesOf(code: string): string {
   const pieces = [
     ...code.matchAll(
-      /"([^"\n]*)"|`([^`]*)`|buttonClasses\.(touch|focus|disabled)/g,
+      new RegExp(`"([^"\\n]*)"|\`([^\`]*)\`|(${patternForShared.source})`, "g"),
     ),
-  ].map(([, quoted, template, key]) => {
-    if (key !== undefined) {
-      return buttonClasses[key as keyof typeof buttonClasses];
+  ].map(([, quoted, template, name]) => {
+    if (name !== undefined) {
+      return shared[name] ?? name;
     }
     return (quoted ?? template ?? "").replaceAll(
-      /\$\{(buttonClasses\.\w+)\}/g,
-      (_, name: string) =>
-        buttonClasses[
-          name.replace("buttonClasses.", "") as keyof typeof buttonClasses
-        ] ?? name,
+      /\$\{([\w.]+)\}/g,
+      (whole, inner: string) => shared[inner] ?? whole,
     );
   });
   return pieces.join(" ").trim();
+};
+
+// A source with every name of the shared classes of words written out as the quoted text it
+// stands for, and every template of them as one quoted text, so a test reads the classes of
+// words a part really takes. The names of the button's classes stay, so a test still sees that
+// a part takes them by name.
+export const writeOutShared = function writeOutShared(source: string): string {
+  return source
+    .replaceAll(
+      /`((?:[^`$]|\$\{textClasses\.\w+\})*)`/g,
+      (whole, inner: string) =>
+        inner.includes("${") ? `"${classesOf(whole)}"` : whole,
+    )
+    .replaceAll(
+      /(?<![\w.])textClasses\.\w+\b(?![\w}])/g,
+      (name) => `"${shared[name] ?? name}"`,
+    );
 };
 
 // The first argument of a call that starts at a place in a source: everything up to the comma or

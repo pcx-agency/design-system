@@ -8,12 +8,15 @@ import { sideBarMeasures as measures } from "../source/components/side-bar-measu
 import { themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
 
-import { keyForShare } from "./source-classes.ts";
+import { keyForShare, writeOutShared } from "./source-classes.ts";
 
 // The classes of the side bar, read from its source: a test can't run the component itself.
-const source = readFileSync(
-  new URL("../source/components/side-bar.tsx", import.meta.url),
-  "utf8",
+// The names of the classes of words it shares are written out as the classes they stand for.
+const source = writeOutShared(
+  readFileSync(
+    new URL("../source/components/side-bar.tsx", import.meta.url),
+    "utf8",
+  ),
 );
 
 // The code alone, with its comments cut away, so a note about a rule is not a breach.

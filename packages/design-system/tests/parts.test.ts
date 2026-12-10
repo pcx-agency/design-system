@@ -216,6 +216,22 @@ test("no part types the touch box, the focus outline or the disabled look of the
   assert.deepEqual(breaches, []);
 });
 
+// A label in capitals takes `textClasses.capitals`, and never types the label style and the
+// capitals again. The parts of a list keep their own copy for now.
+test("no part types the label in capitals again", () => {
+  const breaches = files
+    .filter(({ name }) => name !== "text-classes.ts" && !listParts.has(name))
+    .flatMap(({ name, code }) =>
+      strings(code)
+        .filter((text) => {
+          const names = text.split(/\s+/);
+          return names.includes("text-label") && names.includes("uppercase");
+        })
+        .map((text) => `${name}: ${text}`),
+    );
+  assert.deepEqual(breaches, []);
+});
+
 // The focus outline stands outside a part by the offset of the tokens, or inside it by one of
 // their insets, each a utility such as outline-offset-focus-in-2. The pill tab and the item of
 // the toggle group keep their own offsets of 1 and 0, which their files explain.
@@ -261,6 +277,7 @@ const notParts: Record<string, string> = {
     "the classes of the Toggle group, which a server can call",
   "status-marks.tsx": "the ink, the mark and the word of each status",
   "status-tile.tsx": "the tile that the Alert and the Toast draw a status in",
+  "text-classes.ts": "the classes of words that the parts share",
 };
 
 // Every file of the folder, with its comments cut away.
