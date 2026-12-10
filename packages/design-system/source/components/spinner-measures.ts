@@ -15,7 +15,7 @@ export const spinnerMeasures = {
   // The width of the line at the size by default. It grows with the ring, as in the marks, and
   // it is heavier than the line of a mark, so the ring holds its own beside thick words.
   line: 2.5,
-  // The radius of the ring, so the ring and its line end where the marks of a status end.
+  // The radius of the ring. Its line ends close to where the circle of a status mark ends.
   radius: 5.75,
   // The share of the circle the strong arc draws: a third.
   arc: 120,

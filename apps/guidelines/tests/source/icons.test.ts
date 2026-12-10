@@ -59,7 +59,7 @@ test("no file of the website but the example icons imports Lucide", () => {
   );
 });
 
-// The ten marks the design system draws, by the names Lucide gives their drawings: search,
+// The ten marks the design system holds, by the names Lucide gives their drawings: search,
 // close, check, the chevron, globe, bag, calendar, share, settings and invite.
 const packageMarks =
   /^(?:Lucide)?(?:Search|X|Check|Chevron|Globe|ShoppingBag|Calendar|Share|Settings|Sliders|UserPlus|UserRoundPlus)/;
@@ -77,15 +77,20 @@ test("the example icons borrow none of the marks the package draws", () => {
   );
 });
 
-// The set draws a line of 1.5 on a grid of 16. A Lucide icon stands on a grid of 24, so the
-// line it takes is the set's line scaled to that grid.
+// The set draws a line of 1.5 on a grid of 16, and takes its marks from Lucide, on a grid of 24,
+// at that line scaled to the grid. A borrowed icon takes the same line, scaled the same way.
 test("a borrowed icon takes the line of the set, scaled to the grid of Lucide", () => {
   const set = readFileSync(
     join(website, "../../packages/design-system/source/components/icons.tsx"),
     "utf8",
   );
-  assert.match(set, /"viewBox": "0 0 16 16"/);
-  assert.match(set, /"strokeWidth": 1\.5,/);
+  assert.match(set, /const strokeInSet = 1\.5;/);
+  assert.match(set, /const sizeInSet = 16;/);
+  assert.match(set, /const lucideSize = 24;/);
+  assert.match(
+    set,
+    /"strokeWidth": \(strokeInSet \* lucideSize\) \/ sizeInSet,/,
+  );
   const code = sourceText(borrowing);
   assert.match(code, /const strokeInSet = 1\.5;/);
   assert.match(code, /const sizeInSet = 16;/);

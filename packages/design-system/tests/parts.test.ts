@@ -110,7 +110,10 @@ test("no part retypes a color of the Tailwind palette", () => {
 });
 
 test("no part imports an icon library or a class merge helper", () => {
-  assert.deepEqual(found(/["']lucide-react["']/), []);
+  // The file of the marks takes them from Lucide, and no part imports it itself.
+  assert.deepEqual(found(/["']lucide-react["']/), [
+    'icons.tsx: "lucide-react"',
+  ]);
   assert.deepEqual(found(/import\s+(?:cn\b|\{[^}]*\bcn\b[^}]*\})/), []);
 });
 

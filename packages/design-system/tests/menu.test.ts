@@ -322,8 +322,10 @@ test("nothing in the menu types a color, a shadow or an icon library", () => {
     assert.doesNotMatch(text, /#[\da-fA-F]{3,8}\b/);
     assert.doesNotMatch(text, /\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\(/);
     assert.doesNotMatch(text, /\bshadow-|\bring-1\b|box-shadow/);
-    assert.doesNotMatch(text, /lucide|react-icons|heroicons|phosphor|tabler/);
   }
+  // The menu takes its marks from the file of the marks, which alone imports Lucide.
+  assert.doesNotMatch(source, /lucide|react-icons|heroicons|phosphor|tabler/);
+  assert.doesNotMatch(icons, /react-icons|heroicons|phosphor|tabler/);
   assert.match(icons, /"stroke": "currentColor"/);
   assert.match(icons, /"aria-hidden": true/);
 });
