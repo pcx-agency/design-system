@@ -76,3 +76,17 @@ test("the Toggle draws its colors with the grid of the button, in the same tight
     ),
   );
 });
+
+// The website keeps one hook on the width of the window. The Date picker and the Side bar keep
+// their own copies in the package, which the website does not hold.
+test("one hook on the website reads the width of the window, from the layout tokens", () => {
+  const hook = "components/resizable-stack.tsx";
+  noBreach(
+    writtenOnce(hook, /\bmatchMedia\(/, "a hook on the width of the window"),
+  );
+  assert.ok(
+    /layout\.breakpoints\.find\(/.test(sourceText(hook)) &&
+      !/width: \d/.test(sourceText(hook)),
+    `${hook}: the width of the window is typed by hand. Read it from the layout tokens.`,
+  );
+});
