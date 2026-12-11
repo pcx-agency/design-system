@@ -34,13 +34,14 @@ export const IconographyOpening = function IconographyOpening() {
       title="Iconography"
       lead={
         <Fragment>
-          The design system takes its icons from{" "}
+          The design system takes its still icons from{" "}
           <a
             href={lucideAddress}
             className="relative after:absolute after:inset-x-0 after:-inset-y-2.5">
             <Highlight>Lucide</Highlight>
-          </a>
-          , and this page fixes their size, their line and their color.
+          </a>{" "}
+          and the few that move from Iconly, and this page fixes their size,
+          their line, their color and their motion.
         </Fragment>
       }
       facts={iconographyFacts}

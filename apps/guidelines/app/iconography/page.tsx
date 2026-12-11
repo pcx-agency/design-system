@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { IconographyInUse } from "../../components/iconography-in-use";
+import { IconographyMotion } from "../../components/iconography-motion";
 import { IconographyOpening } from "../../components/iconography-opening";
 import { IconographyRules } from "../../components/iconography-rules";
 import { IconographySizes } from "../../components/iconography-sizes";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 const links = [
   { id: "sizes", name: "Sizes and line" },
   { id: "in-use", name: "In use" },
+  { id: "motion", name: "Motion" },
   { id: "rules", name: "Rules" },
 ];
 
@@ -24,6 +26,7 @@ const IconographyPage = function IconographyPage() {
       <Band />
       <IconographySizes />
       <IconographyInUse />
+      <IconographyMotion />
       <IconographyRules />
     </PageFrame>
   );
