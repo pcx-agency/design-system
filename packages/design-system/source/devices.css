@@ -307,3 +307,39 @@
   text-decoration-color: var(--role-highlight);
   text-underline-offset: 3px;
 }
+
+/* The tones of the illustrations, for each theme. Paper is Slate in three flat steps, its top
+   the lightest, a line drawn on it darker, and its deep tone darker still, for a screen. The top
+   of the platform is a quiet step apart from the ground: a very dark one on the dark ground, a
+   light one on the light ground. On the light ground paper is white, as on the dark one, and a
+   line in a step of Slate runs round the outer edge of its tops, so it stays crisp on the light
+   page. It is drawn under the subject at twice the weight it shows; on the dark ground it has
+   no weight. The names are those of `paperTones` and
+   `paperOutline` in illustration/rules.ts, and a test holds the two together. They stand with
+   the devices, so a website that imports devices.css has them. */
+@layer theme {
+  :root,
+  [data-theme="dark"] {
+    --illustration-platform-top: var(--color-slate-900);
+    --illustration-paper-top: var(--color-slate-50);
+    --illustration-paper-left: var(--color-slate-200);
+    --illustration-paper-right: var(--color-slate-400);
+    --illustration-paper-line: var(--color-slate-300);
+    --illustration-paper-edge: var(--color-slate-500);
+    --illustration-paper-deep: var(--color-slate-700);
+    --illustration-paper-outline: var(--color-slate-50);
+    --illustration-paper-outline-weight: 0;
+  }
+
+  [data-theme="light"] {
+    --illustration-platform-top: var(--color-slate-100);
+    --illustration-paper-top: var(--color-slate-50);
+    --illustration-paper-left: var(--color-slate-300);
+    --illustration-paper-right: var(--color-slate-400);
+    --illustration-paper-line: var(--color-slate-300);
+    --illustration-paper-edge: var(--color-slate-500);
+    --illustration-paper-deep: var(--color-slate-700);
+    --illustration-paper-outline: var(--color-slate-400);
+    --illustration-paper-outline-weight: calc(var(--line-strong) * 2);
+  }
+}
