@@ -130,7 +130,14 @@ test("a picture takes exactly one brand color, its accent, and never a second", 
     assert.doesNotMatch(text, /family:/, file);
   }
   // The three pictures of the first proof take three different colors.
-  assert.equal(new Set(drawings.map((drawing) => drawing.accent)).size, 3);
+  const firstProof = [openBook, phone, camera].map((drawing) => drawing.accent);
+  assert.equal(new Set(firstProof).size, firstProof.length);
+});
+
+test("every picture file of the package is held by these tests", () => {
+  // A new picture file must join the list above, so no picture skips the rules.
+  const pictureFiles = files.filter((file) => file.endsWith("-drawing.ts"));
+  assert.equal(pictureFiles.length, drawings.length, pictureFiles.join(", "));
 });
 
 test("every picture stands on the one platform, the same in all of them but its accent", () => {
