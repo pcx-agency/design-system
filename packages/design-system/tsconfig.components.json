@@ -12,6 +12,7 @@
   "include": [
     "source/components/**/*.tsx",
     "source/components/**/*.ts",
+    "source/illustration/**/*.tsx",
     "source/class-names.ts"
   ]
 }
