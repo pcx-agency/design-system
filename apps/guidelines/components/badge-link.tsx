@@ -38,7 +38,11 @@ export const BadgeLink = function BadgeLink() {
             </div>
             <h3 className="mt-8 text-heading text-ink">{look.name}</h3>
             <div className="mt-1 flex">
-              <CopyButton code='render={<a href="#link" />}' align="start" />
+              <CopyButton
+                code='render={<a href="#link" />}'
+                align="start"
+                isWrapping
+              />
             </div>
             <p className="mt-4 text-body text-pretty text-muted-ink">
               {look.key === "outline" &&
