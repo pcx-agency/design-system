@@ -244,9 +244,11 @@ test("the stylesheet fixes the line of an icon at each of the four sizes, and no
     [sizes.medium]: lines.medium,
     [sizes.large]: lines.large,
   });
-  // The fixed line stands only in those two blocks: at any other size an icon keeps the line
-  // it was given, scaled with it.
-  assert.equal(stylesheet.match(/vector-effect/g)?.length, 2);
+  // The fixed line of a Lucide icon stands only in those two blocks: at any other size an icon
+  // keeps the line it was given, scaled with it. The third is the line of a Motion icon, which
+  // is no Lucide icon.
+  assert.equal(stylesheet.match(/vector-effect/g)?.length, 3);
+  assert.equal(stylesheet.match(/svg\.lucide > \* \{/g)?.length, 2);
 });
 
 // The tight places of the package, the only ones that draw an icon at the tight size, each with

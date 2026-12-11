@@ -110,6 +110,20 @@
   }
 }
 
+/* The line of a Motion icon. Its Lottie file draws lines in a color and a weight of its own,
+   which the player writes as attributes on each shape. A rule of the stylesheet wins over an
+   attribute, so every line of an icon with the class `motion-icon` takes the color of the
+   words, in both themes, and the line of an icon at the large size, 2 pixels, at every size: a
+   larger icon draws no heavier line. The numbers are those of `motionIconMeasures`, and a test
+   holds the two together. */
+@layer base {
+  .motion-icon svg [stroke] {
+    stroke: currentColor;
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
 /* The Toast, on Sonner. Sonner adds its own styles to the page, outside every layer, so they
    win over the classes of the toast, which stand in the layer of utilities. Two of them would
    undo the system: the font of the system interface on the list of toasts, and no outline on a
