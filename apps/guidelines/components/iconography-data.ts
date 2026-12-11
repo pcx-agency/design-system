@@ -6,6 +6,7 @@ import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
 import { iconMeasures } from "@pcx-agency/design-system/measures/icon";
 import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
 import { menuMeasures } from "@pcx-agency/design-system/measures/menu";
+import { motionIconMeasures } from "@pcx-agency/design-system/measures/motion-icon";
 
 import { projectRows } from "./item-data";
 import { inWords } from "./opening-facts";
@@ -45,7 +46,7 @@ export const iconographyFacts = [
   },
   { term: `Line at ${sizes.large}`, detail: pixelsInWords(lines.large) },
   { term: "Color", detail: "Its words" },
-  { term: "Fill", detail: "None" },
+  { term: "Motion", detail: "Once, then still" },
 ] as const;
 
 // The class of the icons of the opening, at the large size.
@@ -230,3 +231,43 @@ export const iconographyRuleNumbers = {
   gapInField: inputGroupMeasures.room,
   gapInMenu: menuMeasures.row.gap,
 } as const;
+
+// The motion icons. Their Lottie files come from Iconly under a license that forbids passing
+// them on, so they stay out of the repository, in a folder of the website that git ignores. The
+// page shows them only when every file is there.
+export const motionFolder = "/motion/";
+
+export const motionIcons = [
+  { key: "success", name: "Success" },
+  { key: "error", name: "Error" },
+  { key: "warning", name: "Warning" },
+  { key: "upload", name: "Upload" },
+  { key: "download", name: "Download" },
+  { key: "search", name: "Search" },
+] as const;
+
+// The address of the file of a motion icon, such as "/motion/success.json".
+export const motionAddress = function motionAddress(key: string) {
+  return `${motionFolder}${key}.json`;
+};
+
+// The case of the six, with the size they show at: twice the least size of a motion icon, the
+// size of the icon of an empty place shown large.
+export const motionCase = {
+  name: "Six to start",
+  description:
+    "Each plays once when it comes into view, then rests on its last frame. Its line takes the color of the words around it, in both themes.",
+  value: inPixels(motionIconMeasures.size * 2),
+  detail: `Line ${inPixels(motionIconMeasures.line)}`,
+  code: `<MotionIcon source="${motionFolder}success.json" />`,
+  sizeClass: "size-12",
+  again: "Play again",
+} as const;
+
+// The rules of motion, in words, from the measures.
+export const motionRules = [
+  "A motion icon marks a moment, never a control: an empty place, the success or the error of an action, the large icon of a page. Buttons, menus and fields keep their still icons.",
+  "It plays once, when it comes into view or when its moment comes, and rests on its last frame. Nothing loops.",
+  "With reduced motion it shows its last frame and never plays.",
+  `It is ${pixelsInWords(motionIconMeasures.size)} or larger, in the color of its words, and its line is ${pixelsInWords(motionIconMeasures.line)} at every size.`,
+] as const;

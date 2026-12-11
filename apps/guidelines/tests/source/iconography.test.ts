@@ -5,6 +5,7 @@ import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
 import { iconMeasures } from "@pcx-agency/design-system/measures/icon";
 import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
 import { menuMeasures } from "@pcx-agency/design-system/measures/menu";
+import { motionIconMeasures } from "@pcx-agency/design-system/measures/motion-icon";
 import * as ts from "typescript";
 
 import {
@@ -17,7 +18,7 @@ import {
   treeOf,
 } from "./website.ts";
 
-// The Iconography page: four blocks, its numbers from the measures of an icon in the package,
+// The Iconography page: five blocks, its numbers from the measures of an icon in the package,
 // no icon larger than the large size, and rules in words only.
 
 const page = "app/iconography/page.tsx";
@@ -38,7 +39,7 @@ const elementsOf = function elementsOf(file: string): string[] {
   );
 };
 
-test("the page has exactly four blocks: the opening, the sizes, the parts in use and the rules", () => {
+test("the page has exactly five blocks: the opening, the sizes, the parts in use, motion and the rules", () => {
   const frame = nodesOf(treeOf(page)).find(
     (node): node is ts.JsxElement =>
       ts.isJsxElement(node) &&
@@ -55,6 +56,7 @@ test("the page has exactly four blocks: the opening, the sizes, the parts in use
       "Band",
       "IconographySizes",
       "IconographyInUse",
+      "IconographyMotion",
       "IconographyRules",
     ],
   );
@@ -65,7 +67,7 @@ test("the page has exactly four blocks: the opening, the sizes, the parts in use
   const links = [...sourceText(page).matchAll(/\{ id: "([a-z-]+)"/g)].map(
     ([, id]) => id,
   );
-  assert.deepEqual(links, ["sizes", "in-use", "rules"]);
+  assert.deepEqual(links, ["sizes", "in-use", "motion", "rules"]);
   // Each block after the opening is one section with the id of its link.
   const ids = pieces.flatMap((file) =>
     [...sourceText(file).matchAll(/<Section\s+id="([a-z-]+)"/g)].map(
@@ -172,7 +174,13 @@ test("the page shows the four sizes of an icon, smallest first", () => {
   );
 });
 
-test("the page draws no icon larger than 24 pixels, and never enlarges one", () => {
+// The one size past 24 is the size the motion icons show at, twice their least size, written once
+// in the data of the page.
+const motionSize = 'sizeClass: "size-12"';
+
+test("the page draws no still icon larger than 24 pixels, and never enlarges one", () => {
+  assert.ok(sourceText(measuresFile).includes(motionSize));
+  assert.equal(12 * 4, motionIconMeasures.size * 2);
   assert.ok(Object.values(iconMeasures.sizes).every((size) => size <= 24));
   // A class of Tailwind counts in steps of 4 pixels.
   for (const name of Object.values(iconMeasures.classes)) {
@@ -181,9 +189,9 @@ test("the page draws no icon larger than 24 pixels, and never enlarges one", () 
   noBreach(
     pageFiles.flatMap((file) =>
       [
-        ...sourceText(file).matchAll(
-          /\b(?:scale|zoom)-[\w[\]]+|\bsize-(\d+)\b/g,
-        ),
+        ...sourceText(file)
+          .replace(motionSize, "")
+          .matchAll(/\b(?:scale|zoom)-[\w[\]]+|\bsize-(\d+)\b/g),
       ]
         .filter(
           ([match, step]) =>
@@ -206,4 +214,89 @@ test("the rules of the page are words only", () => {
     "./rule-list",
     "./section",
   ]);
+});
+
+// The motion icons: their files stay out of git, as the Gilroy files do, so a checkout without
+// them builds and shows the rules alone. The page names only the six files, and only one piece
+// reads the folder, on the server.
+test("the files of the motion icons stay out of git, and the section stands without them", () => {
+  const ignored = sourceText("../../.gitignore").split("\n");
+  assert.ok(ignored.includes("apps/guidelines/public/fonts/"));
+  assert.ok(ignored.includes("apps/guidelines/public/motion/"));
+  const section = "components/iconography-motion.tsx";
+  const code = sourceText(section);
+  // The case of the six is drawn only when every file is there; the rules always are.
+  assert.match(code, /const isShown = hasEveryFile\(\);/);
+  assert.match(code, /\{isShown \? \(/);
+  assert.match(code, /\) : null\}\s*<RuleList rules=\{motionRules\} \/>/);
+  assert.match(code, /motionIcons\.every\(/);
+  // No other piece of the page reads files, and no piece names a file of the folder itself.
+  for (const file of pageFiles.filter((one) => one !== section)) {
+    assert.ok(
+      !importsOf(file).some((name) => name.startsWith("node:")),
+      `${file} reads files`,
+    );
+  }
+  assert.ok(
+    pageFiles
+      .filter((file) => file !== measuresFile)
+      .every((file) => !/\.json["`]/.test(sourceText(file))),
+  );
+  // The case is a client piece that the server piece draws, and the only one with a motion icon.
+  const users = pageFiles.filter((file) =>
+    importsOf(file).includes(
+      "@pcx-agency/design-system/components/motion-icon",
+    ),
+  );
+  assert.deepEqual(users, ["components/iconography-motion-case.tsx"]);
+});
+
+// Lucide draws the still icons and Iconly the ones that move, and the opening and the rules say
+// so: the opening never gives Lucide the icons that move, and the four sizes bind still icons
+// only, as a motion icon is the large size or larger.
+test("the opening and the rules tell the still icons from the ones that move", () => {
+  // A space between a link and the words after it is written out, or JSX drops it.
+  const opening = sourceText("components/iconography-opening.tsx");
+  assert.match(opening, /takes its still icons from\{" "\}\s*<a/);
+  assert.match(
+    opening,
+    /<Highlight>Lucide<\/Highlight>\s*<\/a>\{" "\}\s*and the few that move from Iconly,/,
+  );
+  assert.match(
+    sourceText("components/iconography-rules.tsx"),
+    /`A still icon is \$\{numbers\.sizes\}, set by/,
+  );
+});
+
+test("the rules of motion are words only, and true to the package", () => {
+  const data = sourceText(measuresFile);
+  assert.match(data, /export const motionRules = \[/);
+  assert.match(data, /never a control/);
+  assert.match(data, /Nothing loops\./);
+  assert.match(
+    data,
+    /With reduced motion it shows its last frame and never plays\./,
+  );
+  assert.match(
+    data,
+    /\$\{pixelsInWords\(motionIconMeasures\.size\)\} or larger/,
+  );
+  assert.equal(motionIconMeasures.size, iconMeasures.sizes.large);
+  assert.equal(motionIconMeasures.line, iconMeasures.lines.large);
+  // The line is one weight at every size: the page names it, and never a multiple of it.
+  assert.match(
+    data,
+    /its line is \$\{pixelsInWords\(motionIconMeasures\.line\)\} at every size\./,
+  );
+  assert.match(
+    data,
+    /detail: `Line \$\{inPixels\(motionIconMeasures\.line\)\}`,/,
+  );
+  assert.doesNotMatch(data, /motionIconMeasures\.line \*/);
+  assert.deepEqual(
+    [...data.matchAll(/^ {2}\{ key: "(\w+)", name: "\w+" \},$/gm)].map(
+      ([, key]) => key,
+    ),
+    ["success", "error", "warning", "upload", "download", "search"],
+  );
 });

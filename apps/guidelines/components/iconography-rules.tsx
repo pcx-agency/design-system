@@ -7,8 +7,8 @@ import { Section, Tag } from "./section";
 const { size, line, gaps } = numbers;
 
 const rules = [
-  "Every icon is a Lucide icon. No icon is drawn by hand, and none comes from another set.",
-  `An icon is ${numbers.sizes}, set by a class such as \`${numbers.className}\` on the icon or on the part around it.`,
+  "Every still icon is a Lucide icon, and every motion icon an Iconly icon of its Light style. No icon is drawn by hand, and none comes from another set.",
+  `A still icon is ${numbers.sizes}, set by a class such as \`${numbers.className}\` on the icon or on the part around it.`,
   `An icon of ${numbers.tight} stands only in a tight place inside a part, such as the chevrons of a heading that sorts, and never beside words on its own.`,
   `The line is ${line.tight} pixels at ${size.tight}, ${size.small} and ${size.medium}, and ${line.large} pixels at ${size.large}. It never scales with the icon.`,
   "An icon takes the color of the words beside it, through `currentColor`.",

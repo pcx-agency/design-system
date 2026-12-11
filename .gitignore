@@ -12,3 +12,7 @@ next-env.d.ts
 
 # Gilroy is a commercial typeface. Its files stay on each Mac and never enter the repository.
 apps/guidelines/public/fonts/
+
+# The motion icons come from Iconly under a license that forbids passing its files on. They stay
+# on each Mac and never enter the repository.
+apps/guidelines/public/motion/

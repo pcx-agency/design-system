@@ -339,6 +339,8 @@ const notParts: Record<string, string> = {
   "icons.tsx": "the marks the parts draw, which no part names as its own",
   "item-classes.ts": "the classes of the Item, which a server can call",
   "layer.ts": "the classes that every layer shares",
+  "motion-icon-data.ts":
+    "the shape of the Lottie file a Motion icon plays, in a file a test can run",
   "list-classes.ts":
     "the classes of the row, the label and the separator of a list, which a server can use",
   "one-time-code-classes.ts":
