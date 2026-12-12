@@ -18,6 +18,7 @@
     "./layout": "./generated/layout.ts",
     "./devices": "./source/devices.ts",
     "./logo": "./source/logo.ts",
+    "./cinematic": "./source/cinematic/rules.ts",
     "./illustration": "./source/illustration/rules.ts",
     "./illustration/parts": "./source/illustration/parts.ts",
     "./illustration/drawing/*": "./source/illustration/*-drawing.ts",
