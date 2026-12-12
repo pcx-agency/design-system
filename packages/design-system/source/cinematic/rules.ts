@@ -673,7 +673,10 @@ export type Background =
     };
 
 export const backgrounds: readonly Background[] = [
-  { name: "field", description: "The plain field." },
+  {
+    name: "field",
+    description: "One flat step of the family, with nothing drawn on it.",
+  },
   {
     name: "hatch",
     description:
