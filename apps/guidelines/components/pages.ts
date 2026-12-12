@@ -13,6 +13,7 @@ export const halves = [
       { path: "/devices", name: "Devices" },
       { path: "/iconography", name: "Iconography" },
       { path: "/illustration", name: "Illustration" },
+      { path: "/cinematic", name: "Cinematic" },
     ],
   },
   {
