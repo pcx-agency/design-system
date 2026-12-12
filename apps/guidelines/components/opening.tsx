@@ -6,7 +6,7 @@ import { OpeningFacts } from "./opening-facts";
 import type { OpeningFact } from "./opening-facts";
 
 // The line over the title: a dot of each brand color, then the name of the guidelines.
-const Kicker = function Kicker() {
+export const Kicker = function Kicker() {
   return (
     <p className="flex items-center gap-3 label text-soft-ink">
       <span className="inline-flex gap-[3px]" aria-hidden="true">

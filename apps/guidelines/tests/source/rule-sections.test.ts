@@ -115,6 +115,7 @@ test('every Rules section opens with "A few rules the <part> already follows."',
 
 // The foundation pages, each with the file of its rules.
 const foundations = [
+  { page: "app/cinematic/page.tsx", piece: "CinematicRules" },
   { page: "app/color/page.tsx", piece: "ColorRules" },
   { page: "app/devices/page.tsx", piece: "DevicesRules" },
   { page: "app/iconography/page.tsx", piece: "IconographyRules" },
