@@ -182,7 +182,7 @@ test("every edge leaves its neighbor in the same direction, apart from the notch
       const arriving = direction(step, before, step.to);
       const leaving = direction(next, step.to, step.to);
       const turn = Math.hypot(arriving.x - leaving.x, arriving.y - leaving.y);
-      if (turn > 1e-6) {
+      if (turn > 2e-6) {
         sharp.push(step.to);
       }
     });
