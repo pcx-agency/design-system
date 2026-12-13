@@ -22,6 +22,9 @@ import {
 // and never makes up its own.
 
 const storyFile = "components/project-story.ts";
+// The people of PCX itself, for the page that tells its story. Its names are real, not those of
+// the sample project, and it is the one other file that may type them.
+const pcxPeopleFile = "components/pcx-people.ts";
 
 // Each word of the names of the people, so a first name alone is found too.
 const peopleNames = [
@@ -69,7 +72,7 @@ const address = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 test("no file names a person of the sample project but the file of the people", () => {
   noBreach(
     codeFiles
-      .filter((file) => file !== storyFile)
+      .filter((file) => file !== storyFile && file !== pcxPeopleFile)
       .flatMap(piecesOf)
       .flatMap(({ file, line, text }) =>
         peopleNames

@@ -84,6 +84,61 @@ const sizesTyped: readonly {
   reason: string;
 }[] = [
   {
+    file: "components/brand-core-voice.tsx",
+    sizes: [
+      "text-[clamp(22px,2.4vw,34px)]",
+      "text-[clamp(24px,3.2vw,46px)]",
+      "text-[clamp(32px,4.5vw,66px)]",
+      "text-[clamp(20px,2vw,28px)]",
+      "text-[clamp(34px,5.4vw,80px)]",
+      "text-[clamp(76px,12.5vw,184px)]",
+      "text-[clamp(48px,8vw,104px)]",
+    ],
+    reason:
+      "The Brand core page, which shows each tone at the size it speaks at, from a quiet line to the large words of each speaker.",
+  },
+  {
+    file: "components/brand-core-origin.tsx",
+    sizes: [
+      "text-[clamp(44px,6vw,92px)]",
+      "text-[clamp(34px,4.2vw,62px)]",
+      "text-[clamp(26px,3.5vw,52px)]",
+      "text-[clamp(120px,14vw,200px)]",
+      "text-[clamp(72px,16vw,112px)]",
+    ],
+    reason:
+      "The story of the Brand core page: its date, its two works, its turn and the three letters of the name, each between a title and a display.",
+  },
+  {
+    file: "components/brand-core-architecture.tsx",
+    sizes: ["text-[min(24cqi,220px)]", "text-[clamp(24px,2.4vw,34px)]"],
+    reason:
+      "PCX sized to the width of its panel, and the names under it, a step larger than a heading.",
+  },
+  {
+    file: "components/brand-core-about.tsx",
+    sizes: ["text-[clamp(24px,3.2vw,46px)]"],
+    reason:
+      "The paragraph about PCX, set large over the full width as the one object of its block.",
+  },
+  {
+    file: "components/brand-core-positioning.tsx",
+    sizes: ["text-[clamp(22px,3.6vw,52px)]"],
+    reason:
+      "The positioning line of the Brand core page, set large as its statement.",
+  },
+  {
+    file: "components/brand-core-principles.tsx",
+    sizes: ["text-[clamp(30px,4.6vw,68px)]", "text-[clamp(32px,3.6vw,52px)]"],
+    reason:
+      "The names of the design principles and the large line of the principles, between a title and a display.",
+  },
+  {
+    file: "components/brand-core-values.tsx",
+    sizes: ["text-[clamp(34px,4.6vw,68px)]"],
+    reason: "The names of the four values, between a title and a display.",
+  },
+  {
     file: "components/status-colors.tsx",
     sizes: ["text-[56px]", "text-[44px]", "text-[40px]"],
     reason:

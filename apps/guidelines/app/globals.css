@@ -49,7 +49,23 @@
   --breakpoint-roomy: 1181px;
   --breakpoint-broad: 1321px;
 
-  /* The one animation of this website: the turn of a part, in a drawing that shows its parts
+  /* The float of a highlight in the opening of the Brand core page: it rises a little and
+     settles again over 8 seconds. Each highlight starts at its own point of the loop, so they
+     never move together. */
+  --animate-float: float 8s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: 0 -0.14em;
+    }
+  }
+
+  /* The other animation of this website: the turn of a part, in a drawing that shows its parts
      one at a time. A loop of 25 seconds is 100 shares, and a turn lasts 8 shares, which is
      2000 milliseconds. A part fades in over 2 shares, shows for 4, and fades out over 2. The
      next part fades in only then, so no two parts show at once. Twelve turns leave the last
