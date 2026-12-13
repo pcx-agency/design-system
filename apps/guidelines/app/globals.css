@@ -49,8 +49,8 @@
   --breakpoint-roomy: 1181px;
   --breakpoint-broad: 1321px;
 
-  /* The float of a highlight in the opening of the Brand core page: it rises a little and
-     settles again over 8 seconds. Each highlight starts at its own point of the loop, so they
+  /* The float of a highlighter pen in the opening of the Brand core page: it rises a little
+     and settles again over 8 seconds. Each pen starts at its own point of the loop, so they
      never move together. */
   --animate-float: float 8s ease-in-out infinite;
 
