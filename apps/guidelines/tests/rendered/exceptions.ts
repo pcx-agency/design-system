@@ -24,6 +24,13 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
   },
   {
     check: "wording",
+    page: "/brand-core",
+    match: 'architecture: the sentence "Is your website failing?"',
+    reason:
+      "The name of a PCX product, set as a name in the brand architecture, not a sentence.",
+  },
+  {
+    check: "wording",
     page: "/layout",
     match: 'corners: the sentence "Buttons and small controls."',
     reason:
