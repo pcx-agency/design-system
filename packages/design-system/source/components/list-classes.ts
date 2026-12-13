@@ -27,5 +27,5 @@ export const listClasses = {
   columnMark: "flex size-4 shrink-0 items-center justify-center",
   // A hairline that reaches both edges of the panel, through its padding of 4 pixels, with 4
   // pixels above and below.
-  separator: "-mx-1 my-1 h-(--line-hairline) bg-line",
+  separator: "-mx-1 my-[4.5px] h-(--line-hairline) bg-line",
 } as const;

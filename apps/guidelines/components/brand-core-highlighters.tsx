@@ -26,13 +26,13 @@ const project = function project(point: Point3): string {
 };
 
 // The dashes of one edge of a stroke, so a dash starts at its first corner and ends at its
-// last: about 3 units of dash and 2 of gap, stretched to fit the edge exactly. A corner never
+// last: about three units of dash and 2 of gap, stretched to fit the edge exactly. A corner never
 // falls in a gap.
 const dashesOf = function dashesOf(length: number): string {
   const gap = 2;
   const count = Math.max(2, Math.round((length + gap) / 5));
   const dash = (length - (count - 1) * gap) / count;
-  return `${dash.toFixed(3)} ${String(gap)}`;
+  return `${dash.toFixed(2)} ${String(gap)}`;
 };
 
 const shade = (family: Family, step: number) =>
@@ -119,7 +119,7 @@ const BoxFaces = function BoxFaces({ box }: { box: Box }) {
 
 // The measures of a pen, in units of the grid: half the width of its body, then the lengths of
 // its cap, its body, its collar and its tip, in that order from the back.
-const half = 7;
+const half = 8;
 const lengths = { cap: 24, body: 54, collar: 6, tip: 10 } as const;
 const total = lengths.cap + lengths.body + lengths.collar + lengths.tip;
 
@@ -221,16 +221,16 @@ const strokePoints = function strokePoints(
   const corners: Point3[] =
     axis === "i"
       ? [
-          [right - 24, left - 9, up - 14],
-          [right + total, left - 9, up - 14],
-          [right + total, left + 9, up - 14],
-          [right - 24, left + 9, up - 14],
+          [right - 24, left - 10, up - 14],
+          [right + total, left - 10, up - 14],
+          [right + total, left + 10, up - 14],
+          [right - 24, left + 10, up - 14],
         ]
       : [
-          [right - 9, left - 24, up - 14],
-          [right - 9, left + total, up - 14],
-          [right + 9, left + total, up - 14],
-          [right + 9, left - 24, up - 14],
+          [right - 10, left - 24, up - 14],
+          [right - 10, left + total, up - 14],
+          [right + 10, left + total, up - 14],
+          [right + 10, left - 24, up - 14],
         ];
   return corners;
 };
@@ -273,7 +273,7 @@ const pens: {
     axis: "j",
     x: reach,
     y,
-    delay: -row * 2 - 3,
+    delay: -row * 2 - 4,
   },
 ]);
 

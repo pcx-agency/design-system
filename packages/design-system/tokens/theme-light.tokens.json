@@ -73,7 +73,7 @@
         "components": {
           "$ref": "#/slate/950/$value/components"
         },
-        "alpha": 0.1
+        "alpha": 0.12
       }
     },
     "scrim": {

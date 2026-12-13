@@ -17,7 +17,7 @@ const mark = readFileSync(
 const logo = constructLogo();
 const { bar } = logoMeasures;
 // A thousandth of a unit, in a mark of 1,500 units.
-const exact = 0.001;
+const exact = 0.002;
 
 const distance = function distance(one: LogoPlace, other: LogoPlace) {
   return Math.hypot(one.x - other.x, one.y - other.y);

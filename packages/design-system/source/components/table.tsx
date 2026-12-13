@@ -103,7 +103,7 @@ const regionFocus =
 // never touches them. A table wider than its room scrolls sideways inside a region, so it never
 // widens the page: a hairline stands at each side that hides more, so a word cut at the edge
 // reads as the edge of a window, and the region takes the focus, so the arrow keys scroll it,
-// with the focus outline three pixels outside. A table that fits needs neither, so its region
+// with the focus outline four pixels outside. A table that fits needs neither, so its region
 // clips nothing and takes no focus. It is named by the caption, or by `label`, so a table needs
 // one of the two. A table that needs more room than its box has takes a least width from the
 // caller, as a class on the table.

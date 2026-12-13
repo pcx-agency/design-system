@@ -17,12 +17,12 @@ import { LayerHeld, stayInPlace } from "./layer-held";
 import { narrowPanels, ShareRows } from "./share-inner-menu";
 
 // The size of each picture, which is the size of its panels. A row is 40 pixels, a label 32, a
-// line 9 with its room, and a panel adds its padding and its line, 10 pixels. The inner panel
+// line 10 with its room, and a panel adds its padding and its line, 10 pixels. The inner panel
 // stands 4 pixels beyond the edge of its parent. On a phone the panels of the inner menu are
 // 144 pixels wide, so the two fit side by side. A change to the Menu's measures changes these.
 const boxes: Record<ContextMenuKind["key"], string> = {
-  actions: "h-[179px] w-56",
-  choices: "h-[283px] w-56",
+  actions: "h-[180px] w-56",
+  choices: "h-[284px] w-56",
   inner: "h-[130px] w-[388px] max-phone:w-[292px]",
 };
 

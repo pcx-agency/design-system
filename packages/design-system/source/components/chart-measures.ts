@@ -19,7 +19,7 @@ export const chartMeasures = {
   // A dashed series: a dash this long, then as much room.
   dash: 6,
   // The grid: dashes this long, then as much room, the dash of the page.
-  grid: 3,
+  grid: 4,
   // The square of a series in the legend and in the hint.
   mark: 8,
   // The wash under the line of an area.

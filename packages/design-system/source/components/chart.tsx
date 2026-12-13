@@ -341,7 +341,7 @@ export const CartesianGrid = function CartesianGrid(
       vertical={false}
       stroke="var(--role-field-line)"
       strokeWidth={1}
-      strokeDasharray="3 3"
+      strokeDasharray="4 4"
       {...props}
     />
   );

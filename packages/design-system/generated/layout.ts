@@ -262,7 +262,7 @@ export const layout = {
     }
   ],
   "focus": {
-    "offset": 3,
+    "offset": 4,
     "utility": "outline-offset-focus",
     "insets": {
       "2": {

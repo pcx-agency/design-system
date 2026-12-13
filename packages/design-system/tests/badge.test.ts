@@ -10,6 +10,7 @@ import {
 } from "../source/color-math.ts";
 import { badgeMeasures as measures } from "../source/components/badge-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
+import { strengths } from "../source/strengths.ts";
 import { resolveColor } from "../source/tokens.ts";
 
 import { baseOf, keyForShare, shareForKey } from "./source-classes.ts";
@@ -205,7 +206,10 @@ test("the letters of the ink outline reach AA on the ground and on the wash unde
     const document = themeDocument(theme);
     const ground = resolveColor(document, "role.ground");
     const ink = resolveColor(document, "role.ink");
-    for (const behind of [ground.hex, mixOnto(ink.hex, ground.hex, 0.1)]) {
+    for (const behind of [
+      ground.hex,
+      mixOnto(ink.hex, ground.hex, strengths.quiet.percent / 100),
+    ]) {
       const ratio = contrastRatio(ink.hex, behind);
       assert.ok(ratio >= floor, `${theme}: ${ratio.toFixed(2)}`);
     }

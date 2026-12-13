@@ -26,12 +26,12 @@ export type ListForShown =
   "project" | "projectMarked" | "groups" | "icons" | "keys" | "disabled";
 
 // The height of each command, so it keeps its size while a person types and its rows go. A row
-// is 40 pixels, a label 32, and a line takes nine with its room. The input, the room of the list
+// is 40 pixels, a label 32, and a line takes 10 with its room. The input, the room of the list
 // and the frame add 58. A change to the Command's measures changes these.
 const heights: Record<ListForShown, string> = {
   project: "h-44.5",
   projectMarked: "h-44.5",
-  groups: "h-[291px]",
+  groups: "h-[292px]",
   icons: "h-44.5",
   keys: "h-44.5",
   disabled: "h-44.5",

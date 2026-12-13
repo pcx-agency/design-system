@@ -327,7 +327,7 @@
     "offset": {
       "$description": "Outside every part that takes the focus, clear of its edge.",
       "$value": {
-        "value": 3,
+        "value": 4,
         "unit": "px"
       },
       "$extensions": {

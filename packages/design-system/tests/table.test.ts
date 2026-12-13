@@ -8,6 +8,7 @@ import { buttonClasses } from "../source/components/button-classes.ts";
 import { buttonMeasures } from "../source/components/button-measures.ts";
 import { tableMeasures as measures } from "../source/components/table-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
+import { strengths } from "../source/strengths.ts";
 import { resolveColor } from "../source/tokens.ts";
 
 import { keyForShare, writeOutShared } from "./source-classes.ts";
@@ -470,7 +471,11 @@ test("the letters, the marks and the lines are read in both themes, on the groun
       measures.wash / 100,
     );
     const hovered = mixOnto(role("ink"), ground, measures.hover / 100);
-    const sortHover = mixOnto(role("ink"), ground, 0.1);
+    const sortHover = mixOnto(
+      role("ink"),
+      ground,
+      strengths.quiet.percent / 100,
+    );
     const pairs: [string, number, number][] = [
       ["a cell", contrastRatio(role("ink"), ground), 4.5],
       ["a heading", contrastRatio(role("muted-ink"), ground), 4.5],

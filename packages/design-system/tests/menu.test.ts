@@ -272,7 +272,7 @@ test("the choice rows keep a mark column, the label, the separator and the short
   );
   assert.match(source, /<IconCheck \/>/);
   assert.match(source, /px-3 text-muted-ink text-label uppercase/);
-  assert.match(source, /-mx-1 my-1 h-\(--line-hairline\) bg-line/);
+  assert.match(source, /-mx-1 my-\[4\.5px\] h-\(--line-hairline\) bg-line/);
   assert.match(source, /font-mono text-code text-muted-ink/);
 });
 

@@ -267,8 +267,9 @@ export const breakpointCss = function breakpointCss(
 };
 
 // A squircle hugs its corner more closely than a circle does. Its curve is the fourth power
-// where a circle is the second, so at one radius it cuts 0.159 of the radius off the corner,
-// and a circle cuts 0.293. Set this much larger, the squircle looks as round as the circle.
+// where a circle is the second, so at one radius it cuts about a sixth of the radius off the
+// corner, and a circle nearly three tenths. Set this much larger, the squircle looks as round as
+// the circle.
 export const continuousScale = 1.84;
 
 // What Tailwind rounds apart from the whole box, by the letters it writes after `rounded-`: the

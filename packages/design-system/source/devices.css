@@ -214,7 +214,7 @@
   height: 12px;
   border: calc(12px / 2) solid currentColor;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--point-ground, var(--role-ground));
+  box-shadow: 0 0 0 4px var(--point-ground, var(--role-ground));
 }
 
 /* Inner ring: a hairline inside the edge of a color field, so it holds its shape on any ground. */
@@ -305,7 +305,7 @@
   text-decoration-style: dashed;
   text-decoration-thickness: var(--line-strong);
   text-decoration-color: var(--role-highlight);
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
 /* The tones of the illustrations, for each theme. Paper is Slate in three flat steps, its top

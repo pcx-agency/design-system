@@ -33,7 +33,7 @@ const foot = mark.top + high;
 const ticks = Array.from({ length: high - 1 }, (_, index) => index + 1);
 
 // The measure of the height stands before the mark, and the measure of a bar after it.
-const rules = { height: mark.left - 4, bar: mark.left + wide + 3 };
+const rules = { height: mark.left - 4, bar: mark.left + wide + 4 };
 const ruleLines = [
   ruleOf({
     from: { x: rules.height, y: mark.top },
@@ -86,7 +86,7 @@ export const LogoSizes = function LogoSizes() {
         </span>
         <span
           className="absolute -translate-y-1/2 bg-ground px-1.5 label whitespace-nowrap max-phone:hidden"
-          style={place(rules.bar + 1.1, foot - thick / 2)}
+          style={place(rules.bar + 1.2, foot - thick / 2)}
           aria-hidden="true">
           Over {over} pixels
         </span>

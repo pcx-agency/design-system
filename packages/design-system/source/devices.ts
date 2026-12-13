@@ -87,12 +87,12 @@ export const deviceMeasures = {
   // The tile of the hatch, in pixels. It holds two strokes.
   hatch: { tile: 10 },
   // The width of a ring or a dot, and of the ring of the ground around a dot, in pixels.
-  point: { size: 12, ring: 3 },
+  point: { size: 12, ring: 4 },
   // In units of space: the room between two strokes, and the height of a long stroke. Every
   // long stroke is the fifth.
   tick: { units: 2, height: 3, long: 5 },
   // In units of space: the size of a cell. Every strong line is the fifth.
   grid: { units: 4, strong: 5 },
   // How far the underline stands under the words, in pixels.
-  underline: { offset: 3 },
+  underline: { offset: 4 },
 } as const;

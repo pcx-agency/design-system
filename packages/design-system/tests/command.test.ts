@@ -191,9 +191,9 @@ test("the label of a group and the separator are the Menu's", () => {
   assert.ok(menu.includes(`"${listClasses.label}"`));
   assert.match(
     partSource("SeparatorForCommand"),
-    /-mx-1 my-1 h-\(--line-hairline\) bg-line/,
+    /-mx-1 my-\[4\.5px\] h-\(--line-hairline\) bg-line/,
   );
-  assert.match(menu, /-mx-1 my-1 h-\(--line-hairline\) bg-line/);
+  assert.match(menu, /-mx-1 my-\[4\.5px\] h-\(--line-hairline\) bg-line/);
 });
 
 test("the shortcut is drawn as the Menu's, and only shown", () => {

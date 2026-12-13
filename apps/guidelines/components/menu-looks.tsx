@@ -16,9 +16,9 @@ import { Row } from "./row";
 import { Section } from "./section";
 
 // The size of the box of each menu: the trigger of 32 pixels, 8 pixels, and a panel of three
-// rows of 40 pixels, a line of nine, a fourth row, and 10 of padding and line. The Menu's
+// rows of 40 pixels, a line of 10, a fourth row, and 10 of padding and line. The Menu's
 // measures set them, so a change to them changes this.
-const box = "h-[219px] w-56";
+const box = "h-[220px] w-56";
 
 // The menu of a project under each look of the Button, held open beside its words, as the
 // figure holds it. The trigger is the Button itself, through `render`, so it keeps its own

@@ -61,9 +61,9 @@ export const boxes = {
   // The bar alone, as wide as the box of its File menu, so the bars of a list line up.
   bar: "h-10 w-48 max-phone:w-40",
   // The bar and the File menu: four rows, a line and 10 of padding.
-  file: "h-[227px] w-48 max-phone:w-40",
+  file: "h-[228px] w-48 max-phone:w-40",
   // The bar and the Edit menu: three rows and a line, under the second trigger.
-  edit: "h-[187px] w-61 max-phone:w-53",
+  edit: "h-[188px] w-61 max-phone:w-53",
   // The bar and the Help menu: two rows, under the third trigger.
   help: "h-[138px] w-74 max-phone:w-66",
   // The bar and a menu of two checks under a label.

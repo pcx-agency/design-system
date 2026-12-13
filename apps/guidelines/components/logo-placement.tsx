@@ -18,7 +18,7 @@ const barHeight = "h-[calc(var(--frame-bar)*2.5)]";
 const underBar = "top-[calc(var(--frame-bar)*2.5)]";
 
 // A tick at one end of a measure.
-const tick = "absolute -left-1.5 h-(--line-hairline) w-[13px] bg-frame-ink";
+const tick = "absolute -left-1.5 h-(--line-hairline) w-3 bg-frame-ink";
 
 // The margin under the mark, as its measures name it.
 const under = inBars(logoMeasures.lineMargin * bar);

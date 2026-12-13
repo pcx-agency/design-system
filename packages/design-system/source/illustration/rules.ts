@@ -109,7 +109,7 @@ export const paperTopsOf = function paperTopsOf(
 };
 
 // A number by the rule of the owner: even, or ending in 5. A number with a fraction is held by
-// its last digit, so 2.5 and 2.25 pass, and 2.3 does not.
+// its last digit, so 2.5 and 2.25 pass, and a number that ends in another odd digit does not.
 export const isEvenOrFive = function isEvenOrFive(value: number): boolean {
   const lastDigit = Number(String(Math.abs(value)).at(-1));
   return lastDigit % 2 === 0 || lastDigit === 5;
@@ -187,7 +187,7 @@ export const platformMargin = 6;
 
 // The finest step of a place on the grid: half a unit, 2 pixels. A place is a whole number of
 // these steps, and even or ending in 5 by the rule of the owner, so 2, 2.5 and 0.5 are places
-// and 3 is not. Half a unit serves a thin part, such as the bezel of a phone.
+// and three is not. Half a unit serves a thin part, such as the bezel of a phone.
 export const latticeStep = 0.5;
 
 // A picture: its one brand color, the shapes of its subject, drawn in order from the back to
