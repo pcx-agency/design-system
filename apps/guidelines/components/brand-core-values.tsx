@@ -1,6 +1,6 @@
 import { Badge } from "@pcx-agency/design-system/components/badge";
 
-import { Marker } from "./marker";
+import { MarkerPhrase } from "./marker";
 
 // The four accepted values. Read in order, `before`, `marked` and `after` give the sentence of
 // each value word for word. The marked words are the promise of the value, under the highlight
@@ -76,15 +76,16 @@ export const CoreValues = function CoreValues() {
                 {value.name}
               </h3>
             </div>
-            <p className="max-w-[26em] text-lead leading-[1.8] text-pretty text-muted-ink">
+            <p className="max-w-[26em] text-lead leading-[1.8] text-pretty text-muted-ink [&_mark]:font-semi-bold">
               {value.before}
-              <span className="whitespace-nowrap">
-                <span className="font-semi-bold">
-                  <Marker color={value.color}>{value.marked}</Marker>
-                </span>
-                <span className="ml-[0.08em]">{value.after[0]}</span>
-              </span>
-              {value.after.slice(1)}
+              {/* The phrase is a little bolder than the sentence. A short one keeps to one line
+                  with its full stop, and a long one breaks, so it never runs out of a narrow
+                  cell. */}
+              <MarkerPhrase
+                color={value.color}
+                marked={value.marked}
+                after={value.after}
+              />
             </p>
           </li>
         ))}
