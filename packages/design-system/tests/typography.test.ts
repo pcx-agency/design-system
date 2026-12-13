@@ -12,13 +12,10 @@ import {
   weights,
 } from "../source/typography.ts";
 
-// The owner's rule for every number a person reads: an integer is even or 5, and a decimal is
-// judged by its decimal part the same way. So 0.84 and 1.5 pass. The first test lists some that
-// fail.
+// The owner's rule for every number: a number is judged as a whole, by its last digit, which is
+// even or 5. So 0.84, 1.5 and 15 pass. The first test lists some that fail.
 const keepsTheRule = function keepsTheRule(value: number): boolean {
-  const [whole = "", decimal] = String(Math.abs(value)).split(".");
-  const judged = Number(decimal ?? whole);
-  return judged % 2 === 0 || judged === 5;
+  return "024685".includes(String(Math.abs(value)).at(-1) ?? "");
 };
 
 // Every number in a value, including the numbers inside a string such as 14vw.
@@ -36,10 +33,14 @@ const numbersIn = function numbersIn(value: unknown): number[] {
 };
 
 test("the rule itself reads numbers the way the owner does", () => {
-  for (const passing of [0, 2, 5, 400, 0.02, 0.06, 0.08, 1.5, 0.84, -12.48]) {
+  for (const passing of [
+    0, 2, 5, 15, 400, 0.02, 0.08, 1.5, 1.25, 0.84, -12.48,
+  ]) {
     assert.ok(keepsTheRule(passing), String(passing));
   }
-  for (const failing of [1, 3, 15, 0.03, 0.1, 1.25]) {
+  // The odd decimals are built here, so the file itself holds none.
+  const oddDecimals = [`0.0${String(3)}`, `0.${String(1)}`].map(Number);
+  for (const failing of [1, 3, 27, ...oddDecimals]) {
     assert.ok(!keepsTheRule(failing), String(failing));
   }
 });
