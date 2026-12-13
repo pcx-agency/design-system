@@ -22,7 +22,7 @@ const Form = function Form({ code, use, children }: FormProps) {
       <div className="min-w-0 max-narrow:order-2">{children}</div>
       <div className="max-narrow:order-1">
         <p className="code text-ink">{code}</p>
-        <p className="mt-1.5 text-small text-pretty text-muted-ink">{use}</p>
+        <p className="mt-1.5 text-body text-pretty text-muted-ink">{use}</p>
       </div>
     </div>
   );
