@@ -36,7 +36,7 @@ const principles: {
     name: "Strong type.",
     before: "",
     marked: "Big, thick Gilroy",
-    after: " carries the page, and words in brackets mark the biggest titles.",
+    after: " carries the page, and a Marker marks the biggest titles.",
     color: "innovation-yellow",
   },
   {
