@@ -39,8 +39,8 @@ test("the rule itself reads numbers the way the owner does", () => {
     assert.ok(keepsTheRule(passing), String(passing));
   }
   // The odd decimals are built here, so the file itself holds none.
-  const oddDecimals = [`0.0${String(3)}`, `0.${String(1)}`].map(Number);
-  for (const failing of [1, 3, 27, ...oddDecimals]) {
+  const decimalsToFail = [`0.0${String(3)}`, `0.${String(1)}`].map(Number);
+  for (const failing of [1, 3, 27, ...decimalsToFail]) {
     assert.ok(!keepsTheRule(failing), String(failing));
   }
 });
