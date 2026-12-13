@@ -47,7 +47,7 @@ const accepted: Record<string, readonly string[]> = {
     "#FF4FA3",
     "#F90084",
     "#DC0063",
-    "#C2004E",
+    "#B8004A",
     "#A0003F",
     "#880037",
     "#52001C",

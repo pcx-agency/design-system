@@ -340,7 +340,7 @@ export const color = {
         {
           "step": 700,
           "token": "digital-pink-700",
-          "hex": "#C2004E",
+          "hex": "#B8004A",
           "css": "var(--color-digital-pink-700)",
           "isAnchor": false,
           "ink": "var(--color-slate-50)"
