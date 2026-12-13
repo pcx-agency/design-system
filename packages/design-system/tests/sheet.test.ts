@@ -9,6 +9,7 @@ import { closeButtonLook, layerClasses } from "../source/components/layer.ts";
 import { menuMeasures } from "../source/components/menu-measures.ts";
 import { sheetMeasures as measures } from "../source/components/sheet-measures.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
+import { strengths } from "../source/strengths.ts";
 import { resolveColor } from "../source/tokens.ts";
 
 // The classes of the sheet, read from its source: a test can't run the component itself.
@@ -449,7 +450,10 @@ test("the close button in the ink reaches AA on its wash under the pointer in bo
     const document = themeDocument(theme);
     const ground = resolveColor(document, "role.ground").hex;
     const ink = resolveColor(document, "role.ink").hex;
-    const ratio = contrastRatio(ink, mixOnto(ink, ground, 0.1));
+    const ratio = contrastRatio(
+      ink,
+      mixOnto(ink, ground, strengths.quiet.percent / 100),
+    );
     assert.ok(ratio >= 4.5, `${theme}: ${ratio.toFixed(2)}`);
   }
 });

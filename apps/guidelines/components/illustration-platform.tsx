@@ -13,7 +13,7 @@ export const IllustrationPlatform = function IllustrationPlatform() {
       title="Platform"
       text="Every subject stands on the same platform, so the illustrations read as one family."
       isFlush>
-      <div className="grid grow grid-cols-[3fr_2fr] max-wide:grid-cols-1">
+      <div className="grid grow grid-cols-[6fr_4fr] max-wide:grid-cols-1">
         <div className="flex items-center justify-center px-frame-padding py-10">
           <IllustrationDrawing
             drawing={{ accent: "deep-tech-purple", subject: [] }}

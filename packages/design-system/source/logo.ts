@@ -79,9 +79,17 @@ const toward = function toward(
   };
 };
 
-// A number of the path, to a thousandth of a unit.
+// A number of the path, to a thousandth of a unit, written so it ends in an even digit or a 5,
+// as the owner's rule for numbers asks. Where the nearest thousandth would end in an odd digit,
+// the next one toward the true value is taken, so a point moves at most a thousandth of a unit.
 const fixed = function fixed(value: number): string {
-  return String(Math.round(value * 1000) / 1000);
+  const nearest = Math.round(value * 1000);
+  const side = value * 1000 >= nearest ? 1 : -1;
+  for (const step of [0, side, -side, 2 * side, -2 * side]) {
+    const written = String((nearest + step) / 1000);
+    if ("024685".includes(written.at(-1) ?? "")) return written;
+  }
+  return String(nearest / 1000);
 };
 
 const writePath = function writePath(piece: LogoPiece): string {

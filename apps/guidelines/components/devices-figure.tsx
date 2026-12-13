@@ -74,7 +74,7 @@ const letters = [
   { letter: "F", x: focus, y: 0, right: 0, down: 20 },
   { letter: "P", x: across, y: onEllipse, right: 16, down: -10 },
   { letter: "Q", x: across, y: onCircle, right: 16, down: -10 },
-  { letter: "E", x: 40, y: -23, right: 0, down: 0 },
+  { letter: "E", x: 40, y: -24, right: 0, down: 0 },
 ];
 
 // Every line keeps its weight at every size of the drawing.

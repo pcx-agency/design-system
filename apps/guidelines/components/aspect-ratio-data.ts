@@ -64,10 +64,10 @@ export const ratioKinds: readonly RatioKind[] = [
 // finds it. The shares stand to each other as the ratios do, so every box of the row comes out
 // at the same height, and its width alone shows its ratio.
 export const ratioShares: Record<RatioKey, string> = {
-  wide: "flex-[64]",
-  standard: "flex-[48]",
-  square: "flex-[36]",
-  tall: "flex-[27]",
+  wide: "flex-[128]",
+  standard: "flex-[96]",
+  square: "flex-[72]",
+  tall: "flex-[54]",
 };
 
 // The size of a picture of a page at each shape, in pixels, as a tool would save it.

@@ -23,7 +23,7 @@ type PropsForSelectHeld = {
 // A select held open for a picture: the trigger at the top of the box, as wide as the field
 // column, and its panel under it, as wide as the trigger. The box is as tall as the trigger,
 // the 8 pixels between them and the panel of two groups: 40, then 8, then five rows of 40, two
-// names of 32, a line of 9 and 10 of padding and line, so 331 pixels. A change to the measures
+// names of 32, a line of 10 and 10 of padding and line, so 332 pixels. A change to the measures
 // of the select changes this height. The box is inert, so the picture takes no focus and no
 // press, and a screen reader passes it by. The select is not modal, so it never holds the
 // scroll of the page, and the panel stands in the box, so it scrolls under the top bar.
@@ -39,7 +39,7 @@ export const SelectHeld = function SelectHeld({
   const [value, setValue] = useState<string | null>(null);
 
   return (
-    <LayerHeld className="h-[331px] w-full">
+    <LayerHeld className="h-[332px] w-full">
       {(container) => (
         <Select
           items={typeItems}

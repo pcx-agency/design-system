@@ -424,8 +424,8 @@ export const StudioRows = function StudioRows({
                 }
               />
               {/* Beside the side bar, as the user menu opens: 8 pixels from the action to the end
-                  of its row, 12 of room and the line of the side bar, then 8 pixels of air. */}
-              <MenuContent side="right" align="start" sideOffset={29}>
+                  of its row, 12 of room and the line of the side bar, then seven pixels of air. */}
+              <MenuContent side="right" align="start" sideOffset={28}>
                 <MenuItem onClick={() => onAction?.(projectMenu[0].key)}>
                   <actionIcons.share />
                   {projectMenu[0].name}

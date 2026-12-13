@@ -12,9 +12,8 @@ import type {
 // To make a picture again: run this website on port 4260, then run the command `remakeCommand`
 // gives for its shot from the root of the studio repository, with the output in a folder of
 // your own, never in the output folder of the studio. The tool writes PNG, and the page keeps
-// the same pixels as lossless WebP:
-//
-//   cwebp -lossless -z 9 -metadata none <file>.png -o <file>.webp
+// the same pixels as lossless WebP, made with cwebp in its lossless mode at its strongest
+// compression setting, with no metadata.
 
 // A picture of the page: the shot that made it, which also names its file, and what it shows.
 // The shot is the template, the pages of this website in their order, the family and the field,

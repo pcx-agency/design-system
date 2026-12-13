@@ -215,11 +215,11 @@ export type MenuInnerContentProps = MenuContentProps;
 // The panel of an inner menu looks like the panel of the menu. It opens at the side of its row,
 // level with the first row of that panel: the align offset is -5, the 4 pixels of padding and
 // the line of the parent, one pixel. The row ends 5 pixels inside the outer edge of the parent
-// panel, so the side offset is nine: 5 to reach that edge, and 4 of air beyond it.
+// panel, so the side offset is eight: 5 to reach that edge, and three of air beyond it.
 export const MenuInnerContent = function MenuInnerContent({
   alignOffset = -5,
   side = "right",
-  sideOffset = 9,
+  sideOffset = 8,
   ...props
 }: MenuInnerContentProps) {
   return (

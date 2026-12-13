@@ -14,7 +14,7 @@ export const skeletonMeasures = {
   // The least contrast of the field against the ground it stands on. It is a field that says
   // "something goes here", never one that must be read, so it is told from the ground and no
   // more.
-  contrast: 1.1,
+  contrast: 1.2,
   // The count of exported parts.
   parts: 2,
 } as const;

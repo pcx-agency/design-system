@@ -72,7 +72,7 @@ export const TypeWeights = function TypeWeights() {
       <TypeStage
         height="h-[440px] max-tablet:h-[360px] max-phone:h-60"
         isTight
-        specimen="text-[33cqi] leading-none tracking-[-0.06em] whitespace-nowrap"
+        specimen="text-[32cqi] leading-none tracking-[-0.06em] whitespace-nowrap"
         style={{ fontWeight: current.css }}>
         {sans?.stack[0]}
       </TypeStage>

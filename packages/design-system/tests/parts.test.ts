@@ -952,6 +952,8 @@ const valuesApart: Record<string, string> = {
   "marker.tsx rounded-[0.12em]": markerInEm,
   "marker.tsx ml-[0.08em]":
     "A mark of punctuation after a Marker keeps a share of the size of the type from its line.",
+  "list-classes.ts my-[4.5px]":
+    "The room around the hairline of a separator: 4.5 pixels above and below a line of one make a separator of 10 pixels, as the owner set it. No step of space is 4.5 pixels.",
   "check.tsx rounded-[calc(var(--radius-control)/2)]":
     "The corner is half the corner of a control: no utility draws half of it.",
   "dialog-classes.ts max-h-[calc(100dvh-2rem)]": lessTheRoom,

@@ -9,7 +9,7 @@ import type { OpeningFact } from "./opening-facts";
 export const Kicker = function Kicker() {
   return (
     <p className="flex items-center gap-3 label text-soft-ink">
-      <span className="inline-flex gap-[3px]" aria-hidden="true">
+      <span className="inline-flex gap-0.5" aria-hidden="true">
         {color.brands.map((brand) => (
           <i
             key={brand.key}

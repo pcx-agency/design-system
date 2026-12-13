@@ -164,7 +164,7 @@ const sizesTyped: readonly {
   },
   {
     file: "components/rule-list.tsx",
-    sizes: ["text-[length:calc(1em*10/11)]"],
+    sizes: ["text-[0.92em]"],
     reason:
       "A code name in a rule, sized so its small letters stand as tall as the words around it.",
   },
@@ -181,7 +181,7 @@ const sizesTyped: readonly {
   },
   {
     file: "components/type-weights.tsx",
-    sizes: ["text-[56px]", "text-[33cqi]"],
+    sizes: ["text-[56px]", "text-[32cqi]"],
     reason:
       "The read-out of the chosen weight, and the specimen that fills the width of its stage.",
   },

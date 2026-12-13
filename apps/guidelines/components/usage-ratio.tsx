@@ -21,7 +21,9 @@ export const UsageRatio = function UsageRatio() {
             key={entry.name}
             className={`rounded-control inner-ring ${entry.isRole ? "hatch-neutral" : ""}`}
             style={{
-              flex: `${entry.share} 1 0`,
+              flexGrow: entry.share,
+              flexShrink: 1,
+              flexBasis: 0,
               ...(entry.isRole ? {} : { backgroundColor: entry.css }),
             }}
           />

@@ -11,7 +11,7 @@
 // At the top or the bottom the surface is as wide as the window and at most 640 pixels, the
 // width of the widest phone, and it stands in the middle of its edge. So on a wide window the
 // surface is as wide as what it holds needs, the page shows at both sides of it, and no empty
-// ground is left inside it. It has a line at each side. It reaches 1 pixel past each side of
+// ground is left inside it. It has a line at each side. It reaches one pixel past each side of
 // its window (`-inset-x-px`), so where it is as wide as the window those two lines stand out
 // of sight, and a phone shows the surface from edge to edge as before. The automatic margins
 // put it in the middle once the window is wider than it.

@@ -92,7 +92,7 @@ export const color = {
         {
           "step": 100,
           "token": "deep-tech-purple-100",
-          "hex": "#E7EAFF",
+          "hex": "#E6EAFF",
           "css": "var(--color-deep-tech-purple-100)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -124,7 +124,7 @@ export const color = {
         {
           "step": 500,
           "token": "deep-tech-purple-500",
-          "hex": "#7865FF",
+          "hex": "#7B6AFF",
           "css": "var(--color-deep-tech-purple-500)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -132,7 +132,7 @@ export const color = {
         {
           "step": 600,
           "token": "deep-tech-purple-600",
-          "hex": "#653CF6",
+          "hex": "#6740FA",
           "css": "var(--color-deep-tech-purple-600)",
           "isAnchor": false,
           "ink": "var(--color-slate-50)"
@@ -140,7 +140,7 @@ export const color = {
         {
           "step": 700,
           "token": "deep-tech-purple-700",
-          "hex": "#5227D1",
+          "hex": "#5227D0",
           "css": "var(--color-deep-tech-purple-700)",
           "isAnchor": false,
           "ink": "var(--color-slate-50)"
@@ -164,7 +164,7 @@ export const color = {
         {
           "step": 950,
           "token": "deep-tech-purple-950",
-          "hex": "#190E3F",
+          "hex": "#19103B",
           "css": "var(--color-deep-tech-purple-950)",
           "isAnchor": false,
           "ink": "var(--color-slate-50)"
@@ -184,7 +184,7 @@ export const color = {
         {
           "step": 50,
           "token": "electric-blue-50",
-          "hex": "#EFF6FE",
+          "hex": "#F4F9FF",
           "css": "var(--color-electric-blue-50)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -200,7 +200,7 @@ export const color = {
         {
           "step": 200,
           "token": "electric-blue-200",
-          "hex": "#BEDDFC",
+          "hex": "#BEDDFD",
           "css": "var(--color-electric-blue-200)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -240,7 +240,7 @@ export const color = {
         {
           "step": 700,
           "token": "electric-blue-700",
-          "hex": "#0057CC",
+          "hex": "#005AD1",
           "css": "var(--color-electric-blue-700)",
           "isAnchor": false,
           "ink": "var(--color-slate-50)"
@@ -264,7 +264,7 @@ export const color = {
         {
           "step": 950,
           "token": "electric-blue-950",
-          "hex": "#122651",
+          "hex": "#112652",
           "css": "var(--color-electric-blue-950)",
           "isAnchor": false,
           "ink": "var(--color-slate-50)"
@@ -300,7 +300,7 @@ export const color = {
         {
           "step": 200,
           "token": "digital-pink-200",
-          "hex": "#FFCEE5",
+          "hex": "#FFCDE4",
           "css": "var(--color-digital-pink-200)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -324,7 +324,7 @@ export const color = {
         {
           "step": 500,
           "token": "digital-pink-500",
-          "hex": "#F80085",
+          "hex": "#F90084",
           "css": "var(--color-digital-pink-500)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -340,7 +340,7 @@ export const color = {
         {
           "step": 700,
           "token": "digital-pink-700",
-          "hex": "#BD004C",
+          "hex": "#B8004A",
           "css": "var(--color-digital-pink-700)",
           "isAnchor": false,
           "ink": "var(--color-slate-50)"
@@ -384,7 +384,7 @@ export const color = {
         {
           "step": 50,
           "token": "innovation-yellow-50",
-          "hex": "#FFFBEA",
+          "hex": "#FFFCEB",
           "css": "var(--color-innovation-yellow-50)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -392,7 +392,7 @@ export const color = {
         {
           "step": 100,
           "token": "innovation-yellow-100",
-          "hex": "#FFF7CF",
+          "hex": "#FFF7CD",
           "css": "var(--color-innovation-yellow-100)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -400,7 +400,7 @@ export const color = {
         {
           "step": 200,
           "token": "innovation-yellow-200",
-          "hex": "#FFEDA4",
+          "hex": "#FFEEA3",
           "css": "var(--color-innovation-yellow-200)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -416,7 +416,7 @@ export const color = {
         {
           "step": 400,
           "token": "innovation-yellow-400",
-          "hex": "#FCC30A",
+          "hex": "#FCC310",
           "css": "var(--color-innovation-yellow-400)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -424,7 +424,7 @@ export const color = {
         {
           "step": 500,
           "token": "innovation-yellow-500",
-          "hex": "#EEAE19",
+          "hex": "#EBAB10",
           "css": "var(--color-innovation-yellow-500)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -432,7 +432,7 @@ export const color = {
         {
           "step": 600,
           "token": "innovation-yellow-600",
-          "hex": "#CE871B",
+          "hex": "#CE871A",
           "css": "var(--color-innovation-yellow-600)",
           "isAnchor": false,
           "ink": "var(--color-slate-950)"
@@ -1100,7 +1100,7 @@ export const color = {
     "top": 0,
     "width": 1500,
     "height": 720,
-    "path": "M380.318 7.5A10 10 0 0 1 399.682 7.5A150 150 0 0 0 544.919 120L1320 120A180 180 0 0 1 1500 300L1500 370A10 10 0 0 1 1480.078 371.25A150 150 0 0 0 1331.255 240L559.706 240A180 180 0 0 1 390 120A180 180 0 0 1 220.294 240L168.745 240A150 150 0 0 0 19.922 371.25A10 10 0 0 1 0 370L0 300A180 180 0 0 1 180 120L235.081 120A150 150 0 0 0 380.318 7.5ZM0 470A10 10 0 0 1 19.922 468.75A150 150 0 0 0 168.745 600L1331.255 600A150 150 0 0 0 1480.078 468.75A10 10 0 0 1 1500 470L1500 540A180 180 0 0 1 1320 720L180 720A180 180 0 0 1 0 540Z"
+    "path": "M380.318 7.5A10 10 0 0 1 399.682 7.5A150 150 0 0 0 544.92 120L1320 120A180 180 0 0 1 1500 300L1500 370A10 10 0 0 1 1480.078 371.25A150 150 0 0 0 1331.255 240L559.706 240A180 180 0 0 1 390 120A180 180 0 0 1 220.294 240L168.745 240A150 150 0 0 0 19.922 371.25A10 10 0 0 1 0 370L0 300A180 180 0 0 1 180 120L235.08 120A150 150 0 0 0 380.318 7.5ZM0 470A10 10 0 0 1 19.922 468.75A150 150 0 0 0 168.745 600L1331.255 600A150 150 0 0 0 1480.078 468.75A10 10 0 0 1 1500 470L1500 540A180 180 0 0 1 1320 720L180 720A180 180 0 0 1 0 540Z"
   }
 } as const;
 

@@ -8,6 +8,7 @@ import { menuMeasures } from "../source/components/menu-measures.ts";
 import { paginationMeasures as measures } from "../source/components/pagination-measures.ts";
 import { stateForPaginationLink } from "../source/components/pagination-state.ts";
 import { themeDocument, themes } from "../source/outputs.ts";
+import { strengths } from "../source/strengths.ts";
 import { resolveColor } from "../source/tokens.ts";
 
 import { baseOf } from "./source-classes.ts";
@@ -229,7 +230,8 @@ test("the letters reach AA at rest, under the pointer and on the current page, i
     assert.ok(contrastRatio(ink, ground) >= 4.5, `${theme} number`);
     // The wash of the ink under the pointer is 10 percent.
     assert.ok(
-      contrastRatio(ink, mixOnto(ink, ground, 0.1)) >= 4.5,
+      contrastRatio(ink, mixOnto(ink, ground, strengths.quiet.percent / 100)) >=
+        4.5,
       `${theme} number under the pointer`,
     );
     assert.ok(

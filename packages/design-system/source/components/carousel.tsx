@@ -146,9 +146,9 @@ export const Carousel = function Carousel({
 }: PropsForCarousel) {
   const [viewportRef, api] = useEmblaCarousel({
     align: "start",
-    // A slide counts as in view once a tenth of it shows. The room at the start of the next
+    // A slide counts as in view once an eighth of it shows. The room at the start of the next
     // slide touches the edge of the window, and touching is not showing.
-    inViewThreshold: 0.1,
+    inViewThreshold: 0.125,
     ...options,
     axis: orientation === "vertical" ? "y" : "x",
     breakpoints: {

@@ -13,11 +13,11 @@ import { MenuShown, rowPointed } from "./menu-shown";
 import { StatesSection } from "./states-section";
 
 // The size of the box of each row: the trigger alone, 32 pixels, or the trigger, 8 pixels, and a
-// panel of two rows of 40 pixels, a line of nine, a third row, and 10 of padding and line. The
+// panel of two rows of 40 pixels, a line of 10, a third row, and 10 of padding and line. The
 // Menu's measures set them, so a change to them changes these.
 const boxes = {
   trigger: "h-8 w-56",
-  menu: "h-[179px] w-56",
+  menu: "h-[180px] w-56",
 };
 
 // The rows that show their menu held open under the trigger.

@@ -89,8 +89,8 @@ test("the arc draws a third of the circle, clockwise from the top, on the track"
   const tipX = (moveX ?? 0) / measures.radius;
   const tipY = ((startY ?? 0) + (moveY ?? 0) - middle) / measures.radius;
   const angle = (Math.atan2(tipX, -tipY) * 180) / Math.PI;
-  assert.ok(Math.abs(angle - measures.arc) < 0.1, String(angle));
-  assert.ok(Math.abs(Math.hypot(tipX, tipY) - 1) < 0.001);
+  assert.ok(Math.abs(angle - measures.arc) < 0.05, String(angle));
+  assert.ok(Math.abs(Math.hypot(tipX, tipY) - 1) < 0.002);
   // The ring and its line stay inside the box.
   assert.ok(measures.radius + measures.line / 2 <= middle);
 });

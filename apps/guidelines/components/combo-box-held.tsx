@@ -23,13 +23,13 @@ export type PictureKind = "open" | "hover" | "groups" | "nothing";
 // The height of each box: the label of the field, 20, and 8 under it, the field, 40, then 8,
 // and the panel. The panel of the six projects is its two lines, 8 of padding and six rows of
 // 40. The panel of the types is its two lines, 8 of padding, two names of 32, five rows of 40,
-// and the line between the groups with 4 above and below it. The panel that found nothing is
+// and the line between the groups with 4.5 above and below it. The panel that found nothing is
 // its two lines and its words, 48. A change to the measures of the combo box changes these
 // heights. Each is written in full, so Tailwind finds it.
 const heights: Record<PictureKind, string> = {
   open: "h-[326px]",
   hover: "h-[326px]",
-  groups: "h-[359px]",
+  groups: "h-[360px]",
   nothing: "h-[126px]",
 };
 

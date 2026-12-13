@@ -215,7 +215,7 @@ test("the list of the panel has the padding of the Menu's panel, so a separator 
     /<SelectPrimitive\.List\s+className="([^"]+)"/.exec(panel) ?? [];
   assert.equal(pixelsOf(list.split(" "), "p"), measures.panel.padding);
   assert.ok(list.split(" ").includes("overflow-y-auto"));
-  assert.match(source, /"-mx-1 my-1 h-\(--line-hairline\) bg-line"/);
+  assert.match(source, /"-mx-1 my-\[4\.5px\] h-\(--line-hairline\) bg-line"/);
 });
 
 test("the panel opens under its trigger, never over it, and is at least as wide", () => {

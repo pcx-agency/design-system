@@ -29,7 +29,7 @@ export const DevicesUnderline = function DevicesUnderline() {
       id="underline"
       title="Underline"
       text="Emphasis inside a sentence. Thin dashes, in the rhythm of the guides.">
-      <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-center gap-x-12 gap-y-8 max-laptop:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,6fr)_minmax(0,4fr)] items-center gap-x-12 gap-y-8 max-laptop:grid-cols-1">
         <p className="text-title text-pretty text-ink">
           Four brand colors with <Highlight>fixed codes</Highlight>, Slate for
           the neutrals, and a scale of shades for each.

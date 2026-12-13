@@ -70,9 +70,9 @@ const curvingBand = function curvingBand(
   };
 };
 
-// A block of pages, on the far side of the gutter when the side is -1, or the near side when it
-// is 1: its bend, its top, its writing, its side at the fore-edge when it looks to the eye, and
-// its face at the tail with the edges of its pages.
+// A block of pages, on the far side of the gutter when the side is minus one, or the near side
+// when it is one: its bend, its top, its writing, its side at the fore-edge when it looks to the
+// eye, and its face at the tail with the edges of its pages.
 const pages = function pages(side: -1 | 1): Shape[] {
   const outer = side * width;
   const curveStart = side * bend;

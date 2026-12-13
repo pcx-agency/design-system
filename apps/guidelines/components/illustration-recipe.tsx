@@ -22,7 +22,7 @@ export const IllustrationRecipe = function IllustrationRecipe() {
       id="draw-a-new-subject"
       title="Draw a new subject"
       text="A new subject is data: a few shapes on the grid, which a component draws.">
-      <div className="grid grid-cols-[3fr_2fr] items-center gap-10 max-wide:grid-cols-1">
+      <div className="grid grid-cols-[6fr_4fr] items-center gap-10 max-wide:grid-cols-1">
         <ul className="dash-between">
           {steps.map((step) => (
             <li

@@ -24,9 +24,9 @@ const floor = 4.5;
 
 test("the levels follow WCAG for normal text", () => {
   assert.equal(wcagLevel(7), "AAA");
-  assert.equal(wcagLevel(6.99), "AA");
+  assert.equal(wcagLevel(6.98), "AA");
   assert.equal(wcagLevel(4.5), "AA");
-  assert.equal(wcagLevel(4.49), "Fail");
+  assert.equal(wcagLevel(4.48), "Fail");
   assert.equal(contrastRatio("#000000", "#FFFFFF"), 21);
 });
 

@@ -171,7 +171,7 @@ test("the list has the padding of the Menu's panel, so a separator reaches its e
   assert.ok(list.includes("data-empty:p-0"));
   assert.match(
     partSource("ComboBoxSeparator"),
-    /"-mx-1 my-1 h-\(--line-hairline\) bg-line"/,
+    /"-mx-1 my-\[4\.5px\] h-\(--line-hairline\) bg-line"/,
   );
 });
 

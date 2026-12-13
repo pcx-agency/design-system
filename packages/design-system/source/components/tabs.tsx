@@ -106,7 +106,7 @@ const classesForTriggerLine =
 // The pill look: a tab is a pill, 32 pixels tall, 8 pixels under its list, as an item of the
 // Toggle group is. The current tab takes the letters of the fill behind it, under the pointer
 // too. The focus outline stands in the room around the tab, inside the list, which would clip
-// it further out. It keeps 1 pixel off the tab, where the item of the Toggle group keeps none,
+// it further out. It keeps one pixel off the tab, where the item of the Toggle group keeps none,
 // because the focus color is Electric Blue too: an outline right on the pill of the current
 // tab would melt into it. The pixel and the strong line together fill the room exactly.
 const classesForTriggerPill =

@@ -25,9 +25,9 @@ export const menuMeasures = {
   windowRoom: 8,
   motion: layout.durations.motion.milliseconds,
   // Where the panel of an inner menu stands beside its row: level with the first row (the padding
-  // and the line of the parent), and past the outer edge of the parent by that and 4 of air.
+  // and the line of the parent), and past the outer edge of the parent by that and three of air.
   innerMenuAlignOffset: -5,
-  innerMenuSideOffset: 9,
+  innerMenuSideOffset: 8,
   // The count of exported parts.
   parts: 15,
 } as const;

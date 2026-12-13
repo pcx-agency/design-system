@@ -42,12 +42,12 @@
 
 /* The families, the weights, the text styles, the widths where the layout changes, the frame,
    the corners and the lines come from the design system's theme.
-   Two more widths are this website's own. One is for its tightest rows: max-roomy applies up
-   to 1180 pixels. The other is where the top bar has room for the sections of the longest
-   page beside the pages: max-broad applies up to 1320 pixels. */
+   Two more widths are this website's own. One is for its tightest rows: max-roomy applies below
+   1180 pixels. The other is where the top bar has room for the sections of the longest
+   page beside the pages: max-broad applies below 1320 pixels. */
 @theme {
-  --breakpoint-roomy: 1181px;
-  --breakpoint-broad: 1321px;
+  --breakpoint-roomy: 1180px;
+  --breakpoint-broad: 1320px;
 
   /* The float of a highlighter pen in the opening of the Brand core page: it rises a little
      and settles again over 8 seconds. Each pen starts at its own point of the loop, so they
@@ -146,7 +146,7 @@
 
   :focus-visible {
     outline: var(--line-strong) solid var(--role-focus);
-    outline-offset: 3px;
+    outline-offset: var(--outline-offset-focus);
   }
 
   button:not(:disabled) {

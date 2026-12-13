@@ -55,7 +55,7 @@ export const CinematicParts = function CinematicParts() {
       id="the-scene"
       title="The scene"
       note="The same few parts, in one family">
-      <div className="rule grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] max-laptop:grid-cols-1">
+      <div className="rule grid grid-cols-[minmax(0,6fr)_minmax(0,4fr)] max-laptop:grid-cols-1">
         <figure className="relative border-r border-line max-laptop:border-r-0">
           <CinematicImage
             shot={sceneShot}

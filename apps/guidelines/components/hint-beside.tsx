@@ -16,14 +16,14 @@ import { stayInPlace } from "./layer-held";
 type Side = NonNullable<HintContentProps["side"]>;
 
 // The box of each side, with the button in the middle of the edge its hint opens from, as the
-// hint stands in the middle of its button without a word. The hint of the button is 111 pixels
-// wide and 32 tall, and stands 8 pixels from its button: that is the padding of the box on its
-// side. The measures of the Hint and its words set these.
+// hint stands in the middle of its button without a word. The hint of the button is a little
+// over 110 pixels wide and 32 tall, and stands 8 pixels from its button, so 120 pixels of padding
+// on its side hold it. The measures of the Hint and its words set these.
 const boxes: Partial<Record<Side, string>> = {
   top: "w-32 flex-col items-center justify-end pt-10",
-  right: "h-10 items-center pr-[119px]",
+  right: "h-10 items-center pr-[120px]",
   bottom: "w-32 items-start justify-center pb-10",
-  left: "h-10 items-center justify-end pl-[119px]",
+  left: "h-10 items-center justify-end pl-[120px]",
 };
 
 // The wash a button keeps while the pointer rests on it, held on while the picture stands.

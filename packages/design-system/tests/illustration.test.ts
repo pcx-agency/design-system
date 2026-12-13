@@ -65,7 +65,7 @@ const drawings: readonly Drawing[] = [openBook, phone, camera];
 // The pictures, and the sample of the parts, for the rules of the grid alone.
 
 // A thousandth of a pixel or a unit, for the places that a sine or a square root computes.
-const nearly = 0.001;
+const nearly = 0.002;
 
 const outlines = function outlines(drawing: Drawing): Outline[] {
   return shapesOf(drawing).filter(

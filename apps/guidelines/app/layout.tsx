@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 const themeScript = `(function applyTheme() {
   try {
     var theme = window.localStorage.getItem(${JSON.stringify(themeStorageKey)});
-    if (${JSON.stringify(color.themes)}.indexOf(theme) !== -1) {
+    if (${JSON.stringify(color.themes)}.includes(theme)) {
       document.documentElement.dataset.theme = theme;
     }
   } catch (error) {}

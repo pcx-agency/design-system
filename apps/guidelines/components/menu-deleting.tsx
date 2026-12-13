@@ -39,9 +39,9 @@ const icons: Record<(typeof deletingRows)[number]["key"], ReactNode> = {
   duplicate: <actionIcons.duplicate />,
 };
 
-// The size of the box: the trigger, 8 pixels, and a panel of four rows of 40, a line of nine
+// The size of the box: the trigger, 8 pixels, and a panel of four rows of 40, a line of 10
 // and 10 of padding and line. The rows of the Menu set it, as in the sections above.
-const box = "h-[219px] w-56";
+const box = "h-[220px] w-56";
 
 // A menu of a project with a row that deletes, shown open under its trigger. A press on that row
 // never deletes at once: it opens an alert dialog that asks first, with the words of the Alert

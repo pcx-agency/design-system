@@ -108,8 +108,8 @@ const bars = function bars(length: number) {
 const tick = bar / 6;
 const rules = {
   height: { x: -1.5 * bar },
-  width: { y: height + 1.1 * bar },
-  point: { y: -2.1 * bar },
+  width: { y: height + 1.2 * bar },
+  point: { y: -2.2 * bar },
 };
 const ruleLines = [
   ruleOf({
@@ -165,7 +165,7 @@ const names = [
   { name: "Bracket", y: (levels.bracketTop + levels.foot) / 2 },
 ];
 const leads = names
-  .map((entry) => `M${width + bar * 0.3} ${entry.y}h${bar * 0.4}`)
+  .map((entry) => `M${width + bar * 0.4} ${entry.y}h${bar * 0.4}`)
   .join("");
 
 // The window of a small drawing. The mark stands in its middle, with the same room over it
