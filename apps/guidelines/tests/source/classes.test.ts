@@ -43,13 +43,9 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
     file: "components/chart-colors.tsx",
     values: ["grid-cols-[88px_minmax(0,1fr)_14rem]"],
   },
-  { file: "components/chip-fact.tsx", values: ["max-wide:py-[9px]"] },
   {
     file: "components/cinematic-parts.tsx",
-    values: [
-      "grid-cols-[auto_minmax(0,1fr)]",
-      "grid-cols-[minmax(0,3fr)_minmax(0,2fr)]",
-    ],
+    values: ["grid-cols-[auto_minmax(0,1fr)]"],
   },
   {
     file: "components/collapsible-in-use.tsx",
@@ -73,23 +69,11 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
     ],
   },
   {
-    file: "components/devices-underline.tsx",
-    values: ["grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"],
-  },
-  {
     file: "components/dialog-widths.tsx",
     values: [
       "grid-cols-[minmax(0,1fr)_auto]",
       "narrow:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_6rem]",
     ],
-  },
-  {
-    file: "components/illustration-platform.tsx",
-    values: ["grid-cols-[3fr_2fr]"],
-  },
-  {
-    file: "components/illustration-recipe.tsx",
-    values: ["grid-cols-[3fr_2fr]"],
   },
   {
     file: "components/input-in-use.tsx",
@@ -126,10 +110,6 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
     ],
   },
   {
-    file: "components/section.tsx",
-    values: ["grid-cols-[minmax(264px,3fr)_minmax(0,9fr)]"],
-  },
-  {
     file: "components/shade-scales.tsx",
     values: [
       "grid-cols-[176px_minmax(0,1fr)]",
@@ -158,10 +138,6 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
   {
     file: "components/toast-in-use.tsx",
     values: ["grid-cols-[minmax(0,1fr)_minmax(0,22rem)]"],
-  },
-  {
-    file: "components/toggle-group-looks.tsx",
-    values: ["phone:grid-cols-[16rem_7rem]"],
   },
   {
     file: "components/type-in-use.tsx",

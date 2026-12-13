@@ -1,0 +1,945 @@
+{
+  "generated": [
+    "packages/design-system/generated/**",
+    "packages/design-system/tokens/color.tokens.json",
+    "packages/design-system/tokens/slate.tokens.json"
+  ],
+  "approved": [
+    {
+      "file": ".github/workflows/checks.yml",
+      "match": "commit-range: ${{ github.event.pull_request.base.sha && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || '' }}",
+      "kind": "outside tool",
+      "reason": "GitHub's format function numbers its placeholders from zero."
+    },
+    {
+      "file": "apps/guidelines/components/accordion-data.ts",
+      "match": "3: \"third\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/accordion-items.tsx",
+      "match": "headingLevel = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/accordion-items.tsx",
+      "match": "headingLevel?: 3 | 4;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/aspect-ratio-data.ts",
+      "match": "code: \"ratio={16 / 9}\",",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "apps/guidelines/components/aspect-ratio-data.ts",
+      "match": "code: \"ratio={3 / 4}\",",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "apps/guidelines/components/aspect-ratio-data.ts",
+      "match": "code: \"ratio={4 / 3}\",",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "apps/guidelines/components/brand-core-architecture.tsx",
+      "match": "<div className=\"absolute inset-x-0 top-1/2 bottom-0 grid grid-cols-3 max-tablet:hidden\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/brand-core-architecture.tsx",
+      "match": "<ul className=\"grid grid-cols-3 border-t border-line max-tablet:grid-cols-1\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/brand-core-origin.tsx",
+      "match": "<dl className=\"grid grid-cols-3 border-t border-line max-tablet:grid-cols-1\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/brand-core-principles.tsx",
+      "match": "<ol className=\"grid grid-cols-3 gap-px border-t border-line bg-(color:--role-line) max-tablet:grid-cols-2 max-phone:grid-cols-1\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/brand-core-voice.tsx",
+      "match": "cell: \"col-span-7 max-tablet:col-span-12\",",
+      "kind": "owner approved",
+      "reason": "Shawqi approved the split of 7 and 5 out of 12 columns on 2026-12-13."
+    },
+    {
+      "file": "apps/guidelines/components/brand-core-voice.tsx",
+      "match": "className={`row-span-3 grid grid-rows-subgrid justify-items-center gap-0 rounded-field px-8 pt-8 pb-10 text-center max-phone:pb-8 ${markerSurface} ${markerColors[speaker.color]}`}>",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/card-data.ts",
+      "match": "code: \"<AspectRatio ratio={16 / 9}>\",",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "apps/guidelines/components/card-kinds.tsx",
+      "match": "<AspectRatio ratio={16 / 9} className=\"rounded-control-in-1\">",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "apps/guidelines/components/card-rules.tsx",
+      "match": "3: \"third\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/chart-data.ts",
+      "match": ".filter((_, index) => index % 3 === 0)",
+      "kind": "count",
+      "reason": "Every third week is named under a narrow chart."
+    },
+    {
+      "file": "apps/guidelines/components/choice-strip.tsx",
+      "match": "7: \"grid-cols-7\",",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/choice-strip.tsx",
+      "match": "if (columns === 7) {",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/choice-strip.tsx",
+      "match": "type Columns = 4 | 5 | 7;",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/cinematic-color.tsx",
+      "match": "<div className=\"col-span-3 row-span-2 flex flex-col justify-center bg-ground px-frame-padding py-10 max-tablet:col-span-1\">",
+      "kind": "owner approved",
+      "reason": "Three of four columns, three quarters, which Shawqi approved on 2026-12-13."
+    },
+    {
+      "file": "apps/guidelines/components/cinematic-figures.tsx",
+      "match": "three: \"grid-cols-3 max-phone:grid-cols-1\",",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/collapsible-in-use.tsx",
+      "match": "className=\"-ml-3.25\">",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/collapsible-list.tsx",
+      "match": "className=\"-ml-3.25\">",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/collapsible-opening.tsx",
+      "match": "<div className=\"pt-5 pr-4.25 pl-5.25\">",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/collapsible-panel.tsx",
+      "match": "className=\"-ml-3.25\">",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/collapsible-states.tsx",
+      "match": "<div className=\"pt-5 pr-4.25 pl-5.25\">",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/color-rows-for-looks.tsx",
+      "match": "const columns = ([2, 3, 4, 5] as const).find(",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/color-rows-for-looks.tsx",
+      "match": "noteLines?: 3 | 4;",
+      "kind": "count",
+      "reason": "A count of lines of text."
+    },
+    {
+      "file": "apps/guidelines/components/color-rows.tsx",
+      "match": "3: \"grid-cols-[repeat(3,auto)]\",",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/color-rows.tsx",
+      "match": "3: \"max-narrow:flex max-narrow:flex-wrap\",",
+      "kind": "count",
+      "reason": "A count of real things, such as parts, rows, columns or lines."
+    },
+    {
+      "file": "apps/guidelines/components/color-rows.tsx",
+      "match": "3: \"min-h-[3lh] max-tablet:min-h-[2lh]\",",
+      "kind": "count",
+      "reason": "A count of lines of text."
+    },
+    {
+      "file": "apps/guidelines/components/color-rows.tsx",
+      "match": "4: \"min-h-[4lh] max-tablet:min-h-[3lh]\",",
+      "kind": "count",
+      "reason": "A count of lines of text."
+    },
+    {
+      "file": "apps/guidelines/components/color-rows.tsx",
+      "match": "5: \"max-narrow:justify-items-start @max-[440px]:grid-cols-[repeat(3,auto)]\",",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/color-rows.tsx",
+      "match": "noteLines = 3,",
+      "kind": "count",
+      "reason": "A count of lines of text."
+    },
+    {
+      "file": "apps/guidelines/components/corner-roles.tsx",
+      "match": "<article className=\"grid grow grid-cols-3 border-t border-line max-narrow:grid-cols-1\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/device-cells.tsx",
+      "match": "<div className=\"rule grid grid-cols-3 max-narrow:grid-cols-2 max-phone:grid-cols-1\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/devices-figure.tsx",
+      "match": "const angle = Math.PI / 3;",
+      "kind": "geometry fact",
+      "reason": "A sixth of a turn, the angle of the isometric grid."
+    },
+    {
+      "file": "apps/guidelines/components/devices-figure.tsx",
+      "match": "const stepsAcross = [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6];",
+      "kind": "program logic",
+      "reason": "A position or an index in code."
+    },
+    {
+      "file": "apps/guidelines/components/devices-figure.tsx",
+      "match": "const stepsUp = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];",
+      "kind": "program logic",
+      "reason": "A position or an index in code."
+    },
+    {
+      "file": "apps/guidelines/components/dialog-data.ts",
+      "match": "export const historyShown = 3;",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/drawer-held.tsx",
+      "match": "const pageOf = function pageOf(headingLevel: 2 | 3) {",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/drawer-held.tsx",
+      "match": "headingLevel = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/drawer-held.tsx",
+      "match": "headingLevel?: 2 | 3;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/empty-rules.tsx",
+      "match": "3: \"third\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/frame-widths.tsx",
+      "match": "columns={7}",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/iconography-data.ts",
+      "match": ".slice(0, 3)",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/iconography-motion-case.tsx",
+      "match": "<ul className=\"grid w-full grid-cols-6 gap-6 max-phone:grid-cols-3 max-phone:gap-y-8\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/illustration-library.tsx",
+      "match": "<div className=\"rule grid grid-cols-3 max-tablet:grid-cols-1\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/illustration-system.tsx",
+      "match": "<dl className=\"mt-10 grid grid-cols-3 border-t border-line max-narrow:grid-cols-1\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/label-look.tsx",
+      "match": "<ul className=\"grid grid-cols-3 gap-x-6 gap-y-8 max-narrow:grid-cols-1\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/line-colors.tsx",
+      "match": "const fields = \"grid grid-cols-3 items-end gap-3 max-phone:gap-2\";",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/logo-app-icon.tsx",
+      "match": "const homeScale = 3;",
+      "kind": "geometry fact",
+      "reason": "The scale of a phone's home screen."
+    },
+    {
+      "file": "apps/guidelines/components/logo-words.ts",
+      "match": "3: \"a quarter\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/logo-words.ts",
+      "match": "9: \"three quarters\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/one-time-code-data.ts",
+      "match": "groups: [3, 3],",
+      "kind": "count",
+      "reason": "A code of six characters in two groups of three."
+    },
+    {
+      "file": "apps/guidelines/components/one-time-code-in-use.tsx",
+      "match": "[3, 4, 5],",
+      "kind": "count",
+      "reason": "A code of six characters in two groups of three."
+    },
+    {
+      "file": "apps/guidelines/components/opening-facts.tsx",
+      "match": "11: \"Eleven\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/opening-facts.tsx",
+      "match": "13: \"Thirteen\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/opening-facts.tsx",
+      "match": "17: \"Seventeen\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/opening-facts.tsx",
+      "match": "3: \"Three\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/opening-facts.tsx",
+      "match": "7: \"Seven\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/opening-facts.tsx",
+      "match": "9: \"Nine\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/opening-facts.tsx",
+      "match": "<dl className=\"col-span-full grid grid-cols-6 border-t border-line max-tablet:grid-cols-3 max-phone:grid-cols-2\">",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/pagination-data.ts",
+      "match": "if (current <= 3) {",
+      "kind": "program logic",
+      "reason": "A position or an index in code."
+    },
+    {
+      "file": "apps/guidelines/components/pagination-data.ts",
+      "match": "return [1, 2, 3, null, total];",
+      "kind": "program logic",
+      "reason": "A position or an index in code."
+    },
+    {
+      "file": "apps/guidelines/components/pagination-opening.tsx",
+      "match": "total={3}",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/progress-rules.tsx",
+      "match": "3: \"third\",",
+      "kind": "number words",
+      "reason": "A table that pairs a number with its words."
+    },
+    {
+      "file": "apps/guidelines/components/project-story.ts",
+      "match": "export const firstProjects = projectStory.search.projects.slice(0, 3);",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/project-story.ts",
+      "match": "value: 3,",
+      "kind": "count",
+      "reason": "The three people of the sample project."
+    },
+    {
+      "file": "apps/guidelines/components/row.tsx",
+      "match": "level = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/row.tsx",
+      "match": "level?: 3 | 4;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/screen.tsx",
+      "match": "headingLevel = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/screen.tsx",
+      "match": "headingLevel?: 2 | 3;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/shade-scales.tsx",
+      "match": "const stepGrid = \"m-0 grid list-none grid-cols-11 gap-1 p-0\";",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/sheet-held.tsx",
+      "match": "const pageOf = function pageOf(headingLevel: 2 | 3) {",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/sheet-held.tsx",
+      "match": "headingLevel = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/sheet-held.tsx",
+      "match": "headingLevel?: 2 | 3;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/side-bar-navigation.tsx",
+      "match": "rows={isFigure ? projectRows.slice(0, 3) : projectRows}",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/side-bar-parts.tsx",
+      "match": "<StudioRows rows={projectRows.slice(0, 3)} current=\"studio\" />",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/side-bar-parts.tsx",
+      "match": "<span className=\"absolute bottom-3.25 left-3.25 h-12 w-58\" />",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/side-bar-states.tsx",
+      "match": "rows={projectRows.slice(0, state.key === \"disabled\" ? 2 : 3)}",
+      "kind": "count",
+      "reason": "A count of real things, such as parts, rows, columns or lines."
+    },
+    {
+      "file": "apps/guidelines/components/size-cells.tsx",
+      "match": "3: `grow ${threeCells}`,",
+      "kind": "count",
+      "reason": "A count of real things, such as parts, rows, columns or lines."
+    },
+    {
+      "file": "apps/guidelines/components/size-cells.tsx",
+      "match": "<SizeSection text={text} columns={3}>",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/skeleton-data.ts",
+      "match": "export const figureLines = projectLines.slice(0, 3);",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/spinner-places.tsx",
+      "match": "const rowsShown = 3;",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/three-cells.ts",
+      "match": "export const threeCells = \"grid grid-cols-3 max-narrow:grid-cols-1\";",
+      "kind": "count",
+      "reason": "One column or row for each item it holds."
+    },
+    {
+      "file": "apps/guidelines/components/toggle-group-data.ts",
+      "match": ".slice(0, 3)",
+      "kind": "count",
+      "reason": "The count of items a picture shows."
+    },
+    {
+      "file": "apps/guidelines/components/toggle-group-in-use.tsx",
+      "match": "className=\"-mr-3.25\"",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/trail-long.tsx",
+      "match": "const [lines, setLines] = useState(3);",
+      "kind": "count",
+      "reason": "A count of lines of text."
+    },
+    {
+      "file": "apps/guidelines/components/trail-long.tsx",
+      "match": "const free = stageNode.clientWidth - 3 * side;",
+      "kind": "count",
+      "reason": "The room less three paddings."
+    },
+    {
+      "file": "apps/guidelines/components/type-scale.tsx",
+      "match": "<p className=\"text-body text-pretty text-muted-ink tablet:min-h-[3lh]\">",
+      "kind": "count",
+      "reason": "A count of lines of text."
+    },
+    {
+      "file": "packages/design-system/source/cinematic/rules.ts",
+      "match": "{ page: 3, left: 0, top: 400, width: 1120, height: 1500, roll: 0 },",
+      "kind": "program logic",
+      "reason": "A position or an index in code."
+    },
+    {
+      "file": "packages/design-system/source/color-math.ts",
+      "match": "if (ratio >= 7) {",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/accordion-measures.ts",
+      "match": "level: 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/accordion.tsx",
+      "match": "const headings = { 2: \"h2\", 3: \"h3\", 4: \"h4\", 5: \"h5\", 6: \"h6\" } as const;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/accordion.tsx",
+      "match": "headingLevel = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/alert-dialog-measures.ts",
+      "match": "parts: 9,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/alert-measures.ts",
+      "match": "contrast: { mark: 3, words: 4.5 },",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/alert.tsx",
+      "match": "className={classNames(\"order-3 -me-2 -mt-2\", className)}",
+      "kind": "program logic",
+      "reason": "A position or an index in code."
+    },
+    {
+      "file": "packages/design-system/source/components/alert.tsx",
+      "match": "const headings = { 2: \"h2\", 3: \"h3\", 4: \"h4\", 5: \"h5\", 6: \"h6\" } as const;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/aspect-ratio-measures.ts",
+      "match": "ratio: { width: 16, height: 9 },",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "packages/design-system/source/components/aspect-ratio-measures.ts",
+      "match": "standard: { width: 4, height: 3 },",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "packages/design-system/source/components/aspect-ratio-measures.ts",
+      "match": "tall: { width: 3, height: 4 },",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "packages/design-system/source/components/aspect-ratio-measures.ts",
+      "match": "wide: { width: 16, height: 9 },",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "packages/design-system/source/components/avatar-measures.ts",
+      "match": "contrast: { letters: 4.5, mark: 3 },",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/button-group-measures.ts",
+      "match": "parts: 3,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/calendar-measures.ts",
+      "match": "week: 7,",
+      "kind": "count",
+      "reason": "The days of a week."
+    },
+    {
+      "file": "packages/design-system/source/components/card-measures.ts",
+      "match": "level: 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/card-measures.ts",
+      "match": "parts: 9,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/card.tsx",
+      "match": "const headings = { 2: \"h2\", 3: \"h3\", 4: \"h4\", 5: \"h5\", 6: \"h6\" } as const;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/card.tsx",
+      "match": "level = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/carousel-measures.ts",
+      "match": "parts: 7,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/chart-measures.ts",
+      "match": "contrast: 3,",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/chart-measures.ts",
+      "match": "ratio: { width: 16, height: 9 },",
+      "kind": "aspect ratio",
+      "reason": "The two whole numbers of an aspect ratio."
+    },
+    {
+      "file": "packages/design-system/source/components/collapsible-measures.ts",
+      "match": "parts: 3,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/command-measures.ts",
+      "match": "parts: 9,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/context-menu-measures.ts",
+      "match": "parts: 3,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/dialog-measures.ts",
+      "match": "parts: 9,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/empty-measures.ts",
+      "match": "level: 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/empty.tsx",
+      "match": "const headings = { 2: \"h2\", 3: \"h3\", 4: \"h4\", 5: \"h5\", 6: \"h6\" } as const;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/empty.tsx",
+      "match": "level = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/hint-measures.ts",
+      "match": "contrast: 7,",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/hover-card-measures.ts",
+      "match": "parts: 3,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/input-group.tsx",
+      "match": "\"order-first pl-(--input-group-padding) has-[>button]:pl-0.75\",",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "packages/design-system/source/components/input-group.tsx",
+      "match": "\"order-last pr-(--input-group-padding) has-[>button]:pr-0.75\",",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "packages/design-system/source/components/input-measures.ts",
+      "match": "lineContrast: 3,",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/item-measures.ts",
+      "match": "parts: 9,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/item.tsx",
+      "match": "const headings = { 2: \"h2\", 3: \"h3\", 4: \"h4\", 5: \"h5\", 6: \"h6\" } as const;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "packages/design-system/source/components/key-measures.ts",
+      "match": "contrast: { letters: 4.5, line: 3 },",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/menu-bar-measures.ts",
+      "match": "parts: 3,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/native-select-measures.ts",
+      "match": "parts: 3,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/pagination-measures.ts",
+      "match": "parts: 7,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/pop-up-measures.ts",
+      "match": "parts: 7,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/progress-measures.ts",
+      "match": "contrast: 3,",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/progress-measures.ts",
+      "match": "parts: 3,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/resizable-measures.ts",
+      "match": "contrast: 3,",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/resizable-measures.ts",
+      "match": "parts: 3,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/select-measures.ts",
+      "match": "parts: 9,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/separator-measures.ts",
+      "match": "looks: 3,",
+      "kind": "count",
+      "reason": "The count of looks of the part."
+    },
+    {
+      "file": "packages/design-system/source/components/sheet-measures.ts",
+      "match": "parts: 9,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/side-bar-measures.ts",
+      "match": "parts: 17,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/components/slider-measures.ts",
+      "match": "contrast: 3,",
+      "kind": "contrast ratio",
+      "reason": "A WCAG contrast ratio of whole numbers, such as three to one."
+    },
+    {
+      "file": "packages/design-system/source/components/switch-measures.ts",
+      "match": "room: 3,",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "packages/design-system/source/components/switch.tsx",
+      "match": "\"inline-flex h-6 w-10 shrink-0 items-center rounded-pill border p-0.75 transition-colors duration-motion select-none aria-invalid:[--switch-fill:var(--role-error-fill)] aria-invalid:[--switch-fill-ink:var(--role-error-fill-ink)] aria-invalid:[--switch-fill-strong:var(--role-error-fill-strong)] aria-invalid:[--switch-ink:var(--role-error-ink)] data-invalid:[--switch-fill:var(--role-error-fill)] data-invalid:[--switch-fill-ink:var(--role-error-fill-ink)] data-invalid:[--switch-fill-strong:var(--role-error-fill-strong)] data-invalid:[--switch-ink:var(--role-error-ink)] data-unchecked:border-(color:--switch-ink) data-unchecked:bg-transparent data-unchecked:hover:border-(color:--switch-ink) data-unchecked:hover:bg-(color:--switch-ink)/quiet data-checked:border-(color:--switch-ink) data-checked:bg-(color:--switch-fill) data-checked:hover:border-(color:--switch-ink) data-checked:hover:bg-(color:--switch-fill-strong)\",",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "packages/design-system/source/components/tabs.tsx",
+      "match": "\"isolate w-fit max-w-full self-start gap-0.5 rounded-[--spacing(5)] border border-line p-0.75 data-[orientation=horizontal]:h-10\";",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "packages/design-system/source/components/toast-measures.ts",
+      "match": "limit: 3,",
+      "kind": "count",
+      "reason": "The count of toasts that stand at once."
+    },
+    {
+      "file": "packages/design-system/source/components/toggle-group-classes.ts",
+      "match": "pill: \"gap-0.5 rounded-[--spacing(5)] border-(color:--toggle-line) p-0.75\",",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "packages/design-system/source/components/toggle-group-measures.ts",
+      "match": "room: 3,",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "packages/design-system/source/components/trail-measures.ts",
+      "match": "parts: 7,",
+      "kind": "count",
+      "reason": "The count of the part's exported pieces."
+    },
+    {
+      "file": "packages/design-system/source/devices.ts",
+      "match": "tick: { units: 2, height: 3, long: 5 },",
+      "kind": "spacing step",
+      "reason": "Units of space, judged by the pixels they draw: three units are 12 pixels."
+    },
+    {
+      "file": "packages/design-system/source/illustration/camera-drawing.ts",
+      "match": "paint: Parameters<typeof circle>[3],",
+      "kind": "program logic",
+      "reason": "A position or an index in code."
+    },
+    {
+      "file": "packages/design-system/source/outputs.ts",
+      "match": "return [round(Number(match[1]) / 100, 6), Number(match[2]), Number(match[3])];",
+      "kind": "program logic",
+      "reason": "A position or an index in code."
+    },
+    {
+      "file": "packages/design-system/source/tokens.ts",
+      "match": "// with its two escapes decoded: \"~1\" is a slash and \"~0\" is a tilde.",
+      "kind": "outside tool",
+      "reason": "The escape of a slash in a JSON Pointer, fixed by its standard."
+    },
+    {
+      "file": "packages/design-system/source/tokens.ts",
+      "match": "return part.replaceAll(\"~1\", \"/\").replaceAll(\"~0\", \"~\");",
+      "kind": "outside tool",
+      "reason": "The escape of a slash in a JSON Pointer, fixed by its standard."
+    },
+    {
+      "file": "packages/design-system/tests/tabs.test.ts",
+      "match": "\"p-0.75\",",
+      "kind": "with the line",
+      "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    }
+  ]
+}

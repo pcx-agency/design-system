@@ -41,7 +41,7 @@ export const Section = function Section({
   return (
     <section
       id={id}
-      className="rule grid grid-cols-[minmax(264px,3fr)_minmax(0,9fr)] max-tablet:block"
+      className="rule grid grid-cols-[minmax(264px,2fr)_minmax(0,6fr)] max-tablet:block"
       aria-labelledby={`${id}-title`}>
       <div className="border-r border-line px-frame-padding py-14 max-tablet:border-r-0 max-tablet:pb-0">
         <div className="sticky top-[calc(var(--frame-bar)+40px)] max-tablet:static">

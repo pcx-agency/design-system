@@ -33,7 +33,7 @@ const dots: Record<Measure["key"], string> = {
 // A measure of the window, as a share of the width of the drawing. The drawing is a
 // container, so every measure in it keeps to one scale.
 const shareOf = function shareOf(pixels: number, window: number): string {
-  return `${Number(((pixels / window) * 100).toFixed(3))}cqi`;
+  return `${Number(((pixels / window) * 100).toFixed(2))}cqi`;
 };
 
 // A window stands in the middle of the stage at the width that is chosen in the strip,
