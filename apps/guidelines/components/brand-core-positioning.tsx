@@ -1,4 +1,9 @@
 import { Badge } from "@pcx-agency/design-system/components/badge";
+import {
+  Marker,
+  markerColors,
+  markerSurface,
+} from "@pcx-agency/design-system/components/marker";
 
 // The four parts of the accepted positioning statement. Read in order, `first` and `rest` give
 // the statement word for word. Each part takes one brand color, for its underline in the
@@ -11,8 +16,6 @@ const parts = [
     ink: "text-electric-blue-ink",
     color: "electric-blue" as const,
     dot: "bg-electric-blue-ink",
-    highlight:
-      "[--role-highlight:var(--role-electric-blue-ink)] [--part-wash:var(--role-electric-blue-fill)]",
     leadsTo: "The owner leads every text, so “you” comes before “we”.",
     from: "Voice",
   },
@@ -23,8 +26,6 @@ const parts = [
     ink: "text-digital-pink-ink",
     color: "digital-pink" as const,
     dot: "bg-digital-pink-ink",
-    highlight:
-      "[--role-highlight:var(--role-digital-pink-ink)] [--part-wash:var(--role-digital-pink-fill)]",
     leadsTo: "A problem is named with its cost, never with fear.",
     from: "Voice, never",
   },
@@ -35,8 +36,6 @@ const parts = [
     ink: "text-deep-tech-purple-ink",
     color: "deep-tech-purple" as const,
     dot: "bg-deep-tech-purple-ink",
-    highlight:
-      "[--role-highlight:var(--role-deep-tech-purple-ink)] [--part-wash:var(--role-deep-tech-purple-ink)]",
     leadsTo: "PCX is a web engineering agency.",
     from: "Category",
   },
@@ -47,8 +46,6 @@ const parts = [
     ink: "text-innovation-yellow-ink",
     color: "innovation-yellow" as const,
     dot: "bg-innovation-yellow-ink",
-    highlight:
-      "[--role-highlight:var(--role-innovation-yellow-ink)] [--part-wash:var(--role-innovation-yellow-fill)]",
     leadsTo: "The diagnosis comes before the work.",
     from: "Voice, always",
   },
@@ -89,9 +86,9 @@ export const CorePositioning = function CorePositioning() {
             {parts.map((part) => (
               <li
                 key={part.label}
-                className={`flex items-center gap-2.5 label ${part.ink} ${part.highlight}`}>
+                className={`flex items-center gap-2.5 label ${part.ink}`}>
                 <i
-                  className="h-4 w-6 rounded-sm border border-dashed border-(color:--role-highlight) bg-(color:--part-wash)/strong"
+                  className={`h-4 w-6 rounded-sm ${markerSurface} ${markerColors[part.color]}`}
                   aria-hidden="true"
                 />
                 {part.label}
@@ -103,13 +100,14 @@ export const CorePositioning = function CorePositioning() {
           {parts.map((part, index) => (
             <span key={part.label}>
               {index === 0 ? null : " "}
-              <mark
-                className={`rounded-control border border-dashed border-(color:--role-highlight) bg-(color:--part-wash)/strong box-decoration-clone px-[0.22em] py-[0.08em] text-ink ${part.highlight}`}>
+              {/* The statement is the one specimen of the page, so its marker takes a little
+                  more room than one in a sentence. */}
+              <Marker color={part.color} className="px-[0.22em] py-[0.08em]">
                 {/* The part is named for a screen reader, which the colors do not reach. */}
                 <span className="sr-only">{part.label}: </span>
                 {part.first}
                 {part.rest}
-              </mark>
+              </Marker>
             </span>
           ))}
         </p>

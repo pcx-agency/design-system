@@ -1,6 +1,6 @@
 import { Badge } from "@pcx-agency/design-system/components/badge";
-
-import { MarkerPhrase, type MarkerColor } from "./marker";
+import { MarkerPhrase } from "@pcx-agency/design-system/components/marker";
+import type { MarkerColor } from "@pcx-agency/design-system/components/marker";
 
 // The six accepted design principles. Read in order, `before`, `marked` and `after` give the
 // sentence of each one word for word.
@@ -77,7 +77,7 @@ export const CorePrinciples = function CorePrinciples() {
             color="deep-tech-purple"
             marked="structure first"
             after=", and nothing only for decoration."
-            isTight
+            form="tight"
           />
         </p>
       </div>

@@ -10,6 +10,8 @@ const rules = [
   "Numbers are set in tabular figures, so they line up in a column.",
   "A large number is set a little open, so its figures never touch.",
   "Every fixed size and line height is an even number of pixels.",
+  "A few words stand out in a Marker, never in italics. A Marker takes one brand color.",
+  "In display type a Marker is tight, on one line. A full stop or a comma after it stays on its line.",
 ];
 
 export const TypeRules = function TypeRules() {

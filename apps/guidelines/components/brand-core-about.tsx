@@ -1,7 +1,7 @@
 import { Badge } from "@pcx-agency/design-system/components/badge";
+import { MarkerPhrase } from "@pcx-agency/design-system/components/marker";
 
 import { CopyTextButton } from "./copy-text-button";
-import { MarkerPhrase } from "./marker";
 import { founder, writers } from "./pcx-people";
 
 // The accepted paragraph about PCX, word for word. It is the text the button copies.

@@ -1,6 +1,11 @@
 import { Badge } from "@pcx-agency/design-system/components/badge";
-
-import { Marker, MarkerPhrase, type MarkerColor, markerColors } from "./marker";
+import {
+  Marker,
+  MarkerPhrase,
+  markerColors,
+  markerSurface,
+} from "@pcx-agency/design-system/components/marker";
+import type { MarkerColor } from "@pcx-agency/design-system/components/marker";
 
 // What stands under PCX, from the accepted brand architecture: the two services, the two
 // books, and the project with what belongs to it.
@@ -85,7 +90,7 @@ const Name = function Name({
   return (
     <p className={`flex flex-col items-start gap-1.5 ${nameType}`}>
       {lines.map((line) => (
-        <Marker key={line} color={color} isTight>
+        <Marker key={line} color={color} form="tight">
           {line}
         </Marker>
       ))}
@@ -93,8 +98,7 @@ const Name = function Name({
   );
 };
 
-const panel =
-  "rounded-field border border-dashed border-(color:--role-highlight) bg-(color:--part-wash)/strong";
+const panel = `rounded-field ${markerSurface}`;
 
 // The brand architecture as a drawing of itself: PCX in one wide highlight on top, and under
 // it, joined by dashed lines, three open columns for the services, the products and the
