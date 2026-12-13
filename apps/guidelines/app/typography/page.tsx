@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageFrame } from "../../components/page-frame";
 import { Band } from "../../components/section";
 import { TypeInUse } from "../../components/type-in-use";
+import { TypeMarker } from "../../components/type-marker";
 import { TypeOpening } from "../../components/type-opening";
 import { TypeRules } from "../../components/type-rules";
 import { TypeScale } from "../../components/type-scale";
@@ -16,6 +17,7 @@ const links = [
   { id: "weights", name: "Weights" },
   { id: "scale", name: "Scale" },
   { id: "in-use", name: "In use" },
+  { id: "marker", name: "Marker" },
   { id: "rules", name: "Rules" },
 ];
 
@@ -27,6 +29,7 @@ const TypographyPage = function TypographyPage() {
       <TypeWeights />
       <TypeScale />
       <TypeInUse />
+      <TypeMarker />
       <TypeRules />
     </PageFrame>
   );

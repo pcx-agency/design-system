@@ -1,6 +1,10 @@
 import { Badge } from "@pcx-agency/design-system/components/badge";
+import {
+  Marker,
+  MarkerPhrase,
+} from "@pcx-agency/design-system/components/marker";
+import type { MarkerColor } from "@pcx-agency/design-system/components/marker";
 
-import { MarkerPhrase, type MarkerColor, markerColors } from "./marker";
 import { artist, founder, writers } from "./pcx-people";
 
 // The accepted origin story, word for word, in the order it is told. Read in order, `before`,
@@ -157,9 +161,10 @@ export const CoreOrigin = function CoreOrigin() {
             className={`flex flex-col gap-10 border-line px-frame-padding pt-10 pb-12 max-roomy:px-6 max-tablet:flex-row max-tablet:items-center max-tablet:gap-8 max-tablet:px-frame-padding max-tablet:pt-8 max-tablet:pb-9 ${index === 0 ? "" : "border-l max-tablet:border-t max-tablet:border-l-0"}`}>
             {/* The letter in a square highlight, the same size for all three, with the
                 letter in its middle. */}
-            <dt
-              className={`flex aspect-square w-[1.2em] shrink-0 items-center justify-center rounded-[0.12em] border border-dashed border-(color:--role-highlight) bg-(color:--part-wash)/strong text-[clamp(120px,14vw,200px)] leading-none font-extra-bold text-ink max-tablet:text-[clamp(72px,16vw,112px)] ${markerColors[item.color]}`}>
-              {item.letter}
+            <dt className="shrink-0 text-[clamp(120px,14vw,200px)] font-extra-bold max-tablet:text-[clamp(72px,16vw,112px)]">
+              <Marker color={item.color} form="square">
+                {item.letter}
+              </Marker>
             </dt>
             <dd className="max-w-[16em] text-heading leading-[1.6] text-pretty text-ink">
               {item.before}

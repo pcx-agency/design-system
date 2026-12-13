@@ -110,6 +110,18 @@ const sizesTyped: readonly {
       "The story of the Brand core page: its date, its two works, its turn and the three letters of the name, each between a title and a display.",
   },
   {
+    file: "components/marker-forms.tsx",
+    sizes: ["text-[clamp(34px,4.6vw,62px)]", "text-[clamp(72px,8vw,120px)]"],
+    reason:
+      "The tight and square forms of the Marker, each shown in the large type it is made for, between a title and a display.",
+  },
+  {
+    file: "components/type-marker.tsx",
+    sizes: ["text-[clamp(34px,4.6vw,62px)]", "text-[clamp(72px,8vw,120px)]"],
+    reason:
+      "The same two forms of the Marker on the Typography page, at the sizes of the Marker page, so the two pages match.",
+  },
+  {
     file: "components/brand-core-architecture.tsx",
     sizes: ["text-[min(24cqi,220px)]", "text-[clamp(24px,2.4vw,34px)]"],
     reason:

@@ -936,7 +936,22 @@ const sheetEdge =
 const reasonForTrack =
   "An ink that stays the same in every theme draws the empty track from itself, as a wash of 20 percent, so the filled part reaches three to one against it.";
 
+const markerInEm =
+  "The room of a Marker is a share of the size of the type it marks, in em, so it grows with that type.";
+
 const valuesApart: Record<string, string> = {
+  "marker.tsx px-[0.2em]": markerInEm,
+  "marker.tsx py-[0.04em]": markerInEm,
+  "marker.tsx rounded-[0.14em]": markerInEm,
+  "marker.tsx px-[0.14em]": markerInEm,
+  "marker.tsx pt-[0.04em]": markerInEm,
+  "marker.tsx pb-[0.06em]": markerInEm,
+  "marker.tsx leading-[0.98]":
+    "A tight Marker sets its own line a little under the size of its type, so its box hugs the letters.",
+  "marker.tsx w-[1.2em]": markerInEm,
+  "marker.tsx rounded-[0.12em]": markerInEm,
+  "marker.tsx ml-[0.08em]":
+    "A mark of punctuation after a Marker keeps a share of the size of the type from its line.",
   "check.tsx rounded-[calc(var(--radius-control)/2)]":
     "The corner is half the corner of a control: no utility draws half of it.",
   "dialog-classes.ts max-h-[calc(100dvh-2rem)]": lessTheRoom,

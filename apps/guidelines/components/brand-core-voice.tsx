@@ -1,6 +1,11 @@
 import { Badge } from "@pcx-agency/design-system/components/badge";
+import {
+  MarkerPhrase,
+  markerColors,
+  markerSurface,
+} from "@pcx-agency/design-system/components/marker";
+import type { MarkerColor } from "@pcx-agency/design-system/components/marker";
 
-import { type MarkerColor, markerColors, MarkerPhrase } from "./marker";
 import { founder } from "./pcx-people";
 
 // The accepted voice of PCX, word for word: the five tones by place, each with its example,
@@ -14,7 +19,7 @@ const tones: {
   color: MarkerColor;
   cell: string;
   size: string;
-  isTight?: boolean;
+  form?: "tight";
 }[] = [
   {
     place: "The website and the guidelines",
@@ -54,7 +59,7 @@ const tones: {
     before: "Pages ",
     marked: "crash entirely",
     after: ", and your visitors leave without informing you.",
-    isTight: true,
+    form: "tight",
     color: "innovation-yellow",
     cell: "col-span-7 max-tablet:col-span-12",
     size: "text-[clamp(32px,4.5vw,66px)] leading-[1.16] font-extra-bold",
@@ -185,7 +190,7 @@ export const CoreVoice = function CoreVoice() {
             color="deep-tech-purple"
             marked="calm expert"
             after="."
-            isTight
+            form="tight"
           />
         </p>
         <p className="mt-8 max-w-[34em] text-lead text-pretty text-muted-ink">
@@ -220,7 +225,7 @@ export const CoreVoice = function CoreVoice() {
                   color={tone.color}
                   marked={tone.marked}
                   after={tone.after}
-                  isTight={tone.isTight}
+                  form={tone.form}
                 />
                 ”
               </p>
@@ -239,7 +244,7 @@ export const CoreVoice = function CoreVoice() {
         {speakers.map((speaker) => (
           <div
             key={speaker.word}
-            className={`row-span-3 grid grid-rows-subgrid justify-items-center gap-0 rounded-field border border-dashed border-(color:--role-highlight) bg-(color:--part-wash)/strong px-8 pt-8 pb-10 text-center max-phone:pb-8 ${markerColors[speaker.color]}`}>
+            className={`row-span-3 grid grid-rows-subgrid justify-items-center gap-0 rounded-field px-8 pt-8 pb-10 text-center max-phone:pb-8 ${markerSurface} ${markerColors[speaker.color]}`}>
             <Badge point color={speaker.color}>
               {speaker.who}
             </Badge>

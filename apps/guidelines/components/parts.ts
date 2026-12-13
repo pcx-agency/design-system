@@ -144,6 +144,11 @@ export const parts = [
     note: "The name of a control, tied to it for a press.",
   },
   {
+    id: "marker",
+    name: "Marker",
+    note: "A few words on a wash of one color, inside a dashed line.",
+  },
+  {
     id: "menu",
     name: "Menu",
     note: "A list of actions that opens from a button.",
