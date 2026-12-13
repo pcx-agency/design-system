@@ -60,7 +60,7 @@ export const TopBar = function TopBar({ current, links }: TopBarProps) {
           })}
         </nav>
         <nav
-          className="ml-auto flex gap-1 max-broad:hidden"
+          className="ml-auto flex gap-0.5 max-broad:hidden"
           aria-label="On this page">
           {links.map((link) => (
             <a key={link.id} href={`#${link.id}`} className={barLink}>

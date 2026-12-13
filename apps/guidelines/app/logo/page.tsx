@@ -4,6 +4,7 @@ import { LogoAppIcon } from "../../components/logo-app-icon";
 import { LogoClearSpace } from "../../components/logo-clear-space";
 import { LogoConstruction } from "../../components/logo-construction";
 import { LogoGrounds } from "../../components/logo-grounds";
+import { LogoMeaning } from "../../components/logo-meaning";
 import { LogoMisuse } from "../../components/logo-misuse";
 import { LogoOpening } from "../../components/logo-opening";
 import { LogoPlacement } from "../../components/logo-placement";
@@ -17,6 +18,7 @@ export const metadata: Metadata = { title };
 
 const links = [
   { id: "grounds", name: "Grounds" },
+  { id: "meaning", name: "Meaning" },
   { id: "construction", name: "Construction" },
   { id: "clear-space", name: "Clear space" },
   { id: "smallest-size", name: "Smallest size" },
@@ -31,6 +33,7 @@ const LogoPage = function LogoPage() {
     <PageFrame current="/logo" links={links}>
       <LogoOpening />
       <LogoGrounds />
+      <LogoMeaning />
       <LogoConstruction />
       <LogoClearSpace />
       <LogoSizes />
