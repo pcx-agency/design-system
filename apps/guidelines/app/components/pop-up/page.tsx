@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { PopUpAligns } from "../../../components/pop-up-aligns";
 import { PopUpForm } from "../../../components/pop-up-form";
 import { PopUpInUse } from "../../../components/pop-up-in-use";
@@ -10,9 +11,7 @@ import { PopUpSides } from "../../../components/pop-up-sides";
 import { PopUpStates } from "../../../components/pop-up-states";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Pop-up: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/pop-up");
 
 const links = [
   { id: "sides", name: "Sides" },

@@ -5,7 +5,9 @@ import { fileURLToPath } from "node:url";
 
 import type { Browser, BrowserContext, Page } from "playwright-core";
 
-export { openBrowser } from "./chrome.ts";
+import { isHydrated, waitForFonts } from "./chrome.ts";
+
+export { isHydrated, openBrowser, waitForFonts } from "./chrome.ts";
 
 // The folder of the website, two levels above this file.
 const website = fileURLToPath(new URL("../../", import.meta.url));
@@ -60,19 +62,6 @@ export const pagesAddress = address.replace(/\/$/, "");
 // as a trail, place what they hold.
 export const settleTime = 400;
 
-// React has taken over every control of the page: each holds the props React gives it. Until
-// then a press opens nothing and a label may not name its control yet. A development server
-// takes longer to get there than a built website.
-export const isHydrated = function isHydrated() {
-  return [
-    ...document.querySelectorAll(
-      "button, [role=checkbox], [role=radio], [role=switch], [role=combobox]",
-    ),
-  ].every((control) =>
-    Object.keys(control).some((key) => key.startsWith("__reactProps")),
-  );
-};
-
 const isGilroyLoaded = function isGilroyLoaded() {
   return [...document.fonts].some(
     (font) =>
@@ -93,13 +82,6 @@ export const skipsWithoutGilroy = function skipsWithoutGilroy(
   if (isServed) return false;
   testContext.skip(`Gilroy is not loaded, so ${measure} is not measured`);
   return true;
-};
-
-// Waits for the fonts of a page, so no line is measured in a fallback font, and says whether
-// the page is taken with a finger.
-export const waitForFonts = async function waitForFonts() {
-  await document.fonts.ready;
-  return matchMedia("(pointer: coarse)").matches;
 };
 
 type PageOptions = {

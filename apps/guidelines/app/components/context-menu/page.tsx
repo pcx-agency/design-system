@@ -7,11 +7,10 @@ import { ContextMenuOpening } from "../../../components/context-menu-opening";
 import { ContextMenuRules } from "../../../components/context-menu-rules";
 import { ContextMenuStates } from "../../../components/context-menu-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Context menu: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/context-menu");
 
 const links = [
   { id: "press", name: "Press" },

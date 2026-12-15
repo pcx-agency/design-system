@@ -68,7 +68,8 @@ const measurePlaces = function measurePlaces() {
     const end = box.right - parseFloat(style.paddingRight);
     const room = end - start;
     // An example fills its room, or stands in its middle with equal room at its two sides.
-    // Words alone, such as the head of a screen, start at the start like any text.
+    // Words alone, such as the head of a screen, start at the start like any text. So does a
+    // caption, such as the legend of a specimen, whose small swatches only name its words.
     // A block beside another is a cell of a grid, and the cells share the room between them.
     const blocks = [...body.children].filter(isSeen);
     const isBeside = (block: Element) =>

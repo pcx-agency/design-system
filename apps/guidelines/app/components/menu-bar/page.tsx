@@ -8,11 +8,10 @@ import { MenuBarOpening } from "../../../components/menu-bar-opening";
 import { MenuBarRules } from "../../../components/menu-bar-rules";
 import { MenuBarStates } from "../../../components/menu-bar-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Menu bar: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/menu-bar");
 
 const links = [
   { id: "menus", name: "Menus" },

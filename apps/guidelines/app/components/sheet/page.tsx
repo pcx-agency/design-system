@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { SheetForm } from "../../../components/sheet-form";
 import { SheetInUse } from "../../../components/sheet-in-use";
@@ -9,9 +10,7 @@ import { SheetRules } from "../../../components/sheet-rules";
 import { SheetSides } from "../../../components/sheet-sides";
 import { SheetStates } from "../../../components/sheet-states";
 
-export const metadata: Metadata = {
-  title: "Sheet: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/sheet");
 
 const links = [
   { id: "sides", name: "Sides" },

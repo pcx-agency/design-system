@@ -1,7 +1,7 @@
 import { portrait } from "@pcx.agency/design-system/cinematic";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the scenes of the package already follow, and its tests hold. The shots tool of the
 // studio keeps its own copy of this data until the package is published, which the last rule
@@ -20,11 +20,7 @@ const rules = [
 
 export const CinematicRules = function CinematicRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the scene already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

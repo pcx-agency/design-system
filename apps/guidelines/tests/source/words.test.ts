@@ -173,7 +173,9 @@ test('"ShadCN" and "PNPM" are written exactly so', () => {
 const months =
   /^(?:January|February|March|April|May|June|July|August|September|October|November|December)$/;
 
-// A number a person reads is even, or 5, and it has no decimals. Only a word made of digits
+// A number a person reads ends in an even digit or in 5. It is judged as a whole, by its last
+// digit, as the owner ruled on 2026-12-13, so 3.2, 0.75 and 15 are fine and a lone three is
+// not. A version of a model, such as 5.5, is a number like any other. Only a word made of digits
 // alone, or of an amount in dollars, is a number here: a word with letters or brackets, such
 // as `44px` or `repeat(3,auto)`, is code, and a word with two dots is a version. A day next to
 // the name of a month is a date, and the page numbers of the Pagination are exempt. What this
@@ -193,12 +195,11 @@ const numbersAgainstRule = function numbersAgainstRule(piece: Piece): string[] {
     if (!isNumber || isDate) {
       return [];
     }
-    const value = Number(bare.replaceAll(",", ""));
-    return bare.includes(".") || (value % 2 === 1 && value !== 5) ? [bare] : [];
+    return /[024568]$/.test(bare) ? [] : [bare];
   });
 };
 
-test("a number in digits is even or 5, with no decimals", () => {
+test("a number in digits ends in an even digit or 5, judged as a whole", () => {
   noBreach(
     words.flatMap((piece) =>
       numbersAgainstRule(piece).map(

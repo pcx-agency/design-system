@@ -7,11 +7,10 @@ import { RulesForHoverCard } from "../../../components/hover-card-rules";
 import { SidesForHoverCard } from "../../../components/hover-card-sides";
 import { StatesForHoverCard } from "../../../components/hover-card-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Hover card: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/hover-card");
 
 const links = [
   { id: "link", name: "Link" },

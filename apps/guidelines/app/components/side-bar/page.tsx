@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { SideBarCollapse } from "../../../components/side-bar-collapse";
 import { SideBarInUse } from "../../../components/side-bar-in-use";
@@ -10,9 +11,7 @@ import { SideBarRules } from "../../../components/side-bar-rules";
 import { SideBarStates } from "../../../components/side-bar-states";
 import { SideBarTool } from "../../../components/side-bar-tool";
 
-export const metadata: Metadata = {
-  title: "Side bar: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/side-bar");
 
 const links = [
   { id: "the-tool", name: "The tool" },

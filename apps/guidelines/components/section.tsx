@@ -1,11 +1,11 @@
-import { Badge } from "@pcx.agency/design-system/components/badge";
 import type { ReactNode } from "react";
 
 type SectionProps = {
   id: string;
   title: string;
-  text: string;
-  // More of the head, below its text, such as a tag or a read-out.
+  // A sentence or two on what the section shows, where the title doesn't say it all.
+  text?: ReactNode;
+  // More of the head, below its text, such as a read-out.
   head?: ReactNode;
   // A flush body has no padding of its own, so what stands in it reaches the lines around the
   // block.
@@ -48,9 +48,11 @@ export const Section = function Section({
           <h2 id={`${id}-title`} className="text-title text-ink">
             {title}
           </h2>
-          <p className="mt-3.5 text-body text-pretty text-muted-ink max-tablet:max-w-[34em]">
-            {text}
-          </p>
+          {text === undefined ? null : (
+            <p className="mt-3.5 text-reading text-pretty text-muted-ink max-tablet:max-w-[34em]">
+              {text}
+            </p>
+          )}
           {head}
         </div>
       </div>
@@ -59,23 +61,6 @@ export const Section = function Section({
         {children}
       </div>
     </section>
-  );
-};
-
-type TagProps = { children: ReactNode };
-
-// A small outlined tag with a dot: the large badge, as a paragraph. The purple line, the muted
-// letters and the yellow point are devices of the page, not colors of the badge, whose ink
-// outline reads its own ink. So the tag sets all three itself, and the classes from outside win.
-export const Tag = function Tag({ children }: TagProps) {
-  return (
-    <Badge
-      render={<p />}
-      size="large"
-      point
-      className="mt-5 border-(color:--role-strong-line) text-(color:--role-muted-ink) [--badge-dot:var(--role-accent)]">
-      {children}
-    </Badge>
   );
 };
 
@@ -97,5 +82,123 @@ export const Subheading = function Subheading({ children }: SubheadingProps) {
     <h3 className="border-line text-heading text-ink not-first:mt-14 not-first-of-type:border-t not-first-of-type:pt-10">
       {children}
     </h3>
+  );
+};
+
+type PropsForWideHead = {
+  id: string;
+  title: string;
+  // A sentence or two on what the section shows, where it has them.
+  text?: ReactNode;
+  // More of the head, below its text.
+  children?: ReactNode;
+};
+
+// The head of a section over the full width of the column, with no label column beside the
+// body, as on the Brand core page: the title, and its text under it.
+export const WideHead = function WideHead({
+  id,
+  title,
+  text,
+  children,
+}: PropsForWideHead) {
+  return (
+    <div className="px-frame-padding pt-14 pb-12 max-tablet:pt-10 max-tablet:pb-9">
+      <h2 id={`${id}-title`} className="text-title text-ink">
+        {title}
+      </h2>
+      {text === undefined ? null : (
+        <p className="mt-3.5 max-w-[34em] text-reading text-pretty text-muted-ink">
+          {text}
+        </p>
+      )}
+      {children}
+    </div>
+  );
+};
+
+type PropsForWidePart = {
+  title: string;
+  // A sentence or two on the part, where it has them.
+  text?: ReactNode;
+  // More of the head, below its text.
+  children?: ReactNode;
+};
+
+// The head of a part inside a wide section, such as its rules, under a line of its own.
+export const WidePart = function WidePart({
+  title,
+  text,
+  children,
+}: PropsForWidePart) {
+  return (
+    <div className="border-t border-line px-frame-padding pt-12 pb-10 max-tablet:pt-9 max-tablet:pb-8">
+      <h3 className="text-title text-ink">{title}</h3>
+      {text === undefined ? null : (
+        <p className="mt-3.5 max-w-[34em] text-reading text-pretty text-muted-ink">
+          {text}
+        </p>
+      )}
+      {children}
+    </div>
+  );
+};
+
+type PropsForStripHead = {
+  title: string;
+  // A few words at the end of the strip, hidden on a phone.
+  note?: ReactNode;
+  // The level of the heading: a section level for a strip of its own, the level under it for
+  // a group inside one.
+  level: 2 | 3;
+  // The id of the heading, for the section it names.
+  id?: string;
+  // The strip stands under a line of its own, as a group inside a strip does.
+  hasRule?: boolean;
+};
+
+// The head of a strip over a wide block: its title in the ink and a few words at the end.
+export const StripHead = function StripHead({
+  title,
+  note,
+  level,
+  id,
+  hasRule = false,
+}: PropsForStripHead) {
+  const Heading = level === 2 ? "h2" : "h3";
+  return (
+    <div
+      className={`flex h-14 items-center justify-between gap-4 px-frame-padding ${hasRule ? "rule" : ""}`}>
+      <Heading id={id} className="label text-ink">
+        {title}
+      </Heading>
+      {note === undefined ? null : (
+        <p className="label max-phone:hidden">{note}</p>
+      )}
+    </div>
+  );
+};
+
+type PropsForStripSection = {
+  id: string;
+  title: string;
+  // A few words at the end of the strip.
+  note?: ReactNode;
+  children: ReactNode;
+};
+
+// A block with a strip over a wide body that has no label column, as the Library of the
+// Illustration page and the blocks of the Cinematic page have.
+export const StripSection = function StripSection({
+  id,
+  title,
+  note,
+  children,
+}: PropsForStripSection) {
+  return (
+    <section id={id} className="rule" aria-labelledby={`${id}-title`}>
+      <StripHead id={`${id}-title`} title={title} note={note} level={2} />
+      {children}
+    </section>
   );
 };

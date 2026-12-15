@@ -3,7 +3,7 @@ import { typography } from "@pcx.agency/design-system/typography";
 import { inputMeasures } from "./input-data";
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The letters of the input, which a phone reads to decide whether to zoom the page.
 const body = typography.styles.find((style) => style.key === "body");
@@ -23,11 +23,7 @@ const rules = [
 
 export const InputRules = function InputRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the input already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

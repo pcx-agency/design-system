@@ -6,11 +6,10 @@ import { IconographyOpening } from "../../components/iconography-opening";
 import { IconographyRules } from "../../components/iconography-rules";
 import { IconographySizes } from "../../components/iconography-sizes";
 import { PageFrame } from "../../components/page-frame";
+import { metadataFor } from "../../components/page-metadata";
 import { Band } from "../../components/section";
 
-export const metadata: Metadata = {
-  title: "Iconography: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/iconography");
 
 const links = [
   { id: "sizes", name: "Sizes and line" },

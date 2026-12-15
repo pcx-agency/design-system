@@ -8,11 +8,10 @@ import { DialogScroll } from "../../../components/dialog-scroll";
 import { DialogStates } from "../../../components/dialog-states";
 import { DialogWidths } from "../../../components/dialog-widths";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Dialog: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/dialog");
 
 const links = [
   { id: "form", name: "Form" },

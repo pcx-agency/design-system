@@ -6,11 +6,10 @@ import { DevicesRules } from "../../components/devices-rules";
 import { DevicesUnderline } from "../../components/devices-underline";
 import { LineColors } from "../../components/line-colors";
 import { PageFrame } from "../../components/page-frame";
+import { metadataFor } from "../../components/page-metadata";
 import { Band } from "../../components/section";
 
-export const metadata: Metadata = {
-  title: "Devices: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/devices");
 
 const links = [
   { id: "devices", name: "Devices" },

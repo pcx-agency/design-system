@@ -2,7 +2,7 @@ import { toggleMeasures } from "@pcx.agency/design-system/measures/toggle";
 import { toggleGroupMeasures as measures } from "@pcx.agency/design-system/measures/toggle-group";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 import { insidePill } from "./toggle-group-data";
 
 // Only rules the toggle group already follows. The owner sets the rules.
@@ -22,11 +22,7 @@ const rules = [
 
 export const ToggleGroupRules = function ToggleGroupRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the toggle group already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

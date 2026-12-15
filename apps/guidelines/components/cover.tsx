@@ -29,6 +29,9 @@ export const coverColorAt = function coverColorAt(index: number): CoverColor {
 
 export type PropsForCover = Omit<ComponentProps<"div">, "color"> & {
   color: CoverColor;
+  // False for a picture that stands inside a frame of its own, such as the window of a scroll
+  // area: there the field of color alone says it is a picture, and no card stands in a card.
+  hasLine?: boolean;
 };
 
 // A picture as a quiet card in one brand color, which fills the box it stands in. It takes the
@@ -39,13 +42,14 @@ export type PropsForCover = Omit<ComponentProps<"div">, "color"> & {
 // takes `role="img"` and a name.
 export const Cover = function Cover({
   color,
+  hasLine = true,
   className,
   ...props
 }: PropsForCover) {
   return (
     <div
       data-slot="cover"
-      className={`size-full rounded-[inherit] border [corner-shape:inherit] ${tints[color]} ${className ?? ""}`}
+      className={`size-full rounded-[inherit] [corner-shape:inherit] ${hasLine ? "border" : ""} ${tints[color]} ${className ?? ""}`}
       {...props}
     />
   );

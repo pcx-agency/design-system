@@ -4,7 +4,7 @@ import { keyMeasures } from "@pcx.agency/design-system/measures/key";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The strong line, read from its token, for the lines that are more than a hairline.
 const strong = layout.lines.find((line) => line.key === "strong")?.pixels;
@@ -22,11 +22,7 @@ const rules = [
 
 export const LayoutRules = function LayoutRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the pages of these guidelines already follow."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

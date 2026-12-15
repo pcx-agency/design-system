@@ -7,11 +7,10 @@ import { ComboBoxOpening } from "../../../components/combo-box-opening";
 import { ComboBoxRules } from "../../../components/combo-box-rules";
 import { ComboBoxStates } from "../../../components/combo-box-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Combo box: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/combo-box");
 
 const links = [
   { id: "groups", name: "Groups" },

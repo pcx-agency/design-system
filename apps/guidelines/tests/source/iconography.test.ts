@@ -208,7 +208,7 @@ test("the page draws no still icon larger than 24 pixels, and never enlarges one
 
 test("the rules of the page are words only", () => {
   const rules = "components/iconography-rules.tsx";
-  assert.deepEqual(elementsOf(rules), ["Section", "Tag", "RuleList"]);
+  assert.deepEqual(elementsOf(rules), ["Section", "RuleList"]);
   assert.deepEqual(importsOf(rules).toSorted(), [
     "./iconography-data",
     "./rule-list",

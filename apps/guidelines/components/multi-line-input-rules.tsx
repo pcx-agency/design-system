@@ -2,7 +2,7 @@ import { multiLineInputMeasures } from "@pcx.agency/design-system/measures/multi
 import { typography } from "@pcx.agency/design-system/typography";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The letters of the field, which a phone reads to decide whether to zoom the page.
 const body = typography.styles.find((style) => style.key === "body");
@@ -23,11 +23,7 @@ const rules = [
 
 export const MultiLineInputRules = function MultiLineInputRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the multi-line input already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

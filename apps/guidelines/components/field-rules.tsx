@@ -1,7 +1,7 @@
 import { measuresForField } from "@pcx.agency/design-system/measures/field";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the field already follows. The owner sets the rules.
 const rules = [
@@ -19,11 +19,7 @@ const rules = [
 
 export const RulesForField = function RulesForField() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the field already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -3,7 +3,7 @@ import { typography } from "@pcx.agency/design-system/typography";
 import { oneTimeCodeMeasures as measures } from "./one-time-code-data";
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the one-time code already follows. The owner sets the rules.
 export const OneTimeCodeRules = function OneTimeCodeRules() {
@@ -32,11 +32,7 @@ export const OneTimeCodeRules = function OneTimeCodeRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the one-time code already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

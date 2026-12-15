@@ -5,11 +5,10 @@ import { NativeSelectOpening } from "../../../components/native-select-opening";
 import { NativeSelectRules } from "../../../components/native-select-rules";
 import { NativeSelectStates } from "../../../components/native-select-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Native select: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/native-select");
 
 const links = [
   { id: "states", name: "States and statuses" },

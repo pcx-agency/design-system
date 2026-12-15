@@ -6,11 +6,10 @@ import { OneTimeCodeOpening } from "../../../components/one-time-code-opening";
 import { OneTimeCodeRules } from "../../../components/one-time-code-rules";
 import { OneTimeCodeStates } from "../../../components/one-time-code-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "One-time code: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/one-time-code");
 
 const links = [
   { id: "groups", name: "Groups" },

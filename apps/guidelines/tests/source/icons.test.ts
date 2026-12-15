@@ -59,10 +59,11 @@ test("no file of the website but the example icons imports Lucide", () => {
   );
 });
 
-// The ten marks the design system holds, by the names Lucide gives their drawings: search,
-// close, check, the chevron, globe, bag, calendar, share, settings and invite.
+// The twelve marks the design system holds, by the names Lucide gives their drawings: search,
+// close, check, the chevron, globe, bag, calendar, share, settings, invite, copy and terminal.
+// Two sheets with a plus are another drawing, so a copy with a plus may be borrowed.
 const packageMarks =
-  /^(?:Lucide)?(?:Search|X|Check|Chevron|Globe|ShoppingBag|Calendar|Share|Settings|Sliders|UserPlus|UserRoundPlus)/;
+  /^(?:Lucide)?(?:Search|X|Check|Chevron|Globe|ShoppingBag|Calendar|Share|Settings|Sliders|UserPlus|UserRoundPlus|Copy(?!Plus)|SquareTerminal)/;
 
 test("the example icons borrow none of the marks the package draws", () => {
   const names = namesFrom(borrowing, "lucide-react");
@@ -130,10 +131,14 @@ const meanings = [
   "IconExport",
   "ExampleIconAppWindow",
   "ExampleIconPhone",
-  "ExampleIconCopy",
+  "IconCopy",
   "ExampleIconCopyPlus",
   "ExampleIconPalette",
   "ExampleIconMessage",
+  "ExampleIconStore",
+  "ExampleIconTag",
+  "ExampleIconCart",
+  "ExampleIconCreditCard",
 ];
 
 test("the icons of the story's meanings are drawn only through its marks", () => {

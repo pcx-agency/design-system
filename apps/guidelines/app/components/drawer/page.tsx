@@ -7,11 +7,10 @@ import { DrawerSides } from "../../../components/drawer-sides";
 import { DrawerSnapPoints } from "../../../components/drawer-snap-points";
 import { DrawerStates } from "../../../components/drawer-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Drawer: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/drawer");
 
 const links = [
   { id: "sides", name: "Sides" },

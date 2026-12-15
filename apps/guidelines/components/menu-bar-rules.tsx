@@ -1,7 +1,7 @@
 import { menuBarMeasures as measures } from "@pcx.agency/design-system/measures/menu-bar";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The measures come from the data beside the part, so a size is never typed twice. Only rules
 // the menu bar already follows. The owner sets the rules.
@@ -25,11 +25,7 @@ export const MenuBarRules = function MenuBarRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the menu bar already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

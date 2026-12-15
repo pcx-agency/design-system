@@ -16,3 +16,23 @@ export const openBrowser = async function openBrowser(): Promise<Browser> {
     throw error;
   }
 };
+
+// React has taken over every control of the page: each holds the props React gives it. Until
+// then a press opens nothing and a label may not name its control yet. A development server
+// takes longer to get there than a built website.
+export const isHydrated = function isHydrated() {
+  return [
+    ...document.querySelectorAll(
+      "button, [role=checkbox], [role=radio], [role=switch], [role=combobox]",
+    ),
+  ].every((control) =>
+    Object.keys(control).some((key) => key.startsWith("__reactProps")),
+  );
+};
+
+// Waits for the fonts of a page, so no line is measured in a fallback font, and says whether
+// the page is taken with a finger.
+export const waitForFonts = async function waitForFonts() {
+  await document.fonts.ready;
+  return matchMedia("(pointer: coarse)").matches;
+};

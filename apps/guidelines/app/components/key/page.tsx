@@ -6,11 +6,10 @@ import { KeyKeys } from "../../../components/key-keys";
 import { KeyOpening } from "../../../components/key-opening";
 import { KeyRules } from "../../../components/key-rules";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Key: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/key");
 
 const links = [
   { id: "keys", name: "Keys" },

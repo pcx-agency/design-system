@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { TabsDisabled } from "../../../components/tabs-disabled";
 import { TabsHorizontal } from "../../../components/tabs-horizontal";
@@ -11,9 +12,7 @@ import { TabsRules } from "../../../components/tabs-rules";
 import { TabsStates } from "../../../components/tabs-states";
 import { TabsVertical } from "../../../components/tabs-vertical";
 
-export const metadata: Metadata = {
-  title: "Tabs: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/tabs");
 
 const links = [
   { id: "looks", name: "Looks" },

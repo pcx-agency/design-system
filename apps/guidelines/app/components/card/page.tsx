@@ -7,11 +7,10 @@ import { LinksForCard } from "../../../components/card-linked";
 import { OpeningForCard } from "../../../components/card-opening";
 import { RulesForCard } from "../../../components/card-rules";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Card: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/card");
 
 const links = [
   { id: "kinds", name: "Kinds" },

@@ -31,10 +31,11 @@ export default [
     rules: { "import-x/extensions": ["error", "ignorePackages"] },
   },
   {
-    // Node runs the tests of the website as they are, the tests of its source and the checks of
-    // its rendered pages alike, so their imports name the file with its extension too.
+    // Node runs the tests and the scripts of the website as they are, the tests of its source,
+    // the checks of its rendered pages and the print of the PDF alike, so their imports name the
+    // file with its extension too.
     name: "design-system/website-tests",
-    files: ["apps/guidelines/tests/**/*.ts"],
+    files: ["apps/guidelines/tests/**/*.ts", "apps/guidelines/scripts/**/*.ts"],
     rules: { "import-x/extensions": ["error", "ignorePackages"] },
   },
 ];

@@ -11,10 +11,12 @@ import { LogoPlacement } from "../../components/logo-placement";
 import { LogoRules } from "../../components/logo-rules";
 import { LogoSizes } from "../../components/logo-sizes";
 import { PageFrame } from "../../components/page-frame";
+import { metadataFor } from "../../components/page-metadata";
+import { Band } from "../../components/section";
 
 const title = "Logo: PCX brand guidelines";
 
-export const metadata: Metadata = { title };
+export const metadata: Metadata = metadataFor("/logo");
 
 const links = [
   { id: "grounds", name: "Grounds" },
@@ -32,6 +34,7 @@ const LogoPage = function LogoPage() {
   return (
     <PageFrame current="/logo" links={links}>
       <LogoOpening />
+      <Band />
       <LogoGrounds />
       <LogoMeaning />
       <LogoConstruction />

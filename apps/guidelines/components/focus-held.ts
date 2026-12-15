@@ -4,3 +4,7 @@
 // the corner of the part where its outline doesn't follow a corner of its own.
 export const focusHeld =
   "outline-(length:--line-strong) outline-offset-focus outline-focus";
+
+// The wash an outline button keeps while what it opens is open, or under the pointer: the ink
+// of the button at the quiet strength, so a picture of the state draws what the part draws.
+export const quietWash = "bg-(color:--button-ink)/quiet";

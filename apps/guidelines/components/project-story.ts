@@ -41,7 +41,7 @@ export const storyProjects = {
     due: "June 12",
     state: projectStates.progress,
     lead: ownerName,
-    about: "A new website for the studio, with its work and its team.",
+    about: "A new website for the team, with its work and its people.",
   },
   coffee: {
     name: "Coffee shop store",
@@ -61,11 +61,11 @@ export const storyProjects = {
   },
   travel: {
     name: "Travel journal",
-    type: "iphone-application",
+    type: "web-application",
     due: "September 8",
     state: projectStates.progress,
     lead: editorName,
-    about: "An application that keeps the notes and the photos of a trip.",
+    about: "A web application that keeps the notes and the photos of a trip.",
   },
   recipe: {
     name: "Recipe library",
@@ -77,11 +77,11 @@ export const storyProjects = {
   },
   city: {
     name: "City guide",
-    type: "android-application",
+    type: "website",
     due: "November 6",
     state: projectStates.progress,
     lead: nextEditorName,
-    about: "An application that leads a visitor to the best places of a city.",
+    about: "A website that leads a visitor to the best places of a city.",
   },
 } as const;
 
@@ -121,7 +121,7 @@ export const pastProjects = {
   },
   yoga: {
     name: "Yoga studio",
-    type: "iphone-application",
+    type: "landing-page",
     done: "January 14",
     lead: nextEditorName,
   },
@@ -133,7 +133,7 @@ export const pastProjects = {
   },
   books: {
     name: "Book club",
-    type: "android-application",
+    type: "client-portal",
     done: "December 2",
     lead: ownerName,
   },
@@ -157,7 +157,7 @@ export const pastProjects = {
   },
   pets: {
     name: "Pet groomer",
-    type: "iphone-application",
+    type: "website",
     done: "October 8",
     lead: nextEditorName,
   },
@@ -169,7 +169,7 @@ export const pastProjects = {
   },
   climbing: {
     name: "Climbing gym",
-    type: "android-application",
+    type: "landing-page",
     done: "September 10",
     lead: ownerName,
   },
@@ -319,7 +319,7 @@ export const projectStory = {
     description:
       "The address people type to reach the website once it goes live.",
   },
-  // An input for an email address. The address is the shared one of the studio. It belongs to
+  // An input for an email address. The address is the shared one of the team. It belongs to
   // no person, and it is the only address an example shows, so a placeholder names no address.
   contact: {
     label: "Contact email",
@@ -335,7 +335,7 @@ export const projectStory = {
     value: 3,
     words: "three",
     people: "Three people",
-    description: "How many people of the studio work on the project.",
+    description: "How many people of the team work on the project.",
   },
   // A multi-line input.
   brief: {
@@ -362,18 +362,18 @@ export const projectStory = {
     placeholder: "Choose a type",
     groups: [
       {
-        name: "On the web",
+        name: "Websites",
         choices: [
           { value: "website", label: "Website" },
-          { value: "web-application", label: "Web application" },
           { value: "online-store", label: "Online store" },
+          { value: "landing-page", label: "Landing page" },
         ],
       },
       {
-        name: "On a phone",
+        name: "Applications",
         choices: [
-          { value: "iphone-application", label: "iPhone application" },
-          { value: "android-application", label: "Android application" },
+          { value: "web-application", label: "Web application" },
+          { value: "client-portal", label: "Client portal" },
         ],
       },
     ],
@@ -462,9 +462,6 @@ export const projectStory = {
   send: "Save project",
 } as const;
 
-// The first few projects of the list, for an example that needs a short one.
-export const firstProjects = projectStory.search.projects.slice(0, 3);
-
 // The name of a type of project, such as "Online store", from the value of its choice.
 export const typeName = function typeName(
   value: (typeof storyProjects)[keyof typeof storyProjects]["type"],
@@ -475,3 +472,103 @@ export const typeName = function typeName(
       .find((choice) => choice.value === value)?.label ?? ""
   );
 };
+
+// The review of the Coffee shop store in the review tool: its owner sells the beans of a small
+// coffee shop online, and the team of PCX goes through the store page by page. The examples
+// of the Empty, Skeleton and Spinner pages take their findings, their search and their check of
+// speed from here.
+export const storyReview = {
+  // The pages of the store, in the order of its menu, and whether the team has checked each.
+  pages: [
+    { key: "home", name: "Home", path: "/", isChecked: true },
+    { key: "shop", name: "Shop", path: "/shop", isChecked: true },
+    { key: "product", name: "Product page", path: "/beans", isChecked: true },
+    { key: "cart", name: "Cart", path: "/cart", isChecked: true },
+    { key: "checkout", name: "Checkout", path: "/checkout", isChecked: false },
+    { key: "contact", name: "Contact", path: "/contact", isChecked: false },
+  ],
+  // What the team found, the finding that loses the most orders first, with the page of each,
+  // how serious it is, and the orders it costs the store in a week, as the team estimates it.
+  findings: [
+    {
+      key: "keyboard",
+      title: "The checkout button hides under the phone keyboard",
+      page: "Checkout",
+      severity: "critical",
+      cost: 40,
+    },
+    {
+      key: "slow",
+      title: "Product pages take six seconds to load on a phone",
+      page: "Product page",
+      severity: "critical",
+      cost: 30,
+    },
+    {
+      key: "photos",
+      title: "Product photos have no words for a screen reader",
+      page: "Product page",
+      severity: "major",
+      cost: 14,
+    },
+    {
+      key: "titles",
+      title: "Two pages share one title in the results of a search",
+      page: "Home",
+      severity: "major",
+      cost: 10,
+    },
+    {
+      key: "email",
+      title: "The contact form takes any text as an email address",
+      page: "Contact",
+      severity: "major",
+      cost: 6,
+    },
+    {
+      key: "menu",
+      title: "The menu of the store fails in an older browser",
+      page: "Home",
+      severity: "minor",
+      cost: 4,
+    },
+    {
+      key: "cart",
+      title: "The cart forgets the items in it after one day",
+      page: "Cart",
+      severity: "minor",
+      cost: 2,
+    },
+    {
+      key: "images",
+      title: "Photos of the beans load at full size on a phone",
+      page: "Shop",
+      severity: "minor",
+      cost: 2,
+    },
+  ],
+  // A search through the findings.
+  search: {
+    label: "Search findings",
+    value: "refund",
+    empty: "Nothing matches the search",
+    text: "Try fewer words, or the name of a page of the store, such as Checkout.",
+    clear: "Clear the search",
+  },
+  // A check of speed that the tool runs, page by page, with the seconds each page took to load
+  // on a phone. A page is good up to 2.5 seconds and slow up to 4, the limits search engines
+  // use for the largest part of a page.
+  speed: {
+    title: "Speed check",
+    line: "Each page on a phone: good up to 2.5 seconds, slow up to 4.",
+    run: "Run the check",
+    running: "Checking the pages",
+    none: "Not checked",
+    results: [
+      { key: "home", seconds: 1.6 },
+      { key: "shop", seconds: 3.2 },
+      { key: "product", seconds: 6 },
+      { key: "checkout", seconds: 2.4 },
+    ],
+  },
+} as const;

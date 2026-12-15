@@ -2,7 +2,7 @@ import { progressMeasures } from "@pcx.agency/design-system/measures/progress";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The parts of a track, in words, so the share of the block of an unknown end is read from the
 // measures: one third.
@@ -29,11 +29,7 @@ const rules = [
 
 export const ProgressRules = function ProgressRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the progress already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

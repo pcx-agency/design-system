@@ -2,7 +2,7 @@ import { tabsMeasures as measures } from "@pcx.agency/design-system/measures/tab
 import { typography } from "@pcx.agency/design-system/typography";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The measures come from the data beside the tabs, so a size is never typed twice. Only rules
 // the tabs already follow. The owner sets the rules.
@@ -29,11 +29,7 @@ export const TabsRules = function TabsRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the tabs already follow."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -5,11 +5,10 @@ import { AspectRatioOpening } from "../../../components/aspect-ratio-opening";
 import { AspectRatioRatios } from "../../../components/aspect-ratio-ratios";
 import { AspectRatioRules } from "../../../components/aspect-ratio-rules";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Aspect ratio: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/aspect-ratio");
 
 const links = [
   { id: "ratios", name: "Ratios" },

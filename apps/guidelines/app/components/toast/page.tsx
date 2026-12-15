@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { ToastAction } from "../../../components/toast-action";
 import { ToastInUse } from "../../../components/toast-in-use";
@@ -10,9 +11,7 @@ import { ToastStack } from "../../../components/toast-stack";
 import { ToastStates } from "../../../components/toast-states";
 import { ToastStatuses } from "../../../components/toast-statuses";
 
-export const metadata: Metadata = {
-  title: "Toast: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/toast");
 
 const links = [
   { id: "statuses", name: "Statuses" },

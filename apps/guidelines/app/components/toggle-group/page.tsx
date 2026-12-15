@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { ToggleGroupChoice } from "../../../components/toggle-group-choice";
 import { ToggleGroupInUse } from "../../../components/toggle-group-in-use";
@@ -8,9 +9,7 @@ import { ToggleGroupLooks } from "../../../components/toggle-group-looks";
 import { ToggleGroupOpening } from "../../../components/toggle-group-opening";
 import { ToggleGroupRules } from "../../../components/toggle-group-rules";
 
-export const metadata: Metadata = {
-  title: "Toggle group: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/toggle-group");
 
 const links = [
   { id: "looks", name: "Looks" },

@@ -1,5 +1,5 @@
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the label already follows. The owner sets the rules.
 const rules = [
@@ -12,11 +12,7 @@ const rules = [
 
 export const RulesForLabel = function RulesForLabel() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the label already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

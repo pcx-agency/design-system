@@ -28,7 +28,7 @@ export const IconForms = function IconForms({ text, forms }: IconFormsProps) {
             className={`${cell} ${bordersBetween[index] ?? ""}`}>
             <div className="flex">{form.specimen}</div>
             <h3 className="mt-8 text-heading text-ink">{form.name}</h3>
-            <p className="mt-1 text-body text-pretty text-muted-ink">
+            <p className="mt-1 text-reading text-pretty text-muted-ink">
               {form.description}
             </p>
           </article>

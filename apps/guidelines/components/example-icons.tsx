@@ -2,12 +2,14 @@ import {
   AppWindow,
   Archive,
   ArrowRight,
+  BadgeCheck,
   Bell,
   Bold,
   Coffee,
-  Copy,
   CopyPlus,
+  CreditCard,
   FolderOpen,
+  GitMerge,
   House,
   Inbox,
   Italic,
@@ -17,14 +19,16 @@ import {
   MessageSquare,
   Palette,
   Pause,
-  Pencil,
   PenLine,
+  Pencil,
   Plus,
   Redo2,
   Shapes,
-  Smartphone,
+  ShoppingCart,
   Star,
   Stethoscope,
+  Store,
+  Tag,
   Trash2,
   Underline,
   Undo2,
@@ -36,8 +40,8 @@ import type { LucideProps } from "lucide-react";
 // The icons the examples borrow from Lucide, for the things the small set of the design system
 // doesn't hold. The set's marks are Lucide icons too, which the package takes in its own file of
 // icons, and this is the one file of the website that imports Lucide: where the set has a mark
-// (search, close, check, the chevron, globe, bag, calendar, share, settings, invite), an example
-// takes that mark from the package and never borrows one.
+// (search, close, check, the chevron, globe, bag, calendar, share, settings, invite, copy and
+// terminal), an example takes that mark from the package and never borrows one.
 //
 // A borrowed icon takes the props of the set's own marks: a line of 1.5 on a grid of 16, which
 // on Lucide's grid of 24 is 1.5 times 24 over 16. It carries the class `lucide`, as they do, so
@@ -74,7 +78,8 @@ export const ExampleIconArchive = function ExampleIconArchive(
   return <Archive {...propsBorrowed} {...props} />;
 };
 
-// An arrow that points to the end, for a link that goes on.
+// An arrow that points to the end, for a link that goes on, and between a value and the one
+// that follows it.
 export const ExampleIconArrowRight = function ExampleIconArrowRight(
   props: ExampleIconProps,
 ) {
@@ -100,13 +105,6 @@ export const ExampleIconCoffee = function ExampleIconCoffee(
   props: ExampleIconProps,
 ) {
   return <Coffee {...propsBorrowed} {...props} />;
-};
-
-// Two sheets, one over the other, for the action that copies.
-export const ExampleIconCopy = function ExampleIconCopy(
-  props: ExampleIconProps,
-) {
-  return <Copy {...propsBorrowed} {...props} />;
 };
 
 // Two sheets with a plus on the front one, for the action that makes a second of a thing.
@@ -214,13 +212,6 @@ export const ExampleIconPeople = function ExampleIconPeople(
   return <UsersRound {...propsBorrowed} {...props} />;
 };
 
-// A phone, for an application of a phone.
-export const ExampleIconPhone = function ExampleIconPhone(
-  props: ExampleIconProps,
-) {
-  return <Smartphone {...propsBorrowed} {...props} />;
-};
-
 // A plus, for the action that adds a thing.
 export const ExampleIconPlus = function ExampleIconPlus(
   props: ExampleIconProps,
@@ -235,7 +226,7 @@ export const ExampleIconRedo = function ExampleIconRedo(
   return <Redo2 {...propsBorrowed} {...props} />;
 };
 
-// A circle, a square and a triangle, for the studio.
+// A circle, a square and a triangle, for the team.
 export const ExampleIconShapes = function ExampleIconShapes(
   props: ExampleIconProps,
 ) {
@@ -275,4 +266,43 @@ export const ExampleIconUndo = function ExampleIconUndo(
   props: ExampleIconProps,
 ) {
   return <Undo2 {...propsBorrowed} {...props} />;
+};
+
+// The marks of who contributes: a badge with a check for the owner, who says yes, and two
+// branches that meet for the team, which opens and merges every pull request.
+export const ExampleIconOwner = function ExampleIconOwner(
+  props: ExampleIconProps,
+) {
+  return <BadgeCheck {...propsBorrowed} {...props} />;
+};
+
+export const ExampleIconLead = function ExampleIconLead(
+  props: ExampleIconProps,
+) {
+  return <GitMerge {...propsBorrowed} {...props} />;
+};
+
+// The marks of the pages of the store in the sample tool, each for what the page is for: a shop
+// front for the shop, a tag for the page of a product, a cart for the cart and a card for the
+// checkout. Home takes the house, and Contact the letter.
+export const ExampleIconStore = function ExampleIconStore(
+  props: ExampleIconProps,
+) {
+  return <Store {...propsBorrowed} {...props} />;
+};
+
+export const ExampleIconTag = function ExampleIconTag(props: ExampleIconProps) {
+  return <Tag {...propsBorrowed} {...props} />;
+};
+
+export const ExampleIconCart = function ExampleIconCart(
+  props: ExampleIconProps,
+) {
+  return <ShoppingCart {...propsBorrowed} {...props} />;
+};
+
+export const ExampleIconCreditCard = function ExampleIconCreditCard(
+  props: ExampleIconProps,
+) {
+  return <CreditCard {...propsBorrowed} {...props} />;
 };

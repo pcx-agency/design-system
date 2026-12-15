@@ -19,6 +19,7 @@
     "test": "pnpm --recursive run test",
     "build": "pnpm --recursive run build",
     "check:pages": "pnpm --filter @pcx.agency/guidelines run check:pages",
+    "pdf": "pnpm --filter @pcx.agency/guidelines run pdf",
     "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:pages",
     "check:pcx": "pcx-checks files && pcx-checks writing && pcx-checks numbers",
     "postinstall": "prettier --write pnpm-lock.yaml"

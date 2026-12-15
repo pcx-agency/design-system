@@ -76,10 +76,11 @@ const firstStopSkips = async function firstStopSkips(page: Page) {
   });
 };
 
-// One h1 that comes first, headings that never skip a level, the landmarks of the frame, no ID
-// twice, and the words on a control in its name. The headings of a picture count too: a screen
-// reader passes an inert picture by, but the eye reads its headings in the outline of the page,
-// so a heading in an example stands one level under the nearest heading of the page above it.
+// One h1 that comes first, headings that never skip a level, the landmarks of the frame and the
+// links on to the pages around it, no ID twice, and the words on a control in its name. The
+// headings of a picture count too: a screen reader passes an inert picture by, but the eye
+// reads its headings in the outline of the page, so a heading in an example stands one level
+// under the nearest heading of the page above it.
 const measureStructure = function measureStructure() {
   const found: string[] = [];
   const headings = [
@@ -111,6 +112,9 @@ const measureStructure = function measureStructure() {
     "the top bar (header)": "body > header, [role=banner]",
     "the content (main)": "main",
     "the page links (nav)": "header nav",
+    // The end of every page leads on, to the page before it or after it.
+    "the pages before and after (nav)":
+      "main > nav[aria-label='Pages before and after'] a[href]",
   };
   for (const [name, selector] of Object.entries(landmarks)) {
     if (document.querySelector(selector) === null) {

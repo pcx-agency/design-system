@@ -87,29 +87,14 @@ test("no rule holds an odd count of backticks, so every code name is closed", ()
   );
 });
 
-// The names in the opening line that take the plural verb.
-const namesInPlural = new Set([
-  "tabs",
-  "pages of these guidelines",
-  "components of the design system",
-]);
-
-test('every Rules section opens with "A few rules the <part> already follows."', () => {
+// The title says what the section holds, so no line under it says it again.
+test("every Rules section opens straight with its rules, with no line under its title", () => {
   noBreach(
-    rulesFiles.flatMap((file) => {
-      const lead = /title="Rules"\s+text="([^"]*)"/.exec(sourceText(file))?.[1];
-      const match =
-        /^A few rules the ([a-z][a-z -]*?) already (follows?)\.$/.exec(
-          lead ?? "",
-        );
-      const name = match?.[1] ?? "";
-      const verb = namesInPlural.has(name) ? "follow" : "follows";
-      return match !== null && match[2] === verb
-        ? []
-        : [
-            `${file}: the section opens with "${lead ?? "nothing"}". Open it with "A few rules the <part> already follows."`,
-          ];
-    }),
+    rulesFiles.flatMap((file) =>
+      /title="Rules"\s+text=/.test(sourceText(file))
+        ? [`${file}: the Rules section has a line under its title. Drop it.`]
+        : [],
+    ),
   );
 });
 

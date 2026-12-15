@@ -6,11 +6,10 @@ import { NavigationMenuOpening } from "../../../components/navigation-menu-openi
 import { NavigationMenuRules } from "../../../components/navigation-menu-rules";
 import { NavigationMenuStates } from "../../../components/navigation-menu-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Navigation menu: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/navigation-menu");
 
 const links = [
   { id: "bar", name: "Bar" },

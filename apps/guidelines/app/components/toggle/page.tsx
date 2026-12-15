@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { ToggleColors } from "../../../components/toggle-colors";
 import { ToggleIcons } from "../../../components/toggle-icons";
@@ -10,9 +11,7 @@ import { ToggleRules } from "../../../components/toggle-rules";
 import { ToggleSizes } from "../../../components/toggle-sizes";
 import { ToggleStates } from "../../../components/toggle-states";
 
-export const metadata: Metadata = {
-  title: "Toggle: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/toggle");
 
 const links = [
   { id: "colors", name: "Colors" },

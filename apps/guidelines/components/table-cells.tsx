@@ -116,8 +116,6 @@ const tiles: Record<
   "website": "deep-tech-purple",
   "online-store": "digital-pink",
   "web-application": "electric-blue",
-  "iphone-application": "electric-blue",
-  "android-application": "electric-blue",
 };
 
 type PropsForProjectInCell = { project: ProjectForTable };

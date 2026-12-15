@@ -26,7 +26,7 @@ export const filesIn = function filesIn(folder: string): string[] {
 // The files of the pages and of their pieces, where every word of the website stands.
 export const sourceFiles = [...filesIn("app"), ...filesIn("components")];
 
-// The files of code, as opposed to the style sheet.
+// The files of code, as opposed to the stylesheet.
 export const codeFiles = sourceFiles.filter(
   (name) => name.endsWith(".ts") || name.endsWith(".tsx"),
 );
@@ -113,9 +113,11 @@ export const importsOf = function importsOf(name: string): string[] {
 };
 
 // The attributes whose value is code, never words a person reads, on any tag: names of classes,
-// styles, IDs, links, files, roles of ARIA, the IDs ARIA points at, and the data of the page.
+// styles, IDs, links, files, roles of ARIA, the IDs ARIA points at, the data of the page, and
+// the code a code block shows.
 const codeAttributes = new Set([
   "className",
+  "code",
   "style",
   "id",
   "key",

@@ -3,11 +3,21 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import { themeStorageKey } from "../components/theme";
+import { websiteAddress } from "../components/website-address";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PCX brand guidelines",
+  title: {
+    default: "PCX brand guidelines",
+    template: "%s: PCX brand guidelines",
+  },
+  description:
+    "The brand guidelines and the design system of PCX: the brand core, the logo, color, type, layout, the parts and the rules a project builds with.",
+  ...(websiteAddress === undefined
+    ? {}
+    : { metadataBase: new URL(websiteAddress) }),
+  openGraph: { siteName: "PCX brand guidelines", type: "website" },
 };
 
 export const viewport: Viewport = {

@@ -9,10 +9,10 @@ import { CorePrinciples } from "../../components/brand-core-principles";
 import { CoreValues } from "../../components/brand-core-values";
 import { CoreVoice } from "../../components/brand-core-voice";
 import { PageFrame } from "../../components/page-frame";
+import { metadataFor } from "../../components/page-metadata";
+import { Band } from "../../components/section";
 
-export const metadata: Metadata = {
-  title: "Brand core: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/brand-core");
 
 const links = [
   { id: "positioning", name: "Positioning" },
@@ -28,6 +28,7 @@ const CorePage = function CorePage() {
   return (
     <PageFrame current="/brand-core" links={links}>
       <CoreOpening />
+      <Band />
       <CorePositioning />
       <CoreValues />
       <CoreVoice />

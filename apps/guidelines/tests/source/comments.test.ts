@@ -8,7 +8,7 @@ import { noBreach, website } from "./website.ts";
 
 // A comment line is at most 100 characters, in the website and in the design system it shows.
 // The comments are found by the parser of TypeScript, so a pair of slashes in a string or a
-// link is never taken for one. A style sheet has block comments only.
+// link is never taken for one. A stylesheet has block comments only.
 
 const longest = 100;
 

@@ -4,7 +4,7 @@ import { bar } from "./logo";
 import { inBars } from "./logo-words";
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the pages of these guidelines already follow. The team proposed them on
 // 2026-12-10, from the construction of the mark and from what the owner said of it: one
@@ -22,11 +22,7 @@ const rules = [
 
 export const LogoRules = function LogoRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the logo already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

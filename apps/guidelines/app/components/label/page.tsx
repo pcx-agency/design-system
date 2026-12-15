@@ -5,11 +5,10 @@ import { AppearanceForLabel } from "../../../components/label-look";
 import { OpeningForLabel } from "../../../components/label-opening";
 import { RulesForLabel } from "../../../components/label-rules";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Label: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/label");
 
 const links = [
   { id: "look", name: "Look" },

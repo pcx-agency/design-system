@@ -2,7 +2,7 @@ import { tableMeasures as measures } from "@pcx.agency/design-system/measures/ta
 
 import { storyProjects } from "./project-story";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The measures come from the data beside the part, so a size is never typed twice. Only rules
 // the table already follows, each in the fewest words a builder needs. The owner sets the rules.
@@ -21,11 +21,7 @@ export const TableRules = function TableRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the table already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -7,11 +7,10 @@ import { BadgeOpening } from "../../../components/badge-opening";
 import { BadgeRules } from "../../../components/badge-rules";
 import { BadgeSizes } from "../../../components/badge-sizes";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Badge: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/badge");
 
 const links = [
   { id: "colors", name: "Colors" },

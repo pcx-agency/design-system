@@ -2,7 +2,7 @@ import { calendarMeasures as measures } from "@pcx.agency/design-system/measures
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The version of the package the calendar is drawn with, which the tests of the part pin.
 const packageVersion = "10.0.2";
@@ -26,11 +26,7 @@ export const CalendarRules = function CalendarRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the calendar already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

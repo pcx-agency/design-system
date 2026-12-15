@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../components/page-frame";
+import { metadataFor } from "../../components/page-metadata";
 import { Band } from "../../components/section";
 import { TypeInUse } from "../../components/type-in-use";
 import { TypeMarker } from "../../components/type-marker";
@@ -9,9 +10,7 @@ import { TypeRules } from "../../components/type-rules";
 import { TypeScale } from "../../components/type-scale";
 import { TypeWeights } from "../../components/type-weights";
 
-export const metadata: Metadata = {
-  title: "Typography: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/typography");
 
 const links = [
   { id: "weights", name: "Weights" },

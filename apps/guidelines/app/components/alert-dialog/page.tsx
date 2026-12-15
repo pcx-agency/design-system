@@ -7,11 +7,10 @@ import { AlertDialogOpening } from "../../../components/alert-dialog-opening";
 import { AlertDialogRules } from "../../../components/alert-dialog-rules";
 import { AlertDialogStates } from "../../../components/alert-dialog-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Alert dialog: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/alert-dialog");
 
 const links = [
   { id: "confirmation", name: "Confirmation" },

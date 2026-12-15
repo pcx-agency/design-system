@@ -7,11 +7,10 @@ import { EmptyOpening } from "../../../components/empty-opening";
 import { EmptyRules } from "../../../components/empty-rules";
 import { EmptySearch } from "../../../components/empty-search";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Empty: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/empty");
 
 const links = [
   { id: "kinds", name: "Kinds" },

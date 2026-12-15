@@ -51,9 +51,9 @@ type ColorRowsProps<Entry extends ColorEntry> = {
   colors: readonly Entry[];
   // One for the color, and one more for the look where the part has looks.
   readouts: readonly ColorReadout[];
-  // The number of looks, for a part whose looks are wide, such as a button. Its row starts with
-  // the name, and the parts follow in a group the name labels. Without it, the parts are small,
-  // such as check boxes, and they come first, with the name after them.
+  // The number of looks, for a part whose looks are wide, such as a button. The parts follow the
+  // name in a group the name labels. Without it, the part is one thing, such as a pair of check
+  // boxes or a chart, and it follows the name directly. Every row starts with the name.
   looks?: keyof typeof columnsForLooks;
   // How many lines the longest note of the page takes beside the rows.
   noteLines?: keyof typeof noteRoom;
@@ -105,24 +105,21 @@ export const ColorRows = function ColorRows<Entry extends ColorEntry>({
               {entry.name}
             </p>
           );
-          return looks === undefined ? (
-            <li
-              key={entry.key}
-              className={`grid grow grid-cols-[104px_minmax(0,1fr)] items-center gap-x-4 border-line px-frame-padding py-4 not-first:border-t ${entry.field ?? ""}`}>
-              {children(entry)}
-              {name}
-            </li>
-          ) : (
+          return (
             <li
               key={entry.key}
               className={`@container grid grow grid-cols-[88px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 ${entry.field ?? ""}`}>
               {name}
-              <div
-                role="group"
-                aria-labelledby={nameId}
-                className={`grid ${columnsForLooks[looks]} items-center justify-between gap-x-2 ${looksOnNarrow[looks]} max-narrow:justify-start max-narrow:gap-2`}>
-                {children(entry)}
-              </div>
+              {looks === undefined ? (
+                children(entry)
+              ) : (
+                <div
+                  role="group"
+                  aria-labelledby={nameId}
+                  className={`grid ${columnsForLooks[looks]} items-center justify-between gap-x-2 ${looksOnNarrow[looks]} max-narrow:justify-start max-narrow:gap-2`}>
+                  {children(entry)}
+                </div>
+              )}
             </li>
           );
         })}

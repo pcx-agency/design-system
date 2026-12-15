@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { SelectInUse } from "../../../components/select-in-use";
 import { SelectOpening } from "../../../components/select-opening";
 import { SelectRules } from "../../../components/select-rules";
 import { SelectStates } from "../../../components/select-states";
 
-export const metadata: Metadata = {
-  title: "Select: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/select");
 
 const links = [
   { id: "states", name: "States and statuses" },

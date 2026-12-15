@@ -37,6 +37,7 @@ const chooseTheme = function chooseTheme(theme: Theme) {
 
 const names: Record<Theme, string> = { dark: "Dark", light: "Light" };
 
+// On a touch screen each button takes a press 44 pixels high, as the parts do.
 // The pressed look comes from the theme on the page, so it is right before the script runs.
 const activeLook: Record<Theme, string> = {
   dark: "dark:bg-ink dark:text-ground dark:hover:text-ground",
@@ -56,7 +57,7 @@ export const ThemeSwitch = function ThemeSwitch() {
           type="button"
           aria-pressed={theme === choice}
           onClick={() => chooseTheme(choice)}
-          className={`rounded-pill px-3 py-1 text-label/4.5 font-semi-bold tracking-normal whitespace-nowrap text-muted-ink transition-colors duration-motion hover:text-ink max-phone:px-2 ${activeLook[choice]}`}>
+          className={`relative rounded-pill px-3 py-1 text-label/4.5 font-semi-bold tracking-normal whitespace-nowrap text-muted-ink transition-colors duration-motion hover:text-ink max-phone:px-2 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:top-1/2 pointer-coarse:after:min-h-11 pointer-coarse:after:-translate-y-1/2 ${activeLook[choice]}`}>
           {names[choice]}
         </button>
       ))}
