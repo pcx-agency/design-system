@@ -65,9 +65,6 @@ importers:
       "@types/react-dom":
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      pdf-lib:
-        specifier: 1.17.1
-        version: 1.17.1
       playwright-core:
         specifier: 1.65.2
         version: 1.65.2
@@ -1138,18 +1135,6 @@ packages:
       }
     peerDependencies:
       typescript: ">=5.9.0 <6.1.0"
-
-  "@pdf-lib/standard-fonts@1.0.0":
-    resolution:
-      {
-        integrity: sha512-hU30BK9IUN/su0Mn9VdlVKsWBS6GyhVfqjwl1FjZN4TxP6cCw0jP2w7V3Hf5uX7M0AZJ16vey9yE0ny7Sa59ZA==,
-      }
-
-  "@pdf-lib/upng@1.0.1":
-    resolution:
-      {
-        integrity: sha512-dQK2FUMQtowVP00mtIksrlZhdFXQZPC+taih1q4CvPZ5vqdxR/LKBaFg0oAfzd1GlHZXXSPdQfzQnt+ViGvEIQ==,
-      }
 
   "@pnpm/deps.graph-sequencer@1100.0.1":
     resolution:
@@ -3712,12 +3697,6 @@ packages:
         integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==,
       }
 
-  pako@1.0.11:
-    resolution:
-      {
-        integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==,
-      }
-
   parent-module@1.0.1:
     resolution:
       {
@@ -3743,12 +3722,6 @@ packages:
     resolution:
       {
         integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==,
-      }
-
-  pdf-lib@1.17.1:
-    resolution:
-      {
-        integrity: sha512-V/mpyJAoTsN4cnP31vc0wfNA1+p20evqqnap0KLoRUN0Yk/p3wN52DOEsL4oBFcLdb76hlpKPtzJIgo67j/XLw==,
       }
 
   picocolors@1.1.1:
@@ -4413,12 +4386,6 @@ packages:
     engines: { node: ">=18.12" }
     peerDependencies:
       typescript: ">=4.8.4"
-
-  tslib@1.14.1:
-    resolution:
-      {
-        integrity: sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==,
-      }
 
   tslib@2.9.1:
     resolution:
@@ -5281,14 +5248,6 @@ snapshots:
   "@pcx.agency/typescript-config@0.2.1(typescript@6.0.3)":
     dependencies:
       typescript: 6.0.3
-
-  "@pdf-lib/standard-fonts@1.0.0":
-    dependencies:
-      pako: 1.0.11
-
-  "@pdf-lib/upng@1.0.1":
-    dependencies:
-      pako: 1.0.11
 
   "@pnpm/deps.graph-sequencer@1100.0.1": {}
 
@@ -6888,8 +6847,6 @@ snapshots:
 
   package-manager-detector@1.10.0: {}
 
-  pako@1.0.11: {}
-
   parent-module@1.0.1:
     dependencies:
       callsites: 3.1.0
@@ -6899,13 +6856,6 @@ snapshots:
   path-key@3.1.1: {}
 
   path-parse@1.0.7: {}
-
-  pdf-lib@1.17.1:
-    dependencies:
-      "@pdf-lib/standard-fonts": 1.0.0
-      "@pdf-lib/upng": 1.0.1
-      pako: 1.0.11
-      tslib: 1.14.1
 
   picocolors@1.1.1: {}
 
@@ -7314,8 +7264,6 @@ snapshots:
   ts-api-utils@2.5.0(typescript@6.0.3):
     dependencies:
       typescript: 6.0.3
-
-  tslib@1.14.1: {}
 
   tslib@2.9.1:
     optional: true
