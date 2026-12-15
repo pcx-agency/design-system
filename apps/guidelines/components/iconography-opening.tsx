@@ -19,10 +19,10 @@ export const IconographyOpening = function IconographyOpening() {
       title="Iconography"
       lead={
         <Fragment>
-          The design system takes its still icons from{" "}
-          <Highlight>Lucide</Highlight> and the few that move from Iconly Pro,
-          and this page fixes their size, their line, their color and their
-          motion.
+          The design system takes the icons inside its parts from{" "}
+          <Highlight>Lucide</Highlight>, and the large icons of a page and the
+          few that move from Iconly Pro. This page fixes their size, their line,
+          their color and their motion.
         </Fragment>
       }
       facts={iconographyFacts}

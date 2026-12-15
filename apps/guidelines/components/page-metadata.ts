@@ -19,7 +19,7 @@ const descriptions: Record<string, string> = {
   "/devices":
     "The lines, margins, and points that make a page read as PCX, each with a sample and its rule.",
   "/iconography":
-    "The design system takes its still icons from Lucide and the few that move from Iconly Pro, and this page fixes their size, their line, their color and their motion.",
+    "The design system takes the icons inside its parts from Lucide, and the large icons of a page and the few that move from Iconly Pro. This page fixes their size, their line, their color and their motion.",
   "/illustration":
     "Drawings that open a section: one subject on one platform, in one brand color, drawn on an isometric grid.",
   "/cinematic":

@@ -256,18 +256,41 @@ test("the files of the motion icons stay out of git, and the section stands with
   assert.deepEqual(users, ["components/iconography-motion-case.tsx"]);
 });
 
-// Lucide draws the still icons and Iconly the ones that move, and the opening and the rules say
-// so: the opening never gives Lucide the icons that move, and the four sizes bind still icons
-// only, as a motion icon is the large size or larger.
-test("the opening and the rules tell the still icons from the ones that move", () => {
-  const opening = sourceText("components/iconography-opening.tsx");
+// The decision of 2026-12-10: Lucide draws the icons inside the parts, and Iconly Pro the large
+// icons of a page and the few that move. The opening, the description of the page, the rules
+// and the Files page say so, and the four sizes bind the icons inside a part.
+test("the opening, the rules and the Files page give Lucide the icons inside the parts", () => {
+  const lead =
+    "the icons inside its parts from Lucide, and the large icons of a page and the few that move from Iconly Pro.";
+  // The words of the opening, as a reader reads them across the lines of the file.
+  const opening = sourceText("components/iconography-opening.tsx")
+    .replaceAll(/\{" "\}\s*<Highlight>(\w+)<\/Highlight>/g, " $1")
+    .replaceAll(/\s+/g, " ");
+  assert.ok(opening.includes(lead), opening);
+  assert.ok(sourceText("components/page-metadata.ts").includes(lead));
   assert.match(
-    opening,
-    /takes its still icons from\{" "\}\s*<Highlight>Lucide<\/Highlight> and the few that move from Iconly Pro,/,
+    sourceText("components/iconography-rules.tsx"),
+    /"Every icon inside a part is a Lucide icon\. The large icons of a page and every motion icon come from Iconly Pro/,
   );
   assert.match(
     sourceText("components/iconography-rules.tsx"),
-    /`A still icon is \$\{numbers\.sizes\}, set by/,
+    /`An icon inside a part is \$\{numbers\.sizes\}, set by/,
+  );
+  noBreach(
+    [
+      "components/iconography-opening.tsx",
+      "components/iconography-rules.tsx",
+      "components/page-metadata.ts",
+      "components/files-sources.tsx",
+    ].flatMap((file) =>
+      /still icons from|every still icon|a still icon is/i.test(
+        sourceText(file),
+      )
+        ? [
+            `${file}: it gives Lucide every still icon. Lucide draws the icons inside the parts.`,
+          ]
+        : [],
+    ),
   );
 });
 

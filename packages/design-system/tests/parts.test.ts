@@ -345,6 +345,7 @@ const notParts: Record<string, string> = {
     "the classes of the Button group, which a server can call",
   "code-block-classes.ts":
     "the classes of the Code block, which a server can call",
+  "code-block-copy.ts": "the copy of the Code block, in a file a test can run",
   "code-highlight.tsx":
     "the hook that colors code in the browser, and loads the highlighter only when it runs",
   "dialog-classes.ts":

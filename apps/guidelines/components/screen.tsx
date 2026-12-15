@@ -124,7 +124,7 @@ export const ScreenList = function ScreenList({
 }: PropsForScreenList) {
   return (
     <ul
-      className={`dash-between ${hasLineAbove ? "dash-top" : "first:*:pt-0"} ${className}`}
+      className={`dash-between ${hasLineAbove ? "dash-top" : "*:first:pt-0"} ${className}`}
       aria-live={isLive ? "polite" : undefined}>
       {children}
     </ul>

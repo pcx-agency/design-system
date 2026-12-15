@@ -29,6 +29,7 @@ import {
   titleForCodeBlock,
   variantsForCodeBlock,
 } from "./code-block-classes.ts";
+import { copyForCodeBlock } from "./code-block-copy.ts";
 import { Hint, HintContent, HintTrigger } from "./hint.tsx";
 import {
   IconCheck,
@@ -253,18 +254,14 @@ export const CopyButtonForCodeBlock = function CopyButtonForCodeBlock({
               }
               onClick={(event) => {
                 onClick?.(event);
-                navigator.clipboard
-                  .writeText(value)
-                  .then(() => "copied" as const)
-                  .catch(() => "failed" as const)
-                  .then((next) => {
-                    setOutcome(next);
-                    window.clearTimeout(timer.current);
-                    timer.current = window.setTimeout(
-                      () => setOutcome("idle"),
-                      1200,
-                    );
-                  });
+                copyForCodeBlock(value).then((next) => {
+                  setOutcome(next);
+                  window.clearTimeout(timer.current);
+                  timer.current = window.setTimeout(
+                    () => setOutcome("idle"),
+                    1200,
+                  );
+                });
               }}
               {...props}
             />

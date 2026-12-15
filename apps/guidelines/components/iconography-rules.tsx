@@ -7,7 +7,7 @@ const { size, line, gaps } = numbers;
 
 const rules = [
   "Every icon inside a part is a Lucide icon. The large icons of a page and every motion icon come from Iconly Pro, in its Light style. No icon is drawn by hand, and none comes from another set.",
-  `A still icon is ${numbers.sizes}, set by a class such as \`${numbers.className}\` on the icon or on the part around it.`,
+  `An icon inside a part is ${numbers.sizes}, set by a class such as \`${numbers.className}\` on the icon or on the part around it.`,
   `An icon of ${numbers.tight} stands only in a tight place inside a part, such as the chevrons of a heading that sorts, and never beside words on its own.`,
   `The line is ${line.tight} pixels at ${size.tight}, ${size.small} and ${size.medium}, and ${line.large} pixels at ${size.large}. It never scales with the icon.`,
   "An icon takes the color of the words beside it, through `currentColor`, so it changes with them under the pointer, in an error and in both themes.",
