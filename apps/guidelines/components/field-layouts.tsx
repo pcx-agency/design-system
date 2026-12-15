@@ -1,9 +1,9 @@
-import { Check } from "@pcx-agency/design-system/components/check";
-import { Field } from "@pcx-agency/design-system/components/field";
-import type { LayoutForField } from "@pcx-agency/design-system/components/field";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Switch } from "@pcx-agency/design-system/components/switch";
-import { measuresForField } from "@pcx-agency/design-system/measures/field";
+import { Check } from "@pcx.agency/design-system/components/check";
+import { Field } from "@pcx.agency/design-system/components/field";
+import type { LayoutForField } from "@pcx.agency/design-system/components/field";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Switch } from "@pcx.agency/design-system/components/switch";
+import { measuresForField } from "@pcx.agency/design-system/measures/field";
 import type { ReactNode } from "react";
 
 import { layoutsForField } from "./field-data";

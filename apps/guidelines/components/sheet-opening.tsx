@@ -1,4 +1,4 @@
-import { sheetMeasures as measures } from "@pcx-agency/design-system/measures/sheet";
+import { sheetMeasures as measures } from "@pcx.agency/design-system/measures/sheet";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

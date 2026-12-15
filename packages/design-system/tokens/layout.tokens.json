@@ -84,7 +84,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Compact"
         }
       }
@@ -96,7 +96,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Phone"
         }
       }
@@ -108,7 +108,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Narrow"
         }
       }
@@ -120,7 +120,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Tablet"
         }
       }
@@ -132,7 +132,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Laptop"
         }
       }
@@ -144,7 +144,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Wide"
         }
       }
@@ -156,7 +156,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Desktop"
         }
       }
@@ -172,7 +172,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Width",
           "utility": "max-w-frame"
         }
@@ -185,7 +185,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Margin",
           "utility": "px-frame-margin",
           "upTo": {
@@ -208,7 +208,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Padding",
           "utility": "px-frame-padding",
           "upTo": {
@@ -231,7 +231,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Top bar",
           "utility": "h-frame-bar",
           "upTo": {
@@ -248,20 +248,20 @@
     "$type": "dimension",
     "$description": "The corners, each named for what it rounds. Control and field point at Tailwind's own steps, and each is a continuous curve where the browser can draw one.",
     "control": {
-      "$description": "Buttons and small controls.",
+      "$description": "The corner of buttons and small controls.",
       "$value": "{tailwind.radius.xl}",
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Control",
           "isContinuous": true
         }
       }
     },
     "field": {
-      "$description": "Color fields and large shapes.",
+      "$description": "The corner of color fields and large shapes.",
       "$value": "{tailwind.radius.4xl}",
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Field",
           "isContinuous": true
         }
@@ -274,7 +274,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Pill",
           "isFull": true
         }
@@ -291,7 +291,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Hairline"
         }
       }
@@ -303,19 +303,19 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Strong"
         }
       }
     },
     "dash": {
-      "$description": "One dash and its gap together, along a dashed line.",
+      "$description": "One dash and its gap together, along a dashed line: a dash of 4 pixels and 4 of air, the dash of the chart's grid too.",
       "$value": {
-        "value": 6,
+        "value": 8,
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Dash"
         }
       }
@@ -331,7 +331,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Offset"
         }
       }
@@ -371,7 +371,7 @@
         "unit": "ms"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Motion"
         }
       }
@@ -383,7 +383,7 @@
         "unit": "ms"
       },
       "$extensions": {
-        "pcx-agency.design-system": {
+        "agency.pcx.design-system": {
           "name": "Slide"
         }
       }

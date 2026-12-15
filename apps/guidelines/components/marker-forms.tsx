@@ -1,9 +1,9 @@
 import {
   Marker,
   MarkerPhrase,
-} from "@pcx-agency/design-system/components/marker";
-import type { MarkerForm } from "@pcx-agency/design-system/components/marker";
-import { markerMeasures as measures } from "@pcx-agency/design-system/measures/marker";
+} from "@pcx.agency/design-system/components/marker";
+import type { MarkerForm } from "@pcx.agency/design-system/components/marker";
+import { markerMeasures as measures } from "@pcx.agency/design-system/measures/marker";
 import type { ReactNode } from "react";
 
 import { markerForms } from "./marker-data";
@@ -77,7 +77,7 @@ export const MarkerForms = function MarkerForms() {
         <Row
           width="full"
           name="Phrase"
-          description={`Marked words with the text that follows them. A full stop, a comma, a colon, a semicolon, a question mark or an exclamation mark stays beside the marker, ${measures.punctuation}em from its line, and never starts a line of its own.`}
+          description={`Marked words with the text that follows them. A full stop, a comma, a colon, a semicolon, a question mark or an exclamation mark stands tight against the marker, with no space, and never starts a line of its own.`}
           code="MarkerPhrase">
           <p className="max-w-[22em] text-lead leading-[1.8] text-pretty text-ink">
             The {studio.name} is{" "}

@@ -1,4 +1,4 @@
-import { sliderMeasures } from "@pcx-agency/design-system/measures/slider";
+import { sliderMeasures } from "@pcx.agency/design-system/measures/slider";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";

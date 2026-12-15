@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Sheet,
   SheetContent,
@@ -8,7 +8,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetTitle,
-} from "@pcx-agency/design-system/components/sheet";
+} from "@pcx.agency/design-system/components/sheet";
 import { Fragment } from "react";
 
 import { focusHeld } from "./focus-held";

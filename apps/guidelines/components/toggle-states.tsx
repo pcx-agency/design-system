@@ -1,4 +1,4 @@
-import { Toggle } from "@pcx-agency/design-system/components/toggle";
+import { Toggle } from "@pcx.agency/design-system/components/toggle";
 
 import { focusHeld } from "./focus-held";
 import { StatesSection } from "./states-section";

@@ -3,11 +3,11 @@
 import {
   ResizableGroup,
   ResizableHandle,
-} from "@pcx-agency/design-system/components/resizable";
+} from "@pcx.agency/design-system/components/resizable";
 import type {
   PropsForResizablePanel,
   ResizableLayout,
-} from "@pcx-agency/design-system/components/resizable";
+} from "@pcx.agency/design-system/components/resizable";
 import { Fragment } from "react";
 
 import type { ExamplePanel } from "./resizable-data";

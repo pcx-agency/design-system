@@ -9,12 +9,12 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@pcx-agency/design-system/components/alert-dialog";
+} from "@pcx.agency/design-system/components/alert-dialog";
 import {
   MenuItem,
   MenuSeparator,
   MenuShortcut,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { Fragment, useState } from "react";
 import type { ReactNode } from "react";
 

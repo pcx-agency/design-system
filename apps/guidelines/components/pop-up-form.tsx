@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Field } from "@pcx-agency/design-system/components/field";
-import { Input } from "@pcx-agency/design-system/components/input";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { Input } from "@pcx.agency/design-system/components/input";
 import {
   PopUp,
   PopUpClose,
@@ -11,7 +11,7 @@ import {
   PopUpHeader,
   PopUpTitle,
   PopUpTrigger,
-} from "@pcx-agency/design-system/components/pop-up";
+} from "@pcx.agency/design-system/components/pop-up";
 import { useState } from "react";
 
 import { projectValues } from "./pop-up-data";

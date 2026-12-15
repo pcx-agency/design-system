@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Drawer,
   DrawerClose,
@@ -10,10 +10,10 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@pcx-agency/design-system/components/drawer";
-import type { DrawerProps } from "@pcx-agency/design-system/components/drawer";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/drawer";
+import type { DrawerProps } from "@pcx.agency/design-system/components/drawer";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 import { useState } from "react";
 
 import {

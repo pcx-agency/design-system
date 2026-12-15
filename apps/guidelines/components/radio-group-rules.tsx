@@ -1,4 +1,4 @@
-import { radioGroupMeasures as measures } from "@pcx-agency/design-system/measures/radio-group";
+import { radioGroupMeasures as measures } from "@pcx.agency/design-system/measures/radio-group";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

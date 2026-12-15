@@ -183,7 +183,7 @@ test("the row of the select is the row of the Menu: height, padding, gap, corner
     assert.ok(row.includes(name), name);
     assert.ok(menuRow.includes(name), `the Menu has ${name}`);
   }
-  assert.ok(!row.some((name) => name.startsWith("pointer-coarse")));
+  assert.ok(row.includes("pointer-coarse:min-h-11"));
   assert.ok(!row.some((name) => name.includes("active:")));
   assert.deepEqual(
     classesOf(source, "rowHighlighted").toSorted(),

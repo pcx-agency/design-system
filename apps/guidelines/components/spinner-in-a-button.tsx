@@ -1,5 +1,5 @@
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Spinner } from "@pcx-agency/design-system/components/spinner";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Spinner } from "@pcx.agency/design-system/components/spinner";
 
 import { Row } from "./row";
 import { Section } from "./section";

@@ -6,7 +6,7 @@ import {
   PaginationItem,
   PaginationNext,
   PaginationPrevious,
-} from "@pcx-agency/design-system/components/pagination";
+} from "@pcx.agency/design-system/components/pagination";
 import { useState } from "react";
 import type { MouseEvent } from "react";
 

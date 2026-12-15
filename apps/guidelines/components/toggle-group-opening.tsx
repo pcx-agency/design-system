@@ -1,8 +1,8 @@
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@pcx-agency/design-system/components/toggle-group";
-import { toggleGroupMeasures as measures } from "@pcx-agency/design-system/measures/toggle-group";
+} from "@pcx.agency/design-system/components/toggle-group";
+import { toggleGroupMeasures as measures } from "@pcx.agency/design-system/measures/toggle-group";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

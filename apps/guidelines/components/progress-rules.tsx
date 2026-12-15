@@ -1,4 +1,4 @@
-import { progressMeasures } from "@pcx-agency/design-system/measures/progress";
+import { progressMeasures } from "@pcx.agency/design-system/measures/progress";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";

@@ -1,4 +1,4 @@
-import { measuresForCarousel as measures } from "@pcx-agency/design-system/measures/carousel";
+import { measuresForCarousel as measures } from "@pcx.agency/design-system/measures/carousel";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

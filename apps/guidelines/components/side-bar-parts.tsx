@@ -4,14 +4,14 @@ import {
   Menu,
   MenuContent,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import {
   SideBar,
   SideBarContent,
   SideBarGroup,
   SideBarGroupLabel,
   SideBarProvider,
-} from "@pcx-agency/design-system/components/side-bar";
+} from "@pcx.agency/design-system/components/side-bar";
 import { useState } from "react";
 import type { ReactNode } from "react";
 

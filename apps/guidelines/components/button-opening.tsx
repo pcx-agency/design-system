@@ -1,4 +1,4 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import { Fragment } from "react";
 
 import { buttonColors, buttonLooks, buttonSizes } from "./button-data";

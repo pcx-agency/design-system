@@ -1,9 +1,9 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
-import { toast } from "@pcx-agency/design-system/components/toast";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
+import { toast } from "@pcx.agency/design-system/components/toast";
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
 

@@ -1,4 +1,4 @@
-import { alertDialogMeasures as measures } from "@pcx-agency/design-system/measures/alert-dialog";
+import { alertDialogMeasures as measures } from "@pcx.agency/design-system/measures/alert-dialog";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

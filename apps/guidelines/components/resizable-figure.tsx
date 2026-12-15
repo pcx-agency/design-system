@@ -3,7 +3,7 @@
 import {
   ResizableGroup,
   ResizableHandle,
-} from "@pcx-agency/design-system/components/resizable";
+} from "@pcx.agency/design-system/components/resizable";
 import { Fragment } from "react";
 
 import { figureLabel, figurePanels } from "./resizable-data";

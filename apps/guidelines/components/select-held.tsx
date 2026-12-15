@@ -5,7 +5,7 @@ import {
   SelectContent,
   SelectTrigger,
   SelectValue,
-} from "@pcx-agency/design-system/components/select";
+} from "@pcx.agency/design-system/components/select";
 import { useState } from "react";
 
 import { LayerHeld, stayInPlace } from "./layer-held";

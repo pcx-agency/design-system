@@ -1,5 +1,5 @@
-import { IllustrationDrawing } from "@pcx-agency/design-system/illustration/drawing";
-import { phone } from "@pcx-agency/design-system/illustration/drawing/phone";
+import { IllustrationDrawing } from "@pcx.agency/design-system/illustration/drawing";
+import { phone } from "@pcx.agency/design-system/illustration/drawing/phone";
 
 import { accents } from "./illustration-data";
 import { Section } from "./section";

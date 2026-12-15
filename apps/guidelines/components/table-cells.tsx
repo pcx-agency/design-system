@@ -1,10 +1,10 @@
-import { Avatar } from "@pcx-agency/design-system/components/avatar";
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { Progress } from "@pcx-agency/design-system/components/progress";
+import { Avatar } from "@pcx.agency/design-system/components/avatar";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { Progress } from "@pcx.agency/design-system/components/progress";
 import {
   TableCell,
   TableHeading,
-} from "@pcx-agency/design-system/components/table";
+} from "@pcx.agency/design-system/components/table";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 

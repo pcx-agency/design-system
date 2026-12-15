@@ -118,7 +118,7 @@ export const AlertDescription = function AlertDescription({
     <div
       data-slot="alert-description"
       className={classNames(
-        "order-4 basis-full ps-10 pt-1 text-body text-pretty text-ink max-phone:ps-0 [&_a]:relative [&_a]:font-semi-bold [&_a]:whitespace-nowrap [&_a]:underline [&_a]:underline-offset-4 [&_a]:pointer-coarse:after:absolute [&_a]:pointer-coarse:after:inset-x-0 [&_a]:pointer-coarse:after:top-1/2 [&_a]:pointer-coarse:after:min-h-11 [&_a]:pointer-coarse:after:-translate-y-1/2",
+        "order-4 basis-full ps-10 pt-1 text-body text-pretty text-ink max-phone:ps-0 [&_a]:relative [&_a]:font-semi-bold [&_a]:whitespace-nowrap [&_a]:text-ink [&_a]:underline [&_a]:decoration-strong-line [&_a]:underline-offset-4 [&_a]:hover:decoration-highlight [&_a]:pointer-coarse:after:absolute [&_a]:pointer-coarse:after:inset-x-0 [&_a]:pointer-coarse:after:top-1/2 [&_a]:pointer-coarse:after:min-h-11 [&_a]:pointer-coarse:after:-translate-y-1/2",
         className,
       )}
       {...props}>
@@ -132,9 +132,9 @@ export type AlertActionProps = Omit<ComponentProps<"div">, "className"> & {
 };
 
 // The actions, on a line of their own under the words, 16 pixels below them: one or two small
-// Buttons, the main action first in the color of the status and a second in the ghost look.
-// They start where the words start, at every width, so a narrow window never squeezes them.
-// Main action last is the rule of a surface; here the eye reads from the start, so it is first.
+// Buttons, a second action in the ghost look first and the main action last, in the color of
+// the status, as on every surface. They start where the words start, at every width, so a
+// narrow window never squeezes them.
 export const AlertAction = function AlertAction({
   className,
   ...props

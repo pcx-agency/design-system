@@ -1,14 +1,14 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { IconMore } from "@pcx-agency/design-system/components/icons";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { IconMore } from "@pcx.agency/design-system/components/icons";
 import {
   Menu,
   MenuContent,
   MenuItem,
   MenuSeparator,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { useState } from "react";
 
 import { pagesInUse, pagesInUseWords as words } from "./menu-data";

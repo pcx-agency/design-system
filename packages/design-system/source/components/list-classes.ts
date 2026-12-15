@@ -7,13 +7,12 @@ import { buttonClasses } from "./button-classes.ts";
 import { textClasses } from "./text-classes.ts";
 
 export const listClasses = {
-  // A row is 40 pixels tall on every screen, and has no press nudge. It doesn't grow on a touch
-  // screen, because rows stand stacked with no room between them, so a taller target would
-  // cover the row beside it. An icon in it is 16 pixels. Its words are in the small style at
-  // the semi-bold weight, as a button is. A disabled row takes the disabled look of the button:
-  // half as strong, and no pointer. The colors are not here: they are the ink of the row and
-  // its highlighted field.
-  row: `relative flex h-10 cursor-default items-center gap-2 rounded-control-in-1 px-3 text-small font-semi-bold outline-hidden select-none ${buttonClasses.disabled} [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`,
+  // A row is 40 pixels tall, and grows to 44 on a touch screen, so a finger has the target of
+  // every control. It has no press nudge. An icon in it is 16 pixels. Its words are in the
+  // small style at the semi-bold weight, as a button is. A disabled row takes the disabled look
+  // of the button: half as strong, and no pointer. The colors are not here: they are the ink
+  // of the row and its highlighted field.
+  row: `relative flex h-10 cursor-default items-center pointer-coarse:min-h-11 gap-2 rounded-control-in-1 px-3 text-small font-semi-bold outline-hidden select-none ${buttonClasses.disabled} [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4`,
   // The colors of an ordinary row at rest: words in the ink, and an icon in the muted ink.
   rowInk: "text-ink [&_svg]:text-muted-ink",
   // The row under the pointer or the keyboard, which is also its focus mark, in every list: the

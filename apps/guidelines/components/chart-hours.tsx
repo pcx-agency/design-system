@@ -13,7 +13,7 @@ import {
   LineChart,
   XAxis,
   YAxis,
-} from "@pcx-agency/design-system/components/chart";
+} from "@pcx.agency/design-system/components/chart";
 import { useEffect, useRef, useState } from "react";
 
 import {

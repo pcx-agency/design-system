@@ -2,8 +2,8 @@ import {
   Progress,
   ProgressLabel,
   ProgressValue,
-} from "@pcx-agency/design-system/components/progress";
-import { progressMeasures } from "@pcx-agency/design-system/measures/progress";
+} from "@pcx.agency/design-system/components/progress";
+import { progressMeasures } from "@pcx.agency/design-system/measures/progress";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

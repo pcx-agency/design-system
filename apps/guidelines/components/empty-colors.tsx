@@ -1,16 +1,16 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyMedia,
   EmptyTitle,
-} from "@pcx-agency/design-system/components/empty";
+} from "@pcx.agency/design-system/components/empty";
 import {
   IconCalendar,
   IconGlobe,
   IconSignError,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 import type { ReactNode } from "react";
 
 import { emptyColors } from "./empty-data";

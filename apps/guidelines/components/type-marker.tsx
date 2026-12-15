@@ -1,7 +1,7 @@
 import {
   Marker,
   MarkerPhrase,
-} from "@pcx-agency/design-system/components/marker";
+} from "@pcx.agency/design-system/components/marker";
 import type { ReactNode } from "react";
 
 import { Section } from "./section";

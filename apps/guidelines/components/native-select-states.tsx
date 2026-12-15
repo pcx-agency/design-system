@@ -1,4 +1,4 @@
-import { NativeSelect } from "@pcx-agency/design-system/components/native-select";
+import { NativeSelect } from "@pcx.agency/design-system/components/native-select";
 import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";

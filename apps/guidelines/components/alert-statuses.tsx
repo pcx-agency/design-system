@@ -2,7 +2,7 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@pcx-agency/design-system/components/alert";
+} from "@pcx.agency/design-system/components/alert";
 
 import { alertStatuses } from "./alert-data";
 import { Row } from "./row";

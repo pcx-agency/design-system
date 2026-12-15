@@ -2,8 +2,8 @@
 // from the measures of the part, and the words of an example are plain words about an imaginary
 // project.
 
-import type { SheetSide } from "@pcx-agency/design-system/components/sheet";
-import { sheetMeasures } from "@pcx-agency/design-system/measures/sheet";
+import type { SheetSide } from "@pcx.agency/design-system/components/sheet";
+import { sheetMeasures } from "@pcx.agency/design-system/measures/sheet";
 
 import { inWords } from "./opening-facts";
 import {

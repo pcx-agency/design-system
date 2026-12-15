@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "@pcx-agency/design-system/components/check";
+import { Check } from "@pcx.agency/design-system/components/check";
 
 import { colorsForCheck } from "./check-data";
 import { ColorRowsForPart } from "./color-rows-for-part";

@@ -1,4 +1,4 @@
-import { nativeSelectMeasures as measures } from "@pcx-agency/design-system/measures/native-select";
+import { nativeSelectMeasures as measures } from "@pcx.agency/design-system/measures/native-select";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

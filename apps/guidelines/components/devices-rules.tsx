@@ -1,8 +1,8 @@
 import {
   deviceMeasures,
   underline as emphasis,
-} from "@pcx-agency/design-system/devices";
-import { layout } from "@pcx-agency/design-system/layout";
+} from "@pcx.agency/design-system/devices";
+import { layout } from "@pcx.agency/design-system/layout";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";

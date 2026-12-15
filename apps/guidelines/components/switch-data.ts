@@ -1,7 +1,7 @@
 // What the Switch page says about the switch. The classes themselves live with the part, in the
 // design system. The colors are the ones every part takes.
 
-import { measuresForSwitch as measures } from "@pcx-agency/design-system/measures/switch";
+import { measuresForSwitch as measures } from "@pcx.agency/design-system/measures/switch";
 
 import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";

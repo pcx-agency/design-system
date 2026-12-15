@@ -1,18 +1,18 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Collapsible,
   CollapsibleContent,
-} from "@pcx-agency/design-system/components/collapsible";
-import { Input } from "@pcx-agency/design-system/components/input";
+} from "@pcx.agency/design-system/components/collapsible";
+import { Input } from "@pcx.agency/design-system/components/input";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@pcx-agency/design-system/components/input-group";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/input-group";
+import { Label } from "@pcx.agency/design-system/components/label";
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 

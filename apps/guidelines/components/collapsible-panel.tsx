@@ -1,11 +1,11 @@
 "use client";
 
-import { Badge } from "@pcx-agency/design-system/components/badge";
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import {
   Collapsible,
   CollapsibleContent,
-} from "@pcx-agency/design-system/components/collapsible";
-import { collapsibleMeasures as measures } from "@pcx-agency/design-system/measures/collapsible";
+} from "@pcx.agency/design-system/components/collapsible";
+import { collapsibleMeasures as measures } from "@pcx.agency/design-system/measures/collapsible";
 import { useState } from "react";
 
 import {

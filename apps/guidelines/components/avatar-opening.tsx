@@ -1,5 +1,5 @@
-import { AvatarGroup } from "@pcx-agency/design-system/components/avatar";
-import { avatarMeasures as measures } from "@pcx-agency/design-system/measures/avatar";
+import { AvatarGroup } from "@pcx.agency/design-system/components/avatar";
+import { avatarMeasures as measures } from "@pcx.agency/design-system/measures/avatar";
 import { Fragment } from "react";
 
 import { avatarColors, avatarPeople, avatarSizes } from "./avatar-data";

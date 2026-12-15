@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Dialog,
   DialogContent,
@@ -8,9 +8,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@pcx-agency/design-system/components/dialog";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/dialog";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 
 import { exportWords, pageWords } from "./dialog-data";
 import { focusHeld } from "./focus-held";

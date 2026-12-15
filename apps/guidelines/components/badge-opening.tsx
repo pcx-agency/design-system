@@ -1,4 +1,4 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import { Fragment } from "react";
 
 import { badgeColors, badgeLooks, badgeSizes } from "./badge-data";

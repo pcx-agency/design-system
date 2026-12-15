@@ -1,7 +1,7 @@
 // What the Input page says about the input. The classes themselves live with the part, in
 // the design system.
 
-import { inputMeasures } from "@pcx-agency/design-system/measures/input";
+import { inputMeasures } from "@pcx.agency/design-system/measures/input";
 
 import { focusHeld } from "./focus-held";
 import { inWords } from "./opening-facts";

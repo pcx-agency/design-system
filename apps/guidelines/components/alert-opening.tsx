@@ -4,9 +4,9 @@ import {
   AlertClose,
   AlertDescription,
   AlertTitle,
-} from "@pcx-agency/design-system/components/alert";
-import { Button } from "@pcx-agency/design-system/components/button";
-import { alertMeasures as measures } from "@pcx-agency/design-system/measures/alert";
+} from "@pcx.agency/design-system/components/alert";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { alertMeasures as measures } from "@pcx.agency/design-system/measures/alert";
 
 import { alertOnTwoButtons } from "./alert-data";
 import { Opening, PartFigure } from "./opening";

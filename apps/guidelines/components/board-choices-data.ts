@@ -1,4 +1,4 @@
-import { menuMeasures as measures } from "@pcx-agency/design-system/measures/menu";
+import { menuMeasures as measures } from "@pcx.agency/design-system/measures/menu";
 
 // The choices of the menu of a board, which the Menu, the Menu bar and the Context menu pages
 // show: what the board shows, each on or off, and how close its rows stand, one of three. They

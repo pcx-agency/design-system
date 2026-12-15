@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { IconCheck } from "@pcx-agency/design-system/components/icons";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { IconCheck } from "@pcx.agency/design-system/components/icons";
 import {
   ResizableGroup,
   ResizableHandle,
   ResizablePanel,
-} from "@pcx-agency/design-system/components/resizable";
-import type { ResizableLayout } from "@pcx-agency/design-system/components/resizable";
+} from "@pcx.agency/design-system/components/resizable";
+import type { ResizableLayout } from "@pcx.agency/design-system/components/resizable";
 import { useState } from "react";
 
 import { Readout } from "./readout";

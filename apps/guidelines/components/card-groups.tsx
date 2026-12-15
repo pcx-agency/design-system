@@ -6,7 +6,7 @@ import {
   GroupForCard,
   HeaderForCard,
   TitleForCard,
-} from "@pcx-agency/design-system/components/card";
+} from "@pcx.agency/design-system/components/card";
 
 import {
   groupVariantsForCard,

@@ -1,4 +1,4 @@
-import { Camera } from "@pcx-agency/design-system/illustration/camera";
+import { Camera } from "@pcx.agency/design-system/illustration/camera";
 import { Fragment } from "react";
 
 import { illustrationFacts } from "./illustration-data";

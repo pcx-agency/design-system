@@ -1,4 +1,4 @@
-import { badgeMeasures as measures } from "@pcx-agency/design-system/measures/badge";
+import { badgeMeasures as measures } from "@pcx.agency/design-system/measures/badge";
 
 import { badgeSizes } from "./badge-data";
 import { RuleList } from "./rule-list";

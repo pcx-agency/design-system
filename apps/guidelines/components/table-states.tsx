@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "@pcx-agency/design-system/components/check";
+import { Check } from "@pcx.agency/design-system/components/check";
 import {
   Table,
   TableBody,
@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableHeading,
   TableRow,
-} from "@pcx-agency/design-system/components/table";
+} from "@pcx.agency/design-system/components/table";
 
 import { CopyButton } from "./copy-button";
 import { Section } from "./section";

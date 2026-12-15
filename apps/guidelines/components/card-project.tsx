@@ -1,8 +1,8 @@
 "use client";
 
-import { AvatarGroup } from "@pcx-agency/design-system/components/avatar";
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { Button } from "@pcx-agency/design-system/components/button";
+import { AvatarGroup } from "@pcx.agency/design-system/components/avatar";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ActionForCard,
   Card,
@@ -11,12 +11,12 @@ import {
   FooterForCard,
   HeaderForCard,
   TitleForCard,
-} from "@pcx-agency/design-system/components/card";
+} from "@pcx.agency/design-system/components/card";
 import {
   Progress,
   ProgressLabel,
   ProgressValue,
-} from "@pcx-agency/design-system/components/progress";
+} from "@pcx.agency/design-system/components/progress";
 
 import { PersonAvatar } from "./avatar-person";
 import { pagesOf, projectCard, team } from "./card-data";

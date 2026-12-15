@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { AreaForScroll } from "@pcx-agency/design-system/components/scroll-area";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { AreaForScroll } from "@pcx.agency/design-system/components/scroll-area";
 import { useState } from "react";
 import type { UIEvent } from "react";
 

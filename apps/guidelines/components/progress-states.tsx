@@ -2,7 +2,7 @@ import {
   Progress,
   ProgressLabel,
   ProgressValue,
-} from "@pcx-agency/design-system/components/progress";
+} from "@pcx.agency/design-system/components/progress";
 
 import { progressStates, uploads } from "./progress-data";
 import { StatesSection } from "./states-section";

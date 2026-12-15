@@ -1,4 +1,4 @@
-import { color } from "@pcx-agency/design-system/color";
+import { color } from "@pcx.agency/design-system/color";
 
 import { ChipFact, chipValue } from "./chip-fact";
 import { CopyButton } from "./copy-button";

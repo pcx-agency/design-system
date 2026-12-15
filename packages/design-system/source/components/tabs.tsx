@@ -28,9 +28,10 @@ const classesForList =
   "relative flex min-w-0 shrink-0 data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden data-[orientation=vertical]:flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
 // The line look: the list stands on a hairline in the quiet line, at its end when the tabs are
-// vertical.
+// vertical. On a touch screen a row keeps 2 pixels of room above and below its tabs, so the
+// unseen box of each tab, 44 pixels high, fits inside the list that clips it.
 const classesForListLine =
-  "data-[orientation=horizontal]:border-b data-[orientation=horizontal]:border-line data-[orientation=vertical]:border-r data-[orientation=vertical]:border-line";
+  "data-[orientation=horizontal]:border-b data-[orientation=horizontal]:border-line data-[orientation=horizontal]:pointer-coarse:py-0.5 data-[orientation=vertical]:border-r data-[orientation=vertical]:border-line";
 
 // The pill look is the one of the Toggle group, at the height of the button. It is a hairline
 // in the quiet line around tabs that are pills, with three pixels of room inside and 2 pixels
@@ -88,8 +89,8 @@ const tabsIndicatorVariants = cva(classesForIndicator, {
 // muted ink, and takes the ink under the pointer. On a touch screen it takes a press within 44
 // pixels, with the unseen box of the button, except in a column: tabs that stand stacked
 // don't grow, so the boxes never overlap. The list scrolls, so in a row it clips the box to
-// its own height. The touch box, the outline and the look of a disabled tab are the button's
-// own; only the offset of the outline is the tab's.
+// its own height, and the line look keeps room for it. The touch box, the outline and the
+// look of a disabled tab are the button's own; only the offset of the outline is the tab's.
 const classesForTrigger = classNames(
   buttonClasses.touch,
   buttonClasses.focus,

@@ -5,8 +5,8 @@ import {
   EmptyForCommand,
   InputForCommand,
   ListForCommand,
-} from "@pcx-agency/design-system/components/command";
-import type { ActionsForCommand } from "@pcx-agency/design-system/components/command";
+} from "@pcx.agency/design-system/components/command";
+import type { ActionsForCommand } from "@pcx.agency/design-system/components/command";
 import { useMemo } from "react";
 
 import {

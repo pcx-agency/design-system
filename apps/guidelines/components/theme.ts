@@ -1,4 +1,4 @@
-import { color } from "@pcx-agency/design-system/color";
+import { color } from "@pcx.agency/design-system/color";
 
 export type Theme = (typeof color.themes)[number];
 

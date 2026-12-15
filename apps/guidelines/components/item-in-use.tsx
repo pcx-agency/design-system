@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Item,
   ItemActions,
@@ -9,7 +9,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@pcx-agency/design-system/components/item";
+} from "@pcx.agency/design-system/components/item";
 import { useState } from "react";
 
 import {

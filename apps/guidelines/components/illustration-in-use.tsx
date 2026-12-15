@@ -1,4 +1,4 @@
-import { Phone } from "@pcx-agency/design-system/illustration/phone";
+import { Phone } from "@pcx.agency/design-system/illustration/phone";
 
 // An illustration in use: the opening of a section of a website, at its real size, with a
 // large heading and a sentence beside the drawing. The words are placeholders, so the drawing

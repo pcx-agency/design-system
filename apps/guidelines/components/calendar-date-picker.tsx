@@ -1,11 +1,11 @@
 "use client";
 
-import type { CalendarRange } from "@pcx-agency/design-system/components/calendar";
+import type { CalendarRange } from "@pcx.agency/design-system/components/calendar";
 import {
   DatePicker,
   DateRangePicker,
-} from "@pcx-agency/design-system/components/date-picker";
-import { Field } from "@pcx-agency/design-system/components/field";
+} from "@pcx.agency/design-system/components/date-picker";
+import { Field } from "@pcx.agency/design-system/components/field";
 import { useState } from "react";
 
 import {

@@ -1,4 +1,4 @@
-import { color } from "@pcx-agency/design-system/color";
+import { color } from "@pcx.agency/design-system/color";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 

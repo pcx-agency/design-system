@@ -1,10 +1,10 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ButtonGroup,
   ButtonGroupSeparator,
-} from "@pcx-agency/design-system/components/button-group";
-import { IconChevron } from "@pcx-agency/design-system/components/icons";
-import { buttonGroupMeasures } from "@pcx-agency/design-system/measures/button-group";
+} from "@pcx.agency/design-system/components/button-group";
+import { IconChevron } from "@pcx.agency/design-system/components/icons";
+import { buttonGroupMeasures } from "@pcx.agency/design-system/measures/button-group";
 
 import { buttonGroupSizes } from "./button-group-data";
 import { Opening, PartFigure } from "./opening";

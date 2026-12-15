@@ -3,7 +3,7 @@ import {
   BarChart,
   ChartContainer,
   ChartHint,
-} from "@pcx-agency/design-system/components/chart";
+} from "@pcx.agency/design-system/components/chart";
 
 import { chartColors, chartWeeks, hoursWords } from "./chart-data";
 import { CopyButton } from "./copy-button";

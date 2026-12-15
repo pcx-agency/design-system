@@ -6,8 +6,8 @@ import {
   AlertClose,
   AlertDescription,
   AlertTitle,
-} from "@pcx-agency/design-system/components/alert";
-import { Button } from "@pcx-agency/design-system/components/button";
+} from "@pcx.agency/design-system/components/alert";
+import { Button } from "@pcx.agency/design-system/components/button";
 import { useEffect, useRef, useState } from "react";
 
 import {

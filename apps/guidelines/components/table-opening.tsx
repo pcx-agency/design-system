@@ -6,8 +6,8 @@ import {
   TableHeader,
   TableHeading,
   TableRow,
-} from "@pcx-agency/design-system/components/table";
-import { tableMeasures as measures } from "@pcx-agency/design-system/measures/table";
+} from "@pcx.agency/design-system/components/table";
+import { tableMeasures as measures } from "@pcx.agency/design-system/measures/table";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

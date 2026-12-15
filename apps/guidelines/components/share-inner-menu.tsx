@@ -7,7 +7,7 @@ import {
   MenuInnerContent,
   MenuInnerTrigger,
   MenuItem,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 

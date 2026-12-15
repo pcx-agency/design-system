@@ -1,7 +1,7 @@
 // What the Check box page says about the check box. The classes themselves live with the part, in
 // the design system. The colors are the ones every part takes.
 
-import { measuresForCheck as measures } from "@pcx-agency/design-system/measures/check";
+import { measuresForCheck as measures } from "@pcx.agency/design-system/measures/check";
 
 import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";

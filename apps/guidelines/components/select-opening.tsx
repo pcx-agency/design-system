@@ -5,8 +5,8 @@ import {
   SelectContent,
   SelectTrigger,
   SelectValue,
-} from "@pcx-agency/design-system/components/select";
-import { selectMeasures as measures } from "@pcx-agency/design-system/measures/select";
+} from "@pcx.agency/design-system/components/select";
+import { selectMeasures as measures } from "@pcx.agency/design-system/measures/select";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

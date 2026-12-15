@@ -1,4 +1,4 @@
-import { lineWeights } from "@pcx-agency/design-system/illustration";
+import { lineWeights } from "@pcx.agency/design-system/illustration";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

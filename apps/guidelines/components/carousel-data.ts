@@ -2,7 +2,7 @@
 // number comes from its measures. The words are those of the sample project: the slides are its
 // projects, each with its type and the day it is due.
 
-import { aspectRatioMeasures } from "@pcx-agency/design-system/measures/aspect-ratio";
+import { aspectRatioMeasures } from "@pcx.agency/design-system/measures/aspect-ratio";
 
 import { inWords } from "./opening-facts";
 import { storyCounts, storyProjects, typeName } from "./project-story";

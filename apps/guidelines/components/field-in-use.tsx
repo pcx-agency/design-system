@@ -1,18 +1,18 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Choice,
   Field,
   Fieldset,
   Form,
-} from "@pcx-agency/design-system/components/field";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { MultiLineInput } from "@pcx-agency/design-system/components/multi-line-input";
+} from "@pcx.agency/design-system/components/field";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { MultiLineInput } from "@pcx.agency/design-system/components/multi-line-input";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@pcx-agency/design-system/components/radio-group";
+} from "@pcx.agency/design-system/components/radio-group";
 import { useState } from "react";
 
 import { SelectForType, typeChoices } from "./field-controls";

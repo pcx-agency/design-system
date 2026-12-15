@@ -1,5 +1,5 @@
-import { IconSuccess } from "@pcx-agency/design-system/components/icons";
-import { Spinner } from "@pcx-agency/design-system/components/spinner";
+import { IconSuccess } from "@pcx.agency/design-system/components/icons";
+import { Spinner } from "@pcx.agency/design-system/components/spinner";
 import type { FunctionComponent } from "react";
 
 import { inWords } from "./opening-facts";

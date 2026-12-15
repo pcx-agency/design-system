@@ -1,4 +1,4 @@
-import { looks } from "@pcx-agency/design-system/cinematic";
+import { looks } from "@pcx.agency/design-system/cinematic";
 
 import { picturesForLooks, titleOf } from "./cinematic-data";
 import { CinematicStrip, ShotsInRows } from "./cinematic-figures";

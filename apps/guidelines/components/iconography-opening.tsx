@@ -5,7 +5,7 @@ import {
   IconNewPage,
   IconPicture,
   IconSearch,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 import { Fragment } from "react";
 
 import {

@@ -125,11 +125,19 @@ export type ProgressValueProps = Omit<
 
 // The value as text, at the end of the line above the track: a percent, or what `format` and
 // the children make of it. Base UI hides it from a screen reader, which reads the same number
-// from the bar, so it is never said twice. It draws nothing while the value is unknown.
+// from the bar, so it is never said twice. It draws nothing while the value is unknown: the
+// function of the children is called only for a known value, so no caller shows the word Base UI
+// hands it for an unknown one.
 export const ProgressValue = function ProgressValue({
   className,
+  children,
   ...props
 }: ProgressValueProps) {
+  const whileKnown =
+    typeof children === "function"
+      ? (formatted: string | null, value: number | null) =>
+          value === null ? null : children(formatted, value)
+      : children;
   return (
     <ProgressPrimitive.Value
       data-slot="progress-value"
@@ -137,7 +145,8 @@ export const ProgressValue = function ProgressValue({
         "ms-auto text-small text-muted-ink tabular-nums",
         className,
       )}
-      {...props}
-    />
+      {...props}>
+      {whileKnown}
+    </ProgressPrimitive.Value>
   );
 };

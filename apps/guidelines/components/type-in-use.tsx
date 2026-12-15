@@ -1,4 +1,4 @@
-import { typography } from "@pcx-agency/design-system/typography";
+import { typography } from "@pcx.agency/design-system/typography";
 import type { CSSProperties, ReactNode } from "react";
 
 import { inWords } from "./opening-facts";

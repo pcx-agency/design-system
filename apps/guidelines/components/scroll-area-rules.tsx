@@ -1,4 +1,4 @@
-import { measuresForScroll as measures } from "@pcx-agency/design-system/measures/scroll-area";
+import { measuresForScroll as measures } from "@pcx.agency/design-system/measures/scroll-area";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

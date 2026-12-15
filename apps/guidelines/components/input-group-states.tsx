@@ -3,8 +3,8 @@ import {
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@pcx-agency/design-system/components/input-group";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/input-group";
+import { Label } from "@pcx.agency/design-system/components/label";
 
 import { focusHeld } from "./focus-held";
 import { inputGroupStates, inputGroupStatuses } from "./input-group-data";

@@ -1,5 +1,5 @@
-import { SkeletonGroup } from "@pcx-agency/design-system/components/skeleton";
-import { skeletonMeasures } from "@pcx-agency/design-system/measures/skeleton";
+import { SkeletonGroup } from "@pcx.agency/design-system/components/skeleton";
+import { skeletonMeasures } from "@pcx.agency/design-system/measures/skeleton";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

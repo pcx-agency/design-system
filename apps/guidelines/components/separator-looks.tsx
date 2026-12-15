@@ -1,4 +1,4 @@
-import { Separator } from "@pcx-agency/design-system/components/separator";
+import { Separator } from "@pcx.agency/design-system/components/separator";
 import { Fragment } from "react";
 
 import { inWords } from "./opening-facts";

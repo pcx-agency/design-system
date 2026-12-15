@@ -1,4 +1,4 @@
-import { measuresForCommand as measures } from "@pcx-agency/design-system/measures/command";
+import { measuresForCommand as measures } from "@pcx.agency/design-system/measures/command";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

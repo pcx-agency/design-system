@@ -1,17 +1,17 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ButtonGroup,
   ButtonGroupSeparator,
-} from "@pcx-agency/design-system/components/button-group";
-import { IconChevron } from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/button-group";
+import { IconChevron } from "@pcx.agency/design-system/components/icons";
 import {
   Menu,
   MenuContent,
   MenuItem,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { useState } from "react";
 
 import { ExampleIconRedo, ExampleIconUndo } from "./example-icons";

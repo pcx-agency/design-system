@@ -1,4 +1,4 @@
-import { Toggle } from "@pcx-agency/design-system/components/toggle";
+import { Toggle } from "@pcx.agency/design-system/components/toggle";
 
 import { ExampleIconBell, ExampleIconStar } from "./example-icons";
 import { IconForms } from "./icon-forms";

@@ -125,7 +125,7 @@
     "$type": "color",
     "$description": "Tailwind's Slate, copied from tailwindcss 4.3.5. In CSS, use Tailwind's own variables.",
     "$extensions": {
-      "pcx-agency.design-system": {
+      "agency.pcx.design-system": {
         "name": "Slate",
         "source": "tailwindcss"
       }

@@ -1,8 +1,8 @@
 // The colors a part takes, and what the pages say about each. Every part that comes in colors
 // takes these seven, so they live here rather than with one part.
 
-import { color } from "@pcx-agency/design-system/color";
-import type { ButtonProps } from "@pcx-agency/design-system/components/button";
+import { color } from "@pcx.agency/design-system/color";
+import type { ButtonProps } from "@pcx.agency/design-system/components/button";
 
 type ColorKey = NonNullable<ButtonProps["color"]>;
 

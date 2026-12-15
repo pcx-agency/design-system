@@ -12,10 +12,10 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@pcx-agency/design-system/components",
-    "ui": "@pcx-agency/design-system/components",
-    "utils": "@pcx-agency/design-system/class-names",
-    "lib": "@pcx-agency/design-system/library",
-    "hooks": "@pcx-agency/design-system/hooks"
+    "components": "@pcx.agency/design-system/components",
+    "ui": "@pcx.agency/design-system/components",
+    "utils": "@pcx.agency/design-system/class-names",
+    "lib": "@pcx.agency/design-system/library",
+    "hooks": "@pcx.agency/design-system/hooks"
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { color } from "@pcx-agency/design-system/color";
+import { color } from "@pcx.agency/design-system/color";
 import { useState } from "react";
 
 import { Section } from "./section";

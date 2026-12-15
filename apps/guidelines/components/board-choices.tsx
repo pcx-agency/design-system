@@ -8,7 +8,7 @@ import {
   MenuLabel,
   MenuRadioGroup,
   MenuRadioItem,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { useState } from "react";
 
 import {

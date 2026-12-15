@@ -136,11 +136,13 @@ test("the measures count the exported parts", () => {
   assert.equal((source.match(/^export const /gm) ?? []).length, measures.parts);
 });
 
-test("every row part takes the same row classes, and a row has no press nudge or touch growth", () => {
+test("every row part takes the same row classes, and a row has no press nudge and grows to the touch height on a touch screen", () => {
   for (const name of rowParts) {
     assert.match(partSource(name), /\browLook\(/, name);
   }
-  assert.ok(!row.some((name) => name.startsWith("pointer-coarse")));
+  assert.ok(
+    row.includes(`pointer-coarse:min-h-${measures.row.touch / measures.unit}`),
+  );
   assert.ok(!row.some((name) => name.includes("active:")));
   assert.ok(row.includes("data-disabled:opacity-50"));
   assert.ok(row.includes("data-disabled:pointer-events-none"));

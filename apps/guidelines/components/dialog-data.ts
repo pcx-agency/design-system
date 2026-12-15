@@ -2,8 +2,8 @@
 // from the measures of the part, which the rules read themselves. The words of an example are
 // plain words about an imaginary project.
 
-import type { DialogWidth } from "@pcx-agency/design-system/components/dialog";
-import { dialogMeasures } from "@pcx-agency/design-system/measures/dialog";
+import type { DialogWidth } from "@pcx.agency/design-system/components/dialog";
+import { dialogMeasures } from "@pcx.agency/design-system/measures/dialog";
 
 import {
   editorName,

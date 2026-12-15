@@ -1,5 +1,5 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { MarkerPhrase } from "@pcx-agency/design-system/components/marker";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
 
 import { CopyTextButton } from "./copy-text-button";
 import { founder, writers } from "./pcx-people";

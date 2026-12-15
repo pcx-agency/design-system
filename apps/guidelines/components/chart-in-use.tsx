@@ -9,7 +9,7 @@ import {
   ChartLegend,
   XAxis,
   YAxis,
-} from "@pcx-agency/design-system/components/chart";
+} from "@pcx.agency/design-system/components/chart";
 import {
   Table,
   TableBody,
@@ -19,11 +19,11 @@ import {
   TableHeader,
   TableHeading,
   TableRow,
-} from "@pcx-agency/design-system/components/table";
+} from "@pcx.agency/design-system/components/table";
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@pcx-agency/design-system/components/toggle-group";
+} from "@pcx.agency/design-system/components/toggle-group";
 import { useState } from "react";
 
 import {

@@ -7,8 +7,8 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@pcx-agency/design-system/components/navigation-menu";
-import type { NavigationMenuProps } from "@pcx-agency/design-system/components/navigation-menu";
+} from "@pcx.agency/design-system/components/navigation-menu";
+import type { NavigationMenuProps } from "@pcx.agency/design-system/components/navigation-menu";
 import type { MouseEvent } from "react";
 
 import {

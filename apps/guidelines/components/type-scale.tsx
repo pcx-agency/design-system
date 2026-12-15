@@ -1,6 +1,6 @@
 "use client";
 
-import { typography } from "@pcx-agency/design-system/typography";
+import { typography } from "@pcx.agency/design-system/typography";
 import { useState } from "react";
 
 import { ChoiceStrip } from "./choice-strip";
@@ -18,6 +18,8 @@ const specimens: Record<Style["key"], string> = {
   "heading": "The name of a thing",
   "sub-heading": "A short heading",
   "lead": "One sentence that opens a page and says what it holds.",
+  "body-large":
+    "Running text on a wide screen. These pages read in it in a window wider than 1240 pixels, where a column in the body size reads small.",
   "body":
     "Running text for reading at length. It keeps a calm line, so the eye can travel along it without effort.",
   "small": "Notes, captions, and the text beside a title.",

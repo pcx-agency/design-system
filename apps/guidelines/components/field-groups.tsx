@@ -1,11 +1,11 @@
 "use client";
 
-import { Check } from "@pcx-agency/design-system/components/check";
-import { Choice, Fieldset } from "@pcx-agency/design-system/components/field";
+import { Check } from "@pcx.agency/design-system/components/check";
+import { Choice, Fieldset } from "@pcx.agency/design-system/components/field";
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@pcx-agency/design-system/components/radio-group";
+} from "@pcx.agency/design-system/components/radio-group";
 import { useState } from "react";
 
 import { projectStory } from "./project-story";

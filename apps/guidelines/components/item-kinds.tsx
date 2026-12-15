@@ -1,6 +1,6 @@
 "use client";
 
-import { AvatarBadge } from "@pcx-agency/design-system/components/avatar";
+import { AvatarBadge } from "@pcx.agency/design-system/components/avatar";
 import {
   Item,
   ItemActions,
@@ -10,8 +10,8 @@ import {
   ItemMedia,
   ItemTitle,
   ItemValue,
-} from "@pcx-agency/design-system/components/item";
-import { Switch } from "@pcx-agency/design-system/components/switch";
+} from "@pcx.agency/design-system/components/item";
+import { Switch } from "@pcx.agency/design-system/components/switch";
 import { useId } from "react";
 
 import { avatarPeople } from "./avatar-data";

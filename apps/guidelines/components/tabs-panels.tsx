@@ -1,4 +1,4 @@
-import { TabsContent } from "@pcx-agency/design-system/components/tabs";
+import { TabsContent } from "@pcx.agency/design-system/components/tabs";
 
 import { Facts } from "./screen";
 import type { WordsForTabsPanel } from "./tabs-data";

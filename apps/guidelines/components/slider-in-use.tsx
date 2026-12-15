@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Slider } from "@pcx-agency/design-system/components/slider";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Slider } from "@pcx.agency/design-system/components/slider";
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 

@@ -1,4 +1,4 @@
-import { itemMeasures as measures } from "@pcx-agency/design-system/measures/item";
+import { itemMeasures as measures } from "@pcx.agency/design-system/measures/item";
 
 import { ItemProjects } from "./item-projects";
 import { Opening, PartFigure } from "./opening";

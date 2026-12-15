@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Card,
   ContentForCard,
@@ -8,9 +8,9 @@ import {
   FooterForCard,
   HeaderForCard,
   TitleForCard,
-} from "@pcx-agency/design-system/components/card";
-import { Field } from "@pcx-agency/design-system/components/field";
-import { Switch } from "@pcx-agency/design-system/components/switch";
+} from "@pcx.agency/design-system/components/card";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { Switch } from "@pcx.agency/design-system/components/switch";
 import { useState } from "react";
 
 import { inUse, noticesForCard, noticeTurned } from "./card-data";

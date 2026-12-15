@@ -1,4 +1,4 @@
-import { menuBarMeasures as measures } from "@pcx-agency/design-system/measures/menu-bar";
+import { menuBarMeasures as measures } from "@pcx.agency/design-system/measures/menu-bar";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

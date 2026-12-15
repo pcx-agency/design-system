@@ -2,7 +2,7 @@
 // design system. The colors are the ones every part takes, and the heights are the button's, so
 // they are read and never typed twice.
 
-import type { ToggleProps } from "@pcx-agency/design-system/components/toggle";
+import type { ToggleProps } from "@pcx.agency/design-system/components/toggle";
 
 import { buttonSizes } from "./button-data";
 import { partColors } from "./part-colors";

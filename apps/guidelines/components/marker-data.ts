@@ -4,7 +4,7 @@
 import type {
   MarkerColor,
   MarkerForm,
-} from "@pcx-agency/design-system/components/marker";
+} from "@pcx.agency/design-system/components/marker";
 
 import { pagesIn, projectStates, storyProjects } from "./project-story";
 

@@ -2,7 +2,7 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@pcx-agency/design-system/components/tabs";
+} from "@pcx.agency/design-system/components/tabs";
 
 import { inWords } from "./opening-facts";
 import { Row } from "./row";

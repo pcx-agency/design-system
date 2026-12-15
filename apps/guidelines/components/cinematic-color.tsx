@@ -3,12 +3,12 @@ import {
   families,
   namesForFields,
   stepsFor,
-} from "@pcx-agency/design-system/cinematic";
+} from "@pcx.agency/design-system/cinematic";
 import type {
   Family,
   NameForField,
   ScenePart,
-} from "@pcx-agency/design-system/cinematic";
+} from "@pcx.agency/design-system/cinematic";
 
 import {
   familyFields,
@@ -75,14 +75,14 @@ const VariableTable = function VariableTable() {
       <table className="mt-8 w-full table-fixed border-collapse text-left">
         <thead>
           <tr className="border-b border-line">
-            <th scope="col" className="w-[34%] py-3 pr-4 label font-normal">
+            <th scope="col" className="font-normal w-[34%] py-3 pr-4 label">
               Scene
             </th>
             {columns.map((column) => (
               <th
                 key={column.part}
                 scope="col"
-                className="py-3 pl-2 text-right label font-normal">
+                className="font-normal py-3 pl-2 text-right label">
                 {column.name}
               </th>
             ))}
@@ -97,7 +97,7 @@ const VariableTable = function VariableTable() {
                   scope="row"
                   className="py-4 pr-4 text-sub-heading text-ink max-phone:text-small max-phone:font-semi-bold">
                   {titleOf(family.name)}
-                  <span className="block label font-normal">
+                  <span className="font-normal block label">
                     {titleOf(field)} field
                   </span>
                 </th>

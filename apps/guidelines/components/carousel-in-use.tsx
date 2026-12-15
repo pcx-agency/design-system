@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Carousel,
   ContentForCarousel,
-} from "@pcx-agency/design-system/components/carousel";
+} from "@pcx.agency/design-system/components/carousel";
 import { useState } from "react";
 
 import { ControlsForCarousel } from "./carousel-controls";

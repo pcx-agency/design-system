@@ -1,4 +1,4 @@
-import { toggleMeasures as measures } from "@pcx-agency/design-system/measures/toggle";
+import { toggleMeasures as measures } from "@pcx.agency/design-system/measures/toggle";
 
 import { buttonSizes } from "./button-data";
 import { RuleList } from "./rule-list";

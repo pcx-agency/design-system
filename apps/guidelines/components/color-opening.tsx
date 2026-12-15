@@ -1,4 +1,4 @@
-import { color } from "@pcx-agency/design-system/color";
+import { color } from "@pcx.agency/design-system/color";
 import { Fragment } from "react";
 
 import { FlatMark } from "./logo";

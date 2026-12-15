@@ -2,8 +2,8 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@pcx-agency/design-system/components/avatar";
-import type { AvatarProps } from "@pcx-agency/design-system/components/avatar";
+} from "@pcx.agency/design-system/components/avatar";
+import type { AvatarProps } from "@pcx.agency/design-system/components/avatar";
 import type { ReactNode } from "react";
 
 import type { AvatarPerson } from "./avatar-data";

@@ -1,4 +1,4 @@
-import { templates } from "@pcx-agency/design-system/cinematic";
+import { templates } from "@pcx.agency/design-system/cinematic";
 
 import {
   templateGroups,

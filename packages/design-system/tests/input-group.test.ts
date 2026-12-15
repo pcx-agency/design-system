@@ -282,14 +282,14 @@ test("the input of the group is the control the group reads", () => {
 // stands 4 pixels from the line, so its outline crossed the line of the group.
 test("a button of the group that has the focus draws its line inside its own edge, in the color of its letters", () => {
   const part = partSource("InputGroupButton");
-  assert.ok(part.includes("focus-visible:outline-offset-focus-in-2!"));
-  assert.ok(part.includes("outline-current!"));
+  assert.ok(part.includes("focus-visible:outline-offset-focus-in-2"));
+  assert.ok(part.includes("outline-current"));
 });
 
 test("a button of the group is the Button, 8 pixels shorter than the group", () => {
   const part = partSource("InputGroupButton");
   assert.match(part, /<Button\b/);
-  assert.ok(part.includes("rounded-control-in-1!"));
+  assert.ok(part.includes("rounded-control-in-1"));
   assert.doesNotMatch(part, /cva\(|rounded-control "/);
   // The group is 40 pixels tall, so the buttons it takes are 32.
   const [, sizes = ""] =

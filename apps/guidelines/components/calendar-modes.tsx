@@ -1,7 +1,7 @@
 "use client";
 
-import { Calendar } from "@pcx-agency/design-system/components/calendar";
-import type { CalendarRange } from "@pcx-agency/design-system/components/calendar";
+import { Calendar } from "@pcx.agency/design-system/components/calendar";
+import type { CalendarRange } from "@pcx.agency/design-system/components/calendar";
 import { useState } from "react";
 import type { ReactNode } from "react";
 

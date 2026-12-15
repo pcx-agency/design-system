@@ -3,7 +3,7 @@
 // the eight weeks before it is due, each week named by its first day. Each is even, and the
 // two kinds of work add up to the hours of their week.
 
-import type { ChartConfig } from "@pcx-agency/design-system/components/chart";
+import type { ChartConfig } from "@pcx.agency/design-system/components/chart";
 
 import { partColors } from "./part-colors";
 import { storyProjects } from "./project-story";

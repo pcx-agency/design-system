@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { colorFamilies } from "@pcx-agency/design-system/illustration";
+import { colorFamilies } from "@pcx.agency/design-system/illustration";
 import * as ts from "typescript";
 
 import { accents, cupCode } from "../../components/illustration-data.ts";
@@ -79,7 +79,7 @@ test("every drawing of the page comes from the package, and the page draws none 
           .filter(
             (name) =>
               name.includes("illustration") &&
-              !name.startsWith("@pcx-agency/design-system/illustration") &&
+              !name.startsWith("@pcx.agency/design-system/illustration") &&
               !name.startsWith("./illustration-"),
           )
           .map((name) => `${file}: imports ${name}.`),

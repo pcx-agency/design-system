@@ -3,7 +3,7 @@
 import {
   PaginationLink,
   PaginationNext,
-} from "@pcx-agency/design-system/components/pagination";
+} from "@pcx.agency/design-system/components/pagination";
 import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";

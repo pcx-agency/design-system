@@ -1,4 +1,4 @@
-import { measuresForField } from "@pcx-agency/design-system/measures/field";
+import { measuresForField } from "@pcx.agency/design-system/measures/field";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

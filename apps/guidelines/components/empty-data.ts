@@ -2,7 +2,7 @@
 // number comes from its measures. The words are those of the sample project: sample words,
 // not the words of PCX.
 
-import { emptyMeasures as measures } from "@pcx-agency/design-system/measures/empty";
+import { emptyMeasures as measures } from "@pcx.agency/design-system/measures/empty";
 
 import { storyCounts, storyProjects } from "./project-story";
 

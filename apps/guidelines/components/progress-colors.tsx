@@ -2,7 +2,7 @@ import {
   Progress,
   ProgressLabel,
   ProgressValue,
-} from "@pcx-agency/design-system/components/progress";
+} from "@pcx.agency/design-system/components/progress";
 
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";

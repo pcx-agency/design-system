@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { toast } from "@pcx-agency/design-system/components/toast";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { toast } from "@pcx.agency/design-system/components/toast";
 import { useId } from "react";
 
 import { Row } from "./row";

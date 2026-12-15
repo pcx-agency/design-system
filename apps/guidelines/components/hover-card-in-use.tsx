@@ -3,7 +3,7 @@
 import {
   HoverCard,
   TriggerForHoverCard,
-} from "@pcx-agency/design-system/components/hover-card";
+} from "@pcx.agency/design-system/components/hover-card";
 import { useState } from "react";
 
 import { activityForHoverCard, peopleForHoverCard } from "./hover-card-data";

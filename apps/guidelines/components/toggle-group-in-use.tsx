@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@pcx-agency/design-system/components/toggle-group";
+} from "@pcx.agency/design-system/components/toggle-group";
 import { useState } from "react";
 
 import { inWords } from "./opening-facts";

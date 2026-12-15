@@ -1,6 +1,6 @@
-import { color } from "@pcx-agency/design-system/color";
-import { Toggle } from "@pcx-agency/design-system/components/toggle";
-import { logoMeasures } from "@pcx-agency/design-system/logo";
+import { color } from "@pcx.agency/design-system/color";
+import { Toggle } from "@pcx.agency/design-system/components/toggle";
+import { logoMeasures } from "@pcx.agency/design-system/logo";
 import type { CSSProperties } from "react";
 
 import { ExampleIconPause } from "./example-icons";

@@ -7,7 +7,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@pcx-agency/design-system/components/navigation-menu";
+} from "@pcx.agency/design-system/components/navigation-menu";
 import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";

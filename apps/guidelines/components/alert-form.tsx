@@ -4,10 +4,10 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@pcx-agency/design-system/components/alert";
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Field } from "@pcx-agency/design-system/components/field";
-import { Input } from "@pcx-agency/design-system/components/input";
+} from "@pcx.agency/design-system/components/alert";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { Input } from "@pcx.agency/design-system/components/input";
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 

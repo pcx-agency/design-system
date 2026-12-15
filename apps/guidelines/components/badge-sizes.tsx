@@ -1,6 +1,6 @@
 "use client";
 
-import type { BadgeProps } from "@pcx-agency/design-system/components/badge";
+import type { BadgeProps } from "@pcx.agency/design-system/components/badge";
 import { Fragment } from "react";
 
 import { badgeSizes } from "./badge-data";

@@ -3,7 +3,7 @@ import {
   IconFile,
   IconGlobe,
   IconPicture,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 
 import type { NameForMark } from "./item-data";
 

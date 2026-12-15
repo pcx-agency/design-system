@@ -3,7 +3,7 @@
   "tailwind": {
     "$description": "Tailwind's unit of space and its corners, copied from tailwindcss 4.3.5, in pixels. In CSS, use Tailwind's own variables and utilities.",
     "$extensions": {
-      "pcx-agency.design-system": {
+      "agency.pcx.design-system": {
         "source": "tailwindcss"
       }
     },

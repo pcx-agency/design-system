@@ -1,12 +1,12 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { AreaForScroll } from "@pcx-agency/design-system/components/scroll-area";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { AreaForScroll } from "@pcx.agency/design-system/components/scroll-area";
 import {
   TableBody,
   TableCell,
   TableHeader,
   TableHeading,
   TableRow,
-} from "@pcx-agency/design-system/components/table";
+} from "@pcx.agency/design-system/components/table";
 import type { ReactNode } from "react";
 
 import { Cover, coverColorAt } from "./cover";

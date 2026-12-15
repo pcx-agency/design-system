@@ -3,8 +3,8 @@
 import {
   ContextMenu,
   ContextMenuContent,
-} from "@pcx-agency/design-system/components/context-menu";
-import { MenuItem } from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/context-menu";
+import { MenuItem } from "@pcx.agency/design-system/components/menu";
 
 import { openFromKeyboard } from "./context-menu-area";
 import type { ContextMenuState } from "./context-menu-data";

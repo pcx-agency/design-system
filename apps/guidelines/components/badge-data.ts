@@ -1,8 +1,8 @@
 // What the badge page says about the badge. The classes themselves live with the badge, in the
 // design system.
 
-import type { BadgeProps } from "@pcx-agency/design-system/components/badge";
-import { badgeMeasures as measures } from "@pcx-agency/design-system/measures/badge";
+import type { BadgeProps } from "@pcx.agency/design-system/components/badge";
+import { badgeMeasures as measures } from "@pcx.agency/design-system/measures/badge";
 
 import { partColors } from "./part-colors";
 import type { PartColor } from "./part-colors";

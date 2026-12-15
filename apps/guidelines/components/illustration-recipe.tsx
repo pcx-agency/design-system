@@ -1,4 +1,4 @@
-import { IllustrationDrawing } from "@pcx-agency/design-system/illustration/drawing";
+import { IllustrationDrawing } from "@pcx.agency/design-system/illustration/drawing";
 
 import { CopyCode } from "./copy-code";
 import { cup } from "./illustration-cup";

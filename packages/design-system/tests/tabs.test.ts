@@ -181,6 +181,14 @@ test("in a column the touch box doesn't grow, so the boxes of stacked tabs never
   assert.ok(measures.tab.height < measures.touch);
 });
 
+test("on a touch screen a row of line tabs keeps room for the touch box the list clips", () => {
+  const room = pixelsOf(
+    listLine,
+    "data-[orientation=horizontal]:pointer-coarse:py",
+  );
+  assert.equal(measures.tab.height + room * 2, measures.touch);
+});
+
 test("a panel keeps its words in the HTML by default, under the name of the other parts", () => {
   const content = partSource("TabsContent");
   assert.match(content, /isWordsKept = true/);

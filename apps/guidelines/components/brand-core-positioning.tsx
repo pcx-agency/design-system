@@ -1,9 +1,9 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import {
   Marker,
   markerColors,
   markerSurface,
-} from "@pcx-agency/design-system/components/marker";
+} from "@pcx.agency/design-system/components/marker";
 
 // The four parts of the accepted positioning statement. Read in order, `first` and `rest` give
 // the statement word for word. Each part takes one brand color, for its underline in the

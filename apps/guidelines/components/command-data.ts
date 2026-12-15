@@ -6,7 +6,7 @@
 import type {
   ActionForCommand,
   ActionGroupForCommand,
-} from "@pcx-agency/design-system/components/command";
+} from "@pcx.agency/design-system/components/command";
 
 import { projectStory, storyProjects, typeName } from "./project-story";
 import { actionIcons } from "./story-marks";

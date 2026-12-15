@@ -1,18 +1,18 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
-} from "@pcx-agency/design-system/components/button-group";
-import { IconChevron } from "@pcx-agency/design-system/components/icons";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/button-group";
+import { IconChevron } from "@pcx.agency/design-system/components/icons";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 import {
   Menu,
   MenuContent,
   MenuItem,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 
 import { projectStory } from "./project-story";
 import { Row } from "./row";

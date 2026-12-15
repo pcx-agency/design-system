@@ -1,4 +1,4 @@
-import { backgrounds } from "@pcx-agency/design-system/cinematic";
+import { backgrounds } from "@pcx.agency/design-system/cinematic";
 
 import { picturesForBackgrounds, titleOf } from "./cinematic-data";
 import { CinematicStrip, ShotsInRows } from "./cinematic-figures";

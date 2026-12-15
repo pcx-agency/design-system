@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Check } from "@pcx-agency/design-system/components/check";
-import { Choice, Fieldset } from "@pcx-agency/design-system/components/field";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Check } from "@pcx.agency/design-system/components/check";
+import { Choice, Fieldset } from "@pcx.agency/design-system/components/field";
 import { useState } from "react";
 
 import { updatesForCheck as updates } from "./check-data";

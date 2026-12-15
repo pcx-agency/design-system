@@ -1,4 +1,4 @@
-import { chartMeasures as measures } from "@pcx-agency/design-system/measures/chart";
+import { chartMeasures as measures } from "@pcx.agency/design-system/measures/chart";
 
 import { chartColors } from "./chart-data";
 import { inWords } from "./opening-facts";

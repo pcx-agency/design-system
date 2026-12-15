@@ -1,5 +1,5 @@
-import { IconChevron } from "@pcx-agency/design-system/components/icons";
-import { logoMeasures } from "@pcx-agency/design-system/logo";
+import { IconChevron } from "@pcx.agency/design-system/components/icons";
+import { logoMeasures } from "@pcx.agency/design-system/logo";
 
 import { Logo, bar, heights, marginInLine } from "./logo";
 import { guide } from "./logo-lines";

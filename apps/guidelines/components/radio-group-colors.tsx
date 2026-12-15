@@ -3,7 +3,7 @@
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@pcx-agency/design-system/components/radio-group";
+} from "@pcx.agency/design-system/components/radio-group";
 
 import { ColorRowsForPart } from "./color-rows-for-part";
 import { inWords } from "./opening-facts";

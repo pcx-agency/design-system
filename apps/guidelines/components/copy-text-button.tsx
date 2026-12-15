@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { IconCheck } from "@pcx-agency/design-system/components/icons";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { IconCheck } from "@pcx.agency/design-system/components/icons";
 import { Fragment, useEffect, useRef, useState } from "react";
 
 import { actionIcons } from "./story-marks";

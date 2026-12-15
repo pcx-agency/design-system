@@ -14,7 +14,7 @@ import {
   pagesFor,
   portrait,
   templateNames,
-} from "@pcx-agency/design-system/cinematic";
+} from "@pcx.agency/design-system/cinematic";
 import * as ts from "typescript";
 
 import {

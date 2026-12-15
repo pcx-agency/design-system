@@ -1,4 +1,4 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 
 import { buttonSizes } from "./button-data";
 import { inWords } from "./opening-facts";

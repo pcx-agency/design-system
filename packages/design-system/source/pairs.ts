@@ -75,7 +75,7 @@ export type Share = {
   color: string;
 };
 
-// The share of each color in a typical view, in percent. Proposed, not accepted yet.
+// The share of each color in a typical view, in percent.
 export const usageRatio: readonly Share[] = [
   { name: "Neutrals", share: 70, color: "well" },
   { name: "Deep Tech Purple", share: 14, color: "{deep-tech-purple.900}" },

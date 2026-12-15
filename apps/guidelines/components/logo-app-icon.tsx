@@ -1,6 +1,6 @@
-import { color } from "@pcx-agency/design-system/color";
-import { IconClose } from "@pcx-agency/design-system/components/icons";
-import { logoMeasures } from "@pcx-agency/design-system/logo";
+import { color } from "@pcx.agency/design-system/color";
+import { IconClose } from "@pcx.agency/design-system/components/icons";
+import { logoMeasures } from "@pcx.agency/design-system/logo";
 import type { ReactNode } from "react";
 
 import { bar } from "./logo";

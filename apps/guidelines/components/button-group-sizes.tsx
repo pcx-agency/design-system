@@ -1,5 +1,5 @@
-import { Button } from "@pcx-agency/design-system/components/button";
-import { ButtonGroup } from "@pcx-agency/design-system/components/button-group";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { ButtonGroup } from "@pcx.agency/design-system/components/button-group";
 
 import { buttonGroupSizes } from "./button-group-data";
 import { inWords } from "./opening-facts";

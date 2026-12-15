@@ -1,4 +1,4 @@
-import { measuresForSwitch as measures } from "@pcx-agency/design-system/measures/switch";
+import { measuresForSwitch as measures } from "@pcx.agency/design-system/measures/switch";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

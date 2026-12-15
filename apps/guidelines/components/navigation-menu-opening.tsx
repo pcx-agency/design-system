@@ -1,4 +1,4 @@
-import { navigationMenuMeasures as measures } from "@pcx-agency/design-system/measures/navigation-menu";
+import { navigationMenuMeasures as measures } from "@pcx.agency/design-system/measures/navigation-menu";
 
 import { NavigationMenuHeld } from "./navigation-menu-held";
 import { Opening, PartFigure } from "./opening";

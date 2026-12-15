@@ -1,5 +1,5 @@
-import { color } from "@pcx-agency/design-system/color";
-import { logoMeasures } from "@pcx-agency/design-system/logo";
+import { color } from "@pcx.agency/design-system/color";
+import { logoMeasures } from "@pcx.agency/design-system/logo";
 
 import {
   fine,

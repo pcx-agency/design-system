@@ -1,5 +1,5 @@
-import { AreaForScroll } from "@pcx-agency/design-system/components/scroll-area";
-import { measuresForScroll as measures } from "@pcx-agency/design-system/measures/scroll-area";
+import { AreaForScroll } from "@pcx.agency/design-system/components/scroll-area";
+import { measuresForScroll as measures } from "@pcx.agency/design-system/measures/scroll-area";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

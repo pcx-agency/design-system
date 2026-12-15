@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Menu,
   MenuCheck,
@@ -8,12 +8,12 @@ import {
   MenuLabel,
   MenuRadioGroup,
   MenuRadioItem,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import {
   MenuBar,
   MenuBarContent,
   MenuBarTrigger,
-} from "@pcx-agency/design-system/components/menu-bar";
+} from "@pcx.agency/design-system/components/menu-bar";
 import { useState } from "react";
 
 import { sortings, studioProjects, studioWords } from "./menu-bar-data";

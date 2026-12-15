@@ -1,7 +1,7 @@
 // What the Tabs pages say about the tabs. The classes live with the part. Every number comes
 // from the measures of the part, and the words are those of a project that a person looks after.
 
-import type { TabsListProps } from "@pcx-agency/design-system/components/tabs";
+import type { TabsListProps } from "@pcx.agency/design-system/components/tabs";
 
 import {
   editorName,

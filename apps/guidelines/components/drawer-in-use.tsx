@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Drawer,
   DrawerClose,
@@ -10,7 +10,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@pcx-agency/design-system/components/drawer";
+} from "@pcx.agency/design-system/components/drawer";
 import { useState } from "react";
 
 import {
@@ -63,7 +63,7 @@ export const DrawerInUse = function DrawerInUse() {
                     }
                     onClick={() => setAction(entry.name)}>
                     <span>{entry.name}</span>
-                    <span className="min-w-0 truncate text-small font-normal text-muted-ink max-phone:hidden">
+                    <span className="font-normal min-w-0 truncate text-small text-muted-ink max-phone:hidden">
                       {entry.hint}
                     </span>
                   </DrawerClose>

@@ -10,10 +10,10 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@pcx-agency/design-system/components/alert-dialog";
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/alert-dialog";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 import { useState } from "react";
 
 import { deleteWords, inUseWords } from "./alert-dialog-data";

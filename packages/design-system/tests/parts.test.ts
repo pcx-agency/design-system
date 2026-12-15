@@ -109,6 +109,17 @@ test("no part retypes a color of the Tailwind palette", () => {
   assert.deepEqual(found(shade), []);
 });
 
+// A family and a weight come from the tokens, through `font-sans`, `font-mono`, the weights of the
+// theme or a text style, so no part names a typeface or a weight of its own.
+test("no part types a font", () => {
+  assert.deepEqual(found(new RegExp(`${classStart}font-\\[`)), []);
+  assert.deepEqual(found(/fontFamily\s*:\s*["'`](?!var\(--font-)/), []);
+  assert.deepEqual(
+    found(/font-family\s*:(?!\s*(?:var\(--font-|inherit))[^;]+/),
+    [],
+  );
+});
+
 test("no part imports an icon library or a class merge helper", () => {
   // The file of the marks takes them from Lucide, and no part imports it itself.
   assert.deepEqual(found(/["']lucide-react["']/), [
@@ -950,8 +961,6 @@ const valuesApart: Record<string, string> = {
     "A tight Marker sets its own line a little under the size of its type, so its box hugs the letters.",
   "marker.tsx w-[1.2em]": markerInEm,
   "marker.tsx rounded-[0.12em]": markerInEm,
-  "marker.tsx ml-[0.08em]":
-    "A mark of punctuation after a Marker keeps a share of the size of the type from its line.",
   "list-classes.ts my-[4.5px]":
     "The room around the hairline of a separator: 4.5 pixels above and below a line of one make a separator of 10 pixels, as the owner set it. No step of space is 4.5 pixels.",
   "check.tsx rounded-[calc(var(--radius-control)/2)]":

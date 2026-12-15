@@ -1,4 +1,4 @@
-import { typography } from "@pcx-agency/design-system/typography";
+import { typography } from "@pcx.agency/design-system/typography";
 
 import { inputMeasures } from "./input-data";
 import { inWords } from "./opening-facts";

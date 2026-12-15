@@ -1,9 +1,9 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import {
   Marker,
   MarkerPhrase,
-} from "@pcx-agency/design-system/components/marker";
-import type { MarkerColor } from "@pcx-agency/design-system/components/marker";
+} from "@pcx.agency/design-system/components/marker";
+import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
 import { artist, founder, writers } from "./pcx-people";
 

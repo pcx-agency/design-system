@@ -1,7 +1,6 @@
 // The devices of the fingerprint look: the six things a page of PCX is drawn with, and the
-// underline of emphasis. The owner accepted the six, each with its job and its rule, on a sample
-// screen on 2026-12-05. Each is a utility of devices.css, so a page draws a device by naming
-// its class. The job and the rule of a device are the owner's words, kept as he accepted them.
+// underline of emphasis, each with its job and its rule. Each is a utility of devices.css, so a
+// page draws a device by naming its class.
 
 export type Device = {
   key: string;
@@ -47,7 +46,7 @@ export const devices = [
     key: "point",
     name: "Point",
     job: "Marks an exact value or the place where two guides meet.",
-    rule: "A ring or a dot, always small",
+    rule: "A ring or a dot, 12 pixels",
     utility: "point",
     twins: ["point-dot"],
   },

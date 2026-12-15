@@ -1,4 +1,4 @@
-import { Check } from "@pcx-agency/design-system/components/check";
+import { Check } from "@pcx.agency/design-system/components/check";
 
 import { statesForCheck, statusesForCheck } from "./check-data";
 import { projectStory } from "./project-story";

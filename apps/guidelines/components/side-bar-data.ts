@@ -2,7 +2,7 @@
 // number comes from its measures. The words are the words of the sample project: its projects,
 // its clients and its settings, in the tool the studio team works in.
 
-import { sideBarMeasures as measures } from "@pcx-agency/design-system/measures/side-bar";
+import { sideBarMeasures as measures } from "@pcx.agency/design-system/measures/side-bar";
 
 import { avatarPeople } from "./avatar-data";
 import { inWords } from "./opening-facts";

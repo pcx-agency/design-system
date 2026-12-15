@@ -7,7 +7,7 @@ import { classNames } from "../class-names.ts";
 
 // The two colors of a marker, by color: its dashed line and its wash. The line is the ink of
 // the color. The wash is its fill, at the strong strength. Deep Tech Purple washes with its
-// ink instead, because its fill is so dark that a wash of it reads grey. Slate is the quiet
+// ink instead, because its fill is so dark that a wash of it reads gray. Slate is the quiet
 // one: the muted ink for the line and the well for the wash.
 //
 // A panel that stands in a marker of its own, such as a block of the Brand core page, takes
@@ -101,9 +101,9 @@ export type MarkerPhraseProps = {
 const punctuation = /^[.,:;!?]/;
 
 // Words in a marker with the text that follows them. A mark of punctuation straight after the
-// marker, such as a full stop, a comma or a question mark, keeps a small space from it and never
-// starts a line of its own. A short or tight phrase also keeps to one line with that mark, and a
-// long one breaks over the lines.
+// marker, such as a full stop, a comma or a question mark, stands tight against its line, with
+// no space, so it never starts a line of its own. A short or tight phrase also keeps to one line
+// with that mark, and a long one breaks over the lines.
 export const MarkerPhrase = function MarkerPhrase({
   color,
   marked,
@@ -121,7 +121,7 @@ export const MarkerPhrase = function MarkerPhrase({
         <Marker color={color} form={form}>
           {marked}
         </Marker>
-        {hasMark ? <span className="ml-[0.08em]">{after[0]}</span> : null}
+        {hasMark ? after[0] : null}
       </span>
       {hasMark ? after.slice(1) : after}
     </Fragment>

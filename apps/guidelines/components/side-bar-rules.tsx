@@ -1,4 +1,4 @@
-import { sideBarMeasures as measures } from "@pcx-agency/design-system/measures/side-bar";
+import { sideBarMeasures as measures } from "@pcx.agency/design-system/measures/side-bar";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

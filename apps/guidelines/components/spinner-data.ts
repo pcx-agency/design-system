@@ -2,8 +2,8 @@
 // number comes from its measures and from the measures of the Button. The words are the words
 // of the sample project.
 
-import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
-import { spinnerMeasures } from "@pcx-agency/design-system/measures/spinner";
+import { buttonMeasures } from "@pcx.agency/design-system/measures/button";
+import { spinnerMeasures } from "@pcx.agency/design-system/measures/spinner";
 
 import { ownerName } from "./project-people";
 import { projectStory, storyCounts, storyProjects } from "./project-story";

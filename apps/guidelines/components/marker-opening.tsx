@@ -1,5 +1,5 @@
-import { Marker } from "@pcx-agency/design-system/components/marker";
-import { markerMeasures as measures } from "@pcx-agency/design-system/measures/marker";
+import { Marker } from "@pcx.agency/design-system/components/marker";
+import { markerMeasures as measures } from "@pcx.agency/design-system/measures/marker";
 import { Fragment } from "react";
 
 import { markerColorList, markerForms } from "./marker-data";

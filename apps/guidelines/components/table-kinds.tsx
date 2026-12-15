@@ -7,7 +7,7 @@ import {
   TableHeader,
   TableHeading,
   TableRow,
-} from "@pcx-agency/design-system/components/table";
+} from "@pcx.agency/design-system/components/table";
 import type { ReactNode } from "react";
 
 import { Row } from "./row";

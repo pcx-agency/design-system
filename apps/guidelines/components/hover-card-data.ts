@@ -2,8 +2,8 @@
 // word of an example is a plain word about an imaginary project, and every number comes from
 // the measures of the part.
 
-import type { PropsForContentForHoverCard } from "@pcx-agency/design-system/components/hover-card";
-import { measuresForHoverCard as measures } from "@pcx-agency/design-system/measures/hover-card";
+import type { PropsForContentForHoverCard } from "@pcx.agency/design-system/components/hover-card";
+import { measuresForHoverCard as measures } from "@pcx.agency/design-system/measures/hover-card";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { projectStory, storyCounts, storyProjects } from "./project-story";

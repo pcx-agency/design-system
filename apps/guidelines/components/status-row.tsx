@@ -1,4 +1,4 @@
-import type { StatusKey } from "@pcx-agency/design-system/components/status-marks";
+import type { StatusKey } from "@pcx.agency/design-system/components/status-marks";
 import type { ReactNode } from "react";
 
 import { Row } from "./row";

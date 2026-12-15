@@ -1,4 +1,4 @@
-import { chartMeasures } from "@pcx-agency/design-system/measures/chart";
+import { chartMeasures } from "@pcx.agency/design-system/measures/chart";
 
 import { HoursChart } from "./chart-hours";
 import { Opening, PartFigure } from "./opening";

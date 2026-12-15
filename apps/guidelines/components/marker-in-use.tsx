@@ -1,4 +1,4 @@
-import { MarkerPhrase } from "@pcx-agency/design-system/components/marker";
+import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
 
 import { markerSummary as summary } from "./marker-data";
 import { ScreenHead } from "./screen";

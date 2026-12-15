@@ -1,6 +1,6 @@
 "use client";
 
-import { DayPicker, useDayPicker } from "react-day-picker";
+import { DateLib, DayPicker, useDayPicker } from "react-day-picker";
 import type {
   ClassNames,
   DateRange,
@@ -20,7 +20,7 @@ import { IconChevron } from "./icons.tsx";
 
 // The calendar is drawn by `react-day-picker`, which is named in this file only. A page or a
 // part that needs one of its types takes it from here, under our name, so a change of package
-// stays in this file. Its style sheet is never imported: the look is our classes alone.
+// stays in this file. Its stylesheet is never imported: the look is our classes alone.
 
 // A range of days, from its first day to its last. While a person has chosen only the first,
 // `to` is empty.
@@ -184,11 +184,21 @@ const CalendarNav = function CalendarNav(props: NavProps) {
 
 // Our words for the buttons of the months and their group, in English. The package's own words
 // are not ours. A calendar in another language keeps the words of its locale, or a caller
-// passes its own `labels`.
+// passes its own `labels`. A day is named with its number as the button shows it, such as
+// "Monday, June 1, 2026", where the package says "June 1st": the name a person hears holds
+// the words a person sees.
 const labelsInEnglish: Partial<Labels> = {
   labelNav: () => "Months",
   labelPrevious: () => "Previous month",
   labelNext: () => "Next month",
+  labelDayButton: (date, modifiers, options, dates) => {
+    const day = (dates ?? new DateLib(options)).format(
+      date,
+      "EEEE, MMMM d, yyyy",
+    );
+    const today = modifiers.today ? `Today, ${day}` : day;
+    return modifiers.selected ? `${today}, selected` : today;
+  },
 };
 
 // The caption with lists for the month and the year is left out: in 280 pixels, two lists in

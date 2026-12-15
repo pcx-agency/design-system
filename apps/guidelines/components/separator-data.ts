@@ -1,7 +1,7 @@
 // What the separator page says about the separator. The classes themselves live with the
 // separator, in the design system.
 
-import type { SeparatorProps } from "@pcx-agency/design-system/components/separator";
+import type { SeparatorProps } from "@pcx.agency/design-system/components/separator";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { storyProjects } from "./project-story";

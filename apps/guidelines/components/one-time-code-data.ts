@@ -2,7 +2,7 @@
 // in the design system. The code of the examples is the one the studio would receive: six
 // digits, sent to the shared address of the story.
 
-import { oneTimeCodeMeasures } from "@pcx-agency/design-system/measures/one-time-code";
+import { oneTimeCodeMeasures } from "@pcx.agency/design-system/measures/one-time-code";
 
 import { projectStory } from "./project-story";
 

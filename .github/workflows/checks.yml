@@ -36,9 +36,20 @@ jobs:
       - name: Run the project checks
         if: hashFiles('package.json') != ''
         run: pnpm check
-      - name: Run the PCX checks
-        uses: pcx-agency/dev-kit/actions/checks@main
-        with:
-          pull-request-title: ${{ github.event.pull_request.title }}
-          pull-request-body: ${{ github.event.pull_request.body }}
-          commit-range: ${{ github.event.pull_request.base.sha && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || '' }}
+      # The PCX checks come from the public package @pcx.agency/checks, so the repository runs
+      # them without any private action or token.
+      - name: Check the tracked files
+        run: pnpm exec pcx-checks files
+      - name: Check the role stamp
+        if: github.event_name == 'pull_request'
+        env:
+          PCX_BODY: ${{ github.event.pull_request.body }}
+        run: pnpm exec pcx-checks stamp
+      - name: Check the writing
+        env:
+          PCX_TITLE: ${{ github.event.pull_request.title }}
+          PCX_BODY: ${{ github.event.pull_request.body }}
+          PCX_COMMITS: ${{ github.event.pull_request.base.sha && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || '' }}
+        run: pnpm exec pcx-checks writing
+      - name: Check the numbers
+        run: pnpm exec pcx-checks numbers

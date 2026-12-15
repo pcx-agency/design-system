@@ -102,7 +102,7 @@ test("the grid and the ticks are found on the ground, in both themes", () => {
   }
 });
 
-test("the box sets one variable for each series with a React style, and writes no style sheet", () => {
+test("the box sets one variable for each series with a React style, and writes no stylesheet", () => {
   assert.match(source, /`--color-\$\{key\}`,\s*colorRoles\[entry\.color\]/);
   assert.match(
     source,
@@ -332,7 +332,7 @@ test("the cursor of a bar chart is a flat field, and of a line a hairline in the
   );
 });
 
-test("the package is named in this file only, and its style sheet is never imported", () => {
+test("the package is named in this file only, and its stylesheet is never imported", () => {
   assert.match(source, /from "recharts";/);
   assert.doesNotMatch(source, /recharts\/[\w/-]*\.css/);
 });

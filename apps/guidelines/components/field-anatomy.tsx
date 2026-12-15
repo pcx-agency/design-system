@@ -1,6 +1,6 @@
-import { Field } from "@pcx-agency/design-system/components/field";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { measuresForField } from "@pcx-agency/design-system/measures/field";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { measuresForField } from "@pcx.agency/design-system/measures/field";
 
 import { ComponentStage } from "./component-stage";
 import { anatomyPartsForField } from "./field-data";

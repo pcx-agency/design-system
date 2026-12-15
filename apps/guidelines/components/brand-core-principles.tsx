@@ -1,6 +1,6 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { MarkerPhrase } from "@pcx-agency/design-system/components/marker";
-import type { MarkerColor } from "@pcx-agency/design-system/components/marker";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
+import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
 // The six accepted design principles. Read in order, `before`, `marked` and `after` give the
 // sentence of each one word for word.

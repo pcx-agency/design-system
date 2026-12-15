@@ -16,8 +16,17 @@ export const classNames = createCn({
       "spacing": layout.frame.measures.map((measure) => `frame-${measure.key}`),
     },
     // A time of motion and the room of the focus outline are named, such as duration-motion
-    // and outline-offset-focus, so the merge has to know what each of them sets.
+    // and outline-offset-focus, so the merge has to know what each of them sets. A nested
+    // corner, such as rounded-control-in-2, is a corner too, so it wins over the corner before it.
     classGroups: {
+      "rounded": [
+        {
+          rounded: [
+            (value: string) =>
+              /^(?:control|field)-in-\d+(?:\.\d+)?$/.test(value),
+          ],
+        },
+      ],
       "duration": [{ duration: Object.keys(layout.durations) }],
       "outline-offset": [
         {

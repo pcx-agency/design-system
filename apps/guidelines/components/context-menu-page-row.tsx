@@ -1,5 +1,5 @@
-import { ContextMenuTrigger } from "@pcx-agency/design-system/components/context-menu";
-import type { ContextMenuTriggerProps } from "@pcx-agency/design-system/components/context-menu";
+import { ContextMenuTrigger } from "@pcx.agency/design-system/components/context-menu";
+import type { ContextMenuTriggerProps } from "@pcx.agency/design-system/components/context-menu";
 
 import type { ProjectPage } from "./context-menu-data";
 

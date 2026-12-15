@@ -1,6 +1,6 @@
 "use client";
 
-import { Toggle } from "@pcx-agency/design-system/components/toggle";
+import { Toggle } from "@pcx.agency/design-system/components/toggle";
 import { useState } from "react";
 
 import { ExampleIconStar } from "./example-icons";

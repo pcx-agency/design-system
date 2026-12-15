@@ -1,8 +1,8 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   PopUp,
   PopUpTrigger,
-} from "@pcx-agency/design-system/components/pop-up";
+} from "@pcx.agency/design-system/components/pop-up";
 
 import { focusHeld } from "./focus-held";
 import type { PopUpState } from "./pop-up-data";

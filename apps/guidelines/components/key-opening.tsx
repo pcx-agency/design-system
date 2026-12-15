@@ -1,5 +1,5 @@
-import { Key, KeyGroup } from "@pcx-agency/design-system/components/key";
-import { keyMeasures as measures } from "@pcx-agency/design-system/measures/key";
+import { Key, KeyGroup } from "@pcx.agency/design-system/components/key";
+import { keyMeasures as measures } from "@pcx.agency/design-system/measures/key";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

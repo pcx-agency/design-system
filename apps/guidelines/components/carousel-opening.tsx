@@ -1,4 +1,4 @@
-import { measuresForCarousel as measures } from "@pcx-agency/design-system/measures/carousel";
+import { measuresForCarousel as measures } from "@pcx.agency/design-system/measures/carousel";
 
 import { figureLabel } from "./carousel-data";
 import { ExampleForCarousel } from "./carousel-example";

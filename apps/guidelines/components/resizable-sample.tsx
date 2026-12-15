@@ -1,7 +1,7 @@
 "use client";
 
-import { ResizablePanel } from "@pcx-agency/design-system/components/resizable";
-import type { PropsForResizablePanel } from "@pcx-agency/design-system/components/resizable";
+import { ResizablePanel } from "@pcx.agency/design-system/components/resizable";
+import type { PropsForResizablePanel } from "@pcx.agency/design-system/components/resizable";
 import { useState } from "react";
 import type { ReactNode } from "react";
 

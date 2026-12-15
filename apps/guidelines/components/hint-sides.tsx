@@ -1,6 +1,6 @@
 "use client";
 
-import { HintProvider } from "@pcx-agency/design-system/components/hint";
+import { HintProvider } from "@pcx.agency/design-system/components/hint";
 
 import { HintBeside } from "./hint-beside";
 import { hintSides } from "./hint-data";

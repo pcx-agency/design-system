@@ -2,8 +2,8 @@ import {
   AvatarBadge,
   AvatarGroup,
   AvatarGroupCount,
-} from "@pcx-agency/design-system/components/avatar";
-import { avatarMeasures as measures } from "@pcx-agency/design-system/measures/avatar";
+} from "@pcx.agency/design-system/components/avatar";
+import { avatarMeasures as measures } from "@pcx.agency/design-system/measures/avatar";
 
 import { avatarCount, avatarPeople, ownerPerson } from "./avatar-data";
 import { PersonAvatar } from "./avatar-person";

@@ -1,12 +1,12 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   PopUpClose,
   PopUpContent,
   PopUpDescription,
   PopUpHeader,
   PopUpTitle,
-} from "@pcx-agency/design-system/components/pop-up";
-import type { PopUpContentProps } from "@pcx-agency/design-system/components/pop-up";
+} from "@pcx.agency/design-system/components/pop-up";
+import type { PopUpContentProps } from "@pcx.agency/design-system/components/pop-up";
 
 import { popUpWords } from "./pop-up-data";
 

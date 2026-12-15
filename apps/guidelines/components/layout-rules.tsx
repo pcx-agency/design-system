@@ -1,6 +1,6 @@
-import { layout } from "@pcx-agency/design-system/layout";
-import { drawerMeasures } from "@pcx-agency/design-system/measures/drawer";
-import { keyMeasures } from "@pcx-agency/design-system/measures/key";
+import { layout } from "@pcx.agency/design-system/layout";
+import { drawerMeasures } from "@pcx.agency/design-system/measures/drawer";
+import { keyMeasures } from "@pcx.agency/design-system/measures/key";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";

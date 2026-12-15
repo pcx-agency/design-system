@@ -1,5 +1,5 @@
-import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
-import { typography } from "@pcx-agency/design-system/typography";
+import { inputGroupMeasures } from "@pcx.agency/design-system/measures/input-group";
+import { typography } from "@pcx.agency/design-system/typography";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

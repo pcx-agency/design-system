@@ -3,10 +3,10 @@ import {
   frameOf,
   platformOrigin,
   projectPoint,
-} from "@pcx-agency/design-system/illustration";
-import type { LatticePoint } from "@pcx-agency/design-system/illustration";
-import { openBook } from "@pcx-agency/design-system/illustration/drawing/open-book";
-import { OpenBook } from "@pcx-agency/design-system/illustration/open-book";
+} from "@pcx.agency/design-system/illustration";
+import type { LatticePoint } from "@pcx.agency/design-system/illustration";
+import { openBook } from "@pcx.agency/design-system/illustration/drawing/open-book";
+import { OpenBook } from "@pcx.agency/design-system/illustration/open-book";
 import type { CSSProperties } from "react";
 
 import { line, placeIn, round } from "./logo-lines";

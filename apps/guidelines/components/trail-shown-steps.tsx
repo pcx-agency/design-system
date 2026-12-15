@@ -8,7 +8,7 @@ import {
   PageForTrail,
   AnchorForTrail,
   SeparatorForTrail,
-} from "@pcx-agency/design-system/components/trail";
+} from "@pcx.agency/design-system/components/trail";
 
 import { stayOnPage } from "./sample-link";
 import type { StepForTrail } from "./trail-data";

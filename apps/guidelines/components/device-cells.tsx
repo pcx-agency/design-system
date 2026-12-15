@@ -1,5 +1,5 @@
-import { devices } from "@pcx-agency/design-system/devices";
-import type { DeviceName } from "@pcx-agency/design-system/devices";
+import { devices } from "@pcx.agency/design-system/devices";
+import type { DeviceName } from "@pcx.agency/design-system/devices";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 

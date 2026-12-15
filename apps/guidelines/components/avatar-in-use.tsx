@@ -1,7 +1,7 @@
 "use client";
 
-import { AvatarBadge } from "@pcx-agency/design-system/components/avatar";
-import { Button } from "@pcx-agency/design-system/components/button";
+import { AvatarBadge } from "@pcx.agency/design-system/components/avatar";
+import { Button } from "@pcx.agency/design-system/components/button";
 import { useState } from "react";
 
 import { avatarPeople } from "./avatar-data";

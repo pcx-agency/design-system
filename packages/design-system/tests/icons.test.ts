@@ -84,12 +84,14 @@ test("every mark the parts name is still exported, with its type of props", () =
       "IconNewPage",
       "IconShare",
       "IconExport",
+      "IconCopy",
       "IconInvite",
       "IconSettings",
       "IconGlobe",
       "IconBag",
       "IconFile",
       "IconPicture",
+      "IconTerminal",
       "IconError",
       "IconWarning",
       "IconSuccess",
@@ -113,7 +115,7 @@ test("every mark the parts name is still exported, with its type of props", () =
     ],
   );
   // Every one of them is a Lucide icon on the props of the set, and none takes more after them.
-  assert.equal(marks.length, 36);
+  assert.equal(marks.length, 38);
 });
 
 // The set draws a line of 1.5 on a grid of 16. A Lucide icon stands on a grid of 24, so a mark

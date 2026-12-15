@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ContextMenu,
   ContextMenuContent,
-} from "@pcx-agency/design-system/components/context-menu";
-import { MenuItem } from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/context-menu";
+import { MenuItem } from "@pcx.agency/design-system/components/menu";
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
 

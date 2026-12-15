@@ -1,4 +1,4 @@
-import { layout } from "@pcx-agency/design-system/layout";
+import { layout } from "@pcx.agency/design-system/layout";
 import { Fragment } from "react";
 
 import { MeasureEdge } from "./measure-edge";

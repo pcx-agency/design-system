@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyMedia,
   EmptyTitle,
-} from "@pcx-agency/design-system/components/empty";
+} from "@pcx.agency/design-system/components/empty";
 import { useState } from "react";
 
 import { commentWords } from "./empty-data";

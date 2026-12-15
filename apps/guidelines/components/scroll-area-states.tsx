@@ -1,6 +1,6 @@
 "use client";
 
-import { AreaForScroll } from "@pcx-agency/design-system/components/scroll-area";
+import { AreaForScroll } from "@pcx.agency/design-system/components/scroll-area";
 import { useEffect, useRef } from "react";
 
 import { Row } from "./row";

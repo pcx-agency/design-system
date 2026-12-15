@@ -1,7 +1,7 @@
 "use client";
 
-import { AspectRatio } from "@pcx-agency/design-system/components/aspect-ratio";
-import { Button } from "@pcx-agency/design-system/components/button";
+import { AspectRatio } from "@pcx.agency/design-system/components/aspect-ratio";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ActionForCard,
   Card,
@@ -10,16 +10,16 @@ import {
   FooterForCard,
   HeaderForCard,
   TitleForCard,
-} from "@pcx-agency/design-system/components/card";
-import { Field } from "@pcx-agency/design-system/components/field";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Progress } from "@pcx-agency/design-system/components/progress";
+} from "@pcx.agency/design-system/components/card";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Progress } from "@pcx.agency/design-system/components/progress";
 import {
   Select,
   SelectContent,
   SelectTrigger,
   SelectValue,
-} from "@pcx-agency/design-system/components/select";
+} from "@pcx.agency/design-system/components/select";
 import { useState } from "react";
 import type { ReactNode } from "react";
 

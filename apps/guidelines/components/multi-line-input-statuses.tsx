@@ -1,4 +1,4 @@
-import { MultiLineInput } from "@pcx-agency/design-system/components/multi-line-input";
+import { MultiLineInput } from "@pcx.agency/design-system/components/multi-line-input";
 
 import { multiLineInputStatuses } from "./multi-line-input-data";
 import { projectStory } from "./project-story";

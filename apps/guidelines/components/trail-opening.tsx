@@ -1,4 +1,4 @@
-import { measuresForTrail as measures } from "@pcx-agency/design-system/measures/trail";
+import { measuresForTrail as measures } from "@pcx.agency/design-system/measures/trail";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

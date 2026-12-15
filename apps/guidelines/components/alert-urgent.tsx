@@ -4,9 +4,9 @@ import {
   Alert,
   AlertDescription,
   AlertTitle,
-} from "@pcx-agency/design-system/components/alert";
-import { Button } from "@pcx-agency/design-system/components/button";
-import { statusMarks } from "@pcx-agency/design-system/components/status-marks";
+} from "@pcx.agency/design-system/components/alert";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { statusMarks } from "@pcx.agency/design-system/components/status-marks";
 import { Fragment, useState } from "react";
 
 import { alertAgain, alertHeard, alertHearing } from "./alert-data";

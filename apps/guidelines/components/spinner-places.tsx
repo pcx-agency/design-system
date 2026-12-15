@@ -3,15 +3,15 @@
 import {
   IconSearch,
   IconSuccess,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@pcx-agency/design-system/components/input-group";
-import { Label } from "@pcx-agency/design-system/components/label";
-import { Spinner } from "@pcx-agency/design-system/components/spinner";
-import { Switch } from "@pcx-agency/design-system/components/switch";
+} from "@pcx.agency/design-system/components/input-group";
+import { Label } from "@pcx.agency/design-system/components/label";
+import { Spinner } from "@pcx.agency/design-system/components/spinner";
+import { Switch } from "@pcx.agency/design-system/components/switch";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 

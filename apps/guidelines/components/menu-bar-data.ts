@@ -3,7 +3,7 @@
 // tool a studio keeps its projects in. The rows are the rows of the Menu, so the Menu page and
 // the Context menu page show the same parts.
 
-import { menuBarMeasures as measures } from "@pcx-agency/design-system/measures/menu-bar";
+import { menuBarMeasures as measures } from "@pcx.agency/design-system/measures/menu-bar";
 
 import { dotsDescription } from "./board-choices-data";
 import { inWords } from "./opening-facts";
