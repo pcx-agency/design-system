@@ -3,7 +3,7 @@ import { layout } from "@pcx.agency/design-system/layout";
 import { Fragment } from "react";
 
 import { DevicesFigure } from "./devices-figure";
-import { Highlight, Opening } from "./opening";
+import { Highlight, Opening, OpeningFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const hairline = layout.lines.find((line) => line.key === "hairline");
@@ -33,12 +33,9 @@ export const DevicesOpening = function DevicesOpening() {
       }
       facts={facts}
       figure={
-        <figure className="col-start-2 flex flex-col items-center justify-center gap-4 overflow-hidden border-t border-l border-line px-frame-padding py-8 max-tablet:border-l-0">
+        <OpeningFigure caption="Kepler's ellipse, drawn with the devices">
           <DevicesFigure />
-          <figcaption className="relative bg-ground px-3 py-0.5 label">
-            A figure drawn with the devices
-          </figcaption>
-        </figure>
+        </OpeningFigure>
       }
     />
   );

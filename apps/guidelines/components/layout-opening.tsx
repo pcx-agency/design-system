@@ -2,7 +2,7 @@ import { layout } from "@pcx.agency/design-system/layout";
 import { Fragment } from "react";
 
 import { MeasureEdge } from "./measure-edge";
-import { Highlight, Opening } from "./opening";
+import { Highlight, Opening, OpeningFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { StagePoints } from "./stage-points";
 
@@ -38,7 +38,7 @@ export const LayoutOpening = function LayoutOpening() {
       }
       facts={facts}
       figure={
-        <figure className="col-start-2 flex flex-col items-center justify-center overflow-hidden border-l border-line px-frame-padding py-10 max-tablet:border-t max-tablet:border-l-0 max-tablet:py-12">
+        <OpeningFigure caption="One unit of space">
           {/* One unit of space: its size set large in the middle of the figure, between two
                 bands of measured space, each with a dashed line on its edge. */}
           <div className="guides w-[min(100%,304px)] max-tablet:w-[min(100%,224px)]">
@@ -64,8 +64,7 @@ export const LayoutOpening = function LayoutOpening() {
             </div>
             <StagePoints />
           </div>
-          <figcaption className="mt-8 label">One unit of space</figcaption>
-        </figure>
+        </OpeningFigure>
       }
     />
   );

@@ -29,20 +29,6 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
       "The name of a PCX product, set as a name in the brand architecture, not a sentence.",
   },
   {
-    check: "wording",
-    page: "/layout",
-    match: 'corners: the sentence "Buttons and small controls."',
-    reason:
-      "Open point: the words come from the layout tokens, to reword there.",
-  },
-  {
-    check: "wording",
-    page: "/layout",
-    match: 'corners: the sentence "Color fields and large shapes."',
-    reason:
-      "Open point: the words come from the layout tokens, to reword there.",
-  },
-  {
     check: "room",
     page: "/components/navigation-menu",
     match: 'bar: <div> "WorkHelpActivity"',

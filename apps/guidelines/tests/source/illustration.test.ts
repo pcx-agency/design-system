@@ -61,7 +61,9 @@ test("the page has its blocks in order, from the opening to the rules", () => {
   // Each block after the opening stands under the ID of its link.
   const ids = pieces.flatMap((file) =>
     [
-      ...sourceText(file).matchAll(/<(?:Section|section)\s+id="([a-z-]+)"/g),
+      ...sourceText(file).matchAll(
+        /<(?:Section|section|StripSection)\s+id="([a-z-]+)"/g,
+      ),
     ].map(([, id]) => id),
   );
   assert.deepEqual(ids.toSorted(), links.toSorted());

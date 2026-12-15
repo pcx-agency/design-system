@@ -3,9 +3,7 @@ import { lineWeights } from "@pcx.agency/design-system/illustration";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the drawings of the package already follow, and its tests hold. The owner set the
-// direction of one platform, one subject and one brand color on 2026-12-11. The owner sets the
-// rules.
+// The rules of the drawings, in words.
 const [thin, strong] = lineWeights;
 
 const rules = [

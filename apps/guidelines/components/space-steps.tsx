@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@pcx.agency/design-system/components/button";
 import { layout } from "@pcx.agency/design-system/layout";
 import { useState } from "react";
 
@@ -22,12 +23,9 @@ const items = layout.spaces.map((space) => ({
   name: `${space.pixels}px`,
 }));
 
-// One of the two quiet things the space stands between. The two share the room evenly,
-// so the space stands in the middle of the stage.
-const thing = "block min-w-0 flex-1 bg-well inner-ring";
-
-// Two quiet things stand in a row across the stage, with the step that is chosen in the
-// strip between them, at its real size. A dashed line marks each edge of the space.
+// Two buttons of the package stand in a row in the middle of the stage, with the step that is
+// chosen in the strip between them, at its real size, as the room between two controls. A
+// dashed line marks each edge of the space. The buttons are a picture: they take no focus.
 export const SpaceSteps = function SpaceSteps() {
   const [currentKey, setCurrentKey] = useState<string>("32");
   const current =
@@ -53,24 +51,28 @@ export const SpaceSteps = function SpaceSteps() {
                 next one. */}
             <CopyButton key={current.gap} code={current.gap} align="start" />
           </div>
-          <p className="text-body text-pretty text-muted-ink">
+          <p className="text-reading text-pretty text-muted-ink">
             {current.description}
           </p>
         </div>
       }>
-      <div className="relative flex min-h-[400px] grow items-center overflow-clip max-tablet:min-h-[340px] max-phone:min-h-[280px]">
+      <div className="relative flex min-h-[280px] grow items-center justify-center overflow-clip px-frame-padding max-tablet:min-h-[240px]">
         <div
-          className="guides mx-frame-padding flex h-50 min-w-0 grow max-tablet:h-40 max-phone:h-32"
+          className="guides relative flex items-stretch"
           role="img"
-          aria-label={`Two things with ${current.pixels} pixels between them.`}>
-          <i className={thing} />
+          aria-label={`Two buttons with ${current.pixels} pixels between them.`}>
+          <div className="flex" inert aria-hidden="true">
+            <Button variant="outline">Cancel</Button>
+          </div>
           <i
             className="relative block flex-none hatch-highlight transition-[width] duration-motion"
             style={{ width: current.pixels }}>
             <MeasureEdge side="left" />
             <MeasureEdge side="right" />
           </i>
-          <i className={thing} />
+          <div className="flex" inert aria-hidden="true">
+            <Button>Save</Button>
+          </div>
           <StagePoints />
         </div>
       </div>

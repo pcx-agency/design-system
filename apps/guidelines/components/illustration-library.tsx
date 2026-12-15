@@ -3,8 +3,9 @@ import { OpenBook } from "@pcx.agency/design-system/illustration/open-book";
 import { Phone } from "@pcx.agency/design-system/illustration/phone";
 
 import { inWords } from "./opening-facts";
+import { StripSection } from "./section";
 
-// The subjects drawn so far, each with its name and its color.
+// The subjects of the package, each with its name and its color.
 const subjects = [
   {
     key: "open-book",
@@ -30,15 +31,10 @@ const borders = ["", "border-l max-tablet:border-t max-tablet:border-l-0"];
 // the ink of the page, not a brand color, beside drawings of three colors.
 export const IllustrationLibrary = function IllustrationLibrary() {
   return (
-    <section id="library" className="rule" aria-labelledby="library-title">
-      <div className="flex h-14 items-center justify-between gap-4 px-frame-padding">
-        <h2 id="library-title" className="label text-ink">
-          Library
-        </h2>
-        <p className="label max-phone:hidden">
-          {inWords(subjects.length)} subjects, one platform
-        </p>
-      </div>
+    <StripSection
+      id="library"
+      title="Library"
+      note={`${inWords(subjects.length)} subjects, one platform`}>
       <div className="rule grid grid-cols-3 max-tablet:grid-cols-1">
         {subjects.map(({ key, name, color, Illustration }, index) => (
           <figure
@@ -57,6 +53,6 @@ export const IllustrationLibrary = function IllustrationLibrary() {
           </figure>
         ))}
       </div>
-    </section>
+    </StripSection>
   );
 };

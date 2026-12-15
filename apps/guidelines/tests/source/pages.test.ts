@@ -9,6 +9,8 @@ import {
   nodesOf,
   noBreach,
   partPages,
+  sourceFiles,
+  sourceText,
   treeOf,
 } from "./website.ts";
 
@@ -235,6 +237,33 @@ test("each page of a part ends with In use and then Rules", () => {
         ? []
         : [
             `${page}: the page ends with "${end.join(" > ")}". End it with "${wanted.join(" > ")}".`,
+          ];
+    }),
+  );
+});
+
+// Every page of the guidelines stands the hatch band once, right under its opening, so every
+// page opens the same way.
+test("every page has one Band, right under its opening", () => {
+  const pageFiles = sourceFiles.filter(
+    (name) => name.startsWith("app/") && name.endsWith("/page.tsx"),
+  );
+  noBreach(
+    pageFiles.flatMap((page) => {
+      const frame = /<PageFrame[^>]*>([\s\S]*?)<\/PageFrame>/.exec(
+        sourceText(page),
+      )?.[1];
+      if (frame === undefined) return [];
+      const tags = [...frame.matchAll(/<([A-Z][A-Za-z]*)/g)].map(
+        (match) => match[1],
+      );
+      const bands = tags.filter((tag) => tag === "Band").length;
+      const [, second] = tags;
+      const isOnce = bands > 0 && bands < 2;
+      return isOnce && second === "Band"
+        ? []
+        : [
+            `${page}: the page has ${String(bands)} Band, and its second piece is ${String(second)}. Stand one Band right under the opening.`,
           ];
     }),
   );
