@@ -68,7 +68,7 @@ export const agentRules: readonly AgentRuleSection[] = [
       "Every number is even or ends in 5. An odd whole number is written in words in a text. In code it stands only where it can't change, such as a heading level, a ratio or a count, and the numbers check lists each one.",
       'Words a person reads follow the writing rules the checks hold: "can\'t", "website", "re-engineer" and never "rebuild", ShadCN, PNPM, "Linked In", "sub-heading", "ID", and American spelling. The voice is the one of Brand core.',
       "Words for an owner name what they see and what it costs. Words inside a product or a finding are exact and technical. The two are never mixed in one text.",
-      'A commit message reads "Type: summary".',
+      'A commit message and a pull request title read "Type: summary", with a type of New, Update, Fix, Docs, Chore, Refactor, Test, Style, Performance, Build, Release or Revert.',
     ],
   },
   {
