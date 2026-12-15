@@ -24,7 +24,7 @@ pnpm dev
 ```
 
 - `pnpm check` runs the type check, the lint, the format check, the tests, the build and the checks of the rendered pages, in that order.
-- The website reads the package built, so `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` each build the package first, and none reads an old build. The checks of the pages open each page in the Chrome installed on the machine.
+- The website reads the package built, so `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` each build the package first, and none reads an old build. `pnpm check` builds it once, first, then runs the rest without building it again. The checks of the pages open each page in the Chrome installed on the machine.
 - `pnpm check:pcx` runs the PCX checks from the public package `@pcx.agency/checks`: the tracked files, the writing rules and the number rule.
 - `pnpm dev` builds the package and serves the website at http://localhost:4260. It builds the package again whenever one of its files changes.
 - After a change to a recipe or a token file, run `pnpm generate`, then `pnpm check`.
@@ -96,6 +96,18 @@ The rules a coding agent follows when it builds with the design system ship with
 ## Accessibility
 
 Every pair of words and ground that the package allows reaches WCAG AA in the light and the dark theme, a focus outline can be seen on every ground, and a control that stands alone takes a touch target of 44 pixels on a touch screen. `packages/design-system/tests/contrast.test.ts` holds the contrast, and the rendered checks of the website hold the touch targets.
+
+## Release
+
+The package goes to the public npm registry, under the `@pcx.agency` scope, so anyone installs it without a token. Versions and change logs come from ChangeSets, as in the dev kit.
+
+- A pull request that changes the package adds a changeset file by hand in `.changeset/`, named with a few plain words. Its front matter names the package and the bump type (`patch`, `minor` or `major`), and the text below it becomes the change log line.
+- `pnpm run release:version` turns the changeset files into a new version and change log, moves a version that ends in an odd digit other than 5 on to the next patch that ends well, and formats everything. The release pull request uses the commit type `Release`.
+- The `Release` workflow is the only way to publish. Someone starts it by hand on main, after Shawqi's yes. It checks the package, stages the new version, tags it and pushes the tag. It never runs on its own, so a merge spends no minutes on it.
+- A staged version stays private until Shawqi approves it with his two-factor code, in the Staged Packages tab on npmjs.com or with `pnpm stage approve`. He can reject it there too.
+- The workflow reads the npm token from the organization secret `NPM_TOKEN`, a stage-only token for the `@pcx.agency` scope, and only the stage step sees it. The token can't make a version live by itself.
+- Staging needs PNPM 11.3.0 or later, so `packageManager` pins PNPM 11.29.0, as the dev kit does.
+- `pnpm pack` and the release build the package and copy this README into it, through its `prepack` script, so the npm page of the package shows it. Git ignores the copy.
 
 ## For the team
 

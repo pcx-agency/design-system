@@ -17,3 +17,7 @@ apps/guidelines/public/fonts
 # The motion icons come from Iconly under a license that forbids passing its files on. They stay
 # on each Mac and never enter the repository, as a folder or as a link to one.
 apps/guidelines/public/motion
+
+# The pack copies the README of the repository into the package, so its npm page shows it. The
+# copy is never tracked: the README at the root is the one text.
+packages/design-system/README.md

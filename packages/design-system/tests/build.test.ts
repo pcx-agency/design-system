@@ -74,3 +74,30 @@ test("every command that reads the website builds the package first", () => {
   }
   assert.equal(scripts.build, "pnpm --recursive run build");
 });
+
+// A build of the package takes about eight seconds on the runner of the checks, so the whole
+// check builds it once, first, and runs the rest without building it again.
+test("the whole check builds the package once, before everything else", () => {
+  const { scripts } = JSON.parse(
+    readFileSync(new URL("../../package.json", packageFolder), "utf8"),
+  ) as { scripts: Record<string, string> };
+  const steps = (scripts.check ?? "").split(" && ");
+  assert.deepEqual(steps, [
+    "pnpm run build:package",
+    "pnpm run typecheck:after-build",
+    "pnpm run lint:after-build",
+    "pnpm run format:check",
+    "pnpm run test:after-build",
+    "pnpm run build:website",
+    "pnpm run check:pages",
+  ]);
+  for (const step of steps.slice(1)) {
+    const name = step.replace("pnpm run ", "");
+    const command = scripts[name] ?? "";
+    assert.ok(
+      !command.includes("build:package") &&
+        !command.includes("--recursive run build"),
+      `pnpm ${name} builds the package again.`,
+    );
+  }
+});

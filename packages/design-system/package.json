@@ -1,7 +1,6 @@
 {
   "name": "@pcx.agency/design-system",
   "version": "0.0.0",
-  "private": true,
   "type": "module",
   "files": [
     "LICENSE",
@@ -14,6 +13,18 @@
   ],
   "description": "The PCX design system: color, typography and layout tokens in the Design Tokens Community Group format, a Tailwind CSS theme, the code font, the components and the data the guidelines website reads.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pcx-agency/design-system",
+    "directory": "packages/design-system"
+  },
+  "bugs": {
+    "email": "shawqi@pcx.agency"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "exports": {
     "./theme.css": "./generated/theme.css",
     "./devices.css": "./source/devices.css",
@@ -44,7 +55,7 @@
     "generate": "node scripts/generate.ts",
     "build": "node scripts/build.ts",
     "dev": "tsc --project tsconfig.build.json --watch --preserveWatchOutput",
-    "prepack": "node scripts/build.ts",
+    "prepack": "node scripts/build.ts && node scripts/copy-readme.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit --project tsconfig.components.json",
     "test": "node --test \"tests/**/*.test.ts\""
   },
