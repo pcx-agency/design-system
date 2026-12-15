@@ -232,7 +232,7 @@ export const CoreVoice = function CoreVoice() {
             </dt>
             {/* PCX is three capitals, so its letters stand a little apart. */}
             <dt
-              className={`flex min-h-[280px] items-center py-10 text-[clamp(76px,12.5vw,184px)] leading-[0.82] font-extra-bold text-ink max-tablet:min-h-[200px] max-phone:min-h-0 max-phone:py-8 ${speaker.word === "PCX" ? "tracking-[-0.02em]" : "tracking-[-0.06em]"}`}>
+              className={`flex min-h-70 items-center py-10 text-[clamp(76px,12.5vw,184px)] leading-[0.82] font-extra-bold text-ink max-tablet:min-h-50 max-phone:min-h-0 max-phone:py-8 ${speaker.word === "PCX" ? "tracking-[-0.02em]" : "tracking-[-0.06em]"}`}>
               {speaker.word}
             </dt>
             <dd className="max-w-[20em] text-heading text-balance text-ink max-tablet:text-sub-heading">

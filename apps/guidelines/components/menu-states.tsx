@@ -17,7 +17,7 @@ import { StatesSection } from "./states-section";
 // Menu's measures set them, so a change to them changes these.
 const boxes = {
   trigger: "h-8 w-56",
-  menu: "h-[180px] w-56",
+  menu: "h-45 w-56",
 };
 
 // The rows that show their menu held open under the trigger.

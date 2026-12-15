@@ -28,7 +28,7 @@ export const ContrastTile = function ContrastTile({
 }: PropsForContrastTile) {
   return (
     <div
-      className={`relative flex ${aspects[aspect]} items-end rounded-field px-[18px] py-3.5 text-[56px] leading-none font-semi-bold tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px] ${className}`}
+      className={`relative flex ${aspects[aspect]} items-end rounded-field px-4.5 py-3.5 text-[56px] leading-none font-semi-bold tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px] ${className}`}
       style={
         pair === undefined
           ? undefined

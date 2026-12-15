@@ -27,7 +27,7 @@ export const InputGroupOpening = function InputGroupOpening() {
       facts={facts}
       figure={
         <PartFigure caption="The input group on its guides">
-          <InputGroup className="w-[360px] max-w-full">
+          <InputGroup className="w-90 max-w-full">
             <InputGroupAddon>
               <IconSearch />
             </InputGroupAddon>

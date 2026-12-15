@@ -97,7 +97,7 @@ export const FrameWidths = function FrameWidths() {
           </p>
         </div>
       }>
-      <div className="@container relative flex min-h-[440px] grow items-center justify-center overflow-clip px-frame-padding max-tablet:min-h-[360px] max-phone:min-h-[300px]">
+      <div className="@container relative flex min-h-110 grow items-center justify-center overflow-clip px-frame-padding max-tablet:min-h-90 max-phone:min-h-75">
         <div
           className="guides w-full @2xl:w-(--share)"
           style={{ "--share": `${(window / widest) * 100}%` } as CSSProperties}>
@@ -105,7 +105,7 @@ export const FrameWidths = function FrameWidths() {
             className="@container"
             role="img"
             aria-label={`A window up to ${window} pixels wide. Each margin is ${margin} pixels, the padding is ${padding} pixels, and the top bar is ${bar} pixels high.`}>
-            <div className="flex h-[300px] flex-col max-tablet:h-64 max-phone:h-52">
+            <div className="flex h-75 flex-col max-tablet:h-64 max-phone:h-52">
               {/* The top bar: a row with a dashed line under it. */}
               <div
                 className="relative flex-none"

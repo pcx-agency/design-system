@@ -85,13 +85,13 @@ export const DeviceCells = function DeviceCells() {
         {devices.map((device, index) => (
           <article
             key={device.key}
-            className={`flex flex-col border-line px-5 pt-5 pb-7 max-tablet:px-3.5 max-tablet:pt-3.5 max-tablet:pb-[22px] ${borders[index] ?? ""}`}>
+            className={`flex flex-col border-line px-5 pt-5 pb-7 max-tablet:px-3.5 max-tablet:pt-3.5 max-tablet:pb-5.5 ${borders[index] ?? ""}`}>
             <div
               className={`relative h-50 overflow-hidden rounded-field inner-ring max-phone:h-40 ${samples[device.key].ground ?? ""}`}
               aria-hidden="true">
               {samples[device.key].marks}
             </div>
-            <h3 className="mt-6 text-heading text-ink max-tablet:mt-[18px]">
+            <h3 className="mt-6 text-heading text-ink max-tablet:mt-4.5">
               {device.name}
             </h3>
             <p className="mt-1.5 mb-3 text-reading text-pretty text-muted-ink">

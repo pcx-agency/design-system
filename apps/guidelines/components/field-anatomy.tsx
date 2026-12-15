@@ -26,7 +26,7 @@ export const AnatomyForField = function AnatomyForField() {
       title="Anatomy"
       text={`Four parts in one column, ${measuresForField.gaps.stacked} pixels apart. The caller gives the words and the control, and the field ties them together.`}>
       <ComponentStage size="w-full">
-        <div className="grid w-[32rem] max-w-full grid-cols-[minmax(0,20rem)_auto] items-start gap-x-6 gap-y-6 max-narrow:w-72 max-narrow:grid-cols-1">
+        <div className="grid w-128 max-w-full grid-cols-[minmax(0,20rem)_auto] items-start gap-x-6 gap-y-6 max-narrow:w-72 max-narrow:grid-cols-1">
           <Field
             label={name.label}
             description={name.description}

@@ -59,7 +59,7 @@ export const CoreValues = function CoreValues() {
         {values.map((value, index) => (
           <li
             key={value.name}
-            className={`flex min-h-[420px] flex-col justify-between gap-14 border-line px-frame-padding pt-8 pb-10 max-tablet:min-h-[340px] max-phone:min-h-0 max-phone:gap-10 ${borders[index] ?? ""}`}>
+            className={`flex min-h-105 flex-col justify-between gap-14 border-line px-frame-padding pt-8 pb-10 max-tablet:min-h-85 max-phone:min-h-0 max-phone:gap-10 ${borders[index] ?? ""}`}>
             <div>
               <h3 className="-ml-[0.04em] max-w-[10em] text-[clamp(34px,4.6vw,68px)] leading-[0.96] font-extra-bold tracking-[-0.05em] text-balance text-ink">
                 {value.name}

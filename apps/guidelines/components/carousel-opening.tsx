@@ -25,8 +25,8 @@ export const OpeningForCarousel = function OpeningForCarousel() {
       figure={
         <PartFigure
           caption="The carousel on its guides"
-          size="h-[480px]"
-          phoneSize="max-phone:h-[440px]">
+          size="h-120"
+          phoneSize="max-phone:h-110">
           <div className="w-md max-w-full">
             <ExampleForCarousel label={figureLabel} className="w-full" />
           </div>

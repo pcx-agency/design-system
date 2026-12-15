@@ -26,8 +26,8 @@ export const ComboBoxOpening = function ComboBoxOpening() {
       figure={
         <PartFigure
           caption="The combo box, held open on its guides"
-          size="h-[380px]"
-          phoneSize="max-phone:h-[380px]">
+          size="h-95"
+          phoneSize="max-phone:h-95">
           <div className="w-64 max-w-full">
             <ComboBoxHeld kind="open" />
           </div>

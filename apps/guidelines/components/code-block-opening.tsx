@@ -33,10 +33,10 @@ export const OpeningForCodeBlock = function OpeningForCodeBlock() {
       figure={
         <PartFigure
           caption="A file of the package, with its lines counted"
-          size="h-[320px]"
+          size="h-80"
           phoneSize="max-phone:h-72">
           <CodeSnippet
-            className="w-[500px] max-w-full"
+            className="w-125 max-w-full"
             title="source/components/toggle.tsx"
             label="how the toggle takes its props"
             language="tsx"

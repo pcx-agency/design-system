@@ -164,7 +164,7 @@ const pieceFor: Record<PieceKey, () => ReactNode> = {
     </ShortSideBar>
   ),
   groups: () => (
-    <ShortSideBar name="groups" height="h-[294px]">
+    <ShortSideBar name="groups" height="h-73.5">
       <SideBarContent>
         <SideBarGroup>
           <StudioRows rows={overviewRows} current="inbox" hasCounts />
@@ -177,7 +177,7 @@ const pieceFor: Record<PieceKey, () => ReactNode> = {
     </ShortSideBar>
   ),
   actions: () => (
-    <ShortSideBar name="counts and actions" height="h-[230px]">
+    <ShortSideBar name="counts and actions" height="h-57.5">
       <SideBarContent>
         <SideBarGroup>
           <SideBarGroupLabel>{groupNames.projects}</SideBarGroupLabel>

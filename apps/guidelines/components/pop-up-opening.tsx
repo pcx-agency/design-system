@@ -22,8 +22,8 @@ export const PopUpOpening = function PopUpOpening() {
       figure={
         <PartFigure
           caption="The pop-up, held open on its guides"
-          size="h-[300px]"
-          phoneSize="max-phone:h-[272px]">
+          size="h-75"
+          phoneSize="max-phone:h-68">
           <PopUpHeld />
         </PartFigure>
       }

@@ -27,9 +27,9 @@ export type PictureKind = "open" | "groups" | "nothing";
 // its two lines and its words, 48. A change to the measures of the combo box changes these
 // heights. Each is written in full, so Tailwind finds it.
 const heights: Record<PictureKind, string> = {
-  open: "h-[326px]",
-  groups: "h-[360px]",
-  nothing: "h-[126px]",
+  open: "h-81.5",
+  groups: "h-90",
+  nothing: "h-31.5",
 };
 
 // The row held highlighted in the picture of the open panel: the Electric Blue field of a

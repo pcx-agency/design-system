@@ -32,7 +32,7 @@ export const UsageRatio = function UsageRatio() {
         {usageRatio.map((entry) => (
           <li
             key={entry.name}
-            className="grid min-h-[46px] grid-cols-[12px_minmax(0,1fr)_72px] items-center gap-x-3.5">
+            className="grid min-h-11.5 grid-cols-[12px_minmax(0,1fr)_72px] items-center gap-x-3.5">
             <i
               className="size-3 rounded-control inner-ring"
               style={{ backgroundColor: entry.css }}

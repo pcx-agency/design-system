@@ -21,7 +21,7 @@ export const AlertDialogOpening = function AlertDialogOpening() {
       facts={facts}
       figure={
         <PartFigure caption="The alert dialog, held with no scrim" isTight>
-          <AlertDialogHeld height="h-46 max-phone:h-[210px]" />
+          <AlertDialogHeld height="h-46 max-phone:h-52.5" />
         </PartFigure>
       }
     />

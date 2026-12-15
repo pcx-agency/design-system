@@ -18,7 +18,7 @@ import { StagePoints } from "./stage-points";
 // The size of the box of each menu held open: the trigger of 32 pixels, 8 pixels, and a panel
 // of three rows of 40 pixels, a line of 10, a fourth row, and 10 of padding and line, as wide
 // as the panel. The Menu's measures set them, so a change to them changes this.
-const box = "h-[220px] w-56";
+const box = "h-55 w-56";
 
 // Five cells: one column on a phone, then two with the last across both, then three over two
 // on a wide screen, a third and a half of twelve columns, so no cell stands empty. The

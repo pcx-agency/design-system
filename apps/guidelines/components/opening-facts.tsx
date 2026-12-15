@@ -75,7 +75,7 @@ export const OpeningFacts = function OpeningFacts({
       {facts.map((fact, index) => (
         <div
           key={fact.term}
-          className={`grid justify-start gap-1.5 border-line pt-[18px] pb-5 ${factBorders[index] ?? ""} ${factPadding[index === 0 ? 0 : 1]}`}>
+          className={`grid justify-start gap-1.5 border-line pt-4.5 pb-5 ${factBorders[index] ?? ""} ${factPadding[index === 0 ? 0 : 1]}`}>
           <dt className="label">{fact.term}</dt>
           <dd className="text-sub-heading text-ink tabular-nums max-roomy:text-small max-roomy:font-semi-bold max-tablet:text-sub-heading">
             {fact.detail}

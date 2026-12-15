@@ -21,9 +21,9 @@ import { narrowPanels, ShareRows } from "./share-inner-menu";
 // stands 4 pixels beyond the edge of its parent. On a phone the panels of the inner menu are
 // 144 pixels wide, so the two fit side by side. A change to the Menu's measures changes these.
 const boxes: Record<ContextMenuKind["key"], string> = {
-  actions: "h-[180px] w-56",
-  choices: "h-[284px] w-56",
-  inner: "h-[130px] w-[388px] max-phone:w-[292px]",
+  actions: "h-45 w-56",
+  choices: "h-71 w-56",
+  inner: "h-32.5 w-97 max-phone:w-73",
 };
 
 // The rows of each picture.

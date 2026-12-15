@@ -56,7 +56,7 @@ export const SpaceSteps = function SpaceSteps() {
           </p>
         </div>
       }>
-      <div className="relative flex min-h-[280px] grow items-center justify-center overflow-clip px-frame-padding max-tablet:min-h-[240px]">
+      <div className="relative flex min-h-70 grow items-center justify-center overflow-clip px-frame-padding max-tablet:min-h-60">
         <div
           className="guides relative flex items-stretch"
           role="img"

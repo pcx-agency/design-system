@@ -15,7 +15,7 @@ import { PopUpSample } from "./pop-up-sample";
 // the room between them. On a phone the panel is 256 pixels wide, so it stays inside the figure.
 export const PopUpHeld = function PopUpHeld() {
   return (
-    <LayerHeld className="flex h-[198px] w-72 items-start justify-center max-phone:w-64">
+    <LayerHeld className="flex h-49.5 w-72 items-start justify-center max-phone:w-64">
       {(container) => (
         <PopUp open>
           <PopUpTrigger

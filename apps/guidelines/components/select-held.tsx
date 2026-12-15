@@ -39,7 +39,7 @@ export const SelectHeld = function SelectHeld({
   const [value, setValue] = useState<string | null>(null);
 
   return (
-    <LayerHeld className="h-[332px] w-full">
+    <LayerHeld className="h-83 w-full">
       {(container) => (
         <Select
           items={typeItems}

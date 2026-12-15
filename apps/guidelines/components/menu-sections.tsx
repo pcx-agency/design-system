@@ -27,8 +27,8 @@ const icons: Record<(typeof pageIconRows)[number]["key"], ReactNode> = {
 // The size of each box: the trigger, 8 pixels, and a panel of two labels of 32 pixels, four
 // rows of 40, a line of 10 and 10 of padding and line, or of three rows.
 const boxes: Record<string, string> = {
-  groups: "h-[284px] w-56",
-  icons: "h-[170px] w-56",
+  groups: "h-71 w-56",
+  icons: "h-42.5 w-56",
 };
 
 // The rows of each menu.

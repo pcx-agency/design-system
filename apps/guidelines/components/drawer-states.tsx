@@ -16,7 +16,7 @@ export const DrawerStates = function DrawerStates() {
       states={drawerStates}>
       {(state) => (
         <DrawerHeld
-          box="h-70 w-160 border border-line max-phone:h-[346px]"
+          box="h-70 w-160 border border-line max-phone:h-86.5"
           isFocused={state.key === "focus"}
           isDragged={state.key === "dragged"}
         />

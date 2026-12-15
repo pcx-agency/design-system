@@ -31,7 +31,7 @@ export type ListForShown =
 const heights: Record<ListForShown, string> = {
   project: "h-44.5",
   projectMarked: "h-44.5",
-  groups: "h-[292px]",
+  groups: "h-73",
   icons: "h-44.5",
   keys: "h-44.5",
   disabled: "h-44.5",

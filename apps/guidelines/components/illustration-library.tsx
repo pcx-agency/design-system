@@ -42,7 +42,7 @@ export const IllustrationLibrary = function IllustrationLibrary() {
             className={`flex flex-col justify-end border-line px-5 pt-8 pb-7 max-tablet:px-frame-padding ${borders[Math.min(index, 1)] ?? ""}`}>
             <Illustration
               title={`${name}, in ${color}`}
-              className="mx-auto max-w-[600px]"
+              className="mx-auto max-w-150"
             />
             <figcaption className="mt-6">
               <span className="block text-heading text-ink">{name}</span>
