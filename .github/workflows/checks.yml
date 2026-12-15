@@ -1,8 +1,10 @@
 name: Checks
 
+# An edit of a pull request's title or body runs only the quick text checks, in text.yml, so it
+# doesn't spend a full run of the project checks.
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
 
