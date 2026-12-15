@@ -2,6 +2,9 @@
 
 import { Button } from "@pcx.agency/design-system/components/button";
 import { Fragment, useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
+
+import { seamParts } from "./code-seams";
 
 type CopyButtonProps = {
   code: string;
@@ -12,13 +15,63 @@ type CopyButtonProps = {
   align?: "start" | "end" | "right" | "row";
   // True for a code longer than a line of a phone, such as the render of a trigger. Where its
   // row is narrower than it, the code breaks at a space into lines of even length, from the
-  // start of the row, and it never runs past the row. A word longer than the row, such as a long
-  // address, breaks inside itself.
+  // start of the row, and it never runs past the row.
   isWrapping?: boolean;
 };
 
 const wrapping =
-  "shrink justify-start text-start text-balance whitespace-normal wrap-anywhere";
+  "shrink justify-start text-start text-balance whitespace-normal";
+
+// On a phone a code may break, but only at a space: a code of several words, such as a list of
+// classes, breaks between them, from the start of the row and in lines of even length. A word
+// never breaks inside itself, except a long one that can't fit a row, at one of its seams.
+const onPhone =
+  "max-phone:justify-start max-phone:text-start max-phone:text-balance max-phone:whitespace-normal";
+
+// The pieces of one part of a word, each kept whole. Where a part has finer pieces, it stands as
+// one block on a phone: it moves to a line of its own first, and breaks between its pieces only
+// where it is still wider than the row.
+const pieces = function pieces(part: string[]) {
+  if (part.length === 1) {
+    return <span className="whitespace-nowrap">{part[0]}</span>;
+  }
+  return (
+    <span className="max-phone:inline-block max-phone:max-w-full">
+      {part.map((piece, place) => (
+        <Fragment key={place}>
+          {place === 0 ? null : (
+            <wbr data-seam className="hidden max-phone:inline" />
+          )}
+          <span className="whitespace-nowrap">{piece}</span>
+        </Fragment>
+      ))}
+    </span>
+  );
+};
+
+// The code with each of its words kept whole, so a line breaks only at a space or at a seam of a
+// long word. The words stand in one span, so the button lays them out as one line of text. Each
+// seam is marked, so the page checks read the pieces on either side of it as one word. A seam
+// shows only on a phone: a browser breaks a line at one even where the code keeps to one line.
+const wordsKeptWhole = function wordsKeptWhole(code: string) {
+  return (
+    <span>
+      {code.split(" ").map((word, place) => (
+        <Fragment key={place}>
+          {place === 0 ? null : " "}
+          {seamParts(word).map((part, at) => (
+            <Fragment key={at}>
+              {at === 0 ? null : (
+                <wbr data-seam className="hidden max-phone:inline" />
+              )}
+              {pieces(part)}
+            </Fragment>
+          ))}
+        </Fragment>
+      ))}
+    </span>
+  );
+};
 
 const alignment = {
   start: "-ml-2",
@@ -53,8 +106,8 @@ export const CopyButton = function CopyButton({
     timer.current = window.setTimeout(() => setOutcome("idle"), 1200);
   };
 
-  const words: Record<Outcome, string> = {
-    idle: code,
+  const words: Record<Outcome, ReactNode> = {
+    idle: wordsKeptWhole(code),
     copied: "Copied",
     failed: "Not copied",
   };
@@ -70,14 +123,15 @@ export const CopyButton = function CopyButton({
     <Fragment>
       {/* The quiet button, set small and in code type. Its text can still be selected, so the
           code can be copied by hand when the browser refuses the clipboard. On a phone, a code
-          longer than its room breaks onto a second line rather than pushing the page sideways. */}
+          longer than its room breaks at a space, or a long word at a seam, rather than pushing
+          the page sideways. */}
       <Button
         color="ink"
         variant="ghost"
         size="small"
         onClick={copy}
         aria-label={`Copy ${code}`}
-        className={`h-auto max-w-full border-0 px-2 py-1 text-code font-medium select-text max-phone:whitespace-normal ${alignment[align]} ${isWrapping ? wrapping : "max-phone:wrap-break-word"}`}>
+        className={`h-auto max-w-full border-0 px-2 py-1 text-code font-medium select-text ${onPhone} ${alignment[align]} ${isWrapping ? wrapping : ""}`}>
         {words[outcome]}
       </Button>
       <span role="status" className="sr-only">
