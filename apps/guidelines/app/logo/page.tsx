@@ -14,6 +14,7 @@ import { PageFrame } from "../../components/page-frame";
 import { metadataFor } from "../../components/page-metadata";
 import { Band } from "../../components/section";
 
+// The title of the tab the App icon section shows, as a browser writes it.
 const title = "Logo: PCX brand guidelines";
 
 export const metadata: Metadata = metadataFor("/logo");

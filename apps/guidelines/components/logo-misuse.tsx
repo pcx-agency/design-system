@@ -1,7 +1,7 @@
 import { Section } from "./section";
 
 // What is never done to the mark, each with the rule it breaks. They are written and never
-// drawn: the owner does not want to see the mark in a wrong way, even as an example.
+// drawn, so no page shows the mark in a wrong way, even as an example.
 const cases = [
   {
     name: "Stretched",
@@ -29,9 +29,8 @@ export const LogoMisuse = function LogoMisuse() {
       <ul className="grid grow grid-cols-2 gap-px bg-line max-narrow:grid-cols-1">
         {cases.map((entry) => (
           <li key={entry.name} className="bg-ground px-frame-padding py-9">
-            <p className="label text-error-ink">Never</p>
-            <h3 className="mt-2.5 text-title text-ink">{entry.name}</h3>
-            <p className="mt-2 text-body text-pretty text-muted-ink">
+            <h3 className="text-title text-ink">{entry.name}</h3>
+            <p className="mt-2 text-reading text-pretty text-muted-ink">
               {entry.reason}
             </p>
           </li>

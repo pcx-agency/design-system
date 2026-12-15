@@ -58,7 +58,7 @@ export const LogoSizes = function LogoSizes() {
     <Section
       id="smallest-size"
       title="Smallest size"
-      text={`The mark is never drawn under ${high} pixels high. At that height a bar of the mark is still over ${over} pixels thick.`}
+      text={`The mark is never drawn under ${high} pixels high, except inside the icon of a browser tab. At that height a bar of the mark is still over ${over} pixels thick.`}
       isFlush>
       <div
         role="img"

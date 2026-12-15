@@ -7,6 +7,8 @@
 
 import { Fragment } from "react";
 
+import { OpeningFigure } from "./opening";
+
 type Family =
   "deep-tech-purple" | "electric-blue" | "digital-pink" | "innovation-yellow";
 
@@ -278,7 +280,7 @@ const pens: {
 ]);
 
 // The ink a stroke takes, as the highlight of the page does: its dashed line and its wash.
-// Purple washes with its ink, as its fill reads grey.
+// Purple washes with its ink, as its fill reads gray.
 const strokeInk = (family: Family) => `var(--role-${family}-ink)`;
 const strokeWash = (family: Family) =>
   family === "deep-tech-purple"
@@ -287,7 +289,7 @@ const strokeWash = (family: Family) =>
 
 export const CoreHighlighters = function CoreHighlighters() {
   return (
-    <figure className="col-start-2 flex items-center justify-center overflow-hidden border-l border-line px-frame-padding py-12 max-tablet:border-t max-tablet:border-l-0">
+    <OpeningFigure>
       <svg
         viewBox="-160 -170 320 340"
         role="img"
@@ -345,6 +347,6 @@ export const CoreHighlighters = function CoreHighlighters() {
           </g>
         ))}
       </svg>
-    </figure>
+    </OpeningFigure>
   );
 };

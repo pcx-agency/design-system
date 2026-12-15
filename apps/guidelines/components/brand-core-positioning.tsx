@@ -1,9 +1,8 @@
 import { Badge } from "@pcx.agency/design-system/components/badge";
-import {
-  Marker,
-  markerColors,
-  markerSurface,
-} from "@pcx.agency/design-system/components/marker";
+import { Marker } from "@pcx.agency/design-system/components/marker";
+
+import { MarkerLegend } from "./marker-legend";
+import { WideHead } from "./section";
 
 // The four parts of the accepted positioning statement. Read in order, `first` and `rest` give
 // the statement word for word. Each part takes one brand color, for its underline in the
@@ -37,7 +36,7 @@ const parts = [
     color: "deep-tech-purple" as const,
     dot: "bg-deep-tech-purple-ink",
     leadsTo: "PCX is a web engineering agency.",
-    from: "Category",
+    from: "About PCX",
   },
   {
     label: "Difference",
@@ -71,30 +70,15 @@ export const CorePositioning = function CorePositioning() {
       id="positioning"
       className="rule"
       aria-labelledby="positioning-title">
-      <div className="px-frame-padding pt-14 max-tablet:pt-10">
-        <h2 id="positioning-title" className="text-title text-ink">
-          Positioning
-        </h2>
-        <p className="mt-3.5 max-w-[34em] text-body text-pretty text-muted-ink">
-          The one statement every PCX text starts from, and its four parts.
-        </p>
-      </div>
-      <figure className="px-frame-padding pt-12 pb-20 max-tablet:pt-9 max-tablet:pb-14">
+      <WideHead
+        id="positioning"
+        title="Positioning"
+        text="The one statement every PCX text starts from, and its four parts."
+      />
+      <figure className="px-frame-padding pb-20 max-tablet:pb-14">
         {/* The legend: the highlight of each part, small, beside its name. */}
         <figcaption>
-          <ul className="flex flex-wrap gap-x-7 gap-y-3">
-            {parts.map((part) => (
-              <li
-                key={part.label}
-                className={`flex items-center gap-2.5 label ${part.ink}`}>
-                <i
-                  className={`h-4 w-6 rounded-sm ${markerSurface} ${markerColors[part.color]}`}
-                  aria-hidden="true"
-                />
-                {part.label}
-              </li>
-            ))}
-          </ul>
+          <MarkerLegend items={parts} />
         </figcaption>
         <p className="mt-9 max-w-[26em] text-[clamp(22px,3.6vw,52px)] leading-[1.75] font-bold tracking-[-0.04em] text-ink max-tablet:mt-7">
           {parts.map((part, index) => (

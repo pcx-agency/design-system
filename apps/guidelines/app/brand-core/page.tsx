@@ -18,10 +18,10 @@ const links = [
   { id: "positioning", name: "Positioning" },
   { id: "values", name: "Values" },
   { id: "voice", name: "Voice" },
-  { id: "architecture", name: "Architecture" },
-  { id: "origin", name: "Origin" },
-  { id: "principles", name: "Principles" },
-  { id: "about", name: "About" },
+  { id: "architecture", name: "Brand architecture" },
+  { id: "origin", name: "Where PCX comes from" },
+  { id: "principles", name: "Design principles" },
+  { id: "about", name: "About PCX" },
 ];
 
 const CorePage = function CorePage() {

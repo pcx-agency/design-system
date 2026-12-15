@@ -6,6 +6,7 @@ import {
 import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
 import { artist, founder, writers } from "./pcx-people";
+import { WideHead, WidePart } from "./section";
 
 // The accepted origin story, word for word, in the order it is told. Read in order, `before`,
 // `marked` and `after` give each paragraph.
@@ -73,11 +74,7 @@ const letters: {
 export const CoreOrigin = function CoreOrigin() {
   return (
     <section id="origin" className="rule" aria-labelledby="origin-title">
-      <div className="px-frame-padding pt-14 pb-12 max-tablet:pt-10 max-tablet:pb-9">
-        <h2 id="origin-title" className="text-title text-ink">
-          Where PCX comes from
-        </h2>
-      </div>
+      <WideHead id="origin" title="Where PCX comes from" />
 
       <div className="grid grid-cols-[4fr_6fr] border-t border-line max-tablet:grid-cols-1">
         <div className="flex flex-col justify-between gap-10 px-frame-padding pt-9 pb-11 max-tablet:pb-0">
@@ -143,14 +140,10 @@ export const CoreOrigin = function CoreOrigin() {
         </p>
       </div>
 
-      <div className="border-t border-line px-frame-padding pt-12 pb-10 max-tablet:pt-9 max-tablet:pb-8">
-        <h3 className="text-title text-ink">PalestinianCauses became PCX</h3>
-        <p className="mt-3.5 max-w-[34em] text-body text-pretty text-muted-ink">
-          The old name tied that work to one cause and one place. So
-          PalestinianCauses became PCX, which keeps where it came from and
-          leaves room for what comes next.
-        </p>
-      </div>
+      <WidePart
+        title="PalestinianCauses became PCX"
+        text="The old name tied that work to one cause and one place. So PalestinianCauses became PCX, which keeps where it came from and leaves room for what comes next."
+      />
       {/* The three letters of the name, in three open columns of the section's own grid:
           each letter large, in a tight highlight of its color, and under it what it stands
           for, with the word it stands for in the same highlight. */}

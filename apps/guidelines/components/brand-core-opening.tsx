@@ -10,7 +10,7 @@ const tones = 5;
 
 const facts = [
   { term: "Name", detail: "PCX" },
-  { term: "Began", detail: "2024" },
+  { term: "Roots", detail: "2024" },
   { term: "Values", detail: inWords(values) },
   { term: "Principles", detail: inWords(principles) },
   { term: "Tones", detail: inWords(tones) },
@@ -27,12 +27,9 @@ export const CoreOpening = function CoreOpening() {
       isTitleBeside
       lead={
         <Fragment>
-          PCX is a{" "}
-          <span className="[--role-highlight:var(--role-deep-tech-purple-ink)]">
-            <Highlight>web engineering agency</Highlight>
-          </span>
-          . It reviews, builds, and re-engineers websites and web applications
-          for business owners who sell products or services online.
+          PCX is a <Highlight>web engineering agency</Highlight>. It reviews,
+          builds, and re-engineers websites and web applications for business
+          owners who sell products or services online.
         </Fragment>
       }
       facts={facts}

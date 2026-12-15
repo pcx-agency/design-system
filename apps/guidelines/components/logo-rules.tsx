@@ -6,11 +6,9 @@ import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the pages of these guidelines already follow. The team proposed them on
-// 2026-12-10, from the construction of the mark and from what the owner said of it: one
-// version, flat, with no gradient and no glow. The owner sets the rules.
+// The rules of the logo, in words.
 const rules = [
-  "The logo is one mark, and it has no other version. It is used from its file, and never drawn again.",
+  "The logo is one mark, and it has no other version. It is used from its file, and never drawn again, so every copy keeps its exact construction.",
   "The mark stands on every ground of the brand, in one flat color: the ink of that ground. It has no gradient, no glow and no shadow.",
   `The mark keeps ${inWords(logoMeasures.clearSpace).toLowerCase()} bar of clear space on every side. A bar is the thickness of its bracket, a sixth of its height.`,
   `On a screen the mark is at least ${logoMeasures.smallest} pixels high. The icon of a tab is the one exception.`,
