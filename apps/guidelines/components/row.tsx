@@ -141,11 +141,7 @@ export const Row = function Row({
           <p className="text-heading numeral text-ink">{value}</p>
           {code === undefined ? null : (
             <div className="flex max-narrow:-ml-2">
-              <CopyButton
-                code={code}
-                align="right"
-                isWrapping={isCodeWrapping}
-              />
+              <CopyButton code={code} align="row" isWrapping={isCodeWrapping} />
             </div>
           )}
         </div>
@@ -153,7 +149,7 @@ export const Row = function Row({
       {value === undefined && code !== undefined && !isCodeBelow ? (
         // Where the code moves under the name, it lines up with it on the left.
         <div className={`flex max-narrow:-ml-2 ${end}`}>
-          <CopyButton code={code} align="right" isWrapping={isCodeWrapping} />
+          <CopyButton code={code} align="row" isWrapping={isCodeWrapping} />
         </div>
       ) : null}
     </li>

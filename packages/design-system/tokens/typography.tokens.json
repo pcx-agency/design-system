@@ -210,7 +210,7 @@
     "$type": "number",
     "$description": "A line height beside the text styles, as a ratio of the size of the words.",
     "marked": {
-      "$description": "A paragraph a Marker marks: room between the lines, so each mark stands clear of the line above and the line below.",
+      "$description": "A paragraph with Marker marks. The extra room between lines keeps each mark clear of the lines above and below.",
       "$value": 1.8,
       "$extensions": {
         "agency.pcx.design-system": {
@@ -224,7 +224,7 @@
     "$type": "number",
     "$description": "A letter spacing beside the text styles, in em of its own type, so it follows the size of the words. The generator sets it in em.",
     "headline": {
-      "$description": "Words set large in extra bold at a fluid size of their own, beside the type scale, such as a statement of the brand core.",
+      "$description": "Words set large in extra bold, outside the type scale, such as a statement of the brand core.",
       "$value": -0.05,
       "$extensions": {
         "agency.pcx.design-system": {

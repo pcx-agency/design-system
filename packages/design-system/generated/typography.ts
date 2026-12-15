@@ -321,7 +321,7 @@ export const typography = {
     {
       "key": "marked",
       "name": "Marked",
-      "description": "A paragraph a Marker marks: room between the lines, so each mark stands clear of the line above and the line below.",
+      "description": "A paragraph with Marker marks. The extra room between lines keeps each mark clear of the lines above and below.",
       "value": 1.8,
       "utility": "leading-marked",
       "variable": "--leading-marked",
@@ -332,7 +332,7 @@ export const typography = {
     {
       "key": "headline",
       "name": "Headline",
-      "description": "Words set large in extra bold at a fluid size of their own, beside the type scale, such as a statement of the brand core.",
+      "description": "Words set large in extra bold, outside the type scale, such as a statement of the brand core.",
       "value": -0.05,
       "utility": "tracking-headline",
       "variable": "--tracking-headline",
