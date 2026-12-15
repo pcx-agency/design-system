@@ -59,7 +59,7 @@ const specimenOf = function specimenOf(style: Style): string {
     style.utility,
     style.family === "mono" ? "font-mono" : "",
     style.key === "label" ? "uppercase" : "",
-    style.isFluid ? "whitespace-nowrap" : "max-w-[30em]",
+    style.isFluid ? "whitespace-nowrap" : "max-w-measure",
   ].join(" ");
 };
 

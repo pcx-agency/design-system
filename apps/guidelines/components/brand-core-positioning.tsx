@@ -80,7 +80,7 @@ export const CorePositioning = function CorePositioning() {
         <figcaption>
           <MarkerLegend items={parts} />
         </figcaption>
-        <p className="mt-9 max-w-[26em] text-[clamp(22px,3.6vw,52px)] leading-[1.75] font-bold tracking-[-0.04em] text-ink max-tablet:mt-7">
+        <p className="mt-9 max-w-measure-short text-[clamp(22px,3.6vw,52px)] leading-[1.75] font-bold tracking-[-0.04em] text-ink max-tablet:mt-7">
           {parts.map((part, index) => (
             <span key={part.label}>
               {index === 0 ? null : " "}

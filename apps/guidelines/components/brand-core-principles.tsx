@@ -68,7 +68,7 @@ export const CorePrinciples = function CorePrinciples() {
       className="rule"
       aria-labelledby="principles-title">
       <WideHead id="principles" title="Design principles">
-        <p className="mt-9 max-w-[18em] text-[clamp(30px,4.6vw,68px)] leading-[1.16] font-extra-bold tracking-[-0.05em] text-ink max-tablet:mt-7">
+        <p className="mt-9 max-w-[18em] text-[clamp(30px,4.6vw,68px)] leading-[1.16] font-extra-bold tracking-headline text-ink max-tablet:mt-7">
           PCX designs the way it builds:{" "}
           <MarkerPhrase
             color="deep-tech-purple"
@@ -84,11 +84,11 @@ export const CorePrinciples = function CorePrinciples() {
             key={principle.name}
             className="flex min-h-95 flex-col justify-between gap-12 bg-(color:--role-ground) px-frame-padding pt-8 pb-10 max-roomy:px-6 max-tablet:min-h-80 max-tablet:px-frame-padding max-phone:min-h-0 max-phone:gap-9">
             <div>
-              <h3 className="-ml-[0.04em] max-w-[8em] text-[clamp(32px,3.6vw,52px)] leading-[0.98] font-extra-bold tracking-[-0.05em] text-balance text-ink">
+              <h3 className="-ml-[0.04em] max-w-[8em] text-[clamp(32px,3.6vw,52px)] leading-[0.98] font-extra-bold tracking-headline text-balance text-ink">
                 {principle.name}
               </h3>
             </div>
-            <p className="max-w-[24em] text-lead leading-[1.8] text-pretty text-muted-ink">
+            <p className="max-w-[24em] text-lead leading-marked text-pretty text-muted-ink">
               {principle.before}
               <span className="font-semi-bold">
                 <MarkerPhrase

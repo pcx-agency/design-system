@@ -88,7 +88,7 @@ export const LogoMeaning = function LogoMeaning() {
             key={meaning.key}
             className="bg-ground px-frame-padding pt-8 pb-10">
             <p className="label">{meaning.term}</p>
-            <p className="mt-3 max-w-[30em] text-reading text-pretty text-muted-ink">
+            <p className="mt-3 max-w-measure text-reading text-pretty text-muted-ink">
               {meaning.text}
             </p>
           </li>

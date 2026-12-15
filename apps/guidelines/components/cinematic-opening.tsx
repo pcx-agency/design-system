@@ -41,7 +41,7 @@ export const CinematicOpening = function CinematicOpening() {
         <div className="@container">
           <h1 className="mt-7 -ml-[0.05em] text-display text-ink">Cinematic</h1>
         </div>
-        <p className="mt-10 max-w-[30em] text-lead text-muted-ink max-tablet:mt-8">
+        <p className="mt-10 max-w-measure text-lead text-muted-ink max-tablet:mt-8">
           Pictures for portrait posts: real pages of this website,{" "}
           <span className="[--role-highlight:var(--role-electric-blue-ink)]">
             <Highlight>set in space</Highlight>

@@ -2,12 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { typographyData } from "../source/outputs.ts";
+import { themeCss, typographyData } from "../source/outputs.ts";
 import {
   families,
+  leadings,
   letterSpacingEm,
   lineHeightPixels,
   textStyles,
+  trackings,
+  typeMeasures,
   typographyDocument,
   weights,
 } from "../source/typography.ts";
@@ -169,5 +172,39 @@ test("the data module names a utility for every style", () => {
   assert.deepEqual(
     data.styles.map((style) => style.utility),
     textStyles(typographyDocument()).map((style) => `text-${style.key}`),
+  );
+});
+
+test("the measures of a line, the line height and the letter spacing beside the styles are tokens, each a variable of the theme and a utility", () => {
+  const document = typographyDocument();
+  const values = [
+    ...typeMeasures(document),
+    ...leadings(document),
+    ...trackings(document),
+  ];
+  // Each in a unit of its own type, so it follows the size of the words it sets.
+  assert.deepEqual(
+    values.map(({ utility, variable, css }) => [utility, variable, css]),
+    [
+      ["max-w-measure", "--container-measure", "30em"],
+      ["max-w-measure-short", "--container-measure-short", "26em"],
+      ["leading-marked", "--leading-marked", "1.8"],
+      ["tracking-headline", "--tracking-headline", "-0.05em"],
+    ],
+  );
+  const css = themeCss();
+  for (const value of values) {
+    assert.ok(
+      css.includes(`  ${value.variable}: ${value.css};`),
+      `the theme holds ${value.variable}`,
+    );
+    assert.ok(keepsTheRule(value.value), `${value.utility} keeps the rule`);
+  }
+  const data = typographyData();
+  assert.deepEqual(
+    [...data.measures, ...data.leadings, ...data.trackings].map(
+      ({ utility }) => utility,
+    ),
+    values.map(({ utility }) => utility),
   );
 });

@@ -322,6 +322,10 @@
   --text-code--line-height: 20px;
   --text-code--letter-spacing: 0.02em;
   --text-code--font-weight: var(--font-weight-medium);
+  --container-measure: 30em;
+  --container-measure-short: 26em;
+  --leading-marked: 1.8;
+  --tracking-headline: -0.05em;
 }
 
 @utility text-code {

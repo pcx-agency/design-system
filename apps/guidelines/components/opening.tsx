@@ -5,7 +5,7 @@ import { Kicker } from "./kicker";
 import { OpeningFacts } from "./opening-facts";
 import type { OpeningFact } from "./opening-facts";
 
-const classesForLead = "max-w-[30em] text-lead text-muted-ink";
+const classesForLead = "max-w-measure text-lead text-muted-ink";
 
 type OpeningProps = {
   // The name of the page, as its only first-level heading.

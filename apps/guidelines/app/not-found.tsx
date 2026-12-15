@@ -20,7 +20,7 @@ const PageNotFound = function PageNotFound() {
             Page not found
           </h1>
         </div>
-        <p className="mt-9 max-w-[30em] text-lead text-muted-ink">
+        <p className="mt-9 max-w-measure text-lead text-muted-ink">
           No page of the guidelines stands at this address.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">

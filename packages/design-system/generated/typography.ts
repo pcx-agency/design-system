@@ -296,6 +296,48 @@ export const typography = {
         "letterSpacing": "0.02em"
       }
     }
+  ],
+  "measures": [
+    {
+      "key": "reading",
+      "name": "Reading",
+      "description": "A lead, or a note under a title or a figure.",
+      "value": 30,
+      "utility": "max-w-measure",
+      "variable": "--container-measure",
+      "css": "30em"
+    },
+    {
+      "key": "short",
+      "name": "Short",
+      "description": "A shorter line: a statement set large, or a lead beside a picture or in a dialog.",
+      "value": 26,
+      "utility": "max-w-measure-short",
+      "variable": "--container-measure-short",
+      "css": "26em"
+    }
+  ],
+  "leadings": [
+    {
+      "key": "marked",
+      "name": "Marked",
+      "description": "A paragraph a Marker marks: room between the lines, so each mark stands clear of the line above and the line below.",
+      "value": 1.8,
+      "utility": "leading-marked",
+      "variable": "--leading-marked",
+      "css": "1.8"
+    }
+  ],
+  "trackings": [
+    {
+      "key": "headline",
+      "name": "Headline",
+      "description": "Words set large in extra bold at a fluid size of their own, beside the type scale, such as a statement of the brand core.",
+      "value": -0.05,
+      "utility": "tracking-headline",
+      "variable": "--tracking-headline",
+      "css": "-0.05em"
+    }
   ]
 } as const;
 
