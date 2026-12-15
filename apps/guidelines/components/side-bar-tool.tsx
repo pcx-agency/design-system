@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { Readouts } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import {
   collapseWords,
@@ -16,7 +16,7 @@ import {
 import { StudioNavigation } from "./side-bar-navigation";
 import { SideBarWindow } from "./side-bar-window";
 
-// The whole tool of the studio team, as ShadCN shows its side bar first: the studio in the
+// The whole tool of the team, as ShadCN shows its side bar first: the team in the
 // head with its menu, the inbox and the calendar, the projects with their counts and the action
 // that opens the menu of each, the clients, the settings with their inner list, and the person
 // at the foot with the user menu. Every row opens its page beside the side bar. The side bar
@@ -33,7 +33,7 @@ export const SideBarTool = function SideBarTool() {
     <Section
       id="the-tool"
       title="The tool"
-      text="The tool the studio team works in, whole. Open a project, its menu or the person at the foot, and press Control B, or Command B on a Mac, to narrow it."
+      text="The tool the team works in, whole. Open a project, its menu or the person at the foot, and press Control B, or Command B on a Mac, to narrow it."
       head={
         <Readouts
           className="mt-7"
@@ -75,12 +75,7 @@ export const SideBarTool = function SideBarTool() {
             <ScreenList>
               {page.rows.map((row) => (
                 <ScreenRow key={row.name} align="baseline">
-                  <span className="grid min-w-0">
-                    <span className="text-body text-ink">{row.name}</span>
-                    <span className="text-small text-muted-ink">
-                      {row.detail}
-                    </span>
-                  </span>
+                  <RowWords name={row.name} detail={row.detail} />
                   <span className="shrink-0 text-small text-muted-ink tabular-nums">
                     {row.end}
                   </span>

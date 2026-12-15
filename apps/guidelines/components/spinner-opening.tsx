@@ -9,7 +9,7 @@ const { parts, size, turn } = measures;
 const facts = [
   { term: "Parts", detail: inWords(parts) },
   { term: "Source", detail: "ShadCN" },
-  { term: "Drawing", detail: "Our own" },
+  { term: "Drawing", detail: "PCX" },
   { term: "Size", detail: `${size}px` },
   { term: "Turn", detail: `${turn}ms` },
   { term: "Reduced motion", detail: "A pulse" },
@@ -21,7 +21,7 @@ export const SpinnerOpening = function SpinnerOpening() {
   return (
     <Opening
       title="Spinner"
-      lead="A ring that turns while something is under way, such as a save. It takes the color and the size of the words around it."
+      lead="A ring that turns while something is under way, such as a save. It takes the color of the words around it, and its size from a size class of the caller or from the Button it stands in."
       facts={facts}
       figure={
         <PartFigure caption="The spinner at 48 pixels, turning">

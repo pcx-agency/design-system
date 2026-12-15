@@ -16,12 +16,22 @@ type State = {
 
 const states: readonly State[] = [
   {
+    key: "rest",
+    name: "Rest",
+    description:
+      "Off and untouched, the letters stand in the ink of its color, with no fill.",
+    code: 'variant="ghost"',
+    held: "",
+    isPressed: false,
+    isDisabled: false,
+  },
+  {
     key: "hover",
     name: "Hover",
     description:
       "Under the pointer, a soft wash of the ink of its color stands behind the letters.",
-    code: "hover:bg-ink/10",
-    held: "bg-(color:--toggle-ink)/10 text-(color:--toggle-ink)",
+    code: "hover:bg-(color:--toggle-ink)/quiet",
+    held: "bg-(color:--toggle-ink)/quiet text-(color:--toggle-ink)",
     isPressed: false,
     isDisabled: false,
   },
@@ -60,12 +70,12 @@ const states: readonly State[] = [
 export const ToggleStates = function ToggleStates() {
   return (
     <StatesSection
-      text="What the toggle shows under the pointer, from the keyboard, when it is on and when it can't be pressed."
+      text="What the toggle shows at rest, under the pointer, from the keyboard, when it is on and when it can't be pressed."
       width="large"
       states={states}>
       {(state) => (
         <Toggle
-          variant="outline"
+          variant={state.key === "rest" ? "ghost" : "outline"}
           tabIndex={-1}
           defaultPressed={state.isPressed}
           disabled={state.isDisabled}

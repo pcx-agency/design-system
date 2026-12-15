@@ -928,6 +928,12 @@
       "match": "level: 2 | 3;",
       "kind": "heading level",
       "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/sheet-sides.tsx",
+      "match": "<SheetWindow box=\"h-64 w-full border border-line\" page={pageOf(3)}>",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
     }
   ]
 }

@@ -8,14 +8,14 @@ import { inWords } from "./opening-facts";
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The pages of the Studio website, each with who changed it last and when.
 const pages = [
   { name: "Home", line: `Edited by ${ownerName} on May 14` },
   { name: "Work", line: `Edited by ${editorName} on May 12` },
-  { name: "About the studio", line: `Edited by ${nextEditorName} on May 8` },
+  { name: "About the team", line: `Edited by ${nextEditorName} on May 8` },
   { name: "Contact", line: `Edited by ${editorName} on May 6` },
 ] as const;
 
@@ -55,10 +55,7 @@ export const ToggleInUse = function ToggleInUse() {
       <ScreenList>
         {pages.map((page) => (
           <ScreenRow key={page.name} gap={4}>
-            <div className="min-w-0">
-              <p className="text-body text-ink">{page.name}</p>
-              <p className="mt-1 text-small text-muted-ink">{page.line}</p>
-            </div>
+            <RowWords name={page.name} detail={page.line} />
             <Toggle
               size="icon"
               color="innovation-yellow"

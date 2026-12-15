@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { stepsForTrail, teamForTrail } from "./trail-data";
 import { ShownSteps } from "./trail-shown-steps";
@@ -46,10 +46,7 @@ export const InUseForTrail = function InUseForTrail() {
         <ScreenList>
           {teamForTrail.people.map((person) => (
             <ScreenRow key={person.name} gap={4}>
-              <span className="grid gap-1">
-                <span className="text-body text-ink">{person.name}</span>
-                <span className="text-small text-muted-ink">{person.seen}</span>
-              </span>
+              <RowWords name={person.name} detail={person.seen} />
               <span className="text-small text-muted-ink">{person.role}</span>
             </ScreenRow>
           ))}

@@ -246,7 +246,7 @@ export const parts = [
   {
     id: "spinner",
     name: "Spinner",
-    note: "A small turning mark that says a short wait is on.",
+    note: "A small turning ring that says a short wait is on.",
   },
   {
     id: "switch",

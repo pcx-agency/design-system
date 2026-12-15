@@ -4,9 +4,7 @@ import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the sheet already follows, with the numbers read from its measures. The owner
-// sets the rules.
-// The share of the width of the window, counted in quarters and written in words.
+// The rules of the sheet, in words.
 const quarters = `${inWords(measures.width.share / 25).toLowerCase()} quarters`;
 
 const rules = [

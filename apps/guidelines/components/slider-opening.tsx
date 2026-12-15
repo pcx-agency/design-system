@@ -22,7 +22,7 @@ export const SliderOpening = function SliderOpening() {
       lead="A number, or a range of numbers, chosen by dragging a thumb along a line. The filled part shows how far the value reaches."
       facts={facts}
       figure={
-        <PartFigure caption="The slider on its guides">
+        <PartFigure caption="A range of two thumbs">
           <div className="w-64 max-phone:w-52">
             <Slider
               defaultValue={projectStory.budget.value}

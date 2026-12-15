@@ -38,7 +38,7 @@ const held: Record<SideBarState["key"], string> = {
 // The states of a row, each in a short side bar of the projects, whose first row holds the
 // state, or whose last row, the archive, can't be used. The side bar stands in a box of fixed
 // height with a quiet line and a corner, which plays its window. The rest row is live, so point
-// at it or reach it with the Tab key. The archive is a button the studio can't press until it
+// at it or reach it with the Tab key. The archive is a button the team can't press until it
 // archives a project.
 export const SideBarStates = function SideBarStates() {
   return (

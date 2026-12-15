@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { ScreenRow } from "./screen";
+import { RowWords, ScreenRow } from "./screen";
 
 type ProjectRowProps = {
   // The project of the row: its name, its kind and the day of its last change.
@@ -19,12 +19,10 @@ export const ProjectRow = function ProjectRow({
 }: ProjectRowProps) {
   return (
     <ScreenRow>
-      <div className="min-w-0">
-        <p className="text-body font-semi-bold text-ink">{project.name}</p>
-        <p className="text-small text-muted-ink">
-          {`${project.type}, changed on ${project.changed.replace(" ", "\u00a0")}`}
-        </p>
-      </div>
+      <RowWords
+        name={project.name}
+        detail={`${project.type}, changed on ${project.changed.replace(" ", "\u00a0")}`}
+      />
       {children}
     </ScreenRow>
   );

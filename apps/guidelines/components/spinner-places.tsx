@@ -17,29 +17,12 @@ import type { ChangeEvent } from "react";
 
 import { inWords } from "./opening-facts";
 import { storyProjects } from "./project-story";
-import { ScreenHead } from "./screen";
+import { Row } from "./row";
+import { RowWords, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { spinnerPlaces, spinnerSettings } from "./spinner-data";
-import { StageCase } from "./stage-case";
 
-const { list, search, row } = spinnerPlaces;
-
-// The room a list of projects takes: the spinner stands in its middle, with its sentence under
-// it, until the rows arrive. The room is only as tall as the spinner and its sentence need. It
-// is a picture of that moment.
-const LoadingList = function LoadingList() {
-  return (
-    <div className="w-full">
-      <ScreenHead title={list.title} text={list.line} />
-      <div className="flex h-36 flex-col items-center justify-center gap-4 dash-top pt-6">
-        <Spinner label="" className="size-6 text-ink" />
-        <p className="text-center text-body text-balance text-muted-ink">
-          {list.words}
-        </p>
-      </div>
-    </div>
-  );
-};
+const { search, row } = spinnerPlaces;
 
 const projects = Object.values(storyProjects);
 
@@ -68,7 +51,7 @@ const countOf = function countOf(total: number) {
     : `${words}, the one due first at the top.`;
 };
 
-// A search of the projects of the studio. Each letter typed asks the sample tool again, and
+// A search of the projects of the team. Each letter typed asks the sample tool again, and
 // while it looks the spinner stands at the end of the field and the line under it says so.
 // Then the rows and the count change at once, and a screen reader hears the count. It opens
 // with a name typed and the tool still looking, so the spinner is seen at the end of the field
@@ -118,20 +101,18 @@ const LookingSearch = function LookingSearch() {
           </InputGroupAddon>
         ) : null}
       </InputGroup>
-      <p className="mt-3 text-small text-muted-ink" aria-live="polite">
+      <p className="mt-3 text-reading text-muted-ink" aria-live="polite">
         {isLooking ? search.looking : count}
       </p>
       {/* Three rows of room stand under the field at all times, so the page never jumps. */}
-      <ul className="mt-5 h-42 dash-between dash-top">
+      <ScreenList className="mt-5 h-44">
         {first.map((project) => (
-          <li
-            key={project.name}
-            className="flex items-baseline justify-between gap-6 py-3">
-            <p className="text-body font-semi-bold text-ink">{project.name}</p>
+          <ScreenRow key={project.name} align="baseline">
+            <p className="text-body text-ink">{project.name}</p>
             <p className="text-small text-muted-ink">Due {project.due}</p>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
     </div>
   );
 };
@@ -171,76 +152,65 @@ const SavingRow = function SavingRow() {
   };
 
   return (
-    <ul className="w-full dash-between">
+    <ScreenList hasLineAbove={false} className="w-full">
       {spinnerSettings.map((setting) => {
         const id = `${identity}-${setting.key}`;
         const state = states[setting.key];
         return (
-          <li
-            key={setting.key}
-            className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-6 py-4 first:pt-0 last:pb-0 max-narrow:grid-cols-[minmax(0,1fr)_auto]">
-            <div className="min-w-0">
-              <Label for={id}>{setting.name}</Label>
-              <p
-                id={`${id}-line`}
-                className="mt-0.5 text-small text-pretty text-muted-ink">
-                {setting.line}
-              </p>
-            </div>
-            {/* At the end of the row beside the switch, and under the words where the row is
-                narrow. Its room is kept there, so the row never grows while it saves. */}
-            <p
-              role="status"
-              className={`flex w-24 items-center justify-end gap-2 text-small font-semi-bold max-narrow:col-start-1 max-narrow:row-start-2 max-narrow:mt-2 max-narrow:h-5 max-narrow:justify-start ${state === "saved" ? "text-success-ink" : "text-ink"}`}>
-              {state === "saving" ? <Spinner label="" /> : null}
-              {state === "saved" ? <IconSuccess className="size-4" /> : null}
-              {state === "saving" ? row.saving : null}
-              {state === "saved" ? row.saved : null}
-            </p>
-            <Switch
-              id={id}
-              defaultChecked={setting.isOn}
-              aria-describedby={`${id}-line`}
-              onCheckedChange={() => save(setting.key)}
-              className="max-narrow:col-start-2 max-narrow:row-start-1"
+          <ScreenRow key={setting.key}>
+            <RowWords
+              isSentence
+              name={<Label for={id}>{setting.name}</Label>}
+              detail={<span id={`${id}-line`}>{setting.line}</span>}
             />
-          </li>
+            {/* Beside the switch, with its room kept, so the row never grows while it saves. */}
+            <span className="flex shrink-0 items-center gap-4">
+              <span
+                role="status"
+                className={`flex w-24 items-center justify-end gap-2 text-small font-semi-bold ${state === "saved" ? "text-success-ink" : "text-ink"}`}>
+                {state === "saving" ? <Spinner label="" /> : null}
+                {state === "saved" ? <IconSuccess className="size-4" /> : null}
+                {state === "saving" ? row.saving : null}
+                {state === "saved" ? row.saved : null}
+              </span>
+              <Switch
+                id={id}
+                defaultChecked={setting.isOn}
+                aria-describedby={`${id}-line`}
+                onCheckedChange={() => save(setting.key)}
+              />
+            </span>
+          </ScreenRow>
         );
       })}
-    </ul>
+    </ScreenList>
   );
 };
 
-// Places of the sample tool that wait, each built from the parts of the design system: a list
-// that loads, a search that looks and a row that saves. Each is one case: its name, its code
-// and its sentence, then the place on a stage of its own under them.
+// Places of the sample tool that wait, each built from the parts of the design system: a search
+// that looks and a row that saves. A list that loads for the first time takes the Skeleton.
+// Each is one row: its example on top, then its name, its sentence and its code.
 export const SpinnerPlaces = function SpinnerPlaces() {
   return (
     <Section
       id="places"
       title="Places"
-      text="Places of the sample tool that wait for an answer. The spinner stands where the answer will appear, and words say what is coming.">
+      text="Places of the sample tool that wait for an answer. The spinner stands where the answer will appear, and words say what is coming. A list that loads for the first time takes the Skeleton.">
       <ul className="dash-between">
-        <StageCase
-          name={list.name}
-          description={list.description}
-          code={list.code}
-          isPicture>
-          <LoadingList />
-        </StageCase>
-        <StageCase
+        <Row
+          width="full"
           name={search.name}
           description={search.description}
           code={search.code}>
           <LookingSearch />
-        </StageCase>
-        <StageCase
-          width="large"
+        </Row>
+        <Row
+          width="full"
           name={row.name}
           description={row.description}
           code={row.code}>
           <SavingRow />
-        </StageCase>
+        </Row>
       </ul>
     </Section>
   );

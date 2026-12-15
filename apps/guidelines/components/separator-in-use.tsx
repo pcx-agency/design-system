@@ -4,7 +4,7 @@ import { Fragment } from "react";
 
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
-import { ScreenHead } from "./screen";
+import { RowWords, ScreenHead } from "./screen";
 import { Section } from "./section";
 import { separatorSteps } from "./separator-data";
 
@@ -30,10 +30,7 @@ export const SeparatorInUse = function SeparatorInUse() {
           <Fragment key={step.name}>
             {index > 0 && <Separator />}
             <div className="flex items-center justify-between gap-4 py-4">
-              <div className="min-w-0">
-                <p className="text-body text-ink">{step.name}</p>
-                <p className="mt-1 text-small text-muted-ink">{step.detail}</p>
-              </div>
+              <RowWords name={step.name} detail={step.detail} />
               <Badge point>{step.state}</Badge>
             </div>
           </Fragment>

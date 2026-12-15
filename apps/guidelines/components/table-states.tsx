@@ -93,7 +93,7 @@ export const TableStates = function TableStates() {
             key={state.key}
             className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto] items-center gap-x-8 gap-y-1 py-5 last:pb-0 max-narrow:grid-cols-1">
             <h3 className="text-heading text-ink">{state.name}</h3>
-            <p className="text-body text-pretty text-muted-ink">
+            <p className="text-reading text-pretty text-muted-ink">
               {state.description}
             </p>
             <div className="flex max-narrow:-ml-2">

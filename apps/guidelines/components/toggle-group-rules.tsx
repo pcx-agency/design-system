@@ -5,9 +5,9 @@ import { RuleList } from "./rule-list";
 import { Section } from "./section";
 import { insidePill } from "./toggle-group-data";
 
-// Only rules the toggle group already follows. The owner sets the rules.
+// The rules of the toggle group, in words.
 const rules = [
-  "The group sets the look and the color of all its items.",
+  "The group sets the look and the color of all its items, so each is set once, on the group.",
   `A row of items is ${measures.height} pixels high, the height of the Button. In the pill look an item is ${insidePill} pixels shorter than its group.`,
   `The corner of a pill group is ${measures.corner} pixels, half the height of a row, in a row and in a column. A column is then a rounded rectangle around its first and last item, never a circle.`,
   "In the outline look the items are joined. A hairline stands between them, never before the first or after the last.",
@@ -16,7 +16,7 @@ const rules = [
   "One item is on at a time by default, and any number with `multiple`.",
   "Its focus outline stays inside the group, so no neighbor and no line hides it.",
   "The group is one stop in the tab order. The left and right arrow keys move along a row, the up and down arrow keys along a column, and Home and End go to the ends. Enter or Space turns an item on or off.",
-  "An item with only an icon needs an `aria-label`, and a group of such items needs a name of its own.",
+  "An item with only an icon needs an `aria-label`, and a group of such items needs a name of its own, because nothing else names them.",
   `On a touch screen an item of a row takes a press within ${measures.touch} pixels high and keeps its own width, so it never covers its neighbor. An item of a column doesn't grow.`,
 ];
 

@@ -1,6 +1,6 @@
 // What the Side bar page says about the side bar. The classes live with the part, and every
 // number comes from its measures. The words are the words of the sample project: its projects,
-// its clients and its settings, in the tool the studio team works in.
+// its clients and its settings, in the tool the team works in.
 
 import { sideBarMeasures as measures } from "@pcx.agency/design-system/measures/side-bar";
 
@@ -22,13 +22,13 @@ export const sideBarLabel = "Studio tool";
 // The project whose pages the windows of the page show.
 export const projectName = studio.name;
 
-// The workspace in the head of the side bar: the studio, with the team under its name.
+// The workspace in the head of the side bar: the team, with the team under its name.
 export const workspace = {
   name: "Studio",
   detail: "Team of three",
 } as const;
 
-// The person in the foot of the side bar: the owner of the studio account, with the role as
+// The person in the foot of the side bar: the owner of the team account, with the role as
 // the second line. No example shows the email address of a person.
 export const [sessionPerson] = avatarPeople;
 
@@ -42,7 +42,6 @@ export type RowSymbol =
   | "website"
   | "store"
   | "web-application"
-  | "phone-application"
   | "coffee-shop"
   | "clinic"
   | "writer"
@@ -73,10 +72,10 @@ export const projectRows: readonly SideBarRow[] = [
   { key: "studio", name: studio.name, mark: "website", count: 6 },
   { key: "coffee", name: coffee.name, mark: "store", count: 2 },
   { key: "clinic", name: clinic.name, mark: "web-application", count: 4 },
-  { key: "travel", name: travel.name, mark: "phone-application", count: 8 },
+  { key: "travel", name: travel.name, mark: "web-application", count: 8 },
 ];
 
-// The clients of the team, one for each project after the studio's own.
+// The clients of the team, one for each project after the team's own.
 export const clientRows: readonly SideBarRow[] = [
   { key: "coffee-client", name: "Corner coffee shop", mark: "coffee-shop" },
   { key: "clinic-client", name: "Family clinic", mark: "clinic" },
@@ -210,8 +209,7 @@ export const collapseWords = {
   always: "Always open",
 } as const;
 
-export type PieceKey =
-  "header" | "groups" | "actions" | "inner" | "user" | "narrowed";
+export type PieceKey = "header" | "groups" | "actions" | "inner" | "user";
 
 export type SideBarPiece = {
   key: PieceKey;
@@ -226,7 +224,7 @@ export const sideBarPieces: readonly SideBarPiece[] = [
     key: "header",
     name: "Header",
     description:
-      "The workspace stands at the head: a tile in Electric Blue, its name and a second line. A press opens the menu of the studio, under the row.",
+      "The workspace stands at the head: a tile in Electric Blue, its name and a second line. A press opens the menu of the team, under the row.",
     code: '<SideBarButton size="large" />',
   },
   {
@@ -256,13 +254,6 @@ export const sideBarPieces: readonly SideBarPiece[] = [
     description:
       "The person stands at the foot of the side bar, with the role under the name. A press opens the menu of the account beside the row.",
     code: "SideBarFooter",
-  },
-  {
-    key: "narrowed",
-    name: "Narrowed to icons",
-    description:
-      "Narrowed, every row is a square of 40 with its icon, and the tile and the person keep their place. Point at an icon to read its name in a hint.",
-    code: 'collapsible="icon"',
   },
 ];
 
@@ -312,7 +303,7 @@ export const sideBarStates: readonly SideBarState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "A row that can't be used yet is half as strong and takes no press, such as the archive of a studio that has archived nothing.",
+      "A row that can't be used yet is half as strong and takes no press, such as the archive of a team that has archived nothing.",
     code: "disabled",
   },
 ];
@@ -339,7 +330,7 @@ const leadsOf = function leadsOf(name: string): string {
 };
 
 const teamRows = [
-  { name: ownerName, detail: "Owner of the studio account", end: "Owner" },
+  { name: ownerName, detail: "Owner of the team account", end: "Owner" },
   { name: editorName, detail: leadsOf(editorName), end: "Editor" },
   { name: nextEditorName, detail: leadsOf(nextEditorName), end: "Editor" },
 ] as const;
@@ -476,7 +467,7 @@ const clientPage = function clientPage(
     key,
     place: groupNames.clients,
     title: name,
-    line: "A client of the studio since spring, with one project running now.",
+    line: "A client of the team since spring, with one project running now.",
     action: "New project",
     rows: [
       { name: project.name, detail: typeName(project.type), end: project.due },
@@ -526,7 +517,7 @@ export const destinations: Record<string, Destination> = {
     key: "general",
     place: groupNames.settings,
     title: "General",
-    line: "The name and the address every client of the studio sees.",
+    line: "The name and the address every client of the team sees.",
     action: projectStory.change.save,
     rows: [
       {
@@ -545,7 +536,7 @@ export const destinations: Record<string, Destination> = {
     key: "team",
     place: groupNames.settings,
     title: "Team",
-    line: "The three people of the studio, and what each of them can change.",
+    line: "The three people of the team, and what each of them can change.",
     action: "Invite",
     rows: teamRows,
   },
@@ -553,7 +544,7 @@ export const destinations: Record<string, Destination> = {
     key: "updates",
     place: groupNames.settings,
     title: "Email updates",
-    line: "What the studio sends to its shared address, and how often it does so.",
+    line: "What the team sends to its shared address, and how often it does so.",
     action: projectStory.change.save,
     rows: projectStory.updates.choices.map((choice) => ({
       name: choice.label,
@@ -583,8 +574,8 @@ export type SettingsPage = {
   rows: readonly { key: string; name: string; detail: string; isOn: boolean }[];
 };
 
-// The pages of the settings of the studio's tool, for the In use section: the account of the
-// person first, then the studio. Each row is a choice a person turns on or off.
+// The pages of the settings of the team's tool, for the In use section: the account of the
+// person first, then the team. Each row is a choice a person turns on or off.
 export const settingsPages: readonly SettingsPage[] = [
   {
     key: "notifications",
@@ -608,7 +599,7 @@ export const settingsPages: readonly SettingsPage[] = [
       },
       {
         key: "invites",
-        name: "People who join the studio",
+        name: "People who join the team",
         detail: "A note when an invited person signs in for the first time",
         isOn: false,
       },
@@ -664,7 +655,7 @@ export const settingsPages: readonly SettingsPage[] = [
     mark: "team",
     group: groupNames.studio,
     title: "Team",
-    line: "What the people of the studio can do in the projects they join.",
+    line: "What the people of the team can do in the projects they join.",
     rows: [
       {
         key: "editors",
@@ -686,13 +677,13 @@ export const settingsPages: readonly SettingsPage[] = [
     mark: "updates",
     group: groupNames.studio,
     title: "Email updates",
-    line: "What the studio sends to its shared address, and how often it does so.",
+    line: "What the team sends to its shared address, and how often it does so.",
     rows: projectStory.updates.choices.map((choice, index) => ({
       key: choice.value,
       name: choice.label,
       detail:
         choice.description === ""
-          ? "Sent once a day, in one email to the studio"
+          ? "Sent once a day, in one email to the team"
           : choice.description,
       isOn: index === 0,
     })),

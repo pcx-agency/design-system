@@ -4,8 +4,7 @@ import { typography } from "@pcx.agency/design-system/typography";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the tabs, so a size is never typed twice. Only rules
-// the tabs already follow. The owner sets the rules.
+// The rules of the tabs, in words.
 export const TabsRules = function TabsRules() {
   const semiBold = typography.weights.find(
     (weight) => weight.key === "semi-bold",

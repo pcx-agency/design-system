@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { Readouts } from "./readout";
 import { Row } from "./row";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import type { CollapseKind } from "./side-bar-data";
 import {
@@ -23,9 +23,9 @@ import { SideBarWindow } from "./side-bar-window";
 // scrolls. On a phone the words of the page wrap onto more lines, so there the window is as
 // tall as its page, and the window that stays open shows its side bar alone.
 const boxes = {
-  offcanvas: "h-119 w-full max-phone:h-auto",
-  icon: "h-119 w-full max-phone:h-auto",
-  none: "h-119 w-full max-phone:w-fit",
+  offcanvas: "h-120 w-full max-phone:h-auto",
+  icon: "h-120 w-full max-phone:h-auto",
+  none: "h-120 w-full max-phone:w-fit",
 } as const;
 
 // The pages of the project of the story, beside the side bar of each window.
@@ -38,10 +38,7 @@ const ProjectPages = function ProjectPages() {
       <ScreenList>
         {projectPages.map((page) => (
           <ScreenRow key={page.name}>
-            <span className="grid min-w-0">
-              <span className="text-body text-ink">{page.name}</span>
-              <span className="text-small text-muted-ink">{page.detail}</span>
-            </span>
+            <RowWords name={page.name} detail={page.detail} />
           </ScreenRow>
         ))}
       </ScreenList>
@@ -63,14 +60,14 @@ const wordsWhenOpen: Record<CollapseKind["key"], string> = {
   none: collapseWords.always,
 };
 
-// The three kinds of side bar, each in a window of the studio's tool with the project of the
+// The three kinds of side bar, each in a window of the team's tool with the project of the
 // story open beside it. The trigger in the bar of a window opens and closes its side bar, and
 // the read-out says what each one does now. Below the tablet width the trigger opens the sheet,
 // and the side bar that can't close keeps its column, so its page leaves the narrow window.
 export const SideBarCollapse = function SideBarCollapse() {
   const [open, setOpen] = useState<Record<CollapseKind["key"], boolean>>({
-    offcanvas: true,
-    icon: true,
+    offcanvas: false,
+    icon: false,
     none: true,
   });
 

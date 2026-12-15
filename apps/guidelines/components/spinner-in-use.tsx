@@ -4,73 +4,79 @@ import { Button } from "@pcx.agency/design-system/components/button";
 import { Spinner } from "@pcx.agency/design-system/components/spinner";
 import { useEffect, useRef, useState } from "react";
 
+import { storyReview } from "./project-story";
 import { Readout } from "./readout";
-import { Facts, ScreenHead } from "./screen";
+import { RowInCheck } from "./review-rows";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
-import { spinnerPublish as publish } from "./spinner-data";
+import { loadingTime } from "./skeleton-data";
 
-type WebsiteState = "draft" | "publishing" | "live";
+const { speed } = storyReview;
 
-// The website of the project in the sample tool, with the button that publishes it. A press
-// starts the wait: the button waits and spins before the word "Publishing", in its full color,
-// and it keeps the focus, so a person on the keyboard stays where they were. The state of the
-// website is read out beside the screen: what is under way, then that the website is live, and
-// a screen reader hears each change once.
+type RunState = "idle" | "running" | "done";
+
+// What the read-out says in each state of the check.
+const stateWords: Record<RunState, string> = {
+  idle: speed.none,
+  running: speed.running,
+  done: "Every page checked",
+};
+
+// The check of speed that the review tool runs over the pages of a store. A press starts the
+// wait: the button waits and spins before the words "Checking the pages", in its full color,
+// and it keeps the focus, so a person on the keyboard stays where they were. The rows keep their
+// place and their height, and each shows its time, its bar and its verdict once the check ends.
+// The state of the check is read out beside the screen, and a screen reader hears each change
+// once.
 export const SpinnerInUse = function SpinnerInUse() {
-  const [state, setState] = useState<WebsiteState>("draft");
+  const [state, setState] = useState<RunState>("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const isBusy = state === "publishing";
+  const isBusy = state === "running";
 
-  // A publish still under way when the page goes is dropped with it.
+  // A check still under way when the page goes is dropped with it.
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const start = function start() {
     if (isBusy) {
       return;
     }
-    setState("publishing");
-    timer.current = setTimeout(() => setState("live"), publish.wait);
+    setState("running");
+    timer.current = setTimeout(() => setState("done"), loadingTime);
   };
-
-  const words = {
-    draft: publish.waiting,
-    publishing: publish.publishing,
-    live: publish.done,
-  }[state];
 
   return (
     <Section
       id="in-use"
       title="In use"
-      isCentered
-      text="The website of a project, ready to go live. A press starts the wait, the button spins while the tool publishes, and the state then says it is done."
+      text="The check of speed over the pages of a store. A press starts the wait, the button spins while the tool checks, and each row then shows the time of its page."
       head={
-        <Readout label={publish.stateTerm} className="mt-7">
-          {words}
+        <Readout label="Check" className="mt-7">
+          {stateWords[state]}
         </Readout>
       }>
-      {/* The screen stands in the middle of the section, as narrow as the examples above it. */}
-      <div className="grid w-full max-w-lg">
-        <ScreenHead
-          title={publish.title}
-          text={state === "live" ? publish.after : publish.before}>
-          <Button type="button" isWaiting={isBusy} onClick={start}>
-            {/* Both words stand in one cell and the one not in use is hidden, the spinner with
-                its word, so the button keeps the width of the longer one and never moves. */}
-            <span className="grid justify-items-center *:col-start-1 *:row-start-1">
-              <span
-                className={`flex items-center gap-2 ${isBusy ? "" : "invisible"}`}>
-                <Spinner label="" />
-                {publish.busy}
-              </span>
-              <span className={isBusy ? "invisible" : ""}>
-                {publish.action}
-              </span>
+      <ScreenHead title={speed.title} text={speed.line}>
+        <Button type="button" size="small" isWaiting={isBusy} onClick={start}>
+          {/* Both words stand in one cell and the one not in use is hidden, the spinner with
+              its words, so the button keeps the width of the longer one and never moves. */}
+          <span className="grid justify-items-center *:col-start-1 *:row-start-1">
+            <span
+              className={`flex items-center gap-1.5 ${isBusy ? "" : "invisible"}`}>
+              <Spinner label="" />
+              {speed.running}
             </span>
-          </Button>
-        </ScreenHead>
-        <Facts hasLineAbove items={publish.facts} />
-      </div>
+            <span className={isBusy ? "invisible" : ""}>{speed.run}</span>
+          </span>
+        </Button>
+      </ScreenHead>
+      <ScreenList>
+        {speed.results.map((result) => (
+          <RowInCheck
+            key={result.key}
+            result={result}
+            isChecked={state === "done"}
+          />
+        ))}
+      </ScreenList>
     </Section>
   );
 };

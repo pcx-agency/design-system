@@ -1,3 +1,4 @@
+import { Button } from "@pcx.agency/design-system/components/button";
 import { Separator } from "@pcx.agency/design-system/components/separator";
 import { Fragment } from "react";
 
@@ -13,7 +14,7 @@ import {
 // Each look in both directions, one row for each look, as two small pieces of the project
 // tool in the middle of the width of the block. The horizontal one stands between the projects
 // of a list. The vertical one stands between the actions of a toolbar under it, and takes the
-// height of that row. The name, the words and the role of the look stand under the two, with
+// height of that row. The name and the words of the look stand under the two, with
 // its code at the end, as on every list of looks.
 export const SeparatorLooks = function SeparatorLooks() {
   return (
@@ -28,12 +29,7 @@ export const SeparatorLooks = function SeparatorLooks() {
             width="full"
             name={look.name}
             description={look.description}
-            code={`variant="${look.key}"`}
-            belowDescription={
-              <p className="mt-2 text-small text-muted-ink">
-                Role: {look.role}
-              </p>
-            }>
+            code={`variant="${look.key}"`}>
             <div className="w-full max-w-xl">
               {separatorProjects.map((project, position) => (
                 <Fragment key={project.name}>
@@ -48,13 +44,15 @@ export const SeparatorLooks = function SeparatorLooks() {
                   </div>
                 </Fragment>
               ))}
-              <div className="mt-6 flex items-stretch gap-5 text-small font-semi-bold text-ink">
+              <div className="mt-6 flex items-stretch gap-3">
                 {separatorActions.map((action, position) => (
                   <Fragment key={action}>
                     {position > 0 && (
                       <Separator orientation="vertical" variant={look.key} />
                     )}
-                    <p>{action}</p>
+                    <Button variant="ghost" color="ink" size="small">
+                      {action}
+                    </Button>
                   </Fragment>
                 ))}
               </div>

@@ -1,33 +1,33 @@
 "use client";
 
 import { Button } from "@pcx.agency/design-system/components/button";
-import {
-  Skeleton,
-  SkeletonGroup,
-} from "@pcx.agency/design-system/components/skeleton";
+import { SkeletonGroup } from "@pcx.agency/design-system/components/skeleton";
 import { useEffect, useRef, useState } from "react";
 
 import { inWords } from "./opening-facts";
-import { storyCounts } from "./project-story";
-import { Readouts } from "./readout";
+import { storyReview } from "./project-story";
+import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { FindingRow, WaitingFindingRow } from "./review-rows";
+import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
-import { loadingTime, projectLines, skeletonDelay } from "./skeleton-data";
-import { ProjectRow, ProjectRowWaiting } from "./skeleton-rows";
+import { loadingTime, skeletonDelay } from "./skeleton-data";
 
-const waiting = "Loading the projects";
+const waiting = "Loading the findings";
 
-// The list of the projects of the studio in the sample tool. The button loads them again. The
-// rows stay for a short moment, as a wait too short to notice shows nothing, then give way to
-// fields of the same size until the rows come back. The rows keep their height, so the button
-// and the list under it never move. The fields stand in a group with the words "Loading the
-// projects", so a screen reader says one thing, once. The read-out counts the loads that ended,
-// so it never says the word of the group again, and names the project opened last.
+// The four findings of a review that lose the most orders.
+const shown = storyReview.findings.slice(0, 4);
+
+// The latest findings of a review in the review tool. The button loads them again. The rows
+// stay for a short moment, as a wait too short to notice shows nothing, then each row gives way
+// to fields of its own shape, one for each of its pieces, at the height that piece takes, until
+// the rows come back. So the list keeps its height, and the button and the list never move.
+// The fields stand in a group with the words "Loading the findings", so a screen reader says
+// one thing, once. The read-out counts the loads that ended, so it never says the word of the
+// group again.
 export const SkeletonInUse = function SkeletonInUse() {
   const [isLoading, setIsLoading] = useState(false);
   const [loads, setLoads] = useState(0);
-  const [opened, setOpened] = useState<string>(readoutWords.nothing);
   const timers = useRef<number[]>([]);
 
   const stop = function stop() {
@@ -56,22 +56,15 @@ export const SkeletonInUse = function SkeletonInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The projects load for a moment, and the rows replace the fields where they stand. The list keeps its height from the first moment to the last."
+      text="The findings load for a moment, and each row replaces its fields where they stand. The list keeps its height from the first moment to the last."
       head={
-        <Readouts
-          className="mt-7"
-          items={[
-            {
-              label: "Loads ended",
-              value: loads === 0 ? readoutWords.none : inWords(loads),
-            },
-            { label: "Last opened", value: opened },
-          ]}
-        />
+        <Readout label="Loads ended" className="mt-7">
+          {loads === 0 ? readoutWords.none : inWords(loads)}
+        </Readout>
       }>
       <ScreenHead
-        title="Projects"
-        text={`${inWords(projectLines.length)} of the ${storyCounts.projects.words} projects of the studio, with the person who leads each and the day it is due.`}>
+        title="Latest findings"
+        text="The four findings that lose the most orders, each with its page and its cost.">
         <Button size="small" onClick={load}>
           Load again
         </Button>
@@ -79,31 +72,15 @@ export const SkeletonInUse = function SkeletonInUse() {
       {isLoading ? (
         <SkeletonGroup label={waiting}>
           <ScreenList>
-            {projectLines.map((line) => (
-              <ScreenRow key={line.key}>
-                <ProjectRowWaiting />
-                <Skeleton className="h-8 w-16" />
-              </ScreenRow>
+            {shown.map((finding, index) => (
+              <WaitingFindingRow key={finding.key} index={index} />
             ))}
           </ScreenList>
         </SkeletonGroup>
       ) : (
         <ScreenList>
-          {projectLines.map((line) => (
-            <ScreenRow key={line.key}>
-              <ProjectRow line={line} />
-              <Button
-                variant="ghost"
-                color="ink"
-                size="small"
-                className="w-16"
-                aria-label={`Open ${line.name}`}
-                onClick={() => {
-                  setOpened(line.name);
-                }}>
-                Open
-              </Button>
-            </ScreenRow>
+          {shown.map((finding) => (
+            <FindingRow key={finding.key} finding={finding} />
           ))}
         </ScreenList>
       )}

@@ -10,7 +10,7 @@ import { separatorLooks } from "./separator-data";
 const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Line", detail: `${measures.line}px` },
+  { term: "Line", detail: "Hairline" },
   { term: "Looks", detail: inWords(separatorLooks.length) },
   { term: "Directions", detail: inWords(measures.directions) },
   { term: "Dash", detail: `${measures.dash / 2}px` },
@@ -27,14 +27,12 @@ export const SeparatorOpening = function SeparatorOpening() {
       title="Separator"
       lead={
         <Fragment>
-          A hairline between two things, solid or dashed. It starts from ShadCN,
-          and takes its colors and its weight from{" "}
-          <Highlight>the tokens</Highlight>.
+          A <Highlight>hairline</Highlight> between two things, solid or dashed.
         </Fragment>
       }
       facts={facts}
       figure={
-        <PartFigure caption="The separator on its guides">
+        <PartFigure caption="A short list with its lines">
           <div className="w-72 max-w-full">
             <p className="text-sub-heading text-ink">
               {projectStory.name.value}

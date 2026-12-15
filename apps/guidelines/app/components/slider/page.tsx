@@ -15,7 +15,7 @@ export const metadata: Metadata = metadataFor("/components/slider");
 const links = [
   { id: "colors", name: "Colors" },
   { id: "values", name: "Values" },
-  { id: "statuses", name: "Statuses" },
+  { id: "states", name: "States and statuses" },
   { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
 ];

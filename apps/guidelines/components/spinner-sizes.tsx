@@ -3,6 +3,8 @@ import { Spinner } from "@pcx.agency/design-system/components/spinner";
 import type { FunctionComponent } from "react";
 
 import { inWords } from "./opening-facts";
+import { Row } from "./row";
+import { RowWords, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import {
   moreProjectsWords,
@@ -12,23 +14,15 @@ import {
   spinnerSizes,
 } from "./spinner-data";
 import type { SpinnerSize } from "./spinner-data";
-import { StageCase } from "./stage-case";
 
 // The small size, at the end of a row of files: one file is uploaded, and the other is still on
 // its way, with the spinner before its word.
 const FilesScene = function FilesScene() {
   return (
-    <ul className="w-full dash-between">
+    <ScreenList hasLineAbove={false} className="w-full">
       {spinnerFiles.map((file) => (
-        <li
-          key={file.name}
-          className="flex items-center justify-between gap-6 py-4 first:pt-0 last:pb-0">
-          <div className="min-w-0">
-            <p className="truncate text-body font-semi-bold text-ink">
-              {file.name}
-            </p>
-            <p className="text-small text-muted-ink">{file.line}</p>
-          </div>
+        <ScreenRow key={file.name} align="baseline">
+          <RowWords name={file.name} detail={file.line} />
           <p
             className={`flex shrink-0 items-center gap-2 text-small font-semi-bold ${file.isWaiting ? "text-ink" : "text-success-ink"}`}>
             {file.isWaiting ? (
@@ -38,9 +32,9 @@ const FilesScene = function FilesScene() {
             )}
             {file.end}
           </p>
-        </li>
+        </ScreenRow>
       ))}
-    </ul>
+    </ScreenList>
   );
 };
 
@@ -48,16 +42,14 @@ const FilesScene = function FilesScene() {
 const MoreProjectsScene = function MoreProjectsScene() {
   return (
     <div className="w-full">
-      <ul className="dash-between">
+      <ScreenList hasLineAbove={false}>
         {spinnerProjectRows.map((project) => (
-          <li
-            key={project.name}
-            className="flex items-baseline justify-between gap-6 py-4 first:pt-0">
-            <p className="text-body font-semi-bold text-ink">{project.name}</p>
+          <ScreenRow key={project.name} align="baseline">
+            <p className="text-body text-ink">{project.name}</p>
             <p className="text-small text-muted-ink">{project.due}</p>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
       <p className="flex items-center justify-center gap-3 dash-top pt-5 text-body text-muted-ink">
         <Spinner label="" className="size-5 text-ink" />
         {moreProjectsWords}
@@ -74,7 +66,7 @@ const OpeningScene = function OpeningScene() {
         <Spinner label="" className="size-6" />
         {spinnerOpeningProject.title}
       </p>
-      <p className="mt-1 pl-9 text-body text-pretty text-muted-ink">
+      <p className="mt-1 pl-9 text-reading text-pretty text-muted-ink">
         {spinnerOpeningProject.line}
       </p>
     </div>
@@ -87,10 +79,10 @@ const scenes: Record<SpinnerSize["key"], FunctionComponent> = {
   large: OpeningScene,
 };
 
-// The spinner at each size, one case for each: its name, its size and its sentence, then the
-// place it suits on a stage under them, beside the style of words of that place, so the sizes
-// are seen at work. The words say what is under way, so each spinner has an empty label and a
-// screen reader hears the words once. Each example is a picture.
+// The spinner at each size, one row for each: the place it suits above its name, its size and
+// its sentence, beside the style of words of that place, so the sizes are seen at work. The
+// words say what is under way, so each spinner has an empty label and a screen reader hears the
+// words once. Each example is a picture.
 export const SpinnerSizes = function SpinnerSizes() {
   return (
     <Section
@@ -101,15 +93,16 @@ export const SpinnerSizes = function SpinnerSizes() {
         {spinnerSizes.map((size) => {
           const Scene = scenes[size.key];
           return (
-            <StageCase
+            <Row
               key={size.key}
+              width="full"
               name={size.name}
               description={size.description}
               value={`${size.height}px`}
               code={`className="${size.className}"`}
               isPicture>
               <Scene />
-            </StageCase>
+            </Row>
           );
         })}
       </ul>

@@ -120,13 +120,6 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
     values: ["grid-cols-[minmax(0,1fr)_auto]"],
   },
   {
-    file: "components/spinner-places.tsx",
-    values: [
-      "grid-cols-[minmax(0,1fr)_auto_auto]",
-      "max-narrow:grid-cols-[minmax(0,1fr)_auto]",
-    ],
-  },
-  {
     file: "components/table-states.tsx",
     values: ["grid-cols-[minmax(0,10rem)_minmax(0,1fr)_auto]"],
   },

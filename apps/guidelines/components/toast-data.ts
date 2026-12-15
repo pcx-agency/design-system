@@ -57,10 +57,9 @@ export type ToastMoment = {
 export const statusesWords = {
   title: projectName,
   line: "What the team does on the project this week, one step at a time.",
-  hint: "Each toast of this screen comes in here, at its bottom corner.",
   name: "Four statuses and a promise",
   description:
-    "Each status takes its sign in a tile of its own color, and a screen reader hears its word. A promise waits with the spinner in a tile of Electric Blue.",
+    "Each status takes its mark in a tile of its own color, and a screen reader hears its word. A promise waits with the spinner in a tile of Electric Blue.",
   code: "toast.success",
   moments: [
     {
@@ -88,7 +87,7 @@ export const statusesWords = {
     {
       key: "warning",
       name: "Photos of the team",
-      line: "Large pictures of the studio, taken for the About page.",
+      line: "Large pictures of the team, taken for the About page.",
       send: "Upload the photos",
       toast: {
         status: "warning",
@@ -133,7 +132,6 @@ export const pagesToPublish = {
   title: "Pages of the website",
   line: `The ${storyCounts.pages.words} pages of ${projectName}, written and checked by the team.`,
   publish: "Publish all",
-  hint: `The ${storyCounts.pages.words} toasts come in here, one over the other, as each page goes live.`,
   draft: "Draft",
   live: "Live",
   name: "Several toasts at once",
@@ -150,12 +148,12 @@ export const pagesToPublish = {
     {
       key: "about",
       name: studioPages.about.name,
-      line: "The story of the studio and its team.",
+      line: "The story of the team and its people.",
     },
     {
       key: "work",
       name: studioPages.work.name,
-      line: "The past projects of the studio.",
+      line: "The past projects of the team.",
     },
     {
       key: "contact",
@@ -179,10 +177,9 @@ export const toastForPage = function toastForPage(
 // The list of projects of the example with an action, and the toasts of an archive.
 export const archiveWords = {
   title: "Projects",
-  line: "Every project of the studio, the one due first at the top.",
+  line: "Every project of the team, the one due first at the top.",
   projects: [studio, coffee, clinic],
   archive: "Archive",
-  hint: "The toast of an archive comes in here, and it waits for Undo.",
   name: "Undo",
   description:
     "A toast with an action never closes on its own, because a person may need longer to reach it. Undo brings the project back.",
@@ -259,9 +256,8 @@ const { contact, team } = projectStory;
 // The settings screen of the section in use.
 export const settingsWords = {
   title: "Project settings",
-  line: `Who hears about ${projectName}, and how many people of the studio work on it.`,
+  line: `Who hears about ${projectName}, and how many people of the team work on it.`,
   save: "Save settings",
-  hint: "One toast comes in here while the tool saves, and it says how the save went.",
   fields: [
     {
       key: "contact",
@@ -278,7 +274,7 @@ export const settingsWords = {
       value: String(team.value),
     },
   ],
-  // The most people a team can have: everyone at the studio.
+  // The most people a team can have: everyone in the team.
   most: team.value,
   loading: {
     title: "Saving the settings",
@@ -286,7 +282,7 @@ export const settingsWords = {
   },
   error: {
     title: "Settings not saved",
-    description: `Only ${team.words} people work at the studio, so the team can't be any larger.`,
+    description: `Only ${team.words} people work in the team, so it can't be any larger.`,
   },
   readout: "Last saved",
 } as const;
@@ -298,3 +294,30 @@ export const settingsSaved = function settingsSaved(address: string) {
     description: `Every update on ${projectName} now goes to ${address}, once a week.`,
   };
 };
+
+// The toasts held at first in the screen of the statuses, as an open column: one for each status.
+export const statusesHeld: readonly ToastInExample[] = statusesWords.moments
+  .filter((moment) => moment.key !== "loading")
+  .map((moment) => moment.toast);
+
+// The toasts held at first in the screen of the stack, as the closed stack: one for each page.
+export const pagesHeld: readonly ToastInExample[] = pagesToPublish.pages.map(
+  (page) => toastForPage(page.name),
+);
+
+// The toast held at first in the screen with an action: the archive of a project, with Undo.
+export const archiveHeld: readonly ToastInExample[] = [
+  {
+    ...archiveWords.toast(studio.name),
+    action: { label: archiveWords.undo, onClick: () => undefined },
+  },
+];
+
+// The toast held at first in the screen in use: the settings, while the tool saves them.
+export const settingsHeld: readonly ToastInExample[] = [
+  {
+    status: "waiting",
+    title: settingsWords.loading.title,
+    description: settingsWords.loading.description,
+  },
+];

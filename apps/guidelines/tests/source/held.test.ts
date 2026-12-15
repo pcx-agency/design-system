@@ -56,4 +56,15 @@ test("a held row draws the highlighted field and the washes the parts give their
   ]) {
     assert.doesNotMatch(sourceText(file), /bg-ink\/(?:6|10|16)\b/, file);
   }
+  for (const file of [
+    "components/toggle-states.tsx",
+    "components/hint-beside.tsx",
+    "components/hint-states.tsx",
+    "components/pop-up-beside.tsx",
+    "components/pop-up-states.tsx",
+    "components/pagination-states.tsx",
+    "components/focus-held.ts",
+  ]) {
+    assert.doesNotMatch(sourceText(file), /bg-[^ ]*\/(?:6|10|16)\b/, file);
+  }
 });

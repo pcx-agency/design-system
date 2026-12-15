@@ -43,7 +43,7 @@ type PropsForSideBarWindow = {
 };
 
 // A box of fixed height with a line and the corner of a control, which plays the window of the
-// studio's tool: the side bar at its left, and the page beside it, under a bar that holds the
+// team's tool: the side bar at its left, and the page beside it, under a bar that holds the
 // trigger and the trail of the page, drawn by the Trail: the group as a link, then the page. The
 // page scrolls inside the box. The page of these guidelines has its own `main`, so the inset is a
 // `div` here. Every window of the page stands in one of these.

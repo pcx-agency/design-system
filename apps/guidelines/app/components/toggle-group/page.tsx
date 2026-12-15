@@ -8,12 +8,14 @@ import { ToggleGroupInUse } from "../../../components/toggle-group-in-use";
 import { ToggleGroupLooks } from "../../../components/toggle-group-looks";
 import { ToggleGroupOpening } from "../../../components/toggle-group-opening";
 import { ToggleGroupRules } from "../../../components/toggle-group-rules";
+import { ToggleGroupStates } from "../../../components/toggle-group-states";
 
 export const metadata: Metadata = metadataFor("/components/toggle-group");
 
 const links = [
   { id: "looks", name: "Looks" },
   { id: "choice", name: "Choice" },
+  { id: "states", name: "States" },
   { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
 ];
@@ -25,6 +27,7 @@ const ToggleGroupPage = function ToggleGroupPage() {
       <Band />
       <ToggleGroupLooks />
       <ToggleGroupChoice />
+      <ToggleGroupStates />
       <ToggleGroupInUse />
       <ToggleGroupRules />
     </PageFrame>

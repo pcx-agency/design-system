@@ -2,18 +2,17 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@pcx.agency/design-system/components/toggle-group";
-import { toggleGroupMeasures as measures } from "@pcx.agency/design-system/measures/toggle-group";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { toggleGroupColors, toggleGroupLooks } from "./toggle-group-data";
 
 const facts = [
+  { term: "Parts", detail: "Two" },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: inWords(toggleGroupColors.length) },
   { term: "Looks", detail: inWords(toggleGroupLooks.length) },
-  { term: "Height", detail: `${measures.height}px` },
   { term: "Choice", detail: "One or many" },
 ];
 
@@ -24,7 +23,7 @@ export const ToggleGroupOpening = function ToggleGroupOpening() {
       lead="Toggles that belong together, with one choice or many. The group sets the look for all of its items."
       facts={facts}
       figure={
-        <PartFigure caption="The toggle group on its guides">
+        <PartFigure caption="Week, chosen">
           <ToggleGroup defaultValue={["week"]} aria-label="Range">
             <ToggleGroupItem value="day">Day</ToggleGroupItem>
             <ToggleGroupItem value="week">Week</ToggleGroupItem>

@@ -146,7 +146,7 @@ export const RowCount = function RowCount({ count }: PropsForRowCount) {
   );
 };
 
-// The tile of the studio: the mark of shapes in a square Avatar in Electric Blue, whose line
+// The tile of the team: the mark of shapes in a square Avatar in Electric Blue, whose line
 // and mark take the ink of that blue, as a tile in a brand color does.
 export const StudioTile = function StudioTile() {
   return (
@@ -160,7 +160,7 @@ type PropsForMenuRows = {
   onAction?: (key: string) => void;
 };
 
-// The rows of the menu of the studio, in the head of the side bar.
+// The rows of the menu of the team, in the head of the side bar.
 export const WorkspaceMenuRows = function WorkspaceMenuRows({
   onAction,
 }: PropsForMenuRows) {
@@ -191,7 +191,7 @@ type PropsForWorkspaceHead = PropsForMenuRows & {
   className?: string;
 };
 
-// The head of the side bar: the studio, which opens its menu under the row, as wide as the row.
+// The head of the side bar: the team, which opens its menu under the row, as wide as the row.
 export const WorkspaceHead = function WorkspaceHead({
   onAction,
   className,
@@ -451,7 +451,7 @@ type PropsForSettingsItem = {
 };
 
 // The settings, a row that opens its inner list: the general settings, the team and the email
-// updates of the studio.
+// updates of the team.
 export const SettingsItem = function SettingsItem({
   current,
   isOpen = false,
@@ -501,7 +501,7 @@ type PropsForStudioNavigation = {
   onAction?: (key: string) => void;
 };
 
-// The navigation of the studio's tool, inside a side bar: the studio in the head, the groups in
+// The navigation of the team's tool, inside a side bar: the team in the head, the groups in
 // the body, and the person in the foot. Every example of the page shows this one tool.
 export const StudioNavigation = function StudioNavigation({
   form,

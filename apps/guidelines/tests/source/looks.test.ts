@@ -298,37 +298,13 @@ test("every typed size of text stands on the list, with its reason", () => {
 const numberForStrength =
   /(?<![\w-])(?:bg|text|border|outline|fill|stroke)-[a-z-]+\/(?:10|16|40)(?![\w-])/;
 
-// The copy chips that still show a strength as a number. A visitor reads them, so they change
-// with the single pass before the first release, not with a change that alters no look.
-const shownStrengths: readonly { file: string; code: string }[] = [
-  { file: "components/toggle-states.tsx", code: "hover:bg-ink/10" },
-];
-
 test("no file of the website types a time, an offset or a strength the package names", () => {
-  const shown = function shown(file: string, text: string) {
-    return shownStrengths.some(
-      (known) => known.file === file && known.code === text,
-    );
-  };
-  const strengths = codeStrings
-    .filter(({ file, text }) => !shown(file, text))
-    .flatMap(({ file, line, text }) =>
-      [...text.matchAll(new RegExp(numberForStrength.source, "g"))].map(
-        ([match]) =>
-          `${file}:${line}: "${match}". Write the name of the strength: quiet, strong or line.`,
-      ),
-    );
-  const stale = shownStrengths
-    .filter(
-      ({ file, code }) =>
-        !codeStrings.some(
-          (piece) => piece.file === file && piece.text === code,
-        ),
-    )
-    .map(
-      ({ file, code }) =>
-        `${file}: "${code}" is gone from it. Take it out of shownStrengths in tests/source/looks.test.ts.`,
-    );
+  const strengths = codeStrings.flatMap(({ file, line, text }) =>
+    [...text.matchAll(new RegExp(numberForStrength.source, "g"))].map(
+      ([match]) =>
+        `${file}:${line}: "${match}". Write the name of the strength: quiet, strong or line.`,
+    ),
+  );
   noBreach([
     ...found(
       /(?<![\w-])duration-\d+(?![\w-])/,
@@ -339,6 +315,5 @@ test("no file of the website types a time, an offset or a strength the package n
       "Write outline-offset-focus, the offset of the package.",
     ),
     ...strengths,
-    ...stale,
   ]);
 });

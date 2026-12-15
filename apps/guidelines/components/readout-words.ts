@@ -6,8 +6,6 @@ export const readoutWords = {
   nothing: "Nothing",
   // The same, on the pages whose read-out names a thing saved or reviewed.
   never: "Never",
-  // The words a read-out shows until its part moves to "Never".
-  notYet: "Not yet",
   // The labels of a read-out that names the last thing a person did.
   row: "Last row chosen",
   side: "Last side opened",

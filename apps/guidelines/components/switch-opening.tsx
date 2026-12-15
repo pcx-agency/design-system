@@ -22,7 +22,7 @@ export const OpeningForSwitch = function OpeningForSwitch() {
       lead="A setting that is on or off at once, with no step to save it. It has no label of its own: a label or a field names it."
       facts={facts}
       figure={
-        <PartFigure caption="The switch on its guides, enlarged" isTight>
+        <PartFigure caption="On, enlarged" isTight>
           <span className="grid h-24 w-40 place-items-center">
             <Switch
               className="scale-300"

@@ -12,6 +12,7 @@ import { readoutWords } from "./readout-words";
 import { ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 import {
+  settingsHeld,
   settingsSaved,
   settingsWords as words,
   waitForWork,
@@ -20,14 +21,15 @@ import { ToastScreen } from "./toast-held";
 
 // The settings screen of the project in the sample tool. "Save settings" sends one toast that
 // waits with the spinner while the tool saves, then turns into a success that names the
-// address it saved, or into an error when the team is larger than the studio. The button waits
+// address it saved, or into an error when the team is larger than three. The button waits
 // while the tool saves and keeps the focus, so a second press sends nothing. The address saved
 // last is read out beside the screen.
 export const ToastInUse = function ToastInUse() {
   const identity = useId();
   const toasterId = `${identity}-toasts`;
   const [isSaving, setIsSaving] = useState(false);
-  const [saved, setSaved] = useState<string>(readoutWords.notYet);
+  const [isHeld, setIsHeld] = useState(true);
+  const [saved, setSaved] = useState<string>(readoutWords.never);
 
   const save = function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,6 +40,7 @@ export const ToastInUse = function ToastInUse() {
     const address = String(form.get("contact"));
     const isTooLarge = Number(form.get("team")) > words.most;
     setIsSaving(true);
+    setIsHeld(false);
     const work = new Promise<string>((resolve, reject) => {
       setTimeout(() => {
         if (isTooLarge) {
@@ -79,7 +82,8 @@ export const ToastInUse = function ToastInUse() {
         id={toasterId}
         label="Toasts of the settings"
         room="h-36 max-phone:h-48"
-        hint={words.hint}>
+        held={settingsHeld}
+        isHeld={isHeld}>
         <form className="grid" onSubmit={save}>
           <ScreenHead title={words.title} text={words.line}>
             <Button type="submit" size="small" isWaiting={isSaving}>

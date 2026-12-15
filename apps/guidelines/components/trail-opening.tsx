@@ -21,7 +21,7 @@ export const OpeningForTrail = function OpeningForTrail() {
       lead="The pages above the current one, as a row of links. It is plain markup: a named navigation, an ordered list and real links, with the current page marked."
       facts={facts}
       figure={
-        <PartFigure caption="The trail on its guides">
+        <PartFigure caption="Steps to the team page">
           <ShownSteps steps={stepsForTrail.slice(1)} label="Where you are" />
         </PartFigure>
       }

@@ -73,7 +73,7 @@ export const toggleGroupLooks: readonly ToggleGroupLook[] = [
     key: "pill",
     name: "Pill",
     description:
-      "Pills inside one rounded line in its own color, in the shape of the switch of the website. The letters stay quiet until the pointer reaches them.",
+      "Pills inside one rounded line in its own color. The letters stay quiet until the pointer reaches them.",
     moments: [
       { ...range, color: "ink" },
       { ...view, color: "electric-blue" },
