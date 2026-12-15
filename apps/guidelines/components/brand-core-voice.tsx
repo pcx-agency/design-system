@@ -162,7 +162,7 @@ export const CoreVoice = function CoreVoice() {
   return (
     <section id="voice" className="rule" aria-labelledby="voice-title">
       <WideHead id="voice" title="Voice">
-        <p className="mt-9 max-w-[14em] text-[clamp(34px,5.4vw,80px)] leading-[1.12] font-extra-bold tracking-[-0.05em] text-ink max-tablet:mt-7">
+        <p className="mt-9 max-w-[14em] text-[clamp(34px,5.4vw,80px)] leading-[1.12] font-extra-bold tracking-headline text-ink max-tablet:mt-7">
           PCX speaks like a{" "}
           <MarkerPhrase
             color="deep-tech-purple"
@@ -197,7 +197,7 @@ export const CoreVoice = function CoreVoice() {
             </div>
             <blockquote className="my-auto">
               <p
-                className={`max-w-[26em] font-bold tracking-[-0.035em] text-pretty text-ink ${tone.size}`}>
+                className={`max-w-measure-short font-bold tracking-[-0.035em] text-pretty text-ink ${tone.size}`}>
                 “{tone.before}
                 <MarkerPhrase
                   color={tone.color}

@@ -88,7 +88,7 @@ export const CoreOrigin = function CoreOrigin() {
           </p>
         </div>
         <div className="flex items-end border-l border-line px-frame-padding pt-9 pb-11 max-tablet:border-l-0 max-tablet:pt-7">
-          <p className="max-w-[26em] text-heading leading-[1.6] text-pretty text-ink">
+          <p className="max-w-measure-short text-heading leading-[1.6] text-pretty text-ink">
             PalestinianCauses began on 20 December 2024 as an initiative to{" "}
             <MarkerPhrase
               color="deep-tech-purple"
@@ -110,11 +110,11 @@ export const CoreOrigin = function CoreOrigin() {
                   {work.kind}
                 </Badge>
               </p>
-              <h3 className="mt-6 -ml-[0.04em] max-w-[10em] text-[clamp(34px,4.2vw,62px)] leading-[0.98] font-extra-bold tracking-[-0.05em] text-balance text-ink">
+              <h3 className="mt-6 -ml-[0.04em] max-w-[10em] text-[clamp(34px,4.2vw,62px)] leading-[0.98] font-extra-bold tracking-headline text-balance text-ink">
                 {work.name}
               </h3>
             </div>
-            <p className="mt-auto max-w-[28em] text-lead leading-[1.8] text-pretty text-muted-ink">
+            <p className="mt-auto max-w-[28em] text-lead leading-marked text-pretty text-muted-ink">
               {work.before}
               <span className="font-semi-bold">
                 <MarkerPhrase
@@ -178,7 +178,7 @@ export const CoreOrigin = function CoreOrigin() {
           </p>
         </div>
         <div className="flex items-end border-l border-line px-frame-padding pt-9 pb-11 max-tablet:border-l-0 max-tablet:pt-7">
-          <p className="max-w-[26em] text-heading leading-[1.6] text-pretty text-ink">
+          <p className="max-w-measure-short text-heading leading-[1.6] text-pretty text-ink">
             PalestinianCauses continues as a project under PCX, and{" "}
             {writers[0].first} and {writers[1].first} now write, translate and
             proofread PCX’s words. PCX reviews, builds, and re-engineers

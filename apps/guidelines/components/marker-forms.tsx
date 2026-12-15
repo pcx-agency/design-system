@@ -28,13 +28,13 @@ const roomOf: Record<MarkerForm, string> = {
 // Each form in the type it is made for: a sentence, a large name, and large letters.
 const specimens: Record<MarkerForm, ReactNode> = {
   running: (
-    <p className="max-w-[22em] text-lead leading-[1.8] text-pretty text-ink">
+    <p className="max-w-[22em] text-lead leading-marked text-pretty text-ink">
       The {studio.name} is{" "}
       <MarkerPhrase color="electric-blue" marked={about} after="." />
     </p>
   ),
   tight: (
-    <p className="text-[clamp(34px,4.6vw,62px)] font-extra-bold tracking-[-0.05em] text-ink">
+    <p className="text-[clamp(34px,4.6vw,62px)] font-extra-bold tracking-headline text-ink">
       <Marker color="deep-tech-purple" form="tight">
         {studio.name}
       </Marker>
@@ -85,7 +85,7 @@ export const MarkerForms = function MarkerForms() {
           name="Phrase"
           description={`Marked words with the text that follows them. A full stop, a comma, a colon, a semicolon, a question mark or an exclamation mark stands tight against the marker, with no space, and never starts a line of its own.`}
           code="MarkerPhrase">
-          <p className="max-w-[22em] text-lead leading-[1.8] text-pretty text-ink">
+          <p className="max-w-[22em] text-lead leading-marked text-pretty text-ink">
             The {studio.name} is{" "}
             <MarkerPhrase
               color="innovation-yellow"

@@ -61,11 +61,11 @@ export const CoreValues = function CoreValues() {
             key={value.name}
             className={`flex min-h-105 flex-col justify-between gap-14 border-line px-frame-padding pt-8 pb-10 max-tablet:min-h-85 max-phone:min-h-0 max-phone:gap-10 ${borders[index] ?? ""}`}>
             <div>
-              <h3 className="-ml-[0.04em] max-w-[10em] text-[clamp(34px,4.6vw,68px)] leading-[0.96] font-extra-bold tracking-[-0.05em] text-balance text-ink">
+              <h3 className="-ml-[0.04em] max-w-[10em] text-[clamp(34px,4.6vw,68px)] leading-[0.96] font-extra-bold tracking-headline text-balance text-ink">
                 {value.name}
               </h3>
             </div>
-            <p className="max-w-[26em] text-lead leading-[1.8] text-pretty text-muted-ink [&_mark]:font-semi-bold">
+            <p className="max-w-measure-short text-lead leading-marked text-pretty text-muted-ink [&_mark]:font-semi-bold">
               {value.before}
               {/* The phrase is a little bolder than the sentence. A short one keeps to one line
                   with its full stop, and a long one breaks, so it never runs out of a narrow

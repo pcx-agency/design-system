@@ -40,7 +40,7 @@ export const TypeMarker = function TypeMarker() {
       <Form
         code='form="running"'
         use="In a sentence. It follows the words over the line breaks.">
-        <p className="max-w-[30em] text-lead leading-[1.8] text-pretty text-ink">
+        <p className="max-w-measure text-lead leading-marked text-pretty text-ink">
           A page says what matters once, and{" "}
           <Marker color="electric-blue">
             marks the few words a reader should keep
@@ -51,7 +51,7 @@ export const TypeMarker = function TypeMarker() {
       <Form
         code='form="tight"'
         use="In display type. One line, a box that hugs the letters.">
-        <p className="text-[clamp(34px,4.6vw,62px)] font-extra-bold tracking-[-0.05em] text-ink">
+        <p className="text-[clamp(34px,4.6vw,62px)] font-extra-bold tracking-headline text-ink">
           <Marker color="deep-tech-purple" form="tight">
             Diagnosis first
           </Marker>
@@ -75,7 +75,7 @@ export const TypeMarker = function TypeMarker() {
       <Form
         code="MarkerPhrase"
         use="The phrase: a full stop or a comma stays on the line of its Marker.">
-        <p className="max-w-[30em] text-lead leading-[1.8] text-pretty text-ink">
+        <p className="max-w-measure text-lead leading-marked text-pretty text-ink">
           Every claim comes with{" "}
           <MarkerPhrase
             color="innovation-yellow"

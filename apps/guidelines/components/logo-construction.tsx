@@ -462,7 +462,7 @@ export const LogoConstruction = function LogoConstruction() {
                 <p className="text-sub-heading text-ink">{part.term}</p>
                 <p className="label">{part.detail}</p>
               </div>
-              <p className="mt-2 max-w-[30em] text-reading text-pretty text-muted-ink">
+              <p className="mt-2 max-w-measure text-reading text-pretty text-muted-ink">
                 {part.text}
               </p>
             </div>

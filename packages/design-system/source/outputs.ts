@@ -50,12 +50,15 @@ import type { Color, Group } from "./tokens.ts";
 import {
   families,
   familyCss,
+  leadings,
   letterSpacingCss,
   letterSpacingEm,
   lineHeightCss,
   lineHeightPixels,
+  typeMeasures,
   sizeCss,
   textStyles,
+  trackings,
   typographyDocument,
   weights,
 } from "./typography.ts";
@@ -343,6 +346,15 @@ const typographyCss = function typographyCss(): string[] {
       `  ${name}--letter-spacing: ${letterSpacingCss(style)};`,
       `  ${name}--font-weight: var(--font-weight-${style.weight});`,
     );
+  }
+  // The measures of a line, the line height and the letter spacing beside the styles, each a
+  // utility of Tailwind, such as max-w-measure, leading-marked and tracking-headline.
+  for (const value of [
+    ...typeMeasures(document),
+    ...leadings(document),
+    ...trackings(document),
+  ]) {
+    lines.push(`  ${value.variable}: ${value.css};`);
   }
   lines.push("}");
   // Tailwind gives a text utility no family, so a style in another family than the page adds it
@@ -799,6 +811,9 @@ export const typographyData = function typographyData() {
         letterSpacing: letterSpacingCss(style),
       },
     })),
+    measures: typeMeasures(document),
+    leadings: leadings(document),
+    trackings: trackings(document),
   };
 };
 

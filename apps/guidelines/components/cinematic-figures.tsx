@@ -54,7 +54,7 @@ export const ShotsInRows = function ShotsInRows({
               {figure.name}
             </span>
             {figure.text === undefined ? null : (
-              <span className="mx-auto mt-1 block max-w-[30em] text-reading text-pretty text-muted-ink">
+              <span className="mx-auto mt-1 block max-w-measure text-reading text-pretty text-muted-ink">
                 {figure.text}
               </span>
             )}

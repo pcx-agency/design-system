@@ -57,7 +57,7 @@ export const InDialogForCommand = function InDialogForCommand() {
           <IconSearch data-icon="inline-start" />
           {dialogWords.button}
         </Button>
-        <p className="max-w-[26em] text-body text-pretty text-muted-ink">
+        <p className="max-w-measure-short text-body text-pretty text-muted-ink">
           {dialogWords.line}
         </p>
         <Readout label={dialogWords.readout} className="mt-4 w-full text-start">

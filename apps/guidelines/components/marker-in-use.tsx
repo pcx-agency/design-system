@@ -14,7 +14,7 @@ export const MarkerInUse = function MarkerInUse() {
       title="In use"
       text="The weekly summary of a project. One marker holds the words the client must act on, and the rest of the paragraph stays plain.">
       <ScreenHead title={summary.title} text={summary.line} />
-      <p className="mt-6 max-w-[34em] text-lead leading-[1.8] text-pretty text-ink">
+      <p className="mt-6 max-w-[34em] text-lead leading-marked text-pretty text-ink">
         {summary.before}
         <MarkerPhrase
           color="electric-blue"

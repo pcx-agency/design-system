@@ -62,7 +62,7 @@ export const TypeInUse = function TypeInUse() {
         </h3>
       </Part>
       <Part style="lead" space="mt-4">
-        <p className="max-w-[30em] text-lead text-muted-ink">
+        <p className="max-w-measure text-lead text-muted-ink">
           A page opens with one sentence, set larger, that says what the page
           holds.
         </p>

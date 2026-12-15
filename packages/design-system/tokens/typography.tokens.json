@@ -1,5 +1,5 @@
 {
-  "$description": "Typography: the two families, the weights the system uses and the text styles. Written by hand. Line heights are ratios, as the format asks; the generator sets each in whole pixels, the ratio times the size, rounded. Letter spacing is held in pixels at the largest size of a style; the generator turns it into em, so it scales with the size.",
+  "$description": "Typography: the two families, the weights the system uses and the text styles. Written by hand. Line heights are ratios, as the format asks; the generator sets each in whole pixels, the ratio times the size, rounded. Letter spacing is held in pixels at the largest size of a style; the generator turns it into em, so it scales with the size. Beside the styles stand the measures of a line, one line height and one letter spacing, each in a unit of its own type, so it follows the size of the words it sets.",
   "font": {
     "family": {
       "$type": "fontFamily",
@@ -180,6 +180,58 @@
         "lineHeight": 1.42
       },
       "$extensions": { "agency.pcx.design-system": { "name": "Code" } }
+    }
+  },
+  "measure": {
+    "$type": "number",
+    "$description": "The longest a line of words runs, in em of its own type, so the line follows the size of the words. The generator sets each in em, as a utility of the width of a box.",
+    "reading": {
+      "$description": "A lead, or a note under a title or a figure.",
+      "$value": 30,
+      "$extensions": {
+        "agency.pcx.design-system": {
+          "name": "Reading",
+          "utility": "max-w-measure"
+        }
+      }
+    },
+    "short": {
+      "$description": "A shorter line: a statement set large, or a lead beside a picture or in a dialog.",
+      "$value": 26,
+      "$extensions": {
+        "agency.pcx.design-system": {
+          "name": "Short",
+          "utility": "max-w-measure-short"
+        }
+      }
+    }
+  },
+  "leading": {
+    "$type": "number",
+    "$description": "A line height beside the text styles, as a ratio of the size of the words.",
+    "marked": {
+      "$description": "A paragraph a Marker marks: room between the lines, so each mark stands clear of the line above and the line below.",
+      "$value": 1.8,
+      "$extensions": {
+        "agency.pcx.design-system": {
+          "name": "Marked",
+          "utility": "leading-marked"
+        }
+      }
+    }
+  },
+  "tracking": {
+    "$type": "number",
+    "$description": "A letter spacing beside the text styles, in em of its own type, so it follows the size of the words. The generator sets it in em.",
+    "headline": {
+      "$description": "Words set large in extra bold at a fluid size of their own, beside the type scale, such as a statement of the brand core.",
+      "$value": -0.05,
+      "$extensions": {
+        "agency.pcx.design-system": {
+          "name": "Headline",
+          "utility": "tracking-headline"
+        }
+      }
     }
   }
 }

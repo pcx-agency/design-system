@@ -16,7 +16,7 @@ export const IllustrationInUse = function IllustrationInUse() {
           <div className="@container max-w-130">
             <h3 className="text-display text-ink">Built to Perform</h3>
           </div>
-          <p className="mt-8 max-w-[26em] text-lead text-muted-ink">
+          <p className="mt-8 max-w-measure-short text-lead text-muted-ink">
             A service from PCX that builds or re-engineers a website from its
             foundation, so it holds up on every phone as the business grows.
           </p>

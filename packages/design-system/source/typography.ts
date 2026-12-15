@@ -140,6 +140,71 @@ const genericFamilies = new Set([
   "ui-monospace",
 ]);
 
+// A value of type beside the text styles, in a unit of its own type: a measure of a line, a line
+// height or a letter spacing. Its utility sets it, and its variable holds it in the theme.
+export type TypeValue = {
+  key: string;
+  name: string;
+  description: string;
+  value: number;
+  utility: string;
+  variable: string;
+  css: string;
+};
+
+// Each kind of value: its group in the token file, the start of its utility, the start of its
+// variable in the theme of Tailwind, and the unit it is written in.
+const typeValueKinds = {
+  measure: { utility: "max-w-", variable: "--container-", unit: "em" },
+  leading: { utility: "leading-", variable: "--leading-", unit: "" },
+  tracking: { utility: "tracking-", variable: "--tracking-", unit: "em" },
+} as const;
+
+const typeValues = function typeValues(
+  document: Group,
+  kind: keyof typeof typeValueKinds,
+): TypeValue[] {
+  const { utility: start, variable, unit } = typeValueKinds[kind];
+  return childrenOf(groupAt(document, kind)).map(([key, token]) => {
+    const path = `${kind}.${key}`;
+    const value = resolveValue(document, path);
+    if (typeof value !== "number") {
+      throw new Error(`${path} must be a number.`);
+    }
+    const extension = extensionOf(token);
+    const { utility } = extension;
+    if (typeof utility !== "string" || !utility.startsWith(start)) {
+      throw new Error(`${path} must name a utility that starts with ${start}.`);
+    }
+    return {
+      key,
+      name: typeof extension.name === "string" ? extension.name : key,
+      description: String(token.$description ?? ""),
+      value,
+      utility,
+      variable: `${variable}${utility.slice(start.length)}`,
+      css: `${value}${unit}`,
+    };
+  });
+};
+
+// The measures of a line, in em of the type, such as max-w-measure.
+export const typeMeasures = function typeMeasures(
+  document: Group,
+): TypeValue[] {
+  return typeValues(document, "measure");
+};
+
+// The line heights beside the text styles, as a ratio, such as leading-marked.
+export const leadings = function leadings(document: Group): TypeValue[] {
+  return typeValues(document, "leading");
+};
+
+// The letter spacings beside the text styles, in em, such as tracking-headline.
+export const trackings = function trackings(document: Group): TypeValue[] {
+  return typeValues(document, "tracking");
+};
+
 export const familyCss = function familyCss(family: Family): string {
   return family.stack
     .map((name) => (genericFamilies.has(name) ? name : `"${name}"`))
