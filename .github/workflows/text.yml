@@ -1,0 +1,41 @@
+name: Text
+
+# An edit of an open pull request's title or body runs the writing and stamp checks on the new
+# text. A full run of the project checks, in checks.yml, waits for a change to the code.
+on:
+  pull_request:
+    types: [edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: text-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  text:
+    name: text
+    if: github.event.pull_request.state == 'open' && (github.event.changes.title != null || github.event.changes.body != null)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Enable pnpm
+        run: corepack enable
+      - name: Install the packages
+        run: pnpm install --frozen-lockfile
+      - name: Check the role stamp
+        env:
+          PCX_BODY: ${{ github.event.pull_request.body }}
+        run: pnpm exec pcx-checks stamp
+      - name: Check the writing
+        env:
+          PCX_TITLE: ${{ github.event.pull_request.title }}
+          PCX_BODY: ${{ github.event.pull_request.body }}
+        run: pnpm exec pcx-checks writing
