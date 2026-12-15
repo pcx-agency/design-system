@@ -1,5 +1,6 @@
 import type { Shot } from "./cinematic-data";
 import { CinematicImage } from "./cinematic-image";
+import { sizesFor } from "./cinematic-sizes";
 
 // The blocks of the Cinematic page that show pictures side by side: a strip that names the block,
 // as the Library of the Illustration page does, then the pictures in a row. Each picture fills
@@ -45,11 +46,7 @@ export const ShotsInRows = function ShotsInRows({
           className="row-span-2 grid grid-rows-subgrid gap-px">
           <CinematicImage
             shot={figure.shot}
-            sizes={
-              columns === "two"
-                ? "(max-width: 640px) 100vw, 50vw"
-                : "(max-width: 960px) 50vw, 34vw"
-            }
+            sizes={sizesFor(columnsFor[columns])}
           />
           <figcaption className="bg-ground px-frame-padding pt-6 pb-8">
             <span
