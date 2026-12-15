@@ -95,3 +95,30 @@ test("token names keep to the format: no braces, no periods, no leading dollar",
     );
   }
 });
+
+// The theme takes out what Tailwind gives by default and the brand doesn't use: its weights, its
+// sizes of text, and its white and black. A class such as font-normal, text-sm or bg-white then
+// draws nothing, so only the weights, the type scale and the colors of the brand stand. Each
+// reset comes before the brand's own values in its block, so those stand.
+test("the theme takes out the weights, the sizes of text, the white and the black of Tailwind", () => {
+  const theme = readFileSync(
+    new URL("generated/theme.css", packageRoot),
+    "utf8",
+  );
+  for (const reset of [
+    "--font-weight-*: initial;",
+    "--text-*: initial;",
+    "--color-white: initial;",
+    "--color-black: initial;",
+  ]) {
+    assert.ok(theme.includes(reset), `The theme lacks ${reset}`);
+  }
+  assert.ok(
+    theme.indexOf("--text-*: initial;") <
+      theme.indexOf("--text-display-large:"),
+  );
+  assert.ok(
+    theme.indexOf("--font-weight-*: initial;") <
+      theme.indexOf("--font-weight-medium:"),
+  );
+});

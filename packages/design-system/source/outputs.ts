@@ -252,6 +252,9 @@ export const themeCss = function themeCss(): string {
       lines.push(`  ${variableFor(`${recipe.key}.${step}`)}: ${scale[step]};`);
     }
   }
+  // White and black are no colors of the brand: the ground and the ink of each theme stand for
+  // them, so a class such as bg-white or text-black draws nothing.
+  lines.push("  --color-white: initial;", "  --color-black: initial;");
   lines.push(
     "}",
     "",
@@ -329,6 +332,9 @@ const typographyCss = function typographyCss(): string[] {
       `  --font-weight-${weight.key}: ${weight.alias === null ? weight.value : `var(--font-weight-${weight.alias})`};`,
     );
   }
+  // Only the sizes of the type scale stand, so a default of Tailwind such as text-sm or text-lg
+  // can't slip in beside them.
+  lines.push("  --text-*: initial;");
   for (const style of textStyles(document)) {
     const name = `--text-${style.key}`;
     lines.push(

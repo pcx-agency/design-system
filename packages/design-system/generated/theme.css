@@ -55,6 +55,8 @@
   --color-innovation-yellow-800: #854C1C;
   --color-innovation-yellow-900: #6F3F1E;
   --color-innovation-yellow-950: #40210E;
+  --color-white: initial;
+  --color-black: initial;
 }
 
 /* The role tier: utilities such as bg-ground, text-ink and border-line. */
@@ -275,6 +277,7 @@
   --font-weight-bold: 700;
   --font-weight-extra-bold: 800;
   --font-weight-display: var(--font-weight-extra-bold);
+  --text-*: initial;
   --text-display-large: clamp(96px, 14vw, 208px);
   --text-display-large--line-height: 0.84;
   --text-display-large--letter-spacing: -0.06em;
