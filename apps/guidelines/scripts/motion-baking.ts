@@ -232,8 +232,9 @@ export type ReadingsOf = (tagged: Node) => Promise<Record<number, unknown[]>>;
 // Bakes one file of a folder: tags each property that carries an expression, has the full
 // player read them, and writes the baked file beside the original. A baked file of an earlier
 // run goes first, so a refused or failed bake leaves none, and the page plays no stale motion.
-// A baked file the Motion icon would refuse is not written either. The lines say what happened,
-// and hasFailed is true when a file is not baked whole.
+// Only a file baked whole is written: one with an expression the baking can't bake, which the
+// light player would skip, or one the Motion icon would refuse, is not. The lines say what
+// happened, and hasFailed is true when no baked file is written.
 export const bakeFile = async function bakeFile(
   folder: string,
   name: string,
@@ -277,19 +278,21 @@ export const bakeFile = async function bakeFile(
     original,
     paths.map((_trail, index) => readings[index] as Sample[] | undefined),
   );
+  if (unread.length > 0) {
+    return refused(
+      `${unread.length} of ${paths.length} expressions can't be baked: ${unread.join("; ")}. The light player would skip them, so the baked file wouldn't move as its original, and it isn't written.`,
+    );
+  }
   if (!isMotionIconData(baked)) {
     return refused(
       "The Motion icon would refuse the baked file and draw nothing, so it isn't written. A layer that draws an effect, such as a shadow, is one cause, and a missing frame rate, frame or size is another.",
     );
   }
   writeFileSync(path.join(folder, bakingName), JSON.stringify(baked));
-  const lines = [
-    `${name}: ${paths.length - unread.length} of ${paths.length} expressions baked into ${bakingName}.`,
-  ];
-  if (unread.length > 0) {
-    lines.push(
-      `  Not baked, so kept as they are: ${unread.join("; ")}. The light player skips them, so the baked file doesn't move as its original.`,
-    );
-  }
-  return { lines, hasFailed: unread.length > 0 };
+  return {
+    lines: [
+      `${name}: ${paths.length} of ${paths.length} expressions baked into ${bakingName}.`,
+    ],
+    hasFailed: false,
+  };
 };

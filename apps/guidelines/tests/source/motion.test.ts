@@ -284,3 +284,60 @@ test("a bake that holds writes the baked file in place of the earlier one", asyn
   assert.equal(turn?.["a"], 1);
   assert.equal(turn && "x" in turn, false);
 });
+
+test("a file with an expression the baking can't bake leaves no baked file, and the bake fails", async (context) => {
+  const line = [
+    [0, 0],
+    [10, 10],
+  ];
+  const shapeOf = (points: number[][]) => ({
+    shape: { c: false, v: points, i: points, o: points },
+  });
+  const cases: {
+    why: RegExp;
+    change: (data: { layers: Record<string, unknown>[] }) => void;
+    readings: Record<number, unknown[]>;
+  }[] = [
+    {
+      // A turn on an expression the full player gives no reading for.
+      why: /which has no readings/,
+      change: (data: { layers: Record<string, unknown>[] }) => {
+        const transform = data.layers[0]?.["ks"] as
+          Record<string, unknown> | undefined;
+        if (transform) transform["r"] = { a: 0, k: 0, x: "time * 360" };
+      },
+      readings: {},
+    },
+    {
+      // The path of the tick on an expression, which grows a point as it moves.
+      why: /changes its number of points/,
+      change: (data: { layers: Record<string, unknown>[] }) => {
+        const [group] = data.layers[0]?.["shapes"] as {
+          it: Record<string, unknown>[];
+        }[];
+        const drawnPath = group?.it[0]?.["ks"] as
+          Record<string, unknown> | undefined;
+        if (drawnPath) drawnPath["x"] = "var $bm_rt = value;";
+      },
+      readings: {
+        0: [
+          [0, shapeOf(line)],
+          [10, shapeOf([...line, [20, 0]])],
+        ],
+      },
+    },
+  ];
+  for (const { why, change, readings } of cases) {
+    const folder = folderForTick(change);
+    context.after(() => rmSync(folder, { recursive: true, force: true }));
+    const { lines, hasFailed } = await bakeFile(
+      folder,
+      "tick.json",
+      async () => readings,
+    );
+    assert.equal(hasFailed, true);
+    assert.match(lines.join("\n"), why);
+    assert.match(lines.join("\n"), /isn't written/);
+    assert.equal(existsSync(join(folder, "tick.baked.json")), false);
+  }
+});
