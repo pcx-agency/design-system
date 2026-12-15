@@ -109,4 +109,4 @@ claude plugin install pcx@pcx-agency --scope project
 
 ## License
 
-The code is open, under the MIT license. The name, the logo, and the brand copy stay PCX's.
+The code is open, under the MIT license, in [LICENSE](LICENSE). The name, the logo, and the brand copy stay PCX's, as [NOTICE](NOTICE) says. The package carries both files.
