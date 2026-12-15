@@ -7,7 +7,9 @@ type CopyButtonProps = {
   code: string;
   // The side the button lines up with. Its padding hangs out on that side, so the code aligns.
   // The end side moves to the start where a chip stacks its facts. The right side never moves.
-  align?: "start" | "end" | "right";
+  // The row side is the right side until a row stands its end under its name, below the narrow
+  // width, where the row lines the code up on the left and the button keeps all its room.
+  align?: "start" | "end" | "right" | "row";
   // True for a code longer than a line of a phone, such as the render of a trigger. Where its
   // row is narrower than it, the code breaks at a space into lines of even length, from the
   // start of the row, and it never runs past the row. A word longer than the row, such as a long
@@ -22,6 +24,7 @@ const alignment = {
   start: "-ml-2",
   end: "-mr-2 max-wide:mr-0 max-wide:-ml-2",
   right: "-mr-2",
+  row: "-mr-2 max-narrow:mr-0",
 } as const;
 
 type Outcome = "idle" | "copied" | "failed";
