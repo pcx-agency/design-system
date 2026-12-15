@@ -6,11 +6,10 @@ import { ItemLinks } from "../../../components/item-links";
 import { ItemOpening } from "../../../components/item-opening";
 import { ItemRules } from "../../../components/item-rules";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Item: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/item");
 
 const links = [
   { id: "kinds", name: "Kinds" },

@@ -2,7 +2,7 @@ import { buttonMeasures } from "@pcx.agency/design-system/measures/button";
 
 import { buttonSizes } from "./button-data";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 const heights = buttonSizes.map((size) => size.height);
 
@@ -23,11 +23,7 @@ const rules = [
 
 export const ButtonRules = function ButtonRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the button already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -2,7 +2,7 @@ import { sliderMeasures } from "@pcx.agency/design-system/measures/slider";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the slider already follows. The owner sets the rules.
 const rules = [
@@ -24,11 +24,7 @@ const rules = [
 
 export const SliderRules = function SliderRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the slider already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

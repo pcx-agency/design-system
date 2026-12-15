@@ -7,11 +7,10 @@ import { HintRules } from "../../../components/hint-rules";
 import { HintSides } from "../../../components/hint-sides";
 import { HintStates } from "../../../components/hint-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Hint: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/hint");
 
 const links = [
   { id: "icons", name: "Icons" },

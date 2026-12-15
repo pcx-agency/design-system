@@ -3,7 +3,7 @@ import { measuresForCard as measures } from "@pcx.agency/design-system/measures/
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The levels of a heading, in words, so the level of the title is read from the measures.
 const ordinals = {
@@ -36,11 +36,7 @@ export const RulesForCard = function RulesForCard() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the card already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

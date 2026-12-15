@@ -6,11 +6,10 @@ import { MultiLineInputOpening } from "../../../components/multi-line-input-open
 import { MultiLineInputRules } from "../../../components/multi-line-input-rules";
 import { MultiLineInputStatuses } from "../../../components/multi-line-input-statuses";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Multi-line input: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/multi-line-input");
 
 const links = [
   { id: "grows", name: "How it grows" },

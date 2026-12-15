@@ -7,11 +7,10 @@ import { CollapsiblePanel } from "../../../components/collapsible-panel";
 import { CollapsibleRules } from "../../../components/collapsible-rules";
 import { CollapsibleStates } from "../../../components/collapsible-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Collapsible: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/collapsible");
 
 const links = [
   { id: "panel", name: "Panel" },

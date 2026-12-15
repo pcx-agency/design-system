@@ -2,7 +2,7 @@ import { sheetMeasures as measures } from "@pcx.agency/design-system/measures/sh
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the sheet already follows, with the numbers read from its measures. The owner
 // sets the rules.
@@ -28,11 +28,7 @@ const rules = [
 
 export const SheetRules = function SheetRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the sheet already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

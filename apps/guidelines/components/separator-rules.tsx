@@ -2,7 +2,7 @@ import { separatorMeasures as measures } from "@pcx.agency/design-system/measure
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the separator already follows. The owner sets the rules.
 const rules = [
@@ -17,11 +17,7 @@ const rules = [
 
 export const SeparatorRules = function SeparatorRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the separator already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -2,7 +2,7 @@ import { inputGroupMeasures } from "@pcx.agency/design-system/measures/input-gro
 import { typography } from "@pcx.agency/design-system/typography";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 const { height, mark, padding, buttonHeight, buttonInset } = inputGroupMeasures;
 
@@ -29,11 +29,7 @@ const rules = [
 
 export const InputGroupRules = function InputGroupRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the input group already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

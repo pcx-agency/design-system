@@ -1,7 +1,7 @@
 import { selectMeasures as measures } from "@pcx.agency/design-system/measures/select";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the select already follows, with the numbers read from its measures. The owner
 // sets the rules.
@@ -25,11 +25,7 @@ const rules = [
 
 export const SelectRules = function SelectRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the select already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

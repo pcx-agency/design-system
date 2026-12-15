@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { InUseForTrail } from "../../../components/trail-in-use";
 import { LeftOutForTrail } from "../../../components/trail-left-out";
@@ -10,9 +11,7 @@ import { RulesForTrail } from "../../../components/trail-rules";
 import { StatesForTrail } from "../../../components/trail-states";
 import { StepsForTrail } from "../../../components/trail-steps";
 
-export const metadata: Metadata = {
-  title: "Trail: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/trail");
 
 const links = [
   { id: "steps", name: "Steps" },

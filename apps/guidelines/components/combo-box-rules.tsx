@@ -1,7 +1,7 @@
 import { comboBoxMeasures as measures } from "@pcx.agency/design-system/measures/combo-box";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The measures come from the data beside the part, so a number is never typed twice. Only rules
 // the combo box already follows, and the keys verified in Base UI's code. The owner sets the
@@ -26,11 +26,7 @@ export const ComboBoxRules = function ComboBoxRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the combo box already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

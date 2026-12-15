@@ -1,6 +1,6 @@
 import { iconographyRuleNumbers as numbers } from "./iconography-data";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the components of the design system already follow in their icons, in words. The
 // numbers come from the measures of the package. The owner sets the rules.
@@ -19,11 +19,7 @@ const rules = [
 
 export const IconographyRules = function IconographyRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the components of the design system already follow."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -7,11 +7,10 @@ import { ChartOpening } from "../../../components/chart-opening";
 import { ChartRules } from "../../../components/chart-rules";
 import { ChartSeries } from "../../../components/chart-series";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Chart: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/chart");
 
 const links = [
   { id: "kinds", name: "Kinds" },

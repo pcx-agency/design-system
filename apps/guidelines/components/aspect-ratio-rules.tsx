@@ -1,6 +1,6 @@
 import { ratioNumbers } from "./aspect-ratio-data";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the aspect ratio already follows, with the numbers read from its measures. The
 // owner sets the rules.
@@ -15,11 +15,7 @@ export const AspectRatioRules = function AspectRatioRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the aspect ratio already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

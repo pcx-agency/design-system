@@ -61,7 +61,6 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
   {
     file: "components/color-rows.tsx",
     values: [
-      "grid-cols-[104px_minmax(0,1fr)]",
       "grid-cols-[88px_minmax(0,1fr)]",
       "grid-cols-[repeat(3,auto)]",
       "max-tablet:min-h-[3lh]",

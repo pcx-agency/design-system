@@ -3,7 +3,7 @@ import { avatarMeasures as measures } from "@pcx.agency/design-system/measures/a
 import { avatarColors } from "./avatar-data";
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 const { heights, letter, point, cutout, overlap } = measures;
 
@@ -25,11 +25,7 @@ const rules = [
 
 export const AvatarRules = function AvatarRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the avatar already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -105,6 +105,8 @@ type PropsForScreenList = {
   children: ReactNode;
   // True where the rows change with a choice above them, so a screen reader says the new rows.
   isLive?: boolean;
+  // False where the list starts with no line above it.
+  hasLineAbove?: boolean;
   // The room and the size of the list, as classes, where its screen sets them.
   className?: string;
 };
@@ -117,11 +119,12 @@ type PropsForScreenList = {
 export const ScreenList = function ScreenList({
   children,
   isLive = false,
+  hasLineAbove = true,
   className = "",
 }: PropsForScreenList) {
   return (
     <ul
-      className={`dash-between dash-top ${className}`}
+      className={`dash-between ${hasLineAbove ? "dash-top" : "first:*:pt-0"} ${className}`}
       aria-live={isLive ? "polite" : undefined}>
       {children}
     </ul>
@@ -166,5 +169,31 @@ export const ScreenRow = function ScreenRow({
       className={`flex ${align === "baseline" ? "items-baseline" : "items-center"} justify-between ${rowGaps[gap]} py-4 ${isWideEnd ? "max-narrow:flex-col max-narrow:items-stretch max-narrow:gap-3" : ""}`}>
       {children}
     </li>
+  );
+};
+
+type PropsForRowWords = {
+  // The name of the row, in the ink.
+  name: ReactNode;
+  // One quiet line under the name, such as a date or a type.
+  detail: ReactNode;
+  // True where the line is a full sentence, which takes the body style, the size of the name.
+  isSentence?: boolean;
+};
+
+// The words at the start of a ScreenRow: the name in the ink, one quiet line under it.
+export const RowWords = function RowWords({
+  name,
+  detail,
+  isSentence = false,
+}: PropsForRowWords) {
+  return (
+    <span className="grid min-w-0 gap-1">
+      <span className="text-body text-ink">{name}</span>
+      <span
+        className={`text-pretty text-muted-ink ${isSentence ? "text-body" : "text-small"}`}>
+        {detail}
+      </span>
+    </span>
   );
 };

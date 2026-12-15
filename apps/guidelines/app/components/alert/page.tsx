@@ -8,11 +8,10 @@ import { AlertRules } from "../../../components/alert-rules";
 import { AlertStatuses } from "../../../components/alert-statuses";
 import { AlertUrgent } from "../../../components/alert-urgent";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Alert: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/alert");
 
 const links = [
   { id: "statuses", name: "Statuses" },

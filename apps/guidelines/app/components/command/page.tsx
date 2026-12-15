@@ -7,11 +7,10 @@ import { OpeningForCommand } from "../../../components/command-opening";
 import { RulesForCommand } from "../../../components/command-rules";
 import { StatesForCommand } from "../../../components/command-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Command: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/command");
 
 const links = [
   { id: "in-a-dialog", name: "In a dialog" },

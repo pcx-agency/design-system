@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { PaginationEnds } from "../../../components/pagination-ends";
 import { PaginationInUse } from "../../../components/pagination-in-use";
 import { PaginationOpening } from "../../../components/pagination-opening";
@@ -10,9 +11,7 @@ import { PaginationSimple } from "../../../components/pagination-simple";
 import { PaginationStates } from "../../../components/pagination-states";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Pagination: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/pagination");
 
 const links = [
   { id: "run", name: "Run" },

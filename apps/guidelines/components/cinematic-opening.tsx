@@ -8,7 +8,8 @@ import {
 
 import { openingShot } from "./cinematic-data";
 import { CinematicImage } from "./cinematic-image";
-import { Highlight, Kicker } from "./opening";
+import { Kicker } from "./kicker";
+import { Highlight } from "./opening";
 import { inWords } from "./opening-facts";
 
 // The facts of the opening, read from the package.

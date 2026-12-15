@@ -8,11 +8,10 @@ import { AvatarRules } from "../../../components/avatar-rules";
 import { AvatarShapes } from "../../../components/avatar-shapes";
 import { AvatarSizes } from "../../../components/avatar-sizes";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Avatar: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/avatar");
 
 const links = [
   { id: "sizes", name: "Sizes" },

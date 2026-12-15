@@ -6,11 +6,10 @@ import { MarkerInUse } from "../../../components/marker-in-use";
 import { MarkerOpening } from "../../../components/marker-opening";
 import { MarkerRules } from "../../../components/marker-rules";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Marker: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/marker");
 
 const links = [
   { id: "colors", name: "Colors" },

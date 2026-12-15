@@ -11,6 +11,8 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@pcx.agency/design-system/components/menu";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Fragment } from "react";
 
 import { ExampleIconMenu } from "./example-icons";
@@ -24,15 +26,24 @@ type PageRowsProps = {
 };
 
 // The pages of one half as rows of a menu. Every row is a real link, so it works as one: it
-// can be opened in a new tab, and it is read as a link.
+// can be opened in a new tab, and it is read as a link. The row of the page shown is the
+// current page. On the page of a part, the row of the list of parts is marked as the current
+// place, not as the page.
 const PageRows = function PageRows({ pages, currentHref }: PageRowsProps) {
+  const path = usePathname();
   return (
     <Fragment>
       {pages.map((page) => (
         <MenuItemLink
           key={page.href}
-          href={page.href}
-          aria-current={page.href === currentHref ? "page" : undefined}>
+          render={<Link href={page.href} />}
+          aria-current={
+            page.href === path
+              ? "page"
+              : page.href === currentHref
+                ? "true"
+                : undefined
+          }>
           {page.name}
           {page.href === currentHref ? (
             <i

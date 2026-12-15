@@ -65,14 +65,15 @@ export const CopyButton = function CopyButton({
   return (
     <Fragment>
       {/* The quiet button, set small and in code type. Its text can still be selected, so the
-          code can be copied by hand when the browser refuses the clipboard. */}
+          code can be copied by hand when the browser refuses the clipboard. On a phone, a code
+          longer than its room breaks onto a second line rather than pushing the page sideways. */}
       <Button
         color="ink"
         variant="ghost"
         size="small"
         onClick={copy}
         aria-label={`Copy ${code}`}
-        className={`h-auto border-0 px-2 py-1 text-code font-medium select-text ${alignment[align]} ${isWrapping ? wrapping : ""}`}>
+        className={`h-auto max-w-full border-0 px-2 py-1 text-code font-medium select-text max-phone:wrap-break-word max-phone:whitespace-normal ${alignment[align]} ${isWrapping ? wrapping : ""}`}>
         {words[outcome]}
       </Button>
       <span role="status" className="sr-only">

@@ -1,7 +1,7 @@
 import { navigationMenuMeasures as measures } from "@pcx.agency/design-system/measures/navigation-menu";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 const { item, row, panel } = measures;
 
@@ -27,11 +27,7 @@ const rules = [
 
 export const NavigationMenuRules = function NavigationMenuRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the navigation menu already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

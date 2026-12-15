@@ -1,7 +1,7 @@
 import { buttonGroupMeasures } from "@pcx.agency/design-system/measures/button-group";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 const { heights, gapBetweenGroups, separatorStrength, touch } =
   buttonGroupMeasures;
@@ -23,11 +23,7 @@ const rules = [
 
 export const ButtonGroupRules = function ButtonGroupRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the button group already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

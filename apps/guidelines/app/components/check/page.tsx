@@ -6,11 +6,10 @@ import { OpeningForCheck } from "../../../components/check-opening";
 import { RulesForCheck } from "../../../components/check-rules";
 import { StatesForCheck } from "../../../components/check-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Check box: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/check");
 
 const links = [
   { id: "colors", name: "Colors" },

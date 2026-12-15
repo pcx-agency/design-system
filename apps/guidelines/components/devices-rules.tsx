@@ -6,7 +6,7 @@ import { layout } from "@pcx.agency/design-system/layout";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The underline of emphasis, with the weight the layout tokens give it.
 const underline = layout.lines.find((line) => line.key === emphasis.weight) ?? {
@@ -32,11 +32,7 @@ const rules = [
 
 export const DevicesRules = function DevicesRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the pages of these guidelines already follow."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

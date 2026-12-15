@@ -6,11 +6,10 @@ import { InputRules } from "../../../components/input-rules";
 import { InputStates } from "../../../components/input-states";
 import { InputTypes } from "../../../components/input-types";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Input: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/input");
 
 const links = [
   { id: "types", name: "Types" },

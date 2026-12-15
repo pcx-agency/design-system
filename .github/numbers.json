@@ -349,42 +349,6 @@
     },
     {
       "file": "apps/guidelines/components/opening-facts.tsx",
-      "match": "11: \"Eleven\",",
-      "kind": "number words",
-      "reason": "A table that pairs a number with its words."
-    },
-    {
-      "file": "apps/guidelines/components/opening-facts.tsx",
-      "match": "13: \"Thirteen\",",
-      "kind": "number words",
-      "reason": "A table that pairs a number with its words."
-    },
-    {
-      "file": "apps/guidelines/components/opening-facts.tsx",
-      "match": "17: \"Seventeen\",",
-      "kind": "number words",
-      "reason": "A table that pairs a number with its words."
-    },
-    {
-      "file": "apps/guidelines/components/opening-facts.tsx",
-      "match": "3: \"Three\",",
-      "kind": "number words",
-      "reason": "A table that pairs a number with its words."
-    },
-    {
-      "file": "apps/guidelines/components/opening-facts.tsx",
-      "match": "7: \"Seven\",",
-      "kind": "number words",
-      "reason": "A table that pairs a number with its words."
-    },
-    {
-      "file": "apps/guidelines/components/opening-facts.tsx",
-      "match": "9: \"Nine\",",
-      "kind": "number words",
-      "reason": "A table that pairs a number with its words."
-    },
-    {
-      "file": "apps/guidelines/components/opening-facts.tsx",
       "match": "<dl className=\"col-span-full grid grid-cols-6 border-t border-line max-tablet:grid-cols-3 max-phone:grid-cols-2\">",
       "kind": "count",
       "reason": "One column or row for each item it holds."
@@ -412,12 +376,6 @@
       "match": "3: \"third\",",
       "kind": "number words",
       "reason": "A table that pairs a number with its words."
-    },
-    {
-      "file": "apps/guidelines/components/project-story.ts",
-      "match": "export const firstProjects = projectStory.search.projects.slice(0, 3);",
-      "kind": "count",
-      "reason": "The count of items a picture shows."
     },
     {
       "file": "apps/guidelines/components/project-story.ts",
@@ -940,6 +898,12 @@
       "match": "\"p-0.75\",",
       "kind": "with the line",
       "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/section.tsx",
+      "match": "level: 2 | 3;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
     }
   ]
 }

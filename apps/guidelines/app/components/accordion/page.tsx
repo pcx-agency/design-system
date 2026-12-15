@@ -7,11 +7,10 @@ import { AccordionOpening } from "../../../components/accordion-opening";
 import { AccordionRules } from "../../../components/accordion-rules";
 import { AccordionStates } from "../../../components/accordion-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Accordion: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/accordion");
 
 const links = [
   { id: "one-open", name: "One open" },

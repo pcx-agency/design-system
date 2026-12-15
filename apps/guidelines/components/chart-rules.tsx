@@ -3,7 +3,7 @@ import { chartMeasures as measures } from "@pcx.agency/design-system/measures/ch
 import { chartColors } from "./chart-data";
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The measures come from the data beside the part, so a size is never typed twice. Only rules
 // the chart already follows. The owner sets the rules.
@@ -23,11 +23,7 @@ export const ChartRules = function ChartRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the chart already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

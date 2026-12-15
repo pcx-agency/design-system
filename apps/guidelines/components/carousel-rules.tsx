@@ -1,7 +1,7 @@
 import { measuresForCarousel as measures } from "@pcx.agency/design-system/measures/carousel";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The measures come from the data beside the part, so a size is never typed twice. Only rules
 // the carousel already follows. The owner sets the rules.
@@ -25,11 +25,7 @@ export const RulesForCarousel = function RulesForCarousel() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the carousel already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

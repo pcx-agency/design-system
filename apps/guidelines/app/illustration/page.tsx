@@ -9,11 +9,10 @@ import { IllustrationRecipe } from "../../components/illustration-recipe";
 import { IllustrationRules } from "../../components/illustration-rules";
 import { IllustrationSystem } from "../../components/illustration-system";
 import { PageFrame } from "../../components/page-frame";
+import { metadataFor } from "../../components/page-metadata";
 import { Band } from "../../components/section";
 
-export const metadata: Metadata = {
-  title: "Illustration: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/illustration");
 
 const links = [
   { id: "the-system", name: "The system" },

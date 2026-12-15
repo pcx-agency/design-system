@@ -6,11 +6,10 @@ import { InputGroupOpening } from "../../../components/input-group-opening";
 import { InputGroupRules } from "../../../components/input-group-rules";
 import { InputGroupStates } from "../../../components/input-group-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Input group: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/input-group");
 
 const links = [
   { id: "kinds", name: "Kinds" },

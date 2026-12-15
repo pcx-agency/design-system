@@ -19,9 +19,9 @@ type Look = NonNullable<ButtonProps["variant"]>;
 // `aria-expanded`. A filled button and a link keep their look at rest.
 const triggerOpen: Record<Look, string> = {
   default: "",
-  secondary: "bg-(color:--button-ink)/16",
-  outline: "bg-(color:--button-ink)/10",
-  ghost: "bg-(color:--button-ink)/10",
+  secondary: "bg-(color:--button-ink)/strong",
+  outline: "bg-(color:--button-ink)/quiet",
+  ghost: "bg-(color:--button-ink)/quiet",
   link: "",
 };
 

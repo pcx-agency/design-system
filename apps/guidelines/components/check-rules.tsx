@@ -1,7 +1,7 @@
 import { measuresForCheck as measures } from "@pcx.agency/design-system/measures/check";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the check box already follows. The owner sets the rules.
 const rules = [
@@ -20,11 +20,7 @@ const rules = [
 
 export const RulesForCheck = function RulesForCheck() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the check box already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

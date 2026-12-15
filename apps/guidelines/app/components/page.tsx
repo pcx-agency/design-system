@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 
 import { ComponentsOpening } from "../../components/components-opening";
 import { PageFrame } from "../../components/page-frame";
+import { metadataFor } from "../../components/page-metadata";
 import { PartsList } from "../../components/parts-list";
 import { Band } from "../../components/section";
 import { StatusColors } from "../../components/status-colors";
 
-export const metadata: Metadata = {
-  title: "Components: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components");
 
 const links = [
   { id: "parts", name: "Parts" },

@@ -1,6 +1,6 @@
 import { color } from "@pcx.agency/design-system/color";
 
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 const { usageRatio } = color;
 
@@ -13,8 +13,7 @@ export const UsageRatio = function UsageRatio() {
     <Section
       id="usage-ratio"
       title="Usage ratio"
-      text="The share of each color in a typical view. Neutrals lead, and yellow stays rare."
-      head={<Tag>Proposed</Tag>}>
+      text="The share of each color in a typical view. Neutrals lead, and yellow stays rare.">
       <div className="flex h-16 gap-1" role="img" aria-label={description}>
         {usageRatio.map((entry) => (
           <span

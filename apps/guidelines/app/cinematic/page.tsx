@@ -8,11 +8,10 @@ import { CinematicParts } from "../../components/cinematic-parts";
 import { CinematicRules } from "../../components/cinematic-rules";
 import { CinematicTemplates } from "../../components/cinematic-templates";
 import { PageFrame } from "../../components/page-frame";
+import { metadataFor } from "../../components/page-metadata";
 import { Band } from "../../components/section";
 
-export const metadata: Metadata = {
-  title: "Cinematic: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/cinematic");
 
 const links = [
   { id: "the-scene", name: "The scene" },

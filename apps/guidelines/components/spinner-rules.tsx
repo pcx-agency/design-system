@@ -1,7 +1,7 @@
 import { spinnerMeasures as measures } from "@pcx.agency/design-system/measures/spinner";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The share of the circle that an arc of so many degrees draws, in words.
 const circleShares: Record<number, string> = {
@@ -24,11 +24,7 @@ export const SpinnerRules = function SpinnerRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the spinner already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

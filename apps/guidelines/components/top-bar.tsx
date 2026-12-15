@@ -1,12 +1,19 @@
+import Link from "next/link";
+
 import { Logo, heights } from "./logo";
 import { halves } from "./pages";
 import type { PageLink, PagePath } from "./pages";
+import { SectionLinks } from "./section-links";
 import { ThemeSwitch } from "./theme-switch";
 import { PagesMenu, TopBarMenu } from "./top-bar-menu";
 
+// The logo leads to the first page of the guidelines.
+const [{ path: home }] = halves[0].pages;
+
 type TopBarProps = {
-  // The page shown, marked as current among the pages.
-  current: PagePath;
+  // The page shown, marked as current among the pages. A page outside the guidelines, such
+  // as the page for a wrong address, gives none.
+  current?: PagePath;
   // The sections of this page, linked in the middle of the bar.
   links: readonly PageLink[];
 };
@@ -27,11 +34,13 @@ const currentLook =
 // A section link never breaks onto a second line.
 export const TopBar = function TopBar({ current, links }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-ground/82 backdrop-blur-[14px]">
+    <header className="sticky top-0 z-20 border-b border-line bg-ground/82 backdrop-blur-[14px] print:hidden">
       <div className="mx-auto flex h-frame-bar max-w-frame items-center gap-5 px-[calc(var(--frame-margin)+var(--frame-padding))]">
-        <a className="inline-flex text-ink" href="#top">
+        <Link
+          className="inline-flex min-h-11 items-center text-ink"
+          href={home}>
           <Logo label="PCX" heightInLine={heights.topBar} />
-        </a>
+        </Link>
         <nav
           className="flex items-center gap-1 border-l border-line pl-3 max-tablet:hidden"
           aria-label="Pages">
@@ -45,29 +54,21 @@ export const TopBar = function TopBar({ current, links }: TopBarProps) {
                   href: page.path,
                   name: page.name,
                 }))}
-                currentHref={current}
+                currentHref={current ?? ""}
                 className={`${barLink} ${currentLook}`}
               />
             ) : (
-              <a
+              <Link
                 key={half.key}
                 href={only.path}
                 aria-current={only.path === current ? "page" : undefined}
                 className={`${barLink} ${currentLook}`}>
                 {only.name}
-              </a>
+              </Link>
             );
           })}
         </nav>
-        <nav
-          className="ml-auto flex gap-0.5 max-broad:hidden"
-          aria-label="On this page">
-          {links.map((link) => (
-            <a key={link.id} href={`#${link.id}`} className={barLink}>
-              {link.name}
-            </a>
-          ))}
-        </nav>
+        <SectionLinks links={links} className={barLink} />
         <ThemeSwitch />
         {/* Where the section links are hidden, a menu holds them and the pages. */}
         <TopBarMenu
@@ -78,7 +79,7 @@ export const TopBar = function TopBar({ current, links }: TopBarProps) {
               name: page.name,
             })),
           }))}
-          currentHref={current}
+          currentHref={current ?? ""}
           sections={links.map((link) => ({
             href: `#${link.id}`,
             name: link.name,

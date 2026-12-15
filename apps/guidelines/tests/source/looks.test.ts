@@ -11,9 +11,9 @@ import {
 // The rules the tests of the design system hold for its parts hold for the files of the website
 // too: no gradient, glow or shadow, no typed color, and no color of the Tailwind palette typed
 // again. They read the strings of the code, where classes and styles stand, and leave out the
-// sentences, which may say "no shadow". They also read the style sheet, without its comments.
+// sentences, which may say "no shadow". They also read the stylesheet, without its comments.
 
-// The strings that may hold a class or a style, and each line of the style sheet.
+// The strings that may hold a class or a style, and each line of the stylesheet.
 const codeStrings = [
   ...codeFiles.flatMap(piecesOf).filter((piece) => !piece.isProse),
   ...sourceFiles
@@ -234,6 +234,34 @@ test("no file of the website retypes a color of the Tailwind palette", () => {
       "Use the class of the theme that names the color.",
     ),
   );
+});
+
+// A family and a weight come from the tokens, through `font-sans`, `font-mono`, the weights of the
+// theme or a text style. The one place a family is named is the face of Gilroy, which the
+// stylesheet of the website declares, because its files stay out of the package.
+test("no file of the website types a font", () => {
+  const faces = (text: string, file: string) =>
+    file === "app/globals.css" && /font-family:\s*"Gilroy";/.test(text);
+  noBreach([
+    ...found(
+      new RegExp(`${classStart}font-\\[`),
+      "Use a font utility of the theme, such as font-sans, font-mono or a weight.",
+    ),
+    ...found(
+      /fontFamily\s*:\s*["'`](?!var\(--font-)/,
+      "Use var(--font-sans) or var(--font-mono).",
+    ),
+    ...codeStrings
+      .filter(
+        ({ file, text }) =>
+          /font-family\s*:(?!\s*(?:var\(--font-|inherit))/.test(text) &&
+          !faces(text, file),
+      )
+      .map(
+        ({ file, line, text }) =>
+          `${file}:${line}: "${text.trim()}". Use var(--font-sans) or var(--font-mono).`,
+      ),
+  ]);
 });
 
 test("every typed size of text stands on the list, with its reason", () => {

@@ -8,11 +8,10 @@ import { CalendarOpening } from "../../../components/calendar-opening";
 import { CalendarRules } from "../../../components/calendar-rules";
 import { CalendarStates } from "../../../components/calendar-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Calendar: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/calendar");
 
 const links = [
   { id: "modes", name: "Modes" },

@@ -99,10 +99,6 @@ export const RowMark = function RowMark({ mark }: PropsForRowMark) {
       const Mark = projectMarks["web-application"];
       return <Mark />;
     }
-    case "phone-application": {
-      const Mark = projectMarks["iphone-application"];
-      return <Mark />;
-    }
     case "coffee-shop": {
       return <ExampleIconCoffee />;
     }

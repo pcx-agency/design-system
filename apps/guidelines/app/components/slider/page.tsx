@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 import { SliderColors } from "../../../components/slider-colors";
 import { SliderInUse } from "../../../components/slider-in-use";
@@ -9,9 +10,7 @@ import { SliderRules } from "../../../components/slider-rules";
 import { SliderStatuses } from "../../../components/slider-statuses";
 import { SliderValues } from "../../../components/slider-values";
 
-export const metadata: Metadata = {
-  title: "Slider: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/slider");
 
 const links = [
   { id: "colors", name: "Colors" },

@@ -10,11 +10,10 @@ import { MenuRules } from "../../../components/menu-rules";
 import { MenuSections } from "../../../components/menu-sections";
 import { MenuStates } from "../../../components/menu-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Menu: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/menu");
 
 const links = [
   { id: "looks", name: "Looks" },

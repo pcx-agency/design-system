@@ -118,7 +118,12 @@
     background: var(--role-ground);
   }
 
+  /* The hairlines that cross the whole window are 100vw wide, and 100vw counts a scrollbar
+     that takes room, as in Safari with its bars always shown or in Chrome on Windows. Safari
+     doesn't clip the window for the html element, so the body clips them too. A clip is no
+     scroll container, so what sticks to the top still sticks. */
   body {
+    overflow-x: clip;
     background: var(--role-ground);
     color: var(--role-soft-ink);
     font-family: var(--font-sans);
@@ -163,6 +168,50 @@
   font-weight: var(--text-label--font-weight);
   text-transform: uppercase;
   color: var(--role-muted-ink);
+}
+
+/* The label one step up, for a name beside reading text, where the small label reads too small,
+   such as the size of a file or a weight of the typeface on the Files page. */
+@utility label-large {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: var(--text-label--font-weight);
+  text-transform: uppercase;
+  color: var(--role-muted-ink);
+}
+
+/* The reading text of these pages: the body style, and one step up on a wide screen, where a
+   column in 16 pixels reads small. A part of the package keeps its own size in an example. */
+@utility text-reading {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  letter-spacing: var(--text-body--letter-spacing);
+  font-weight: var(--text-body--font-weight);
+
+  @variant wide {
+    font-size: var(--text-body-large);
+    line-height: var(--text-body-large--line-height);
+    letter-spacing: var(--text-body-large--letter-spacing);
+    font-weight: var(--text-body-large--font-weight);
+  }
+}
+
+/* A note under a name, such as what a file holds: the small style, and the body style on a wide
+   screen. */
+@utility text-note {
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  letter-spacing: var(--text-small--letter-spacing);
+  font-weight: var(--text-small--font-weight);
+
+  @variant wide {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    letter-spacing: var(--text-body--letter-spacing);
+    font-weight: var(--text-body--font-weight);
+  }
 }
 
 /* A color code or a token name, in the code style. */

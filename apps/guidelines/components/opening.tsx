@@ -1,27 +1,9 @@
-import { color } from "@pcx.agency/design-system/color";
 import type { ReactNode } from "react";
 
 import { ComponentStage } from "./component-stage";
+import { Kicker } from "./kicker";
 import { OpeningFacts } from "./opening-facts";
 import type { OpeningFact } from "./opening-facts";
-
-// The line over the title: a dot of each brand color, then the name of the guidelines.
-export const Kicker = function Kicker() {
-  return (
-    <p className="flex items-center gap-3 label text-soft-ink">
-      <span className="inline-flex gap-0.5" aria-hidden="true">
-        {color.brands.map((brand) => (
-          <i
-            key={brand.key}
-            className="size-2.5 rounded-full inner-ring"
-            style={{ backgroundColor: brand.css }}
-          />
-        ))}
-      </span>
-      Brand guidelines
-    </p>
-  );
-};
 
 const classesForLead = "max-w-[30em] text-lead text-muted-ink";
 
@@ -35,8 +17,9 @@ type OpeningProps = {
   // The figure in the second column: a PartFigure, or a figure of the page's own.
   figure: ReactNode;
   // The title stands in the first column, in the larger display style, with the lead under
-  // it, beside a figure as tall as both. The Color and Layout pages open this way. Otherwise
-  // the title takes the full row, and the lead and the figure share the row under it.
+  // it, beside a figure as tall as both. The Brand core, Logo, Color and Layout pages open this
+  // way. Otherwise the title takes the full row, and the lead and the figure share the row
+  // under it.
   isTitleBeside?: boolean;
 };
 
@@ -64,15 +47,17 @@ export const Opening = function Opening({
     );
   }
   return (
-    <section className="grid grid-cols-2 items-stretch max-tablet:block">
+    <section className="grid grid-cols-2 items-stretch max-tablet:block [&>figure]:border-t">
       {/* A long title takes the full row, so it stands as large as a short one does beside
           its figure. */}
       <div className="col-span-full px-frame-padding pt-22 pb-12 max-tablet:pt-16 max-tablet:pb-9">
         <Kicker />
         {/* The display style is sized by the width of this block, so the long title always
-            fits. */}
+            fits. Its lines are balanced, so no word stands alone on the last one. */}
         <div className="@container">
-          <h1 className="mt-7 -ml-[0.05em] text-display text-ink">{title}</h1>
+          <h1 className="mt-7 -ml-[0.05em] text-display text-balance text-ink">
+            {title}
+          </h1>
         </div>
       </div>
       <div className="col-start-1 flex flex-col justify-end border-t border-line px-frame-padding py-10 max-tablet:py-8">
@@ -81,6 +66,47 @@ export const Opening = function Opening({
       {figure}
       <OpeningFacts facts={facts} />
     </section>
+  );
+};
+
+type OpeningFigureProps = {
+  // What the figure shows, in the label style, centered under it.
+  caption?: string;
+  // A flush figure has no padding or gap of its own, so what stands in it reaches the lines
+  // around the cell.
+  isFlush?: boolean;
+  // The caption stands in a bar of its own under a line, as under a figure of a note.
+  isBarred?: boolean;
+  children: ReactNode;
+};
+
+// The second cell of an opening: the figure, centered in the cell, under the line of the
+// column and the lines of the opening, with one caption under it. The line above it comes from
+// Opening, where the title takes a row of its own, and from the stacked layout of a tablet.
+export const OpeningFigure = function OpeningFigure({
+  caption,
+  isFlush = false,
+  isBarred = false,
+  children,
+}: OpeningFigureProps) {
+  const spacing = isFlush ? "" : "gap-6 px-frame-padding py-10 max-tablet:py-9";
+  let captionSpacing = "";
+  if (isBarred) {
+    captionSpacing = "w-full border-t border-line px-frame-padding py-4";
+  } else if (isFlush) {
+    captionSpacing = "mb-10 px-frame-padding max-tablet:mb-9";
+  }
+  return (
+    <figure
+      className={`col-start-2 flex flex-col items-center justify-center overflow-hidden border-l border-line max-tablet:border-t max-tablet:border-l-0 ${spacing}`}>
+      {children}
+      {caption === undefined ? null : (
+        <figcaption
+          className={`text-center label text-balance ${captionSpacing}`}>
+          {caption}
+        </figcaption>
+      )}
+    </figure>
   );
 };
 
@@ -100,7 +126,8 @@ type PartFigureProps = {
   children: ReactNode;
 };
 
-// The figure of a part page: the part on its guides, with a caption under it.
+// The figure of a part page: the part on its guides, with a caption under it. A caption that
+// takes two lines on a phone keeps the room of the frame on each side.
 export const PartFigure = function PartFigure({
   caption,
   isTight = false,
@@ -109,12 +136,11 @@ export const PartFigure = function PartFigure({
   children,
 }: PartFigureProps) {
   return (
-    <figure className="col-start-2 flex flex-col items-center justify-center border-t border-l border-line max-tablet:border-l-0">
+    <OpeningFigure caption={caption} isFlush>
       <ComponentStage size={`${size} w-full ${phoneSize}`} isTight={isTight}>
         {children}
       </ComponentStage>
-      <figcaption className="mb-10 label max-tablet:mb-9">{caption}</figcaption>
-    </figure>
+    </OpeningFigure>
   );
 };
 

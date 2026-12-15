@@ -1,5 +1,5 @@
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the components of the design system already follow in their colors, as the pages
 // of the parts state them. The owner sets the rules.
@@ -13,11 +13,7 @@ const rules = [
 
 export const ColorRules = function ColorRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the components of the design system already follow."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

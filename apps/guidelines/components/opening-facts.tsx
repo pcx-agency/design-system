@@ -2,30 +2,52 @@ export type OpeningFact = { term: string; detail: string };
 
 type OpeningFactsProps = { facts: readonly OpeningFact[] };
 
-const numberWords: Record<number, string> = {
-  1: "One",
-  2: "Two",
-  3: "Three",
-  4: "Four",
-  5: "Five",
-  6: "Six",
-  7: "Seven",
-  8: "Eight",
-  9: "Nine",
-  10: "Ten",
-  11: "Eleven",
-  12: "Twelve",
-  13: "Thirteen",
-  14: "Fourteen",
-  15: "Fifteen",
-  16: "Sixteen",
-  17: "Seventeen",
-  22: "Twenty-two",
-};
+const ones = [
+  "Zero",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+  "Eleven",
+  "Twelve",
+  "Thirteen",
+  "Fourteen",
+  "Fifteen",
+  "Sixteen",
+  "Seventeen",
+  "Eighteen",
+  "Nineteen",
+];
 
-// A count in words, so the strip reads as text and keeps to the writing rules.
+const tens = [
+  "",
+  "",
+  "Twenty",
+  "Thirty",
+  "Forty",
+  "Fifty",
+  "Sixty",
+  "Seventy",
+  "Eighty",
+  "Ninety",
+];
+
+// A count in words, so the strip reads as text and keeps to the writing rules. A count of a
+// hundred or more stands in digits, as no count on the pages reaches it.
 export const inWords = function inWords(count: number): string {
-  return numberWords[count] ?? String(count);
+  if (!Number.isInteger(count) || count < 0 || count >= 100) {
+    return String(count);
+  }
+  if (count < 20) return ones[count] ?? String(count);
+  const ten = tens[Math.floor(count / 10)] ?? "";
+  const one = count % 10;
+  return one === 0 ? ten : `${ten}-${(ones[one] ?? "").toLowerCase()}`;
 };
 
 // Lines between the facts: six columns, then three on a tablet, then two on a phone.

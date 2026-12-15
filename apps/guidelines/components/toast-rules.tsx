@@ -2,7 +2,7 @@ import { toastMeasures as measures } from "@pcx.agency/design-system/measures/to
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The measures come from the data beside the part, so a size is never typed twice. Only rules
 // the toast already follows. The owner sets the rules.
@@ -22,11 +22,7 @@ export const ToastRules = function ToastRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the toast already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

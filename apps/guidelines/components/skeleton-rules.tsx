@@ -1,7 +1,7 @@
 import { skeletonMeasures } from "@pcx.agency/design-system/measures/skeleton";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // Only rules the skeleton already follows. The owner sets the rules.
 const rules = [
@@ -17,11 +17,7 @@ const rules = [
 
 export const SkeletonRules = function SkeletonRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the skeleton already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -1,7 +1,7 @@
 import { alertMeasures as measures } from "@pcx.agency/design-system/measures/alert";
 
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 // The measures come from the data beside the part, so a size is never typed twice. Only rules
 // the alert already follows. The owner sets the rules.
@@ -23,11 +23,7 @@ export const AlertRules = function AlertRules() {
   ];
 
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the alert already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

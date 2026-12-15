@@ -68,6 +68,9 @@ const leadsByHand = new RegExp(
 // An email address, a part before an at sign and a domain after it. Names and addresses are
 // looked for in every string, the values of attributes included, such as a link to write to.
 const address = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+// The one real address the pages show, where a person writes to PCX, as the owner decided. Its
+// file is the only other one that may type an address.
+const contactFile = "components/contact.ts";
 
 test("no file names a person of the sample project but the file of the people", () => {
   noBreach(
@@ -85,10 +88,10 @@ test("no file names a person of the sample project but the file of the people", 
   );
 });
 
-test("no file types an email address but the file of the story", () => {
+test("no file types an email address but the file of the story and of the contact", () => {
   noBreach(
     codeFiles
-      .filter((file) => file !== storyFile)
+      .filter((file) => file !== storyFile && file !== contactFile)
       .flatMap(piecesOf)
       .flatMap(({ file, line, text }) =>
         [...text.matchAll(address)].map(

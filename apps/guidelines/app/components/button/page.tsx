@@ -8,11 +8,10 @@ import { ButtonRules } from "../../../components/button-rules";
 import { ButtonSizes } from "../../../components/button-sizes";
 import { ButtonStates } from "../../../components/button-states";
 import { PageFrame } from "../../../components/page-frame";
+import { metadataFor } from "../../../components/page-metadata";
 import { Band } from "../../../components/section";
 
-export const metadata: Metadata = {
-  title: "Button: PCX brand guidelines",
-};
+export const metadata: Metadata = metadataFor("/components/button");
 
 const links = [
   { id: "colors", name: "Colors" },

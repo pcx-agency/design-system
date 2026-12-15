@@ -20,6 +20,16 @@ export type SelectRow = {
   code: string;
 };
 
+// The row of the select of many values, with the choices it starts on.
+export const selectMany: SelectRow & { start: readonly string[] } = {
+  key: "many",
+  name: "Many values",
+  description:
+    "A select with multiple keeps a check on every chosen row and names them in the trigger, such as Website, Online store. The panel stays open while a person chooses.",
+  code: "multiple",
+  start: ["website", "online-store"],
+};
+
 // The states a select shows, in the order of the page.
 export const selectStates: readonly SelectRow[] = [
   {
@@ -33,7 +43,7 @@ export const selectStates: readonly SelectRow[] = [
     key: "open",
     name: "Open",
     description:
-      "Press it, or use Enter or the arrow down key. The panel opens under the trigger.",
+      "Press it, or use Enter or the down arrow key. The panel opens under the trigger.",
     code: "data-popup-open",
   },
   {

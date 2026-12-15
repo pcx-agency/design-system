@@ -7,7 +7,7 @@ import { bar } from "./logo";
 const { logo, neutral } = color;
 
 // The colors of the icon, as codes: the icon is also drawn into a picture file, where no
-// style sheet reaches. The square is Deep Tech Purple, and the mark is the lightest neutral.
+// stylesheet reaches. The square is Deep Tech Purple, and the mark is the lightest neutral.
 const square =
   color.brands.find((brand) => brand.key === "deep-tech-purple")?.code ?? "";
 const light = neutral.shades[0]?.hex ?? "";

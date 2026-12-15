@@ -1,5 +1,6 @@
 import type { Page } from "playwright-core";
 
+import { contactAddress } from "../../../components/contact.ts";
 import type { Measure } from "../visits.ts";
 
 // The words the bar refuses, each with what a page writes in its place. The rule on numbers
@@ -57,6 +58,15 @@ const collectText = function collectText() {
     const element = node.parentElement;
     const raw = node.textContent ?? "";
     const text = raw.replace(/\s+/g, " ").trim();
+    // A space alone, as JSX writes one between a word and a link, keeps the two apart in the
+    // line of their block.
+    if (element !== null && text === "" && raw !== "") {
+      const line = lines.get(nearestBlock(element));
+      if (line !== undefined) {
+        lines.set(nearestBlock(element), { ...line, text: line.text + raw });
+      }
+      continue;
+    }
     if (element === null || text === "") continue;
     if (
       element.closest("script, style, noscript, code, pre, kbd, samp") !== null
@@ -120,10 +130,12 @@ const measureWords = async function measureWords(page: Page) {
       }
     }
     for (const match of text.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) {
-      if (!match[0].endsWith(sampleDomain)) {
+      // The one real address a page shows is where a person writes to PCX, as the owner
+      // decided. Every other address is an example, of the domain of examples.
+      if (!match[0].endsWith(sampleDomain) && match[0] !== contactAddress) {
         say(
           `${section} ${match[0]}`,
-          `${section}: the address ${match[0]} is not of ${sampleDomain}`,
+          `${section}: the address ${match[0]} is neither ${contactAddress} nor of ${sampleDomain}`,
         );
       }
     }

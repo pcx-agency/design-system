@@ -2,7 +2,7 @@ import { toggleMeasures as measures } from "@pcx.agency/design-system/measures/t
 
 import { buttonSizes } from "./button-data";
 import { RuleList } from "./rule-list";
-import { Section, Tag } from "./section";
+import { Section } from "./section";
 
 const heights = buttonSizes.map((size) => size.height);
 
@@ -24,11 +24,7 @@ const rules = [
 
 export const ToggleRules = function ToggleRules() {
   return (
-    <Section
-      id="rules"
-      title="Rules"
-      text="A few rules the toggle already follows."
-      head={<Tag>Proposed</Tag>}>
+    <Section id="rules" title="Rules">
       <RuleList rules={rules} />
     </Section>
   );

@@ -291,7 +291,7 @@ export const pagesForTable: readonly PageForTable[] = [
   {
     key: "work",
     name: studioPages.work.name,
-    line: "The past projects of the studio",
+    line: "The past projects of the team",
     state: stateOf(studioPages.work.state),
     editor: nextEditor,
     changed: "June 8",
@@ -339,8 +339,8 @@ export const columnWords = {
 
 // The name of each table for a screen reader, which it takes as its caption.
 export const captions = {
-  opening: "The team of the studio, with the state of each person",
-  team: "The team of the studio, with the day each person was last seen",
+  opening: "The team, with the state of each person",
+  team: "The team, with the day each person was last seen",
   invoices: "The invoices of the clients, with the amount of each and in all",
   progress: "The projects of the team, with how far each has come",
   wide: "Every fact of the projects of the team, in a table wider than its column",
