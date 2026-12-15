@@ -1,6 +1,6 @@
 import { IllustrationDrawing } from "@pcx.agency/design-system/illustration/drawing";
 
-import { CopyCode } from "./copy-code";
+import { CodeSnippet } from "./code-snippet";
 import { cup } from "./illustration-cup";
 import { cupCode } from "./illustration-data";
 import { Section } from "./section";
@@ -45,7 +45,12 @@ export const IllustrationRecipe = function IllustrationRecipe() {
         </figure>
       </div>
       <div className="mt-12">
-        <CopyCode code={cupCode} name="the code of the cup" />
+        <CodeSnippet
+          title="cup.ts"
+          label="the code of the cup"
+          language="typescript"
+          code={cupCode}
+        />
       </div>
     </Section>
   );

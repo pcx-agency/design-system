@@ -92,7 +92,7 @@ export const FrameWidths = function FrameWidths() {
           </dl>
           {/* Beside the stage, the words keep the room of the longest of them, five lines, so the
               block never changes its height while a person points along the widths. */}
-          <p className="text-body text-pretty text-muted-ink tablet:min-h-[5lh]">
+          <p className="text-reading text-pretty text-muted-ink tablet:min-h-[5lh]">
             {current.description}
           </p>
         </div>

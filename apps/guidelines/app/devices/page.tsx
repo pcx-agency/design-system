@@ -12,7 +12,7 @@ import { Band } from "../../components/section";
 export const metadata: Metadata = metadataFor("/devices");
 
 const links = [
-  { id: "devices", name: "Devices" },
+  { id: "devices", name: "The six devices" },
   { id: "line-colors", name: "Line colors" },
   { id: "underline", name: "Underline" },
   { id: "rules", name: "Rules" },
@@ -22,8 +22,8 @@ const DevicesPage = function DevicesPage() {
   return (
     <PageFrame current="/devices" links={links}>
       <DevicesOpening />
-      <DeviceCells />
       <Band />
+      <DeviceCells />
       <LineColors />
       <DevicesUnderline />
       <DevicesRules />

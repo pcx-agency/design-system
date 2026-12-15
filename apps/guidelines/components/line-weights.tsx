@@ -24,7 +24,7 @@ export const LineWeights = function LineWeights() {
     <Section
       id="lines"
       title="Lines"
-      text="Two weights of line, and one length of dash.">
+      text="Two weights of line, the hairline and the strong line, and one length of dash for every dashed line.">
       <ul className="dash-between">
         {layout.lines.map((line) => (
           <Row

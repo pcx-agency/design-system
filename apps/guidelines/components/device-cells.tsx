@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 import { ChipFact, chipValue } from "./chip-fact";
 import { CopyButton } from "./copy-button";
-import { inWords } from "./opening-facts";
+import { StripSection } from "./section";
 
 // Lines between the cells: three columns, then two below the narrow width, then one on a phone.
 const borders = [
@@ -77,15 +77,10 @@ const samples: Record<DeviceName, Sample> = {
 // names them. The words of a device are the owner's, read from the package.
 export const DeviceCells = function DeviceCells() {
   return (
-    <section id="devices" className="rule" aria-labelledby="devices-title">
-      <div className="flex h-14 items-center justify-between gap-4 px-frame-padding">
-        <h2 id="devices-title" className="label text-action">
-          Devices
-        </h2>
-        <p className="label max-phone:hidden">
-          {inWords(devices.length)}, each with one rule
-        </p>
-      </div>
+    <StripSection
+      id="devices"
+      title="The six devices"
+      note="Each with one rule">
       <div className="rule grid grid-cols-3 max-narrow:grid-cols-2 max-phone:grid-cols-1">
         {devices.map((device, index) => (
           <article
@@ -99,7 +94,7 @@ export const DeviceCells = function DeviceCells() {
             <h3 className="mt-6 text-heading text-ink max-tablet:mt-[18px]">
               {device.name}
             </h3>
-            <p className="mt-1.5 mb-3 text-body text-pretty text-muted-ink">
+            <p className="mt-1.5 mb-3 text-reading text-pretty text-muted-ink">
               {device.job}
             </p>
             <dl className="mt-auto dash-between">
@@ -115,6 +110,6 @@ export const DeviceCells = function DeviceCells() {
           </article>
         ))}
       </div>
-    </section>
+    </StripSection>
   );
 };

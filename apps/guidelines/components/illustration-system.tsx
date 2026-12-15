@@ -119,7 +119,7 @@ export const IllustrationSystem = function IllustrationSystem() {
             key={part.key}
             className={`border-line px-frame-padding pt-6 pb-8 ${index === 0 ? "" : "border-l max-narrow:border-t max-narrow:border-l-0"}`}>
             <dt className="text-heading text-ink">{part.name}</dt>
-            <dd className="mt-1.5 text-body text-pretty text-muted-ink">
+            <dd className="mt-1.5 text-reading text-pretty text-muted-ink">
               {part.text}
             </dd>
           </div>

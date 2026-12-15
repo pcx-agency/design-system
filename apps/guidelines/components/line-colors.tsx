@@ -38,10 +38,8 @@ type LineColor = {
 // The margin of every frame on the brand field takes the darkest shade of that field.
 const purpleWash = { scale: "deep-tech-purple", step: 950, share: 40 };
 
-// The line color roles, in the owner's order, each with its frame on the three grounds. The
-// owner accepted these shades and strengths on the sample screen, and set the roles on
-// 2026-12-05 as flexible, general usage rules. A lighter color takes weaker lines on a dark
-// ground and a deeper shade on a light one, so the five frames weigh the same.
+// The line color roles, each with its frame on the three grounds. A lighter color takes weaker
+// lines on a dark ground and a deeper shade on a light one, so the five frames weigh the same.
 const lineColors: readonly LineColor[] = [
   {
     key: "deep-tech-purple",
@@ -198,10 +196,7 @@ const FrameSample = function FrameSample({
   );
 };
 
-// The lead, in the owner's words. Its last two words stay together, so the last line never
-// holds one word alone.
-const lead =
-  "Which colors carry the lines, and on which grounds. These are flexible, general usage rules, and they can be broken sometimes.";
+const lead = "Which colors carry the lines, and on which grounds.";
 
 const columns =
   "grid grid-cols-[176px_minmax(0,1fr)] items-center gap-x-6 max-narrow:grid-cols-1 max-narrow:gap-y-3";
@@ -257,7 +252,7 @@ export const LineColors = function LineColors() {
           </li>
         ))}
       </ul>
-      <p className="dash-top pt-4 text-body text-pretty text-muted-ink">
+      <p className="dash-top pt-4 text-reading text-pretty text-muted-ink">
         <strong className="font-semi-bold text-ink">
           The reasons behind the roles.
         </strong>{" "}

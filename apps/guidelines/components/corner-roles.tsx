@@ -48,7 +48,7 @@ export const CornerRoles = function CornerRoles() {
             <div className="mt-1 flex">
               <CopyButton code={radius.utility} align="start" />
             </div>
-            <p className="mt-4 text-body text-pretty text-muted-ink">
+            <p className="mt-4 text-reading text-pretty text-muted-ink">
               {radius.description}
             </p>
           </article>
@@ -70,7 +70,7 @@ export const CornerRoles = function CornerRoles() {
           <div className="mt-1 flex">
             <CopyButton code="rounded-field-in-4" align="start" />
           </div>
-          <p className="mt-4 text-body text-pretty text-muted-ink">
+          <p className="mt-4 text-reading text-pretty text-muted-ink">
             A corner inside another takes the radius of the outer one, less the
             room between the two. Here the room is {room} pixels.
           </p>
