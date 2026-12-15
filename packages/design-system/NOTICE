@@ -1,0 +1,25 @@
+PCX design system
+Copyright (c) 2026 PCX Agency
+
+The code is under the MIT License, in the file LICENSE.
+
+The MIT License covers the code only. It grants no right to these three, which stay
+PCX Agency's:
+
+- The name PCX, alone or in a longer name such as PCX Agency.
+- The PCX logo, in any color, size or form: the file pcx-logo.svg, the shape that the
+  logo module of the package draws, and any picture that shows it.
+- The brand copy: the words of the brand guidelines, such as the positioning, the voice,
+  the values and the story of PCX.
+
+You may use the code in your own work under the MIT License. Your work may not use the
+PCX name or logo as its own, and may not suggest that PCX made it or stands behind it.
+To ask about the name, the logo or the brand copy, write to shawqi@pcx.agency.
+
+Not included:
+
+- Gilroy, the typeface of PCX, is a commercial typeface. No Gilroy file is in this
+  repository or in the package. A project that uses Gilroy buys its own license.
+- JetBrains Mono, the code font, comes through @fontsource/jetbrains-mono, under the
+  SIL Open Font License.
+- Every other dependency keeps its own license.
