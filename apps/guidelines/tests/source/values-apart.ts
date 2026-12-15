@@ -367,6 +367,7 @@ export const valuesApart: readonly {
         "h-[calc(56.25cqi+--spacing(11))]",
         "h-[calc(56.25cqi+--spacing(18))]",
       ],
+      "components/copy-button.tsx": ["max-w-[calc(100%+--spacing(2))]"],
       "components/drawer-in-use.tsx": ["w-[calc(100%+2.5rem)]"],
       "components/parts-list.tsx": [
         "pr-[calc(var(--frame-padding)+12px+16px)]",
