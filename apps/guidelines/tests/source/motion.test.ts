@@ -1,10 +1,18 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
 import {
+  bakeFile,
   bakingNameOf,
   expressionPaths,
   expressionsInPrecompositions,
@@ -191,4 +199,88 @@ test("a path that closes or changes its number of points as it moves keeps its e
     );
     assert.equal(expressionPaths(baked).length, 1);
   }
+});
+
+// A folder of its own for one bake: the tick of the package as the original, changed as a test
+// needs, beside a baked file an earlier run left. The test removes the folder when it ends.
+const folderForTick = function folderForTick(
+  change: (data: { layers: Record<string, unknown>[] }) => void = () => {},
+) {
+  const folder = mkdtempSync(join(tmpdir(), "motion-bake-"));
+  const tick = JSON.parse(
+    readFileSync(
+      join(
+        root,
+        "packages",
+        "design-system",
+        "tests",
+        "fixtures",
+        "motion-icon-tick.json",
+      ),
+      "utf8",
+    ),
+  ) as { layers: Record<string, unknown>[] };
+  change(tick);
+  writeFileSync(join(folder, "tick.json"), JSON.stringify(tick));
+  writeFileSync(
+    join(folder, "tick.baked.json"),
+    JSON.stringify({ isStale: true }),
+  );
+  return folder;
+};
+
+test("a bake that fails takes away the baked file of an earlier run, so no stale motion plays", async (context) => {
+  const folder = folderForTick();
+  context.after(() => rmSync(folder, { recursive: true, force: true }));
+  const { lines, hasFailed } = await bakeFile(folder, "tick.json", async () => {
+    throw new Error("The player failed.");
+  });
+  assert.equal(hasFailed, true);
+  assert.match(lines.join("\n"), /not baked\. The player failed\./);
+  assert.equal(existsSync(join(folder, "tick.baked.json")), false);
+});
+
+test("a baked file the Motion icon would refuse is named, fails the bake, and isn't written", async (context) => {
+  const folder = folderForTick((data) => {
+    const [layer] = data.layers;
+    // A drop shadow: an effect the light player doesn't draw, so the icon refuses the file.
+    if (layer) layer["ef"] = [{ ty: 25 }];
+  });
+  context.after(() => rmSync(folder, { recursive: true, force: true }));
+  const { lines, hasFailed } = await bakeFile(
+    folder,
+    "tick.json",
+    async () => ({}),
+  );
+  assert.equal(hasFailed, true);
+  assert.match(lines.join("\n"), /would refuse the baked file/);
+  assert.equal(existsSync(join(folder, "tick.baked.json")), false);
+});
+
+test("a bake that holds writes the baked file in place of the earlier one", async (context) => {
+  const folder = folderForTick((data) => {
+    const [layer] = data.layers;
+    // A turn on an expression, which the full player reads at three frames.
+    const transform = layer?.["ks"] as Record<string, unknown> | undefined;
+    if (transform) transform["r"] = { a: 0, k: 0, x: "time * 360" };
+  });
+  context.after(() => rmSync(folder, { recursive: true, force: true }));
+  const { lines, hasFailed } = await bakeFile(
+    folder,
+    "tick.json",
+    async () => ({
+      0: [
+        [0, [0]],
+        [10, [60]],
+        [20, [120]],
+      ],
+    }),
+  );
+  assert.equal(hasFailed, false, lines.join("\n"));
+  const baked = JSON.parse(
+    readFileSync(join(folder, "tick.baked.json"), "utf8"),
+  ) as { layers: { ks: { r: Record<string, unknown> } }[] };
+  const turn = baked.layers[0]?.ks.r;
+  assert.equal(turn?.["a"], 1);
+  assert.equal(turn && "x" in turn, false);
 });

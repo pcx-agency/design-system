@@ -1,18 +1,10 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 
 import { openBrowser } from "../tests/rendered/chrome.ts";
 
-import {
-  bakingNameOf,
-  expressionPaths,
-  expressionsInPrecompositions,
-  fileOnceBaked,
-  objectAt,
-  stepsPerFrame,
-} from "./motion-baking.ts";
-import type { Sample } from "./motion-baking.ts";
+import { bakeFile, bakingNameOf, stepsPerFrame } from "./motion-baking.ts";
 import { say, website } from "./serve.ts";
 
 // Bakes every Lottie file in `public/motion`: each plays once in Chrome on the full player of
@@ -188,50 +180,14 @@ const main = async function main() {
     const page = await browser.newPage();
     await page.addScriptTag({ path: expressionPlayer });
     for (const name of names) {
-      const original: unknown = JSON.parse(
-        readFileSync(path.join(motionFolder, name), "utf8"),
+      const { lines, hasFailed } = await bakeFile(
+        motionFolder,
+        name,
+        async (tagged) =>
+          page.evaluate(readingsInPage, { data: tagged, steps: stepsPerFrame }),
       );
-      const inPrecompositions = expressionsInPrecompositions(original);
-      if (inPrecompositions.length > 0) {
-        say(
-          `${name}: not baked. Its expressions sit inside a precomposition, whose time the baking doesn't read.`,
-        );
-        code = 1;
-        continue;
-      }
-      const tagged = structuredClone(original);
-      const paths = expressionPaths(tagged);
-      paths.forEach((trail, index) => {
-        objectAt(tagged, trail)["bakingIndex"] = index;
-      });
-      let readings: Awaited<ReturnType<typeof readingsInPage>>;
-      try {
-        readings = await page.evaluate(readingsInPage, {
-          data: tagged,
-          steps: stepsPerFrame,
-        });
-      } catch (error) {
-        say(
-          `${name}: not baked. ${error instanceof Error ? error.message : String(error)}`,
-        );
-        code = 1;
-        continue;
-      }
-      const samples = paths.map(
-        (_trail, index) => readings[index] as Sample[] | undefined,
-      );
-      const { baked, unread } = fileOnceBaked(original, samples);
-      const bakingName = bakingNameOf(name) as string;
-      writeFileSync(path.join(motionFolder, bakingName), JSON.stringify(baked));
-      say(
-        `${name}: ${paths.length - unread.length} of ${paths.length} expressions baked into ${bakingName}.`,
-      );
-      if (unread.length > 0) {
-        say(
-          `  Not baked, so kept as they are: ${unread.join("; ")}. The light player skips them, so the baked file doesn't move as its original.`,
-        );
-        code = 1;
-      }
+      for (const line of lines) say(line);
+      if (hasFailed) code = 1;
     }
   } finally {
     await browser.close();

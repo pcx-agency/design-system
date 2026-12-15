@@ -7,6 +7,13 @@
 // changes. The baking reads the properties that carry an expression, not the names of icons, so
 // it works on any Lottie file.
 
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+// The rule the Motion icon keeps before it plays a file, read from the source of the package,
+// so the baking needs no build of it first.
+import { isMotionIconData } from "../../../packages/design-system/source/components/motion-icon-data.ts";
+
 // The ending of a baked file, written beside its original: `success.json` is baked into
 // `success.baked.json`.
 export const bakingSuffix = ".baked.json";
@@ -216,4 +223,73 @@ export const fileOnceBaked = function fileOnceBaked(
     delete property["x"];
   });
   return { baked, unread };
+};
+
+// What the full player read for each property that carries an expression, by its place in the
+// list of the expressions of a file. The page gives back plain data, read as samples.
+export type ReadingsOf = (tagged: Node) => Promise<Record<number, unknown[]>>;
+
+// Bakes one file of a folder: tags each property that carries an expression, has the full
+// player read them, and writes the baked file beside the original. A baked file of an earlier
+// run goes first, so a refused or failed bake leaves none, and the page plays no stale motion.
+// A baked file the Motion icon would refuse is not written either. The lines say what happened,
+// and hasFailed is true when a file is not baked whole.
+export const bakeFile = async function bakeFile(
+  folder: string,
+  name: string,
+  readingsOf: ReadingsOf,
+): Promise<{ lines: string[]; hasFailed: boolean }> {
+  const bakingName = bakingNameOf(name);
+  if (bakingName === undefined) {
+    return {
+      lines: [`${name}: not baked. It is a baked file, or no JSON file.`],
+      hasFailed: true,
+    };
+  }
+  rmSync(path.join(folder, bakingName), { force: true });
+  const refused = (reason: string) => ({
+    lines: [`${name}: not baked. ${reason}`],
+    hasFailed: true,
+  });
+  let original: Node;
+  try {
+    original = JSON.parse(readFileSync(path.join(folder, name), "utf8"));
+  } catch (error) {
+    return refused(error instanceof Error ? error.message : String(error));
+  }
+  if (expressionsInPrecompositions(original).length > 0) {
+    return refused(
+      "Its expressions sit inside a precomposition, whose time the baking doesn't read.",
+    );
+  }
+  const tagged = structuredClone(original);
+  const paths = expressionPaths(tagged);
+  paths.forEach((trail, index) => {
+    objectAt(tagged, trail)["bakingIndex"] = index;
+  });
+  let readings: Record<number, unknown[]>;
+  try {
+    readings = await readingsOf(tagged);
+  } catch (error) {
+    return refused(error instanceof Error ? error.message : String(error));
+  }
+  const { baked, unread } = fileOnceBaked(
+    original,
+    paths.map((_trail, index) => readings[index] as Sample[] | undefined),
+  );
+  if (!isMotionIconData(baked)) {
+    return refused(
+      "The Motion icon would refuse the baked file and draw nothing, so it isn't written. A layer that draws an effect, such as a shadow, is one cause, and a missing frame rate, frame or size is another.",
+    );
+  }
+  writeFileSync(path.join(folder, bakingName), JSON.stringify(baked));
+  const lines = [
+    `${name}: ${paths.length - unread.length} of ${paths.length} expressions baked into ${bakingName}.`,
+  ];
+  if (unread.length > 0) {
+    lines.push(
+      `  Not baked, so kept as they are: ${unread.join("; ")}. The light player skips them, so the baked file doesn't move as its original.`,
+    );
+  }
+  return { lines, hasFailed: unread.length > 0 };
 };

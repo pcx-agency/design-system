@@ -53,7 +53,7 @@ The motion icons come from Iconly, whose license forbids passing its files on, s
 The Motion icon plays a file on the light player of Lottie, which runs no expression, so the script policy of the website needs no eval. A file from Iconly moves on expressions for its spring, so it is baked first. To add an icon:
 
 - Put its Lottie file in `apps/guidelines/public/motion/`, named for the icon, such as `success.json`.
-- Bake it with `pnpm motion:bake`. Each file plays once in Chrome on the full player, and what its expressions give, four times a frame, is written as plain keyframes in `success.baked.json` beside it. The original stays.
+- Bake it with `pnpm motion:bake`. Each file plays once in Chrome on the full player, and what its expressions give, four times a frame, is written as plain keyframes in `success.baked.json` beside it. The original stays. A file it can't bake, or one the Motion icon would refuse, leaves no baked file, and the command fails and says why.
 - Check it with `pnpm check`. The checks of the pages play each baked file beside its original and fail where a frame stands more than 5 percent apart. They also fail unless every motion icon on the Iconography page draws under the script policy, with nothing blocked. A machine without the files skips both and says why.
 - For the Iconography page to show it, name it in `motionIcons` in `apps/guidelines/components/iconography-data.ts`.
 
