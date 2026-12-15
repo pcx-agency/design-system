@@ -318,12 +318,6 @@
       "reason": "One column or row for each item it holds."
     },
     {
-      "file": "apps/guidelines/components/label-look.tsx",
-      "match": "<ul className=\"grid grid-cols-3 gap-x-6 gap-y-8 max-narrow:grid-cols-1\">",
-      "kind": "count",
-      "reason": "One column or row for each item it holds."
-    },
-    {
       "file": "apps/guidelines/components/line-colors.tsx",
       "match": "const fields = \"grid grid-cols-3 items-end gap-3 max-phone:gap-2\";",
       "kind": "count",

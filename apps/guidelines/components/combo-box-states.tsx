@@ -51,14 +51,13 @@ const Specimen = function Specimen({
 
 const controls: Record<StateRow["key"], ReactNode> = {
   rest: <Specimen />,
-  hover: <ComboBoxHeld kind="hover" />,
   focus: <Specimen held={`pointer-events-none ${focusHeld}`} />,
   open: <ComboBoxHeld kind="open" />,
   disabled: <Specimen isDisabled />,
 };
 
 // The rows that are pictures: the focus, held without the keyboard, and the panel, held open.
-const pictures: readonly StateRow["key"][] = ["hover", "focus", "open"];
+const pictures: readonly StateRow["key"][] = ["focus", "open"];
 
 // The states and the statuses of the combo box. The rest and the disabled states are live, and
 // the others are held, so each shows the state its name says. Every status is the field itself,
@@ -66,7 +65,7 @@ const pictures: readonly StateRow["key"][] = ["hover", "focus", "open"];
 export const ComboBoxStates = function ComboBoxStates() {
   return (
     <StateLists
-      text="What the field shows at rest, under the pointer, from the keyboard, open and when it can't be used, then in each status."
+      text="What the field shows at rest, from the keyboard, open and when it can't be used, then in each status."
       states={comboBoxStates.map((state) => (
         <Row
           key={state.key}

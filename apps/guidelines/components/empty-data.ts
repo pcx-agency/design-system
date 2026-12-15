@@ -5,6 +5,7 @@
 import { emptyMeasures as measures } from "@pcx.agency/design-system/measures/empty";
 
 import { storyCounts, storyProjects } from "./project-story";
+import { readoutWords } from "./readout-words";
 
 const { studio } = storyProjects;
 
@@ -63,7 +64,7 @@ export const emptyColors: readonly EmptyColor[] = [
     description:
       "The color of the frame. It suits the first place of the tool, before the team has started a single project for a client.",
     title: "No projects yet",
-    text: "Projects the studio starts for a client stand here, each with its pages, its files and its due day.",
+    text: "Projects the team starts for a client stand here, each with its pages, its files and its due day.",
     main: "New project",
   },
   {
@@ -72,7 +73,7 @@ export const emptyColors: readonly EmptyColor[] = [
     description:
       "The color of a point, such as a due day, and the rare one. It suits a list of projects that a filter of the days has left empty.",
     title: "Nothing is due this week",
-    text: "No project of the studio is due in the next seven days, so the team has time to plan the next one.",
+    text: "No project of the team is due in the next seven days, so it has time to plan the next one.",
     second: "See all projects",
     main: "New project",
   },
@@ -87,18 +88,18 @@ export const emptyColors: readonly EmptyColor[] = [
   },
 ];
 
-// The words of the example of a search.
+// The words of the example of a search: the projects of the team, filtered by what is typed.
+// The short empty text is the same on one line, for the figure of the page.
 export const filterWords = {
   title: "Projects",
   line: `Type a name to filter the ${storyCounts.projects.words} projects of the team.`,
   label: "Search projects",
   query: "Florist",
   readout: "Projects shown",
-  none: "None",
+  none: readoutWords.none,
   empty: {
     title: "No projects found",
     text: "No project of the team matches that search. Try another name, or clear the search.",
-    // The same, on one line, for the figure of the page.
     short: "No project of the team matches that search.",
     action: "Clear the search",
   },
@@ -110,7 +111,7 @@ export const commentWords = {
   line: `What your team and the client say about each page of ${studio.name}.`,
   invite: "Invite your team",
   label: "Last action",
-  none: "None yet",
+  none: readoutWords.none,
   empty: {
     title: "No comments yet",
     text: `Comments on a page of ${studio.name} show up here, each with the name of its author.`,

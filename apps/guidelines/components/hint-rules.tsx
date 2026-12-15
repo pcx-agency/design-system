@@ -4,8 +4,7 @@ import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the hint already follows, with the numbers read from its measures. The owner
-// sets the rules.
+// The rules of the hint, in words.
 const rules = [
   "A hint is for a pointer or a keyboard. It never shows on a touch screen, and a screen reader does not read it.",
   `The hint is a flat field in the ink, with the ground as its letters, in the small style. It has no arrow and no line. The letters reach a contrast of ${inWords(measures.contrast).toLowerCase()} to one on the field, in both themes.`,

@@ -8,7 +8,7 @@ import {
 import { IconCheck } from "@pcx.agency/design-system/components/icons";
 import type { ReactNode } from "react";
 
-import { focusHeld } from "./focus-held";
+import { focusHeld, quietWash } from "./focus-held";
 import { hintStates, hintWords } from "./hint-data";
 import { StatesSection } from "./states-section";
 
@@ -44,7 +44,7 @@ const Specimen = function Specimen({
 
 const controls: Record<string, ReactNode> = {
   rest: <Specimen />,
-  open: <Specimen held="bg-(color:--button-ink)/10" />,
+  open: <Specimen held={quietWash} />,
   focus: <Specimen held={focusHeld} />,
   disabled: <Specimen isDisabled />,
 };

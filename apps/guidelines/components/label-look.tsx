@@ -1,7 +1,6 @@
 import { Input } from "@pcx.agency/design-system/components/input";
 import { Label } from "@pcx.agency/design-system/components/label";
 
-import { factsForLabel } from "./label-data";
 import { projectStory } from "./project-story";
 import { Row } from "./row";
 import { Section } from "./section";
@@ -14,17 +13,7 @@ export const AppearanceForLabel = function AppearanceForLabel() {
       id="look"
       title="Look"
       text="Small, semi-bold text in the ink. It names a control, and it can't be selected, so a press never starts a selection.">
-      <ul className="grid grid-cols-3 gap-x-6 gap-y-8 max-narrow:grid-cols-1">
-        {factsForLabel.map((fact) => (
-          <li key={fact.key} className="dash-top pt-5">
-            <h3 className="text-heading text-ink">{fact.name}</h3>
-            <p className="mt-1 text-body text-pretty text-muted-ink">
-              {fact.detail}
-            </p>
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-14 border-t border-line dash-between pt-10">
+      <ul className="dash-between">
         <Row
           width="field-large"
           name="With its control"

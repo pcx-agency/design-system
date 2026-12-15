@@ -20,20 +20,21 @@ import {
 import { useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
-import { filterWords } from "./empty-data";
-import { teamProjects } from "./item-data";
+import { filterWords as words } from "./empty-data";
+import { teamProjects } from "./input-group-data";
 import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
 import { ScreenHead } from "./screen";
 import { Section } from "./section";
 
-// The projects of the team, filtered by what is typed. The field starts with a word that
-// no project holds, so the place shows at once. The count of the projects shown is read out
-// beside the list, and that read-out stays in the page, so a screen reader always hears it
-// change, down to "None". The place itself is a status too, which some screen readers announce
-// as it appears. The action clears the search and returns the focus to the field.
+// The projects of the team, filtered by what is typed. The field starts with a word that no
+// project holds, so the place shows at once. The count of the projects shown is read out
+// beside the list, and that read-out stays in the page, so a screen reader
+// always hears it change, down to "None". The place itself is a status too, which some screen
+// readers announce as it appears. The action clears the search and returns the focus to the
+// field.
 export const EmptySearch = function EmptySearch() {
-  const [query, setQuery] = useState<string>(filterWords.query);
+  const [query, setQuery] = useState<string>(words.query);
   const field = useRef<HTMLInputElement>(null);
   const shown = teamProjects.filter((project) =>
     project.name.toLowerCase().includes(query.trim().toLowerCase()),
@@ -53,16 +54,16 @@ export const EmptySearch = function EmptySearch() {
       title="Search"
       text="A search that finds nothing leaves an empty place in the list. The count beside it is read out as it changes, and the action clears the search."
       head={
-        <Readout label={filterWords.readout} className="mt-7">
-          {shown.length === 0 ? filterWords.none : inWords(shown.length)}
+        <Readout label={words.readout} className="mt-7">
+          {shown.length === 0 ? words.none : inWords(shown.length)}
         </Readout>
       }>
-      <ScreenHead title={filterWords.title} text={filterWords.line} isWideEnd>
+      <ScreenHead title={words.title} text={words.line} isWideEnd>
         <div className="w-72 max-w-full max-narrow:w-full">
           <Input
             ref={field}
             type="search"
-            aria-label={filterWords.label}
+            aria-label={words.label}
             value={query}
             onChange={change}
           />
@@ -73,11 +74,11 @@ export const EmptySearch = function EmptySearch() {
           <EmptyMedia>
             <IconSearch />
           </EmptyMedia>
-          <EmptyTitle>{filterWords.empty.title}</EmptyTitle>
-          <EmptyDescription>{filterWords.empty.text}</EmptyDescription>
+          <EmptyTitle>{words.empty.title}</EmptyTitle>
+          <EmptyDescription>{words.empty.text}</EmptyDescription>
           <EmptyContent>
             <Button variant="outline" size="small" onClick={clear}>
-              {filterWords.empty.action}
+              {words.empty.action}
             </Button>
           </EmptyContent>
         </Empty>
@@ -87,7 +88,7 @@ export const EmptySearch = function EmptySearch() {
             <Item key={project.name}>
               <ItemContent>
                 <ItemTitle>{project.name}</ItemTitle>
-                <ItemDescription>{project.detail}</ItemDescription>
+                <ItemDescription>{`${project.lead}, updated ${project.updated}`}</ItemDescription>
               </ItemContent>
             </Item>
           ))}

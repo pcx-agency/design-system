@@ -20,7 +20,7 @@ export const OpeningForLabel = function OpeningForLabel() {
       lead="The name of a control, in small semi-bold text. A press on it reaches the control, and a screen reader reads the two together."
       facts={facts}
       figure={
-        <PartFigure caption="The label on its guides">
+        <PartFigure caption="A label over its field">
           <div className="grid w-64 gap-2 max-phone:w-52">
             <Label for="label-opening">{projectStory.name.label}</Label>
             <Input id="label-opening" defaultValue={projectStory.name.value} />

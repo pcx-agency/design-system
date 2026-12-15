@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@pcx.agency/design-system/components/alert";
 import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Choice,
@@ -16,6 +21,7 @@ import {
 import { useState } from "react";
 
 import { SelectForType, typeChoices } from "./field-controls";
+import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 import { Readouts } from "./readout";
 import { readoutWords } from "./readout-words";
@@ -32,15 +38,18 @@ const chosenName = function chosenName(
   return list.find((entry) => entry.value === value)?.label ?? "";
 };
 
-// The project, as a person would start it. The browser's own checks run when it is sent and
-// show under each field. What would be sent is read out under the lead, one value for each
-// field, and a long brief stops after two lines there.
+// The project, as a person would start it. Every field is needed. A send with fields left
+// empty puts an Alert above the fields that counts them, while the checks show under each
+// field and the focus moves to the first one. The count follows the fields, and the Alert goes
+// once every field is filled. What would be sent is read out under the lead, one value for
+// each field, and a long brief stops after two lines there.
 export const InUseForField = function InUseForField() {
   const [title, setTitle] = useState("");
   const [kind, setKind] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [seen, setSeen] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [isTried, setIsTried] = useState(false);
 
   const toSend = [
     { label: name.label, value: title },
@@ -48,12 +57,13 @@ export const InUseForField = function InUseForField() {
     { label: brief.label, value: text },
     { label: access.label, value: chosenName(access.choices, seen) },
   ];
+  const missing = toSend.filter((entry) => entry.value === "").length;
 
   return (
     <Section
       id="in-use"
       title="In use"
-      text="Send it empty: the checks of the browser show under each field, and the focus moves to the first one that is wrong."
+      text="Send it empty: an alert above the fields counts what needs a fix, each field shows its check, and the focus moves to the first one that is wrong."
       head={
         <Readouts
           className="mt-7"
@@ -73,7 +83,21 @@ export const InUseForField = function InUseForField() {
       />
       {/* The name and the type stand side by side, the brief and the choice of who sees the
           project under them across the screen. Below the narrow width each field is a row. */}
-      <Form className="gap-8 dash-top pt-8" onFormSubmit={() => setSent(true)}>
+      <Form
+        className="gap-8 dash-top pt-8"
+        onSubmitCapture={() => setIsTried(true)}
+        onFormSubmit={() => setSent(true)}>
+        {isTried && missing > 0 ? (
+          <Alert status="error">
+            <AlertTitle level={4}>
+              {inWords(missing)} {missing === 1 ? "field needs" : "fields need"}{" "}
+              a fix
+            </AlertTitle>
+            <AlertDescription>
+              Each one says what it needs, under it.
+            </AlertDescription>
+          </Alert>
+        ) : null}
         <div className="grid grid-cols-2 gap-x-8 gap-y-8 max-narrow:grid-cols-1">
           <Field label={name.label} description={name.description}>
             <Input

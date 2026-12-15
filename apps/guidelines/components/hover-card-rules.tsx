@@ -3,8 +3,7 @@ import { measuresForHoverCard as measures } from "@pcx.agency/design-system/meas
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the hover card already follows, with the numbers read from its measures. The owner
-// sets the rules.
+// The rules of the hover card, in words.
 const rules = [
   "A hover card is a preview only. What it shows also stands at the address of its link, because a touch screen never opens it and a screen reader does not reach it.",
   `The card is the panel of the Menu: a hairline in the strong line, the ground at ${measures.wash} percent with a blur of ${measures.blur} pixels, and no shadow.`,

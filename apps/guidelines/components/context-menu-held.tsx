@@ -5,7 +5,6 @@ import {
   Menu,
   MenuItem,
   MenuSeparator,
-  MenuShortcut,
   MenuTrigger,
 } from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
@@ -14,6 +13,7 @@ import { DensityDots, ViewChecks } from "./board-choices";
 import { actionLast, actionRows } from "./context-menu-data";
 import type { ContextMenuKind } from "./context-menu-data";
 import { LayerHeld, stayInPlace } from "./layer-held";
+import { MenuKeys } from "./menu-keys";
 import { narrowPanels, ShareRows } from "./share-inner-menu";
 
 // The size of each picture, which is the size of its panels. A row is 40 pixels, a label 32, a
@@ -58,9 +58,7 @@ const Rows = function Rows({
       {actionRows.map((row) => (
         <MenuItem key={row.name}>
           {row.name}
-          {row.keys === undefined ? null : (
-            <MenuShortcut>{row.keys}</MenuShortcut>
-          )}
+          {row.keys === undefined ? null : <MenuKeys keys={row.keys} />}
         </MenuItem>
       ))}
       <MenuSeparator />

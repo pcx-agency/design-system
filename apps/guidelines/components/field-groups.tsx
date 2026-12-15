@@ -10,6 +10,7 @@ import { useState } from "react";
 
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
+import { readoutWords } from "./readout-words";
 import { Section } from "./section";
 
 const { access, updates } = projectStory;
@@ -84,7 +85,7 @@ export const GroupsForField = function GroupsForField() {
             ))}
           </Fieldset>
           <Readout className="mt-auto">
-            {names.length > 0 ? names.join(", ") : "Nothing chosen"}
+            {names.length > 0 ? names.join(", ") : readoutWords.none}
           </Readout>
         </div>
       </div>

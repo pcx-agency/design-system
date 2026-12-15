@@ -15,7 +15,7 @@ import { InviteContent } from "./dialog-invite";
 import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The team of the project, with a button that invites one more person: the dialog asks for an
@@ -77,16 +77,14 @@ export const DialogInUse = function DialogInUse() {
           </DialogContent>
         </Dialog>
       </ScreenHead>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {members.map((member) => (
-          <li
-            key={member.name}
-            className="flex items-baseline justify-between gap-6 py-4">
+          <ScreenRow key={member.name} align="baseline">
             <p className="min-w-0 truncate text-body text-ink">{member.name}</p>
             <p className="shrink-0 text-small text-muted-ink">{member.role}</p>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

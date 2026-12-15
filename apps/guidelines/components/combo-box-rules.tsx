@@ -3,9 +3,7 @@ import { comboBoxMeasures as measures } from "@pcx.agency/design-system/measures
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a number is never typed twice. Only rules
-// the combo box already follows, and the keys verified in Base UI's code. The owner sets the
-// rules.
+// The rules of the combo box, in words.
 export const ComboBoxRules = function ComboBoxRules() {
   const { height, row, icon, chip, panel, windowRoom, motion } = measures;
   const rules = [

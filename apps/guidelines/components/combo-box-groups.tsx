@@ -4,7 +4,7 @@ import { Row } from "./row";
 import { Section } from "./section";
 
 // Choices in named groups, and the panel that found nothing. Each is a picture of the combo box
-// held open, in the middle of the first column of its row, with its words beside it. The types
+// held open, at the start of the first column of its row, with its words beside it. The types
 // of a project are the choices, as on the Select page.
 export const ComboBoxGroups = function ComboBoxGroups() {
   return (

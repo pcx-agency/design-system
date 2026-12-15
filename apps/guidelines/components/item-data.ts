@@ -15,33 +15,14 @@ import {
   typeName,
 } from "./project-story";
 
-export type ItemProject = {
-  name: string;
-  // The line under the name: what the project is and the day the team hands it over.
-  detail: string;
-};
-
-// The type of a project in a sentence: "A website", "An online store", "An iPhone application".
-// A type that is a name, such as iPhone, keeps its capital.
+// The type of a project in a sentence: "A website", "An online store", "A web application".
 const typeInSentence = function typeInSentence(
   type: (typeof storyProjects)[keyof typeof storyProjects]["type"],
 ): string {
   const name = typeName(type);
-  const word =
-    /^[A-Z][a-z]/.test(name) && !name.startsWith("Android")
-      ? name.charAt(0).toLowerCase() + name.slice(1)
-      : name;
+  const word = name.charAt(0).toLowerCase() + name.slice(1);
   return `${/^[aeiou]/i.test(word) ? "An" : "A"} ${word}`;
 };
-
-// The six projects of the team, the one due first at the top, each with its type and its day.
-// The search of the Empty page lists them too.
-export const teamProjects: readonly ItemProject[] = Object.values(
-  storyProjects,
-).map((project) => ({
-  name: project.name,
-  detail: `${typeInSentence(project.type)} the team hands over on ${project.due}.`,
-}));
 
 const [owner, editor, nextEditor] = projectPeople;
 const { studio, coffee, clinic } = storyProjects;
@@ -257,7 +238,7 @@ export const itemKinds: readonly ItemKind[] = [
     key: "control",
     name: "Control",
     description:
-      "A control such as a Switch stands at the end, above the box of a link, and changes the setting of its row at once.",
+      "A control such as a Switch stands at the end and changes the setting of its row at once. In a linked row it stands above the box of the link, so it keeps its own press.",
     code: "ItemActions",
     label: `Emails of the ${studio.name}`,
     rows: emails,
@@ -284,7 +265,7 @@ export const statesForLinks: readonly StateForLink[] = [
     key: "hover",
     name: "Hover",
     description: `The box takes a wash of the ink at ${measures.wash} percent. It reaches ${measures.reach} pixels past the row, so the room around its words is even.`,
-    code: "hover:after:bg-ink/10",
+    code: "hover:after:bg-ink/quiet",
   },
   {
     key: "focus",

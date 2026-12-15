@@ -29,7 +29,7 @@ import { inWords } from "./opening-facts";
 import { storyCounts } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList } from "./screen";
+import { ScreenHead, ScreenList, RowWords } from "./screen";
 import { Section } from "./section";
 import { shareActions, shareTrigger } from "./share-inner-menu-data";
 
@@ -104,12 +104,7 @@ export const ContextMenuInUse = function ContextMenuInUse() {
           <li key={project.name} className="py-2">
             <ContextMenu>
               <ContextMenuTrigger className={`${pageRowClasses} py-2`}>
-                <span className="grid gap-1">
-                  <span className="text-body text-ink">{project.name}</span>
-                  <span className="text-small text-muted-ink">
-                    {project.detail}
-                  </span>
-                </span>
+                <RowWords name={project.name} detail={project.detail} />
                 <Menu>
                   <MenuTrigger
                     render={

@@ -1,14 +1,8 @@
 "use client";
 
-import {
-  ComboBox,
-  ComboBoxInput,
-} from "@pcx.agency/design-system/components/combo-box";
-import { Field } from "@pcx.agency/design-system/components/field";
 import { comboBoxMeasures as measures } from "@pcx.agency/design-system/measures/combo-box";
 
-import { ProjectPanel } from "./combo-box-choices";
-import { projectItems, projectWords } from "./combo-box-data";
+import { ComboBoxHeld } from "./combo-box-held";
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
@@ -21,8 +15,8 @@ const facts = [
   { term: "Motion", detail: `${measures.motion}ms` },
 ];
 
-// The figure is the combo box itself, live, in its field: type a few letters of a project, or
-// open the list with the chevron.
+// The figure is the combo box held open on its guides: the field, and its panel of six projects
+// under it with one row highlighted.
 export const ComboBoxOpening = function ComboBoxOpening() {
   return (
     <Opening
@@ -30,18 +24,12 @@ export const ComboBoxOpening = function ComboBoxOpening() {
       lead="A field a person types in to find one choice in a list, or several. Its panel is the panel of the menu."
       facts={facts}
       figure={
-        <PartFigure caption="The combo box on its guides">
+        <PartFigure
+          caption="The combo box, held open on its guides"
+          size="h-[380px]"
+          phoneSize="max-phone:h-[380px]">
           <div className="w-64 max-w-full">
-            <Field label={projectWords.label}>
-              <ComboBox items={projectItems}>
-                <ComboBoxInput
-                  placeholder={projectWords.placeholder}
-                  hasClearButton
-                  clearLabel="Clear the project"
-                />
-                <ProjectPanel />
-              </ComboBox>
-            </Field>
+            <ComboBoxHeld kind="open" />
           </div>
         </PartFigure>
       }

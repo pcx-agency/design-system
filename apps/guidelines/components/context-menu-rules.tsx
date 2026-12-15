@@ -3,8 +3,7 @@ import { contextMenuMeasures as measures } from "@pcx.agency/design-system/measu
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the context menu already follows. The owner sets the rules.
+// The rules of the context menu, in words.
 export const ContextMenuRules = function ContextMenuRules() {
   const { panel, row, longPress, longPressMove, windowRoom, motion } = measures;
   const rules = [
