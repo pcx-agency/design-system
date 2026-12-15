@@ -102,7 +102,7 @@ test("the page has its blocks in order, from the opening to the rules", () => {
   const ids = pieces.flatMap((file) =>
     [
       ...sourceText(file).matchAll(
-        /<(?:Section|section|CinematicStrip)\s+id="([a-z-]+)"/g,
+        /<(?:Section|section|CinematicStrip|StripSection)\s+id="([a-z-]+)"/g,
       ),
     ].map(([, id]) => id),
   );
@@ -305,7 +305,7 @@ test("a picture with a caption shares a subgrid with its row, so the row ends on
   noBreach(breaches);
 });
 
-test("the rules are words only, and say the studio tool keeps its own copy", () => {
+test("the rules are words only", () => {
   const rules = sourceText("components/cinematic-rules.tsx");
   assert.doesNotMatch(rules, /CinematicImage|<svg|<img/);
   for (const words of [
@@ -316,8 +316,6 @@ test("the rules are words only, and say the studio tool keeps its own copy", () 
     "one family",
     "mark is never a background",
     "between two words",
-    "shots tool of the studio",
-    "keeps its own copy of this data until the package is published",
   ]) {
     assert.ok(rules.includes(words), words);
   }

@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import type { Shot } from "./cinematic-data";
 import { CinematicImage } from "./cinematic-image";
 
@@ -8,32 +6,8 @@ import { CinematicImage } from "./cinematic-image";
 // its cell edge to edge, so the lines of the cell are its frame, and its name and one line stand
 // in a cell of their own under it.
 
-type CinematicStripProps = {
-  id: string;
-  title: string;
-  // A few words at the end of the strip.
-  note: string;
-  children: ReactNode;
-};
-
-export const CinematicStrip = function CinematicStrip({
-  id,
-  title,
-  note,
-  children,
-}: CinematicStripProps) {
-  return (
-    <section id={id} className="rule" aria-labelledby={`${id}-title`}>
-      <div className="flex h-14 items-center justify-between gap-4 px-frame-padding">
-        <h2 id={`${id}-title`} className="label text-ink">
-          {title}
-        </h2>
-        <p className="label max-phone:hidden">{note}</p>
-      </div>
-      {children}
-    </section>
-  );
-};
+// The strip that names each block is the StripSection of section.tsx. Two blocks of the page
+// import it from here under its old name.
 
 // The columns of a row of pictures, on a wide window, a tablet and a phone.
 const columnsFor = {
@@ -77,13 +51,13 @@ export const ShotsInRows = function ShotsInRows({
                 : "(max-width: 960px) 50vw, 34vw"
             }
           />
-          <figcaption className="bg-ground px-frame-padding pt-6 pb-8 text-center">
+          <figcaption className="bg-ground px-frame-padding pt-6 pb-8">
             <span
               className={`block text-ink ${isNameLarge ? "text-title max-phone:text-heading" : "text-heading"}`}>
               {figure.name}
             </span>
             {figure.text === undefined ? null : (
-              <span className="mx-auto mt-1 block max-w-[30em] text-body text-pretty text-muted-ink">
+              <span className="mx-auto mt-1 block max-w-[30em] text-reading text-pretty text-muted-ink">
                 {figure.text}
               </span>
             )}
