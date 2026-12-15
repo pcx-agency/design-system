@@ -918,6 +918,18 @@
       "reason": "One column for each who of the figure: the team, the founder and everyone else."
     },
     {
+      "file": "apps/guidelines/components/cinematic-color.tsx",
+      "match": "level={3}",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/cinematic-templates.tsx",
+      "match": "level={3}",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
       "file": "apps/guidelines/components/section.tsx",
       "match": "level: 2 | 3;",
       "kind": "heading level",

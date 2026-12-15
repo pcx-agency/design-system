@@ -15,8 +15,8 @@ type CinematicImageProps = {
 };
 
 // One picture the shots tool of the studio made from real pages of this website. It keeps the
-// format of a post, so the page saves its room before it loads. The file is lossless already, so
-// it is served as it is.
+// format of a post, so the page saves its room before it loads. Next serves it at the width its
+// cell needs, at a quality that keeps the small words of the screens sharp.
 export const CinematicImage = function CinematicImage({
   shot,
   sizes,
@@ -31,8 +31,8 @@ export const CinematicImage = function CinematicImage({
       width={shotSize.width}
       height={shotSize.height}
       sizes={sizes}
-      unoptimized
-      priority={isFirst}
+      quality={90}
+      preload={isFirst}
       className={`${isCover ? "absolute inset-0 size-full object-cover" : "block h-auto w-full"} ${className}`}
     />
   );

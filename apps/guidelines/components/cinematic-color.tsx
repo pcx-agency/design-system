@@ -9,6 +9,14 @@ import type {
   NameForField,
   ScenePart,
 } from "@pcx.agency/design-system/cinematic";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeading,
+  TableRow,
+} from "@pcx.agency/design-system/components/table";
 
 import {
   familyFields,
@@ -18,8 +26,9 @@ import {
   picturesForFields,
   titleOf,
 } from "./cinematic-data";
-import { CinematicStrip, ShotsInRows } from "./cinematic-figures";
+import { ShotsInRows } from "./cinematic-figures";
 import { CinematicImage } from "./cinematic-image";
+import { StripHead, StripSection } from "./section";
 
 // The colors of a scene, large. The four brand colors stand side by side in one row, like a band
 // of posters, each on its bright field; Slate stands apart as the neutral; the three fields of
@@ -28,16 +37,6 @@ import { CinematicImage } from "./cinematic-image";
 const brands = families.filter((family) => family.brand !== undefined);
 const slate = chooseFamily("slate");
 const blue = chooseFamily(fieldsFamily);
-
-// The strip over each group, as over the groups of the templates.
-const Group = function Group({ name, note }: { name: string; note: string }) {
-  return (
-    <div className="rule flex h-14 items-center justify-between gap-4 px-frame-padding">
-      <h3 className="label text-ink">{name}</h3>
-      <p className="label max-phone:hidden">{note}</p>
-    </div>
-  );
-};
 
 // The parts of a scene the table names, in the order of the package.
 const columns: readonly { part: ScenePart; name: string }[] = [
@@ -61,7 +60,7 @@ const scenes: readonly { family: Family; field: NameForField }[] = [
 const VariableTable = function VariableTable() {
   return (
     <div className="rule px-frame-padding pt-10 pb-12">
-      <p className="max-w-[40em] text-body text-pretty text-muted-ink">
+      <p className="max-w-[40em] text-reading text-pretty text-muted-ink">
         Each number is a step of the scale of its family, and its variable is{" "}
         <code className="font-mono text-small text-ink [font-variant-ligatures:none]">
           --color-&lt;family&gt;-&lt;step&gt;
@@ -72,55 +71,55 @@ const VariableTable = function VariableTable() {
         </code>{" "}
         for the bright field of Electric Blue.
       </p>
-      <table className="mt-8 w-full table-fixed border-collapse text-left">
-        <thead>
-          <tr className="border-b border-line">
-            <th scope="col" className="font-normal w-[34%] py-3 pr-4 label">
+      <Table
+        label="The steps of each scene"
+        className="mt-8 tablet:table-fixed">
+        <TableHeader>
+          <TableRow>
+            <TableHeading scope="col" className="tablet:w-[34%]">
               Scene
-            </th>
+            </TableHeading>
             {columns.map((column) => (
-              <th
-                key={column.part}
-                scope="col"
-                className="font-normal py-3 pl-2 text-right label">
+              <TableHeading key={column.part} scope="col" isNumber>
                 {column.name}
-              </th>
+              </TableHeading>
             ))}
-          </tr>
-        </thead>
-        <tbody className="dash-between">
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {scenes.map(({ family, field }) => {
             const steps = stepsFor(family, field);
             return (
-              <tr key={`${family.name}-${field}`}>
-                <th
-                  scope="row"
-                  className="py-4 pr-4 text-sub-heading text-ink max-phone:text-small max-phone:font-semi-bold">
+              <TableRow key={`${family.name}-${field}`}>
+                <TableHeading scope="row">
                   {titleOf(family.name)}
-                  <span className="font-normal block label">
-                    {titleOf(field)} field
-                  </span>
-                </th>
+                  <span className="block label">{titleOf(field)} field</span>
+                </TableHeading>
                 {columns.map((column) => (
-                  <td
+                  <TableCell
                     key={column.part}
-                    className="py-4 pl-2 text-right font-mono text-body text-ink tabular-nums max-phone:text-small">
+                    className="text-right font-mono tabular-nums">
                     {steps[column.part]}
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
             );
           })}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 };
 
 export const CinematicColor = function CinematicColor() {
   return (
-    <CinematicStrip id="color" title="Color" note="One family to a scene">
-      <Group name="Brand colors" note="On the bright field" />
+    <StripSection id="color" title="Color" note="One family to a scene">
+      <StripHead
+        level={3}
+        hasRule
+        title="Brand colors"
+        note="On the bright field"
+      />
       <ShotsInRows
         columns="four"
         isNameLarge
@@ -130,14 +129,14 @@ export const CinematicColor = function CinematicColor() {
           name: titleOf(family.name),
         }))}
       />
-      <Group name="Neutral" note="On the dark field" />
+      <StripHead level={3} hasRule title="Neutral" note="On the dark field" />
       <div className="rule grid grid-cols-4 gap-px bg-line max-tablet:grid-cols-2">
         <figure className="row-span-2 grid grid-rows-subgrid gap-px">
           <CinematicImage
             shot={picturesForFamilies.slate}
             sizes="(max-width: 960px) 50vw, 34vw"
           />
-          <figcaption className="bg-ground px-frame-padding pt-6 pb-8 text-center">
+          <figcaption className="bg-ground px-frame-padding pt-6 pb-8">
             <span className="block text-title text-ink max-phone:text-heading">
               Slate
             </span>
@@ -151,7 +150,12 @@ export const CinematicColor = function CinematicColor() {
           </p>
         </div>
       </div>
-      <Group name="Fields" note={titleOf(fieldsFamily)} />
+      <StripHead
+        level={3}
+        hasRule
+        title="Fields"
+        note={titleOf(fieldsFamily)}
+      />
       <ShotsInRows
         columns="three"
         figures={namesForFields.map((field) => ({
@@ -161,8 +165,13 @@ export const CinematicColor = function CinematicColor() {
           text: meaningsForFields[field],
         }))}
       />
-      <Group name="Variables" note="Steps of each family" />
+      <StripHead
+        level={3}
+        hasRule
+        title="Variables"
+        note="Steps of each family"
+      />
       <VariableTable />
-    </CinematicStrip>
+    </StripSection>
   );
 };
