@@ -8,11 +8,11 @@ type ChipFactProps = {
 };
 
 // One fact of a chip: a label, with its value at the end of the row. Below the wide width the
-// value stands under its label. A chip is a color of the brand or a device, with a field over
-// its name.
+// value stands under its label, in one column as wide as the chip, so a code in it keeps all its
+// room. A chip is a color of the brand or a device, with a field over its name.
 export const ChipFact = function ChipFact({ term, children }: ChipFactProps) {
   return (
-    <div className="flex min-h-9.5 items-center justify-between gap-3 max-wide:grid max-wide:gap-0.5 max-wide:py-2">
+    <div className="flex min-h-9.5 items-center justify-between gap-3 max-wide:grid max-wide:justify-normal max-wide:gap-0.5 max-wide:py-2">
       <dt className="label">{term}</dt>
       {children}
     </div>

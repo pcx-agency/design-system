@@ -133,21 +133,33 @@ const measureStructure = function measureStructure() {
     "button[aria-label]:not([role=combobox]), a[aria-label], [role=button][aria-label], [role=link][aria-label], [role=menuitem][aria-label], [role=tab][aria-label], [role=option][aria-label]",
   );
   const flat = (text: string) => text.replace(/\s+/g, " ").trim().toLowerCase();
+  // Each piece of text is a word apart from the one before, except across a seam: a mark in a
+  // long word of a code where a line may break, so the pieces on either side are one word.
   const wordsOn = (control: Element) => {
-    const texts: string[] = [];
-    const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+    let words = "";
+    let isAfterSeam = false;
+    const walker = document.createTreeWalker(
+      control,
+      NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+    );
     for (
       let node = walker.nextNode();
       node !== null;
       node = walker.nextNode()
     ) {
+      if (node instanceof Element) {
+        if (node.matches("wbr[data-seam]")) isAfterSeam = true;
+        continue;
+      }
       const isPicture =
         node.parentElement?.closest("[aria-hidden=true], [role=img]") !== null;
       const isAway =
         node.parentElement !== null && !node.parentElement.checkVisibility();
-      if (!isPicture && !isAway) texts.push(node.textContent ?? "");
+      if (isPicture || isAway) continue;
+      words += `${isAfterSeam ? "" : " "}${node.textContent ?? ""}`;
+      isAfterSeam = false;
     }
-    return flat(texts.join(" "));
+    return flat(words);
   };
   for (const control of controls) {
     const isHeard =
