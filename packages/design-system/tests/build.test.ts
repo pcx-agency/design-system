@@ -54,3 +54,23 @@ test("the stylesheets, the editor themes and the token files ship as written", (
     }
   }
 });
+
+// The website reads the package built, so each command at the root that reads the website builds
+// the package first. A fresh clone has no build, and an old build would hide a change.
+test("every command that reads the website builds the package first", () => {
+  const { scripts } = JSON.parse(
+    readFileSync(new URL("../../package.json", packageFolder), "utf8"),
+  ) as { scripts: Record<string, string> };
+  assert.equal(
+    scripts["build:package"],
+    "pnpm --filter @pcx.agency/design-system run build",
+  );
+  for (const name of ["typecheck", "lint", "test", "dev"]) {
+    assert.match(
+      scripts[name] ?? "",
+      /^pnpm run build:package && /,
+      `pnpm ${name} reads the package before it is built.`,
+    );
+  }
+  assert.equal(scripts.build, "pnpm --recursive run build");
+});

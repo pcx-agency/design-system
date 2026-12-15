@@ -23,7 +23,8 @@ pnpm check:pcx
 pnpm dev
 ```
 
-- `pnpm check` builds the package, then runs the type check, the lint, the format check, the tests, the build and the checks of the rendered pages, in that order. The checks of the pages open each page in the Chrome installed on the machine.
+- `pnpm check` runs the type check, the lint, the format check, the tests, the build and the checks of the rendered pages, in that order.
+- The website reads the package built, so `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` each build the package first, and none reads an old build. The checks of the pages open each page in the Chrome installed on the machine.
 - `pnpm check:pcx` runs the PCX checks from the public package `@pcx.agency/checks`: the tracked files, the writing rules and the number rule.
 - `pnpm dev` builds the package and serves the website at http://localhost:4260. It builds the package again whenever one of its files changes.
 - After a change to a recipe or a token file, run `pnpm generate`, then `pnpm check`.
