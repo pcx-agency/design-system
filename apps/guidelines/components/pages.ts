@@ -23,6 +23,9 @@ export const halves = [
     name: "System",
     pages: [
       { path: "/components", name: "Components" },
+      { path: "/accessibility", name: "Accessibility" },
+      { path: "/contributing", name: "Contributing" },
+      { path: "/migration", name: "Migration" },
       { path: "/claude-code", name: "Claude Code" },
     ],
   },
