@@ -1,5 +1,5 @@
-import { tabsMeasures as measures } from "@pcx-agency/design-system/measures/tabs";
-import { typography } from "@pcx-agency/design-system/typography";
+import { tabsMeasures as measures } from "@pcx.agency/design-system/measures/tabs";
+import { typography } from "@pcx.agency/design-system/typography";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

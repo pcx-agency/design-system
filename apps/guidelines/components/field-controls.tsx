@@ -1,12 +1,12 @@
 "use client";
 
-import { Field } from "@pcx-agency/design-system/components/field";
-import { MultiLineInput } from "@pcx-agency/design-system/components/multi-line-input";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { MultiLineInput } from "@pcx.agency/design-system/components/multi-line-input";
 import {
   NativeSelect,
   NativeSelectOption,
   NativeSelectOptionGroup,
-} from "@pcx-agency/design-system/components/native-select";
+} from "@pcx.agency/design-system/components/native-select";
 import {
   Select,
   SelectContent,
@@ -15,8 +15,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@pcx-agency/design-system/components/select";
-import { Slider } from "@pcx-agency/design-system/components/slider";
+} from "@pcx.agency/design-system/components/select";
+import { Slider } from "@pcx.agency/design-system/components/slider";
 import { useState } from "react";
 
 import { projectStory } from "./project-story";

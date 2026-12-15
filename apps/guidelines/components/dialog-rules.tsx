@@ -1,4 +1,4 @@
-import { dialogMeasures as measures } from "@pcx-agency/design-system/measures/dialog";
+import { dialogMeasures as measures } from "@pcx.agency/design-system/measures/dialog";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

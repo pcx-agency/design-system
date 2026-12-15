@@ -8,8 +8,8 @@ import {
   ComboBoxItem,
   ComboBoxList,
   ComboBoxSeparator,
-} from "@pcx-agency/design-system/components/combo-box";
-import type { ComboBoxContentProps } from "@pcx-agency/design-system/components/combo-box";
+} from "@pcx.agency/design-system/components/combo-box";
+import type { ComboBoxContentProps } from "@pcx.agency/design-system/components/combo-box";
 import { Fragment } from "react";
 
 import type { Choice, ChoiceGroup } from "./combo-box-data";

@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Progress,
   ProgressLabel,
   ProgressValue,
-} from "@pcx-agency/design-system/components/progress";
-import { progressMeasures } from "@pcx-agency/design-system/measures/progress";
+} from "@pcx.agency/design-system/components/progress";
+import { progressMeasures } from "@pcx.agency/design-system/measures/progress";
 import { useState } from "react";
 
 import { fileChecked, filePrepared, pace, valueAt } from "./progress-data";

@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import type { BadgeProps } from "@pcx-agency/design-system/components/badge";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import type { BadgeProps } from "@pcx.agency/design-system/components/badge";
 import { useEffect, useRef, useState } from "react";
 
 type ReadingBadgeProps = Pick<BadgeProps, "size" | "point"> & {

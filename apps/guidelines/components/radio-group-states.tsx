@@ -1,7 +1,7 @@
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@pcx-agency/design-system/components/radio-group";
+} from "@pcx.agency/design-system/components/radio-group";
 
 import { projectStory } from "./project-story";
 import { radioGroupStates, radioGroupStatuses } from "./radio-group-data";

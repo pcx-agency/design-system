@@ -1,7 +1,7 @@
 // What the Context menu pages say about the context menu. The classes live with the part, and
 // every number comes from its measures. The words are the words of an example project.
 
-import { contextMenuMeasures } from "@pcx-agency/design-system/measures/context-menu";
+import { contextMenuMeasures } from "@pcx.agency/design-system/measures/context-menu";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import {

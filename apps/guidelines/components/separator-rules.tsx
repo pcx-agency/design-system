@@ -1,4 +1,4 @@
-import { separatorMeasures as measures } from "@pcx-agency/design-system/measures/separator";
+import { separatorMeasures as measures } from "@pcx.agency/design-system/measures/separator";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";

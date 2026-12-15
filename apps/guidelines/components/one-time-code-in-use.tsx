@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Label } from "@pcx-agency/design-system/components/label";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Label } from "@pcx.agency/design-system/components/label";
 import {
   OneTimeCode,
   OneTimeCodeGroup,
   OneTimeCodeInput,
   OneTimeCodeSeparator,
-} from "@pcx-agency/design-system/components/one-time-code";
+} from "@pcx.agency/design-system/components/one-time-code";
 import { Fragment, useId, useState } from "react";
 import type { FormEvent } from "react";
 

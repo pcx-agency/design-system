@@ -1,5 +1,5 @@
-import { devices } from "@pcx-agency/design-system/devices";
-import { layout } from "@pcx-agency/design-system/layout";
+import { devices } from "@pcx.agency/design-system/devices";
+import { layout } from "@pcx.agency/design-system/layout";
 import { Fragment } from "react";
 
 import { DevicesFigure } from "./devices-figure";

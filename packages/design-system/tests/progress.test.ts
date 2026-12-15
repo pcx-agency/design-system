@@ -190,7 +190,7 @@ test("an unknown end draws a third of the track, which slides, and with reduced 
   assert.equal(measures.unknown.parts, 3);
 });
 
-test("the slide is the animation of the style sheet, and its time is the measure", () => {
+test("the slide is the animation of the stylesheet, and its time is the measure", () => {
   assert.match(
     styles,
     new RegExp(`--animate-progress: progress-slide ${measures.slide}ms `),

@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   PopUp,
   PopUpTrigger,
-} from "@pcx-agency/design-system/components/pop-up";
-import type { PopUpContentProps } from "@pcx-agency/design-system/components/pop-up";
+} from "@pcx.agency/design-system/components/pop-up";
+import type { PopUpContentProps } from "@pcx.agency/design-system/components/pop-up";
 
 import { LayerBeside } from "./layer-beside";
 import { stayInPlace } from "./layer-held";

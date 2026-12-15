@@ -1,7 +1,7 @@
 "use client";
 
-import { Toaster } from "@pcx-agency/design-system/components/toast";
-import { toastMeasures as measures } from "@pcx-agency/design-system/measures/toast";
+import { Toaster } from "@pcx.agency/design-system/components/toast";
+import { toastMeasures as measures } from "@pcx.agency/design-system/measures/toast";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Opening, PartFigure } from "./opening";

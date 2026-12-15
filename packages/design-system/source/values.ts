@@ -4,7 +4,7 @@
 import { aliasTarget } from "./tokens.ts";
 import type { Group } from "./tokens.ts";
 
-export const extensionKey = "pcx-agency.design-system";
+export const extensionKey = "agency.pcx.design-system";
 
 export const isGroup = function isGroup(value: unknown): value is Group {
   return typeof value === "object" && value !== null && !Array.isArray(value);

@@ -125,7 +125,7 @@
     "$type": "color",
     "$description": "Deep Tech Purple. The brand code sits at 900.",
     "$extensions": {
-      "pcx-agency.design-system": {
+      "agency.pcx.design-system": {
         "name": "Deep Tech Purple",
         "anchor": 900,
         "rank": "Primary",
@@ -258,7 +258,7 @@
     "$type": "color",
     "$description": "Electric Blue. The brand code sits at 500.",
     "$extensions": {
-      "pcx-agency.design-system": {
+      "agency.pcx.design-system": {
         "name": "Electric Blue",
         "anchor": 500,
         "rank": "Primary",
@@ -391,7 +391,7 @@
     "$type": "color",
     "$description": "Digital Pink. The brand code sits at 400.",
     "$extensions": {
-      "pcx-agency.design-system": {
+      "agency.pcx.design-system": {
         "name": "Digital Pink",
         "anchor": 400,
         "rank": "Secondary",
@@ -524,7 +524,7 @@
     "$type": "color",
     "$description": "Innovation Yellow. The brand code sits at 300.",
     "$extensions": {
-      "pcx-agency.design-system": {
+      "agency.pcx.design-system": {
         "name": "Innovation Yellow",
         "anchor": 300,
         "rank": "Accent",

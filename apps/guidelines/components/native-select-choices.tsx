@@ -1,7 +1,7 @@
 import {
   NativeSelectOption,
   NativeSelectOptionGroup,
-} from "@pcx-agency/design-system/components/native-select";
+} from "@pcx.agency/design-system/components/native-select";
 import { Fragment } from "react";
 
 import { projectStory } from "./project-story";

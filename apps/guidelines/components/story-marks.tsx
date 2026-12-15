@@ -1,4 +1,4 @@
-import type { IconProps } from "@pcx-agency/design-system/components/icons";
+import type { IconProps } from "@pcx.agency/design-system/components/icons";
 import {
   IconBag,
   IconExport,
@@ -7,7 +7,7 @@ import {
   IconNewPage,
   IconSettings,
   IconShare,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 import type { ComponentType } from "react";
 
 import {

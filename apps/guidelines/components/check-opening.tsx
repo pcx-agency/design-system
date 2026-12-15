@@ -1,5 +1,5 @@
-import { Check } from "@pcx-agency/design-system/components/check";
-import { measuresForCheck as measures } from "@pcx-agency/design-system/measures/check";
+import { Check } from "@pcx.agency/design-system/components/check";
+import { measuresForCheck as measures } from "@pcx.agency/design-system/measures/check";
 
 import { colorsForCheck, statesForCheck } from "./check-data";
 import { Opening, PartFigure } from "./opening";

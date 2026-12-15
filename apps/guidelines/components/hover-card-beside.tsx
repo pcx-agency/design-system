@@ -3,8 +3,8 @@
 import {
   HoverCard,
   TriggerForHoverCard,
-} from "@pcx-agency/design-system/components/hover-card";
-import type { PropsForContentForHoverCard } from "@pcx-agency/design-system/components/hover-card";
+} from "@pcx.agency/design-system/components/hover-card";
+import type { PropsForContentForHoverCard } from "@pcx.agency/design-system/components/hover-card";
 
 import { wordsForHoverCard } from "./hover-card-data";
 import { SampleForHoverCard } from "./hover-card-sample";

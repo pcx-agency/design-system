@@ -1,4 +1,4 @@
-import { Toggle } from "@pcx-agency/design-system/components/toggle";
+import { Toggle } from "@pcx.agency/design-system/components/toggle";
 
 import { inWords } from "./opening-facts";
 import { SizeCells } from "./size-cells";

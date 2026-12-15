@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Select,
   SelectContent,
   SelectTrigger,
   SelectValue,
-} from "@pcx-agency/design-system/components/select";
+} from "@pcx.agency/design-system/components/select";
 import { useState } from "react";
 
 import { inWords } from "./opening-facts";

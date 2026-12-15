@@ -1,4 +1,4 @@
-import { markerMeasures as measures } from "@pcx-agency/design-system/measures/marker";
+import { markerMeasures as measures } from "@pcx.agency/design-system/measures/marker";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";

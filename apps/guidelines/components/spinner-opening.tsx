@@ -1,5 +1,5 @@
-import { Spinner } from "@pcx-agency/design-system/components/spinner";
-import { spinnerMeasures as measures } from "@pcx-agency/design-system/measures/spinner";
+import { Spinner } from "@pcx.agency/design-system/components/spinner";
+import { spinnerMeasures as measures } from "@pcx.agency/design-system/measures/spinner";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

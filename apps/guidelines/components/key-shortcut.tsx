@@ -1,4 +1,4 @@
-import { Key, KeyGroup } from "@pcx-agency/design-system/components/key";
+import { Key, KeyGroup } from "@pcx.agency/design-system/components/key";
 
 import { keyShown } from "./key-data";
 import type { Platform, Shortcut } from "./key-data";

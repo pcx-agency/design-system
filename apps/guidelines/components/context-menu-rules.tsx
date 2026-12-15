@@ -1,4 +1,4 @@
-import { contextMenuMeasures as measures } from "@pcx-agency/design-system/measures/context-menu";
+import { contextMenuMeasures as measures } from "@pcx.agency/design-system/measures/context-menu";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

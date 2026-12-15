@@ -121,9 +121,10 @@ test("the default form is running, and every color must be named", () => {
   assert.match(source, /^ {2}color: MarkerColor;$/m);
 });
 
-test("a phrase keeps its punctuation beside the marker, at the room of the measures", () => {
+test("a phrase keeps its punctuation tight against the marker, with no space", () => {
   assert.ok(source.includes("const punctuation = /^[.,:;!?]/;"));
-  assert.ok(source.includes(`ml-[${measures.punctuation}em]`));
+  assert.ok(source.includes("{hasMark ? after[0] : null}"));
+  assert.doesNotMatch(source, /\bml-\[/);
   assert.ok(
     source.includes(
       `form === "tight" || marked.length < ${measures.shortPhrase} ? "whitespace-nowrap"`,

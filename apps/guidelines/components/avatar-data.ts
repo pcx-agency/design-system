@@ -2,8 +2,8 @@
 // the design system. The people are the three of the sample project, and no other name stands
 // on this page.
 
-import type { AvatarProps } from "@pcx-agency/design-system/components/avatar";
-import { avatarMeasures as measures } from "@pcx-agency/design-system/measures/avatar";
+import type { AvatarProps } from "@pcx.agency/design-system/components/avatar";
+import { avatarMeasures as measures } from "@pcx.agency/design-system/measures/avatar";
 
 import { coverColorAt, coverSource } from "./cover";
 import type { CoverColor } from "./cover";

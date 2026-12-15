@@ -7,7 +7,8 @@ import { layout } from "../../generated/layout.ts";
 export const menuMeasures = {
   // The unit of space, which the classes of the menu count in.
   unit: layout.unit,
-  row: { height: 40, padding: 12, gap: 8 },
+  // A row is taller on a touch screen, so a press takes the height a finger needs.
+  row: { height: 40, padding: 12, gap: 8, touch: 44 },
   icon: 16,
   label: { height: 32 },
   // The dot of a radio row.

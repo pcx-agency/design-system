@@ -1,4 +1,4 @@
-import { typography } from "@pcx-agency/design-system/typography";
+import { typography } from "@pcx.agency/design-system/typography";
 
 import { oneTimeCodeMeasures as measures } from "./one-time-code-data";
 import { inWords } from "./opening-facts";

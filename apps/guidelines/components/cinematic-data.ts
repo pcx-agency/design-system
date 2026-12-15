@@ -4,7 +4,7 @@ import type {
   NameForField,
   NameForLook,
   TemplateName,
-} from "@pcx-agency/design-system/cinematic";
+} from "@pcx.agency/design-system/cinematic";
 
 // The words and the pictures of the Cinematic page. Every picture is an image the shots tool of
 // the studio made from real pages of this website, kept in public/cinematic as lossless WebP.

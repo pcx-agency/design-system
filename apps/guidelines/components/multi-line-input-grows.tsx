@@ -1,6 +1,6 @@
 "use client";
 
-import { MultiLineInput } from "@pcx-agency/design-system/components/multi-line-input";
+import { MultiLineInput } from "@pcx.agency/design-system/components/multi-line-input";
 import { useState } from "react";
 
 import { CopyButton } from "./copy-button";

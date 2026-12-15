@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Hint,
   HintContent,
   HintTrigger,
-} from "@pcx-agency/design-system/components/hint";
-import { IconCheck } from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/hint";
+import { IconCheck } from "@pcx.agency/design-system/components/icons";
 
 import { hintActions } from "./hint-data";
 import { LayerHeld, stayInPlace } from "./layer-held";

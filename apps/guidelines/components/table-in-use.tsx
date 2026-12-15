@@ -1,16 +1,16 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Check } from "@pcx-agency/design-system/components/check";
-import { IconMore } from "@pcx-agency/design-system/components/icons";
-import { Input } from "@pcx-agency/design-system/components/input";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Check } from "@pcx.agency/design-system/components/check";
+import { IconMore } from "@pcx.agency/design-system/components/icons";
+import { Input } from "@pcx.agency/design-system/components/input";
 import {
   Menu,
   MenuContent,
   MenuItem,
   MenuSeparator,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import {
   Pagination,
   PaginationContent,
@@ -18,14 +18,14 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@pcx-agency/design-system/components/pagination";
+} from "@pcx.agency/design-system/components/pagination";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@pcx-agency/design-system/components/select";
+} from "@pcx.agency/design-system/components/select";
 import {
   Table,
   TableBody,
@@ -34,7 +34,7 @@ import {
   TableHeader,
   TableHeading,
   TableRow,
-} from "@pcx-agency/design-system/components/table";
+} from "@pcx.agency/design-system/components/table";
 import { useState } from "react";
 import type { MouseEvent } from "react";
 

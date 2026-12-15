@@ -72,7 +72,7 @@ test("the example icons borrow none of the marks the package draws", () => {
       .filter(({ name }) => packageMarks.test(name))
       .map(
         ({ name, line }) =>
-          `${borrowing}:${line}: borrows ${name}, a mark the package has. Import it from @pcx-agency/design-system/components/icons.`,
+          `${borrowing}:${line}: borrows ${name}, a mark the package has. Import it from @pcx.agency/design-system/components/icons.`,
       ),
   );
 });
@@ -142,7 +142,7 @@ test("the icons of the story's meanings are drawn only through its marks", () =>
       .filter((file) => file !== story && file !== borrowing)
       .flatMap((file) =>
         [
-          ...namesFrom(file, "@pcx-agency/design-system/components/icons"),
+          ...namesFrom(file, "@pcx.agency/design-system/components/icons"),
           ...namesFrom(file, "./example-icons"),
         ]
           .filter(({ name }) => meanings.includes(name))

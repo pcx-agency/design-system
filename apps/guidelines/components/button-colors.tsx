@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 
 import { buttonColors, buttonLooks } from "./button-data";
 import { ColorRowsForLooks, tightInRow } from "./color-rows-for-looks";

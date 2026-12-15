@@ -5,9 +5,9 @@ import {
   AlertAction,
   AlertDescription,
   AlertTitle,
-} from "@pcx-agency/design-system/components/alert";
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { Button } from "@pcx-agency/design-system/components/button";
+} from "@pcx.agency/design-system/components/alert";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { Button } from "@pcx.agency/design-system/components/button";
 import { useState } from "react";
 
 import { alertPages, alertScreen, statusButtonColors } from "./alert-data";

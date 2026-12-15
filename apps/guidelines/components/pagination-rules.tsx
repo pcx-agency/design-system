@@ -1,4 +1,4 @@
-import { paginationMeasures as measures } from "@pcx-agency/design-system/measures/pagination";
+import { paginationMeasures as measures } from "@pcx.agency/design-system/measures/pagination";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

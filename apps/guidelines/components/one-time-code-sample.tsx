@@ -1,13 +1,13 @@
 "use client";
 
-import { oneTimeCodeCurrent } from "@pcx-agency/design-system/classes/one-time-code";
-import { Field } from "@pcx-agency/design-system/components/field";
+import { oneTimeCodeCurrent } from "@pcx.agency/design-system/classes/one-time-code";
+import { Field } from "@pcx.agency/design-system/components/field";
 import {
   OneTimeCode,
   OneTimeCodeGroup,
   OneTimeCodeInput,
   OneTimeCodeSeparator,
-} from "@pcx-agency/design-system/components/one-time-code";
+} from "@pcx.agency/design-system/components/one-time-code";
 import { Fragment } from "react";
 
 import { focusHeld } from "./focus-held";

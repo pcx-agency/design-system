@@ -1,4 +1,4 @@
-import { measuresForHoverCard as measures } from "@pcx-agency/design-system/measures/hover-card";
+import { measuresForHoverCard as measures } from "@pcx.agency/design-system/measures/hover-card";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

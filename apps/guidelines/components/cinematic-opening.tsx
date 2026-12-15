@@ -4,7 +4,7 @@ import {
   looks,
   portrait,
   templates,
-} from "@pcx-agency/design-system/cinematic";
+} from "@pcx.agency/design-system/cinematic";
 
 import { openingShot } from "./cinematic-data";
 import { CinematicImage } from "./cinematic-image";

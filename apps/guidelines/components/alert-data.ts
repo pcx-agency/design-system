@@ -1,7 +1,7 @@
 // What the Alert page says about the alert. The classes live with the part, and every number
 // comes from its measures. The words are the words of an example project.
 
-import type { StatusName } from "@pcx-agency/design-system/components/status-marks";
+import type { StatusName } from "@pcx.agency/design-system/components/status-marks";
 
 import { inWords } from "./opening-facts";
 import { editorName } from "./project-people";

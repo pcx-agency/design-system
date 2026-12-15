@@ -1,5 +1,5 @@
-import { Slider } from "@pcx-agency/design-system/components/slider";
-import { sliderMeasures } from "@pcx-agency/design-system/measures/slider";
+import { Slider } from "@pcx.agency/design-system/components/slider";
+import { sliderMeasures } from "@pcx.agency/design-system/measures/slider";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

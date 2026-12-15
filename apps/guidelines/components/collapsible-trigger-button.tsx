@@ -1,7 +1,7 @@
-import { Button } from "@pcx-agency/design-system/components/button";
-import type { ButtonProps } from "@pcx-agency/design-system/components/button";
-import { CollapsibleTrigger } from "@pcx-agency/design-system/components/collapsible";
-import { IconChevron } from "@pcx-agency/design-system/components/icons";
+import { Button } from "@pcx.agency/design-system/components/button";
+import type { ButtonProps } from "@pcx.agency/design-system/components/button";
+import { CollapsibleTrigger } from "@pcx.agency/design-system/components/collapsible";
+import { IconChevron } from "@pcx.agency/design-system/components/icons";
 import type { ReactNode } from "react";
 
 type CollapsibleTriggerButtonProps = {

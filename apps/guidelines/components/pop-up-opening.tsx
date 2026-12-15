@@ -1,4 +1,4 @@
-import { popUpMeasures as measures } from "@pcx-agency/design-system/measures/pop-up";
+import { popUpMeasures as measures } from "@pcx.agency/design-system/measures/pop-up";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

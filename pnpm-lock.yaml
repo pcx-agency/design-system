@@ -7,6 +7,9 @@ settings:
 importers:
   .:
     devDependencies:
+      "@pcx.agency/checks":
+        specifier: 0.5.0
+        version: 0.5.0
       "@pcx.agency/eslint-config":
         specifier: 0.3.1
         version: 0.3.1(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
@@ -31,7 +34,7 @@ importers:
 
   apps/guidelines:
     dependencies:
-      "@pcx-agency/design-system":
+      "@pcx.agency/design-system":
         specifier: workspace:*
         version: link:../../packages/design-system
       lucide-react:
@@ -921,6 +924,14 @@ packages:
         integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==,
       }
     engines: { node: ">= 8" }
+
+  "@pcx.agency/checks@0.5.0":
+    resolution:
+      {
+        integrity: sha512-UpgwLIFelKBFAHjXCz7NO74StRHDdBiGpjrTDQYv6Md9mgTT9DZGru4k5jBwiYbl/H0d/S3IXhhZI1pG7T+ggg==,
+      }
+    engines: { node: ">=22" }
+    hasBin: true
 
   "@pcx.agency/eslint-config@0.3.1":
     resolution:
@@ -4479,6 +4490,10 @@ snapshots:
     dependencies:
       "@nodelib/fs.scandir": 2.1.5
       fastq: 1.20.3
+
+  "@pcx.agency/checks@0.5.0":
+    dependencies:
+      typescript: 6.0.3
 
   "@pcx.agency/eslint-config@0.3.1(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)":
     dependencies:

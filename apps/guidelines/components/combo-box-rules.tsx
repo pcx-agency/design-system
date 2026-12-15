@@ -1,4 +1,4 @@
-import { comboBoxMeasures as measures } from "@pcx-agency/design-system/measures/combo-box";
+import { comboBoxMeasures as measures } from "@pcx.agency/design-system/measures/combo-box";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

@@ -1,6 +1,6 @@
-import { Camera } from "@pcx-agency/design-system/illustration/camera";
-import { OpenBook } from "@pcx-agency/design-system/illustration/open-book";
-import { Phone } from "@pcx-agency/design-system/illustration/phone";
+import { Camera } from "@pcx.agency/design-system/illustration/camera";
+import { OpenBook } from "@pcx.agency/design-system/illustration/open-book";
+import { Phone } from "@pcx.agency/design-system/illustration/phone";
 
 import { inWords } from "./opening-facts";
 

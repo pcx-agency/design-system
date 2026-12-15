@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@pcx-agency/design-system/components/badge";
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import {
   AnchorForCard,
   Card,
@@ -8,7 +8,7 @@ import {
   FooterForCard,
   HeaderForCard,
   TitleForCard,
-} from "@pcx-agency/design-system/components/card";
+} from "@pcx.agency/design-system/components/card";
 
 import { studioProject, statesForCard } from "./card-data";
 import type { ProjectForCard } from "./card-data";

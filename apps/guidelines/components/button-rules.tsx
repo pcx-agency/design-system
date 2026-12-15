@@ -1,4 +1,4 @@
-import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
+import { buttonMeasures } from "@pcx.agency/design-system/measures/button";
 
 import { buttonSizes } from "./button-data";
 import { RuleList } from "./rule-list";

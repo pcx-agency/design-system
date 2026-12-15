@@ -1,4 +1,4 @@
-import { color as colorData } from "@pcx-agency/design-system/color";
+import { color as colorData } from "@pcx.agency/design-system/color";
 import type { ComponentProps } from "react";
 
 // The sample project has no photographs. Where an example needs a picture, it shows a quiet

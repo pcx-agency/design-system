@@ -1,8 +1,8 @@
 // What the Pop-up pages say about the pop-up. The classes live with the part. Every word of
 // an example comes from the one story, and every number from the measures of the part.
 
-import type { PopUpContentProps } from "@pcx-agency/design-system/components/pop-up";
-import { popUpMeasures as measures } from "@pcx-agency/design-system/measures/pop-up";
+import type { PopUpContentProps } from "@pcx.agency/design-system/components/pop-up";
+import { popUpMeasures as measures } from "@pcx.agency/design-system/measures/pop-up";
 
 import {
   projectStates as storyStates,

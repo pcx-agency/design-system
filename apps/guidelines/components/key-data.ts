@@ -1,8 +1,8 @@
 // What the Key pages say about the key. The classes live with the part, and every number comes
 // from its measures. The words are the words of an example project.
 
-import type { KeySign } from "@pcx-agency/design-system/components/key";
-import { keyMeasures as measures } from "@pcx-agency/design-system/measures/key";
+import type { KeySign } from "@pcx.agency/design-system/components/key";
+import { keyMeasures as measures } from "@pcx.agency/design-system/measures/key";
 
 import { projectStory, storyProjects } from "./project-story";
 

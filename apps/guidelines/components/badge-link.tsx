@@ -1,5 +1,5 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { badgeMeasures as measures } from "@pcx-agency/design-system/measures/badge";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { badgeMeasures as measures } from "@pcx.agency/design-system/measures/badge";
 
 import { badgeLooks } from "./badge-data";
 import { CopyButton } from "./copy-button";

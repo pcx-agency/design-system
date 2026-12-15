@@ -2,8 +2,8 @@
 // in the design system. The colors are the ones every part takes, and the numbers are read from
 // the measures of the group, so they are never typed twice.
 
-import type { ToggleGroupProps } from "@pcx-agency/design-system/components/toggle-group";
-import { toggleGroupMeasures as measures } from "@pcx-agency/design-system/measures/toggle-group";
+import type { ToggleGroupProps } from "@pcx.agency/design-system/components/toggle-group";
+import { toggleGroupMeasures as measures } from "@pcx.agency/design-system/measures/toggle-group";
 
 import { partColors } from "./part-colors";
 import { projectStory } from "./project-story";

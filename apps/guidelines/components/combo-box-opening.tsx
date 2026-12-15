@@ -3,9 +3,9 @@
 import {
   ComboBox,
   ComboBoxInput,
-} from "@pcx-agency/design-system/components/combo-box";
-import { Field } from "@pcx-agency/design-system/components/field";
-import { comboBoxMeasures as measures } from "@pcx-agency/design-system/measures/combo-box";
+} from "@pcx.agency/design-system/components/combo-box";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { comboBoxMeasures as measures } from "@pcx.agency/design-system/measures/combo-box";
 
 import { ProjectPanel } from "./combo-box-choices";
 import { projectItems, projectWords } from "./combo-box-data";

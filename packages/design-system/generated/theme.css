@@ -242,6 +242,7 @@
 @theme static {
   --font-sans: "Gilroy", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "SFMono-Regular", "Menlo", "Consolas", monospace;
+  --font-weight-*: initial;
   --font-weight-medium: 500;
   --font-weight-semi-bold: 600;
   --font-weight-bold: 700;
@@ -271,6 +272,10 @@
   --text-lead--line-height: 30px;
   --text-lead--letter-spacing: 0;
   --text-lead--font-weight: var(--font-weight-medium);
+  --text-body-large: 18px;
+  --text-body-large--line-height: 30px;
+  --text-body-large--letter-spacing: 0;
+  --text-body-large--font-weight: var(--font-weight-medium);
   --text-body: 16px;
   --text-body--line-height: 26px;
   --text-body--letter-spacing: 0;
@@ -310,7 +315,7 @@
   --radius-pill: calc(infinity * 1px);
   --line-hairline: 1px;
   --line-strong: 2px;
-  --line-dash: 6px;
+  --line-dash: 8px;
   --outline-offset-focus: 4px;
   --outline-offset-focus-in-2: -2px;
   --outline-offset-focus-in-4: -4px;

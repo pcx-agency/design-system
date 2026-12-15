@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Skeleton,
   SkeletonGroup,
-} from "@pcx-agency/design-system/components/skeleton";
+} from "@pcx.agency/design-system/components/skeleton";
 import { useEffect, useRef, useState } from "react";
 
 import { inWords } from "./opening-facts";

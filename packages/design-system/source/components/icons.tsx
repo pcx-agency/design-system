@@ -17,6 +17,7 @@ import {
   LucideCornerDownLeft,
   LucideDelete,
   LucideDownload,
+  LucideCopy,
   LucideEllipsis,
   LucideExclamationMark,
   LucideFilePlus,
@@ -30,6 +31,7 @@ import {
   LucideSettings2,
   LucideShare,
   LucideShoppingBag,
+  LucideSquareTerminal,
   LucideUserRoundPlus,
   LucideX,
 } from "lucide-react";
@@ -132,6 +134,12 @@ export const IconExport = function IconExport(props: IconProps) {
   return <LucideDownload {...propsFrom(propsMark, props)} />;
 };
 
+// Two sheets, one over the other, for the action that copies, such as the copy of a block of
+// code.
+export const IconCopy = function IconCopy(props: IconProps) {
+  return <LucideCopy {...propsFrom(propsMark, props)} />;
+};
+
 // A person with a plus beside them, for the action that invites a person to the team.
 export const IconInvite = function IconInvite(props: IconProps) {
   return <LucideUserRoundPlus {...propsFrom(propsMark, props)} />;
@@ -160,6 +168,11 @@ export const IconFile = function IconFile(props: IconProps) {
 // A frame with a sun and a hill, for a picture, such as a layout of a page saved as a picture.
 export const IconPicture = function IconPicture(props: IconProps) {
   return <LucideImage {...propsFrom(propsMark, props)} />;
+};
+
+// A window with a prompt in it, for a terminal, such as the output of a command.
+export const IconTerminal = function IconTerminal(props: IconProps) {
+  return <LucideSquareTerminal {...propsFrom(propsMark, props)} />;
 };
 
 // The marks of a status are one circle with a sign inside, and the sign is what tells them

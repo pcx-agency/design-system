@@ -58,7 +58,7 @@ export const typography = {
     },
     {
       "key": "extra-bold",
-      "description": "Display titles.",
+      "description": "The weight of every display title.",
       "value": 800,
       "alias": null,
       "name": "Extra Bold",
@@ -192,6 +192,26 @@ export const typography = {
       "letterSpacingEm": 0,
       "css": {
         "fontSize": "20px",
+        "lineHeight": "30px",
+        "letterSpacing": "0"
+      }
+    },
+    {
+      "key": "body-large",
+      "name": "Body large",
+      "description": "Running text on a wide screen, where a column of the body size reads small.",
+      "utility": "text-body-large",
+      "family": "sans",
+      "weight": "medium",
+      "weightValue": 500,
+      "size": 18,
+      "smallest": null,
+      "isFluid": false,
+      "lineHeight": 1.66,
+      "lineHeightPixels": 30,
+      "letterSpacingEm": 0,
+      "css": {
+        "fontSize": "18px",
         "lineHeight": "30px",
         "letterSpacing": "0"
       }

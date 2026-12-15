@@ -1,5 +1,5 @@
-import { MultiLineInput } from "@pcx-agency/design-system/components/multi-line-input";
-import { multiLineInputMeasures } from "@pcx-agency/design-system/measures/multi-line-input";
+import { MultiLineInput } from "@pcx.agency/design-system/components/multi-line-input";
+import { multiLineInputMeasures } from "@pcx.agency/design-system/measures/multi-line-input";
 
 import { multiLineInputStatuses } from "./multi-line-input-data";
 import { Opening, PartFigure } from "./opening";

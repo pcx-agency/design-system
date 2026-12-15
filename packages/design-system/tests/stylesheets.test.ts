@@ -55,7 +55,7 @@ test("the list names every stylesheet a website imports, in the order the websit
   ]);
   const imports = [
     ...read("../../../apps/guidelines/app/globals.css").matchAll(
-      /@import "(?:@pcx-agency\/design-system\/)?([^"]+)";/g,
+      /@import "(?:@pcx\.agency\/design-system\/)?([^"]+)";/g,
     ),
   ].map(([, name = ""]) => name);
   assert.deepEqual(imports, [...named, "components.css"]);

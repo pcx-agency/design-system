@@ -1,8 +1,8 @@
 import {
   Collapsible,
   CollapsibleContent,
-} from "@pcx-agency/design-system/components/collapsible";
-import { collapsibleMeasures as measures } from "@pcx-agency/design-system/measures/collapsible";
+} from "@pcx.agency/design-system/components/collapsible";
+import { collapsibleMeasures as measures } from "@pcx.agency/design-system/measures/collapsible";
 
 import { detailsTriggerWords, factsBrief } from "./collapsible-data";
 import { CollapsibleTriggerButton } from "./collapsible-trigger-button";

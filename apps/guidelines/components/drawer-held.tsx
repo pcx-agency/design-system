@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Drawer,
   DrawerContent,
@@ -8,7 +8,7 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from "@pcx-agency/design-system/components/drawer";
+} from "@pcx.agency/design-system/components/drawer";
 import { Fragment } from "react";
 
 import {

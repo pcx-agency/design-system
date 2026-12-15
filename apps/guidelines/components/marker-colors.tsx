@@ -1,4 +1,4 @@
-import { MarkerPhrase } from "@pcx-agency/design-system/components/marker";
+import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
 
 import { markerColorList } from "./marker-data";
 import { inWords } from "./opening-facts";

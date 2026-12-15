@@ -1,4 +1,4 @@
-import { avatarMeasures as measures } from "@pcx-agency/design-system/measures/avatar";
+import { avatarMeasures as measures } from "@pcx.agency/design-system/measures/avatar";
 
 import { avatarColors } from "./avatar-data";
 import { inWords } from "./opening-facts";

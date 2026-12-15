@@ -3,8 +3,8 @@
 // words of PCX. Each example lists something else the team's tool holds, so no two examples
 // show the same thing.
 
-import type { ItemMediaProps } from "@pcx-agency/design-system/components/item";
-import { itemMeasures as measures } from "@pcx-agency/design-system/measures/item";
+import type { ItemMediaProps } from "@pcx.agency/design-system/components/item";
+import { itemMeasures as measures } from "@pcx.agency/design-system/measures/item";
 
 import { avatarPeople } from "./avatar-data";
 import { projectPeople } from "./project-people";

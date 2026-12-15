@@ -5,7 +5,7 @@ import {
   SideBarInset,
   SideBarProvider,
   SideBarTrigger,
-} from "@pcx-agency/design-system/components/side-bar";
+} from "@pcx.agency/design-system/components/side-bar";
 import {
   AnchorForTrail,
   ItemForTrail,
@@ -13,7 +13,7 @@ import {
   PageForTrail,
   SeparatorForTrail,
   Trail,
-} from "@pcx-agency/design-system/components/trail";
+} from "@pcx.agency/design-system/components/trail";
 import type { ReactNode } from "react";
 
 import { sampleAddress, stayOnPage } from "./sample-link";

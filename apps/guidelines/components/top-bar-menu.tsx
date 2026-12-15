@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { IconChevron } from "@pcx-agency/design-system/components/icons";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { IconChevron } from "@pcx.agency/design-system/components/icons";
 import {
   Menu,
   MenuContent,
@@ -10,7 +10,7 @@ import {
   MenuLabel,
   MenuSeparator,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
 
 import { ExampleIconMenu } from "./example-icons";

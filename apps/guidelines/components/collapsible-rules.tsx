@@ -1,4 +1,4 @@
-import { collapsibleMeasures as measures } from "@pcx-agency/design-system/measures/collapsible";
+import { collapsibleMeasures as measures } from "@pcx.agency/design-system/measures/collapsible";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

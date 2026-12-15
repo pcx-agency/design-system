@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Spinner } from "@pcx-agency/design-system/components/spinner";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Spinner } from "@pcx.agency/design-system/components/spinner";
 import { useEffect, useRef, useState } from "react";
 
 import { Readout } from "./readout";

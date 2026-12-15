@@ -1,5 +1,5 @@
-import { toggleMeasures } from "@pcx-agency/design-system/measures/toggle";
-import { toggleGroupMeasures as measures } from "@pcx-agency/design-system/measures/toggle-group";
+import { toggleMeasures } from "@pcx.agency/design-system/measures/toggle";
+import { toggleGroupMeasures as measures } from "@pcx.agency/design-system/measures/toggle-group";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

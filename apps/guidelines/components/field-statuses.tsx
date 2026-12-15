@@ -1,5 +1,5 @@
-import { Field } from "@pcx-agency/design-system/components/field";
-import { Input } from "@pcx-agency/design-system/components/input";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { Input } from "@pcx.agency/design-system/components/input";
 
 import { statusesForField } from "./field-data";
 import { projectStory } from "./project-story";

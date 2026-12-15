@@ -1,4 +1,4 @@
-import { color } from "@pcx-agency/design-system/color";
+import { color } from "@pcx.agency/design-system/color";
 
 import { Section } from "./section";
 
@@ -17,7 +17,7 @@ export const ContrastPairs = function ContrastPairs() {
             {group.pairs.map((pair) => (
               <li key={`${pair.text.token} ${pair.ground.token}`}>
                 <div
-                  className="relative flex aspect-[5/4] items-end rounded-field px-[18px] py-3.5 text-[56px] leading-none font-semibold tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px]"
+                  className="font-semibold relative flex aspect-[5/4] items-end rounded-field px-[18px] py-3.5 text-[56px] leading-none tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px]"
                   style={{
                     backgroundColor: pair.ground.css,
                     color: pair.text.css,

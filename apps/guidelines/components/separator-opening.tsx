@@ -1,5 +1,5 @@
-import { Separator } from "@pcx-agency/design-system/components/separator";
-import { separatorMeasures as measures } from "@pcx-agency/design-system/measures/separator";
+import { Separator } from "@pcx.agency/design-system/components/separator";
+import { separatorMeasures as measures } from "@pcx.agency/design-system/measures/separator";
 import { Fragment } from "react";
 
 import { Highlight, Opening, PartFigure } from "./opening";

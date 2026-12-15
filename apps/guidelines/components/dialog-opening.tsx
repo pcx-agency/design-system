@@ -1,4 +1,4 @@
-import { dialogMeasures as measures } from "@pcx-agency/design-system/measures/dialog";
+import { dialogMeasures as measures } from "@pcx.agency/design-system/measures/dialog";
 
 import { DialogHeld } from "./dialog-held";
 import { Opening, PartFigure } from "./opening";

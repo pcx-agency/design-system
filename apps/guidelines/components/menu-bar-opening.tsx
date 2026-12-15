@@ -1,6 +1,6 @@
 "use client";
 
-import { menuBarMeasures as measures } from "@pcx-agency/design-system/measures/menu-bar";
+import { menuBarMeasures as measures } from "@pcx.agency/design-system/measures/menu-bar";
 
 import { boxes } from "./menu-bar-data";
 import { editMenu, fileMenu, helpMenu } from "./menu-bar-rows";

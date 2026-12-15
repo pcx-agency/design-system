@@ -1,4 +1,4 @@
-import { popUpMeasures as measures } from "@pcx-agency/design-system/measures/pop-up";
+import { popUpMeasures as measures } from "@pcx.agency/design-system/measures/pop-up";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

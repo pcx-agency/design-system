@@ -1,4 +1,4 @@
-import { contextMenuMeasures as measures } from "@pcx-agency/design-system/measures/context-menu";
+import { contextMenuMeasures as measures } from "@pcx.agency/design-system/measures/context-menu";
 
 import { ContextMenuHeld } from "./context-menu-held";
 import { Opening, PartFigure } from "./opening";

@@ -1,5 +1,5 @@
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Skeleton } from "@pcx-agency/design-system/components/skeleton";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Skeleton } from "@pcx.agency/design-system/components/skeleton";
 import type { ReactNode } from "react";
 
 import { PersonAvatar } from "./avatar-person";

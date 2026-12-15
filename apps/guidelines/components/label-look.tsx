@@ -1,5 +1,5 @@
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 
 import { factsForLabel } from "./label-data";
 import { projectStory } from "./project-story";

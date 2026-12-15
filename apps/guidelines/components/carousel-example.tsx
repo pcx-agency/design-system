@@ -1,8 +1,8 @@
 import {
   Carousel,
   ContentForCarousel,
-} from "@pcx-agency/design-system/components/carousel";
-import type { OptionsForCarousel } from "@pcx-agency/design-system/components/carousel";
+} from "@pcx.agency/design-system/components/carousel";
+import type { OptionsForCarousel } from "@pcx.agency/design-system/components/carousel";
 
 import { ControlsForCarousel } from "./carousel-controls";
 import type { ShapeForSlide } from "./carousel-data";

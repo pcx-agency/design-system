@@ -1,5 +1,5 @@
-import { color } from "@pcx-agency/design-system/color";
-import { constructLogo, logoMeasures } from "@pcx-agency/design-system/logo";
+import { color } from "@pcx.agency/design-system/color";
+import { constructLogo, logoMeasures } from "@pcx.agency/design-system/logo";
 import type { CSSProperties } from "react";
 
 const { logo } = color;

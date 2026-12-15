@@ -2,7 +2,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@pcx-agency/design-system/components/accordion";
+} from "@pcx.agency/design-system/components/accordion";
 
 import { questions } from "./accordion-data";
 

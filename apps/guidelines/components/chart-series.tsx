@@ -11,7 +11,7 @@ import {
   LineChart,
   XAxis,
   YAxis,
-} from "@pcx-agency/design-system/components/chart";
+} from "@pcx.agency/design-system/components/chart";
 
 import {
   chartSeries,

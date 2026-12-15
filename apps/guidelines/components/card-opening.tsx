@@ -1,4 +1,4 @@
-import { measuresForCard as measures } from "@pcx-agency/design-system/measures/card";
+import { measuresForCard as measures } from "@pcx.agency/design-system/measures/card";
 
 import { ProjectForCard } from "./card-project";
 import { Opening, PartFigure } from "./opening";

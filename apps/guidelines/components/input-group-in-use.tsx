@@ -3,14 +3,14 @@
 import {
   IconClose,
   IconSearch,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@pcx-agency/design-system/components/input-group";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/input-group";
+import { Label } from "@pcx.agency/design-system/components/label";
 import { useRef, useState } from "react";
 
 import { teamProjects } from "./input-group-data";

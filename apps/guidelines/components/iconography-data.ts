@@ -2,11 +2,11 @@
 // of an icon in the package, which its stylesheet draws, and every gap from the measures of the
 // part that holds the icon. The words are the words of the sample project.
 
-import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
-import { iconMeasures } from "@pcx-agency/design-system/measures/icon";
-import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
-import { menuMeasures } from "@pcx-agency/design-system/measures/menu";
-import { motionIconMeasures } from "@pcx-agency/design-system/measures/motion-icon";
+import { buttonMeasures } from "@pcx.agency/design-system/measures/button";
+import { iconMeasures } from "@pcx.agency/design-system/measures/icon";
+import { inputGroupMeasures } from "@pcx.agency/design-system/measures/input-group";
+import { menuMeasures } from "@pcx.agency/design-system/measures/menu";
+import { motionIconMeasures } from "@pcx.agency/design-system/measures/motion-icon";
 
 import { projectRows } from "./item-data";
 import { inWords } from "./opening-facts";

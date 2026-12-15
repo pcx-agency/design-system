@@ -3,7 +3,7 @@
 import {
   HoverCard,
   TriggerForHoverCard,
-} from "@pcx-agency/design-system/components/hover-card";
+} from "@pcx.agency/design-system/components/hover-card";
 import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";

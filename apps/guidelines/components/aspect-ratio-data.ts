@@ -1,7 +1,7 @@
 // What the Aspect ratio pages say about the part. The classes live with the part, and every
 // number comes from its measures. The words are the words of an example project.
 
-import { aspectRatioMeasures as measures } from "@pcx-agency/design-system/measures/aspect-ratio";
+import { aspectRatioMeasures as measures } from "@pcx.agency/design-system/measures/aspect-ratio";
 
 import { projectPages } from "./context-menu-data";
 

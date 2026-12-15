@@ -1,5 +1,5 @@
-import { NativeSelect } from "@pcx-agency/design-system/components/native-select";
-import { nativeSelectMeasures as measures } from "@pcx-agency/design-system/measures/native-select";
+import { NativeSelect } from "@pcx.agency/design-system/components/native-select";
+import { nativeSelectMeasures as measures } from "@pcx.agency/design-system/measures/native-select";
 
 import { NativeTypeChoices } from "./native-select-choices";
 import { typeValue } from "./native-select-data";

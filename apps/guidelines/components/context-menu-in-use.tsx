@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuTrigger,
-} from "@pcx-agency/design-system/components/context-menu";
-import { IconMore } from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/context-menu";
+import { IconMore } from "@pcx.agency/design-system/components/icons";
 import {
   Menu,
   MenuContent,
@@ -16,7 +16,7 @@ import {
   MenuItem,
   MenuSeparator,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { Fragment, useState } from "react";
 
 import {

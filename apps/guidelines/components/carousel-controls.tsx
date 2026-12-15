@@ -2,7 +2,7 @@ import {
   NextForCarousel,
   PreviousForCarousel,
   StatusForCarousel,
-} from "@pcx-agency/design-system/components/carousel";
+} from "@pcx.agency/design-system/components/carousel";
 
 type PropsForControlsForCarousel = {
   // Classes for the next button, where an example holds it in a state, such as the focus.

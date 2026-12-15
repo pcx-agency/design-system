@@ -1,4 +1,4 @@
-import { AvatarBadge } from "@pcx-agency/design-system/components/avatar";
+import { AvatarBadge } from "@pcx.agency/design-system/components/avatar";
 import { Fragment } from "react";
 
 import { avatarSizes, editorPerson, ownerPerson } from "./avatar-data";

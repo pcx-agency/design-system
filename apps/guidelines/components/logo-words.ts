@@ -1,4 +1,4 @@
-import { logoMeasures } from "@pcx-agency/design-system/logo";
+import { logoMeasures } from "@pcx.agency/design-system/logo";
 
 import { inWords } from "./opening-facts";
 

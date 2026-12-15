@@ -1,4 +1,4 @@
-import { measuresForCheck as measures } from "@pcx-agency/design-system/measures/check";
+import { measuresForCheck as measures } from "@pcx.agency/design-system/measures/check";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

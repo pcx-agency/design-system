@@ -1,5 +1,5 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { MarkerPhrase } from "@pcx-agency/design-system/components/marker";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
 
 // The four accepted values. Read in order, `before`, `marked` and `after` give the sentence of
 // each value word for word. The marked words are the promise of the value, under the highlight

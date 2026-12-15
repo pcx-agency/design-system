@@ -1,4 +1,4 @@
-import { measuresForCommand as measures } from "@pcx-agency/design-system/measures/command";
+import { measuresForCommand as measures } from "@pcx.agency/design-system/measures/command";
 
 import { ShownForCommand } from "./command-shown";
 import { Opening, PartFigure } from "./opening";

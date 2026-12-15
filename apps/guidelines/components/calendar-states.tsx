@@ -1,7 +1,7 @@
 "use client";
 
-import { Calendar } from "@pcx-agency/design-system/components/calendar";
-import type { CalendarProps } from "@pcx-agency/design-system/components/calendar";
+import { Calendar } from "@pcx.agency/design-system/components/calendar";
+import type { CalendarProps } from "@pcx.agency/design-system/components/calendar";
 
 import {
   calendarStates,

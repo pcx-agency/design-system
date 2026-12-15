@@ -1,4 +1,4 @@
-import { AspectRatio } from "@pcx-agency/design-system/components/aspect-ratio";
+import { AspectRatio } from "@pcx.agency/design-system/components/aspect-ratio";
 import type { ReactNode } from "react";
 
 import { ratioValue } from "./aspect-ratio-data";

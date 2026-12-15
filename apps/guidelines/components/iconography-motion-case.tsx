@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { MotionIcon } from "@pcx-agency/design-system/components/motion-icon";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { MotionIcon } from "@pcx.agency/design-system/components/motion-icon";
 import { useState } from "react";
 
 import { motionAddress, motionCase, motionIcons } from "./iconography-data";

@@ -178,7 +178,7 @@ test("a row is the row of the Menu, with the Menu's Electric Blue field under th
   assert.deepEqual(row.toSorted(), menuRow.toSorted());
   assert.ok(row.includes("data-highlighted:bg-electric-blue-fill"));
   assert.ok(!row.some((name) => /bg-ink\//.test(name)));
-  assert.ok(!row.some((name) => name.startsWith("pointer-coarse")));
+  assert.ok(row.includes("pointer-coarse:min-h-11"));
   assert.match(partSource("ItemForCommand"), /classNames\(row, className\)/);
 });
 

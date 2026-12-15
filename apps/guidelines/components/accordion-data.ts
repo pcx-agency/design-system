@@ -2,7 +2,7 @@
 // number comes from its measures. The questions and answers are those of a project tool, written
 // as structure: sample words, not the words of PCX.
 
-import { accordionMeasures as measures } from "@pcx-agency/design-system/measures/accordion";
+import { accordionMeasures as measures } from "@pcx.agency/design-system/measures/accordion";
 
 export type AccordionQuestion = {
   value: string;

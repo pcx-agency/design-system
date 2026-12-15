@@ -1,4 +1,4 @@
-import { accordionMeasures as measures } from "@pcx-agency/design-system/measures/accordion";
+import { accordionMeasures as measures } from "@pcx.agency/design-system/measures/accordion";
 
 import { headingOrdinal } from "./accordion-data";
 import { RuleList } from "./rule-list";

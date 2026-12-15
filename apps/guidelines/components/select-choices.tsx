@@ -3,7 +3,7 @@ import {
   SelectGroupLabel,
   SelectItem,
   SelectSeparator,
-} from "@pcx-agency/design-system/components/select";
+} from "@pcx.agency/design-system/components/select";
 import { Fragment } from "react";
 
 import { projectStory } from "./project-story";

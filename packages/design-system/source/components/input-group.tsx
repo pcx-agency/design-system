@@ -181,7 +181,7 @@ export const InputGroupButton = function InputGroupButton({
       size={inputGroupButtonSizes[size]}
       disabled={isDisabled || disabled}
       className={classNames(
-        "rounded-control-in-1! outline-current! focus-visible:outline-offset-focus-in-2!",
+        "rounded-control-in-1 outline-current focus-visible:outline-offset-focus-in-2",
         // The group dims everything inside it at once, so its own buttons don't dim again.
         isDisabled && "[&[data-slot][data-disabled]]:opacity-100",
         className,

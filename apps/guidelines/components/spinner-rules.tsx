@@ -1,4 +1,4 @@
-import { spinnerMeasures as measures } from "@pcx-agency/design-system/measures/spinner";
+import { spinnerMeasures as measures } from "@pcx.agency/design-system/measures/spinner";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

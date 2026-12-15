@@ -2,7 +2,7 @@
 // an example is a plain word about an imaginary project, and every number comes from the
 // measures of the part.
 
-import type { HintContentProps } from "@pcx-agency/design-system/components/hint";
+import type { HintContentProps } from "@pcx.agency/design-system/components/hint";
 
 type Side = NonNullable<HintContentProps["side"]>;
 

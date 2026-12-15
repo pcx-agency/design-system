@@ -1,10 +1,10 @@
-import { IconSearch } from "@pcx-agency/design-system/components/icons";
+import { IconSearch } from "@pcx.agency/design-system/components/icons";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@pcx-agency/design-system/components/input-group";
-import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
+} from "@pcx.agency/design-system/components/input-group";
+import { inputGroupMeasures } from "@pcx.agency/design-system/measures/input-group";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

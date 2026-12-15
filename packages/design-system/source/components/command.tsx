@@ -53,9 +53,9 @@ export type ActionForCommand = {
   run: () => void;
   // Other words that find the action, such as the type of a project. They are not shown.
   keywords?: readonly string[];
-  // The keys that run the action elsewhere in the page, as they are shown, such as "⌘N", and
-  // as a screen reader names them, such as "Meta+N". The command only shows them.
-  shortcut?: string;
+  // The keys that run the action elsewhere in the page, as they are shown, such as "⌘N" or the
+  // Key parts, and as a screen reader names them, such as "Meta+N". The command only shows them.
+  shortcut?: ReactNode;
   shortcutNamed?: string;
   // An action that can't run now: its row is half as strong and does nothing.
   isDisabled?: boolean;

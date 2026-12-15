@@ -4,7 +4,7 @@ import {
   MenuItem,
   MenuSeparator,
   MenuShortcut,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { Fragment, useState } from "react";
 
 import { menuLooks, projectLast, projectRows } from "./menu-data";

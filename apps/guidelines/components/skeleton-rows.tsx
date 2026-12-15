@@ -1,4 +1,4 @@
-import { Skeleton } from "@pcx-agency/design-system/components/skeleton";
+import { Skeleton } from "@pcx.agency/design-system/components/skeleton";
 
 import { PersonAvatar } from "./avatar-person";
 import type { ProjectLine } from "./skeleton-data";

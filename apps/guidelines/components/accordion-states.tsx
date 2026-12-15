@@ -3,8 +3,8 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@pcx-agency/design-system/components/accordion";
-import { accordionMeasures as measures } from "@pcx-agency/design-system/measures/accordion";
+} from "@pcx.agency/design-system/components/accordion";
+import { accordionMeasures as measures } from "@pcx.agency/design-system/measures/accordion";
 
 import { accordionStates, firstQuestion } from "./accordion-data";
 import { focusHeld } from "./focus-held";

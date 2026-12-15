@@ -204,7 +204,7 @@ export const layout = {
     {
       "key": "control",
       "name": "Control",
-      "description": "Buttons and small controls.",
+      "description": "The corner of buttons and small controls.",
       "pixels": 12,
       "step": "xl",
       "isFull": false,
@@ -216,7 +216,7 @@ export const layout = {
     {
       "key": "field",
       "name": "Field",
-      "description": "Color fields and large shapes.",
+      "description": "The corner of color fields and large shapes.",
       "pixels": 32,
       "step": "4xl",
       "isFull": false,
@@ -256,8 +256,8 @@ export const layout = {
     {
       "key": "dash",
       "name": "Dash",
-      "description": "One dash and its gap together, along a dashed line.",
-      "pixels": 6,
+      "description": "One dash and its gap together, along a dashed line: a dash of 4 pixels and 4 of air, the dash of the chart's grid too.",
+      "pixels": 8,
       "css": "var(--line-dash)"
     }
   ],

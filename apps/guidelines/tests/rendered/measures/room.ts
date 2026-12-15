@@ -79,7 +79,10 @@ const measurePlaces = function measurePlaces() {
         return one.top < two.bottom - 1 && two.top < one.bottom - 1;
       });
     for (const block of blocks) {
-      if (block.matches("h1, h2, h3, h4, h5, h6, p, ul, ol") || isBeside(block))
+      if (
+        block.matches("h1, h2, h3, h4, h5, h6, p, ul, ol, figcaption") ||
+        isBeside(block)
+      )
         continue;
       const drawn = drawnExtent(block);
       if (drawn.isText || drawn.left === Infinity) continue;

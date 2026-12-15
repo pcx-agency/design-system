@@ -1,4 +1,4 @@
-import { typography } from "@pcx-agency/design-system/typography";
+import { typography } from "@pcx.agency/design-system/typography";
 import { Fragment } from "react";
 
 import { Highlight, Opening } from "./opening";

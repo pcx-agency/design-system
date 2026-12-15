@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge } from "@pcx-agency/design-system/components/badge";
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Badge } from "@pcx.agency/design-system/components/badge";
+import { Button } from "@pcx.agency/design-system/components/button";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Row } from "./row";

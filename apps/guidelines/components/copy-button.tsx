@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import { Fragment, useEffect, useRef, useState } from "react";
 
 type CopyButtonProps = {

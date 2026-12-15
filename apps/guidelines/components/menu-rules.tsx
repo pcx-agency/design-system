@@ -1,5 +1,5 @@
-import { menuMeasures as measures } from "@pcx-agency/design-system/measures/menu";
-import { typography } from "@pcx-agency/design-system/typography";
+import { menuMeasures as measures } from "@pcx.agency/design-system/measures/menu";
+import { typography } from "@pcx.agency/design-system/typography";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

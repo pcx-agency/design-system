@@ -1,4 +1,4 @@
-import { buttonGroupMeasures } from "@pcx-agency/design-system/measures/button-group";
+import { buttonGroupMeasures } from "@pcx.agency/design-system/measures/button-group";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

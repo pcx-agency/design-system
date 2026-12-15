@@ -1,8 +1,14 @@
 {
-  "name": "@pcx-agency/design-system",
+  "name": "@pcx.agency/design-system",
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "files": [
+    "assets",
+    "generated",
+    "source",
+    "tokens"
+  ],
   "description": "The PCX design system: color, typography and layout tokens in the Design Tokens Community Group format, a Tailwind CSS theme, the code font, the components and the data the guidelines website reads.",
   "exports": {
     "./theme.css": "./generated/theme.css",

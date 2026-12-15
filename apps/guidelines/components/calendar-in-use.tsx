@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { DatePicker } from "@pcx-agency/design-system/components/date-picker";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { DatePicker } from "@pcx.agency/design-system/components/date-picker";
 import { useState } from "react";
 
 import {

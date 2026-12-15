@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Hint,
   HintContent,
   HintTrigger,
-} from "@pcx-agency/design-system/components/hint";
-import type { HintContentProps } from "@pcx-agency/design-system/components/hint";
-import { IconCheck } from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/hint";
+import type { HintContentProps } from "@pcx.agency/design-system/components/hint";
+import { IconCheck } from "@pcx.agency/design-system/components/icons";
 
 import { hintWords } from "./hint-data";
 import { LayerBeside } from "./layer-beside";

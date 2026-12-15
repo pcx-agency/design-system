@@ -1,22 +1,22 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyMedia,
   EmptyTitle,
-} from "@pcx-agency/design-system/components/empty";
-import { IconSearch } from "@pcx-agency/design-system/components/icons";
-import { Input } from "@pcx-agency/design-system/components/input";
+} from "@pcx.agency/design-system/components/empty";
+import { IconSearch } from "@pcx.agency/design-system/components/icons";
+import { Input } from "@pcx.agency/design-system/components/input";
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemTitle,
-} from "@pcx-agency/design-system/components/item";
+} from "@pcx.agency/design-system/components/item";
 import { useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 

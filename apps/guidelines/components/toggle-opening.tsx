@@ -1,4 +1,4 @@
-import { Toggle } from "@pcx-agency/design-system/components/toggle";
+import { Toggle } from "@pcx.agency/design-system/components/toggle";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

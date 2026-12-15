@@ -1,8 +1,8 @@
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@pcx-agency/design-system/components/radio-group";
-import { radioGroupMeasures as measures } from "@pcx-agency/design-system/measures/radio-group";
+} from "@pcx.agency/design-system/components/radio-group";
+import { radioGroupMeasures as measures } from "@pcx.agency/design-system/measures/radio-group";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

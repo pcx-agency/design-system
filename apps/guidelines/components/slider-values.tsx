@@ -1,7 +1,7 @@
 "use client";
 
-import { Slider } from "@pcx-agency/design-system/components/slider";
-import { sliderMeasures } from "@pcx-agency/design-system/measures/slider";
+import { Slider } from "@pcx.agency/design-system/components/slider";
+import { sliderMeasures } from "@pcx.agency/design-system/measures/slider";
 import { useState } from "react";
 
 import { inWords } from "./opening-facts";

@@ -1,5 +1,5 @@
-import { multiLineInputMeasures } from "@pcx-agency/design-system/measures/multi-line-input";
-import { typography } from "@pcx-agency/design-system/typography";
+import { multiLineInputMeasures } from "@pcx.agency/design-system/measures/multi-line-input";
+import { typography } from "@pcx.agency/design-system/typography";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

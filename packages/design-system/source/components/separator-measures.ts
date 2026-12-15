@@ -6,7 +6,7 @@ export const separatorMeasures = {
   // The hairline, from the token of the line.
   line: 1,
   // One dash with the air after it, from the token of the dash. Half of it is the dash.
-  dash: 6,
+  dash: 8,
   // The count of directions, and of looks: a line, a strong line and a dash.
   directions: 2,
   looks: 3,

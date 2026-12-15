@@ -1,6 +1,6 @@
 "use client";
 
-import { layout } from "@pcx-agency/design-system/layout";
+import { layout } from "@pcx.agency/design-system/layout";
 import { useSyncExternalStore } from "react";
 
 // Two panels side by side are too narrow on a phone, so every example stands stacked up to the

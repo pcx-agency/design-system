@@ -1,13 +1,13 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { layout } from "@pcx-agency/design-system/layout";
-import { calendarMeasures } from "@pcx-agency/design-system/measures/calendar";
-import { drawerMeasures } from "@pcx-agency/design-system/measures/drawer";
-import { keyMeasures } from "@pcx-agency/design-system/measures/key";
-import { navigationMenuMeasures } from "@pcx-agency/design-system/measures/navigation-menu";
-import { resizableMeasures } from "@pcx-agency/design-system/measures/resizable";
-import { tabsMeasures } from "@pcx-agency/design-system/measures/tabs";
+import { layout } from "@pcx.agency/design-system/layout";
+import { calendarMeasures } from "@pcx.agency/design-system/measures/calendar";
+import { drawerMeasures } from "@pcx.agency/design-system/measures/drawer";
+import { keyMeasures } from "@pcx.agency/design-system/measures/key";
+import { navigationMenuMeasures } from "@pcx.agency/design-system/measures/navigation-menu";
+import { resizableMeasures } from "@pcx.agency/design-system/measures/resizable";
+import { tabsMeasures } from "@pcx.agency/design-system/measures/tabs";
 import * as ts from "typescript";
 
 import { rulePieces } from "../../components/rule-pieces.ts";

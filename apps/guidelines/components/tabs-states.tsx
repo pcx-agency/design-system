@@ -2,8 +2,8 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@pcx-agency/design-system/components/tabs";
-import { tabsMeasures as measures } from "@pcx-agency/design-system/measures/tabs";
+} from "@pcx.agency/design-system/components/tabs";
+import { tabsMeasures as measures } from "@pcx.agency/design-system/measures/tabs";
 import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";

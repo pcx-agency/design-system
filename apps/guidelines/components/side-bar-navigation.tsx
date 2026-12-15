@@ -1,12 +1,12 @@
 "use client";
 
-import { Avatar } from "@pcx-agency/design-system/components/avatar";
+import { Avatar } from "@pcx.agency/design-system/components/avatar";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@pcx-agency/design-system/components/collapsible";
-import { IconCalendar } from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/collapsible";
+import { IconCalendar } from "@pcx.agency/design-system/components/icons";
 import {
   Menu,
   MenuContent,
@@ -20,8 +20,8 @@ import {
   MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
-import type { MenuProps } from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
+import type { MenuProps } from "@pcx.agency/design-system/components/menu";
 import {
   SideBarAction,
   SideBarButton,
@@ -36,7 +36,7 @@ import {
   SideBarLink,
   SideBarList,
   useSideBar,
-} from "@pcx-agency/design-system/components/side-bar";
+} from "@pcx.agency/design-system/components/side-bar";
 import { Fragment, useState } from "react";
 import type { MouseEvent } from "react";
 

@@ -1,4 +1,4 @@
-import { skeletonMeasures } from "@pcx-agency/design-system/measures/skeleton";
+import { skeletonMeasures } from "@pcx.agency/design-system/measures/skeleton";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

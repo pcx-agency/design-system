@@ -1,4 +1,4 @@
-import { calendarMeasures as measures } from "@pcx-agency/design-system/measures/calendar";
+import { calendarMeasures as measures } from "@pcx.agency/design-system/measures/calendar";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";

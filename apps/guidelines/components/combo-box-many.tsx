@@ -5,8 +5,8 @@ import {
   ComboBoxChip,
   ComboBoxChips,
   ComboBoxChipsInput,
-} from "@pcx-agency/design-system/components/combo-box";
-import { Field } from "@pcx-agency/design-system/components/field";
+} from "@pcx.agency/design-system/components/combo-box";
+import { Field } from "@pcx.agency/design-system/components/field";
 import { useState } from "react";
 
 import { ProjectPanel } from "./combo-box-choices";

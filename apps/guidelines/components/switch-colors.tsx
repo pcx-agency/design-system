@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@pcx-agency/design-system/components/switch";
+import { Switch } from "@pcx.agency/design-system/components/switch";
 
 import { ColorRowsForPart } from "./color-rows-for-part";
 import { inWords } from "./opening-facts";

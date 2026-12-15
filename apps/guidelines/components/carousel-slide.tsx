@@ -1,5 +1,5 @@
-import { AspectRatio } from "@pcx-agency/design-system/components/aspect-ratio";
-import { ItemForCarousel } from "@pcx-agency/design-system/components/carousel";
+import { AspectRatio } from "@pcx.agency/design-system/components/aspect-ratio";
+import { ItemForCarousel } from "@pcx.agency/design-system/components/carousel";
 
 import type { ProjectForCarousel, ShapeForSlide } from "./carousel-data";
 import { shapesForSlide } from "./carousel-data";

@@ -1,6 +1,6 @@
 "use client";
 
-import { Accordion } from "@pcx-agency/design-system/components/accordion";
+import { Accordion } from "@pcx.agency/design-system/components/accordion";
 import { useState } from "react";
 
 import { questions } from "./accordion-data";

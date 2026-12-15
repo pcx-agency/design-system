@@ -1,4 +1,4 @@
-import { Input } from "@pcx-agency/design-system/components/input";
+import { Input } from "@pcx.agency/design-system/components/input";
 
 import {
   inputMeasures,

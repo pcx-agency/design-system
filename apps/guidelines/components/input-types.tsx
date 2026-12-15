@@ -1,5 +1,5 @@
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 
 import { inputTypes } from "./input-data";
 import { Row } from "./row";

@@ -18,8 +18,6 @@ export const markerMeasures = {
   tight: { sides: 0.14, top: 0.04, bottom: 0.06, corner: 0.14, leading: 0.98 },
   // A square marker: its side and its corners.
   square: { side: 1.2, corner: 0.12 },
-  // The room between a marker and a mark of punctuation straight after it.
-  punctuation: 0.08,
   // A phrase shorter than this, in characters, keeps to one line with its punctuation.
   shortPhrase: 24,
 } as const;

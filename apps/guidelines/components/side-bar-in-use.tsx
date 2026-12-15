@@ -1,6 +1,6 @@
 "use client";
 
-import { Field } from "@pcx-agency/design-system/components/field";
+import { Field } from "@pcx.agency/design-system/components/field";
 import {
   SideBarContent,
   SideBarGroup,
@@ -8,8 +8,8 @@ import {
   SideBarItem,
   SideBarLink,
   SideBarList,
-} from "@pcx-agency/design-system/components/side-bar";
-import { Switch } from "@pcx-agency/design-system/components/switch";
+} from "@pcx.agency/design-system/components/side-bar";
+import { Switch } from "@pcx.agency/design-system/components/switch";
 import { useState } from "react";
 import type { MouseEvent } from "react";
 

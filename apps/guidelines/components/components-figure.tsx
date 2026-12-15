@@ -1,11 +1,11 @@
 "use client";
 
-import { color } from "@pcx-agency/design-system/color";
-import { Button } from "@pcx-agency/design-system/components/button";
+import { color } from "@pcx.agency/design-system/color";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@pcx-agency/design-system/components/toggle-group";
+} from "@pcx.agency/design-system/components/toggle-group";
 import { Fragment, useState } from "react";
 
 import { ComponentStage } from "./component-stage";

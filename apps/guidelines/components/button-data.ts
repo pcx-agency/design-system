@@ -1,7 +1,7 @@
 // What the Button page says about the button. The classes themselves live with the button,
 // in the design system.
 
-import type { ButtonProps } from "@pcx-agency/design-system/components/button";
+import type { ButtonProps } from "@pcx.agency/design-system/components/button";
 
 import { partColors } from "./part-colors";
 

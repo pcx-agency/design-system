@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableHeading,
   TableRow,
-} from "@pcx-agency/design-system/components/table";
+} from "@pcx.agency/design-system/components/table";
 import { useState } from "react";
 
 import { Readout } from "./readout";

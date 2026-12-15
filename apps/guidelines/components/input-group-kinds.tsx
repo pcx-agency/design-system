@@ -3,16 +3,16 @@
 import {
   IconCheck,
   IconSearch,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
   InputGroupText,
-} from "@pcx-agency/design-system/components/input-group";
-import { Label } from "@pcx-agency/design-system/components/label";
-import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
+} from "@pcx.agency/design-system/components/input-group";
+import { Label } from "@pcx.agency/design-system/components/label";
+import { inputGroupMeasures } from "@pcx.agency/design-system/measures/input-group";
 import { useEffect, useRef, useState } from "react";
 
 import { projectStory } from "./project-story";

@@ -1,17 +1,17 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   DialogClose,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@pcx-agency/design-system/components/dialog";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/dialog";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 import {
   NativeSelect,
   NativeSelectOption,
-} from "@pcx-agency/design-system/components/native-select";
+} from "@pcx.agency/design-system/components/native-select";
 import { Fragment } from "react";
 
 import { inviteWords, teamRoles } from "./dialog-data";

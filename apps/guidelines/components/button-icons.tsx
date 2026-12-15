@@ -1,4 +1,4 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 
 import { ExampleIconArrowRight, ExampleIconPlus } from "./example-icons";
 import { IconForms } from "./icon-forms";

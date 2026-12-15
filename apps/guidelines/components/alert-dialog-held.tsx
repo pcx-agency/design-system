@@ -8,8 +8,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@pcx-agency/design-system/components/alert-dialog";
-import { Dialog } from "@pcx-agency/design-system/components/dialog";
+} from "@pcx.agency/design-system/components/alert-dialog";
+import { Dialog } from "@pcx.agency/design-system/components/dialog";
 
 import { deleteWords } from "./alert-dialog-data";
 import { focusHeld } from "./focus-held";

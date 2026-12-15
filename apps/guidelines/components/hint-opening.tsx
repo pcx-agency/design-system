@@ -1,4 +1,4 @@
-import { hintMeasures as measures } from "@pcx-agency/design-system/measures/hint";
+import { hintMeasures as measures } from "@pcx.agency/design-system/measures/hint";
 
 import { HintHeld } from "./hint-held";
 import { Opening, PartFigure } from "./opening";

@@ -1,6 +1,6 @@
-import { color } from "@pcx-agency/design-system/color";
-import { underline } from "@pcx-agency/design-system/devices";
-import { layout } from "@pcx-agency/design-system/layout";
+import { color } from "@pcx.agency/design-system/color";
+import { underline } from "@pcx.agency/design-system/devices";
+import { layout } from "@pcx.agency/design-system/layout";
 
 import { ChipFact, chipValue } from "./chip-fact";
 import { CopyButton } from "./copy-button";

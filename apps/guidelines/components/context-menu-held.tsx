@@ -1,13 +1,13 @@
 "use client";
 
-import { ContextMenuContent } from "@pcx-agency/design-system/components/context-menu";
+import { ContextMenuContent } from "@pcx.agency/design-system/components/context-menu";
 import {
   Menu,
   MenuItem,
   MenuSeparator,
   MenuShortcut,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
 
 import { DensityDots, ViewChecks } from "./board-choices";

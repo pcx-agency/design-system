@@ -1,11 +1,11 @@
 "use client";
 
-import { Menu } from "@pcx-agency/design-system/components/menu";
+import { Menu } from "@pcx.agency/design-system/components/menu";
 import {
   MenuBar,
   MenuBarContent,
   MenuBarTrigger,
-} from "@pcx-agency/design-system/components/menu-bar";
+} from "@pcx.agency/design-system/components/menu-bar";
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 

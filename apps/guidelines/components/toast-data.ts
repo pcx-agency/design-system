@@ -1,7 +1,7 @@
 // What the Toast page says about the toast. The classes live with the part, and every number
 // comes from its measures. The words are the words of the sample project.
 
-import { toastMeasures } from "@pcx-agency/design-system/measures/toast";
+import { toastMeasures } from "@pcx.agency/design-system/measures/toast";
 
 import { inWords } from "./opening-facts";
 import { editorName, ownerName } from "./project-people";

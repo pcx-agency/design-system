@@ -1,14 +1,14 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Command,
   DialogForCommand,
   EmptyForCommand,
   InputForCommand,
   ListForCommand,
-} from "@pcx-agency/design-system/components/command";
-import { IconSearch } from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/command";
+import { IconSearch } from "@pcx.agency/design-system/components/icons";
 import { useMemo, useState } from "react";
 
 import {

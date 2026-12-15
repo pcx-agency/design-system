@@ -9,7 +9,7 @@ import {
   SideBarItem,
   SideBarList,
   SideBarProvider,
-} from "@pcx-agency/design-system/components/side-bar";
+} from "@pcx.agency/design-system/components/side-bar";
 
 import { ExampleIconArchive } from "./example-icons";
 import { focusHeld } from "./focus-held";

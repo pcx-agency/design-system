@@ -1,4 +1,4 @@
-import { IconChevron } from "@pcx-agency/design-system/components/icons";
+import { IconChevron } from "@pcx.agency/design-system/components/icons";
 import {
   Item,
   ItemContent,
@@ -8,7 +8,7 @@ import {
   ItemMedia,
   ItemTitle,
   ItemValue,
-} from "@pcx-agency/design-system/components/item";
+} from "@pcx.agency/design-system/components/item";
 import type { MouseEvent } from "react";
 
 import { projectRows } from "./item-data";

@@ -1,4 +1,4 @@
-import { layout } from "@pcx-agency/design-system/layout";
+import { layout } from "@pcx.agency/design-system/layout";
 
 import { inWords } from "./opening-facts";
 import { Row } from "./row";

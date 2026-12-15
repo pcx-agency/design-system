@@ -1,4 +1,4 @@
-import { Input } from "@pcx-agency/design-system/components/input";
+import { Input } from "@pcx.agency/design-system/components/input";
 
 import { inputStates, inputStatuses } from "./input-data";
 import { projectStory } from "./project-story";

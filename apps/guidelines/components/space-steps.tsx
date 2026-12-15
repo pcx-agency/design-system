@@ -1,6 +1,6 @@
 "use client";
 
-import { layout } from "@pcx-agency/design-system/layout";
+import { layout } from "@pcx.agency/design-system/layout";
 import { useState } from "react";
 
 import { ChoiceStrip } from "./choice-strip";

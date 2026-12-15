@@ -1,4 +1,4 @@
-import { Slider } from "@pcx-agency/design-system/components/slider";
+import { Slider } from "@pcx.agency/design-system/components/slider";
 
 import { projectStory } from "./project-story";
 import { Row } from "./row";

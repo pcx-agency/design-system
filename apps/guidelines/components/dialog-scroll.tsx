@@ -1,4 +1,4 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Dialog,
   DialogBody,
@@ -9,8 +9,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@pcx-agency/design-system/components/dialog";
-import { dialogMeasures as measures } from "@pcx-agency/design-system/measures/dialog";
+} from "@pcx.agency/design-system/components/dialog";
+import { dialogMeasures as measures } from "@pcx.agency/design-system/measures/dialog";
 
 import {
   dialogName,

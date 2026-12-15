@@ -1,4 +1,4 @@
-import { portrait } from "@pcx-agency/design-system/cinematic";
+import { portrait } from "@pcx.agency/design-system/cinematic";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

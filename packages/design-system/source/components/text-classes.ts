@@ -4,4 +4,7 @@
 export const textClasses = {
   // A label in capitals: a badge, the head of a column, the name of a group of rows.
   capitals: "text-label uppercase",
+  // A link in running words: semi-bold, underlined in the strong line, which turns to the
+  // highlight color under the pointer.
+  link: "font-semi-bold text-ink underline decoration-strong-line underline-offset-4 transition-colors duration-motion hover:decoration-highlight",
 } as const;

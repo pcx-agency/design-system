@@ -1,6 +1,6 @@
 // The phone, in Electric Blue. It lies on its back on the platform, its length along i, its top
 // at the far end: a slab with its four corners rounded, white on top with a thin edge round its
-// screen, light grey on its sides. The screen is dark and shows a simple interface of a few
+// screen, light gray on its sides. The screen is dark and shows a simple interface of a few
 // bars: a title, a picture, two lines of words and a button, the button in the accent.
 
 import { paper, rectangle, slab, stadium } from "./parts.ts";

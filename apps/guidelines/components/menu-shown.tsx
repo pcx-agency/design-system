@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import type { ButtonProps } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
+import type { ButtonProps } from "@pcx.agency/design-system/components/button";
 import {
   Menu,
   MenuContent,
   MenuTrigger,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { useState } from "react";
 import type { ReactNode } from "react";
 

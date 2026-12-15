@@ -1,4 +1,4 @@
-import { IllustrationDrawing } from "@pcx-agency/design-system/illustration/drawing";
+import { IllustrationDrawing } from "@pcx.agency/design-system/illustration/drawing";
 
 import { ChipFact, chipValue } from "./chip-fact";
 import { platformFacts } from "./illustration-data";

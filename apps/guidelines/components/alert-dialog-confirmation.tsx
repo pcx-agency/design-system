@@ -10,9 +10,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@pcx-agency/design-system/components/alert-dialog";
-import type { ButtonProps } from "@pcx-agency/design-system/components/button";
-import { Button } from "@pcx-agency/design-system/components/button";
+} from "@pcx.agency/design-system/components/alert-dialog";
+import type { ButtonProps } from "@pcx.agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import { useState } from "react";
 
 import { deleteWords, leaveWords } from "./alert-dialog-data";

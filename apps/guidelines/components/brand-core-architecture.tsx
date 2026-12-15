@@ -1,11 +1,11 @@
-import { Badge } from "@pcx-agency/design-system/components/badge";
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import {
   Marker,
   MarkerPhrase,
   markerColors,
   markerSurface,
-} from "@pcx-agency/design-system/components/marker";
-import type { MarkerColor } from "@pcx-agency/design-system/components/marker";
+} from "@pcx.agency/design-system/components/marker";
+import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
 // What stands under PCX, from the accepted brand architecture: the two services, the two
 // books, and the project with what belongs to it.

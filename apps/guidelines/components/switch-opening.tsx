@@ -1,5 +1,5 @@
-import { Switch } from "@pcx-agency/design-system/components/switch";
-import { measuresForSwitch as measures } from "@pcx-agency/design-system/measures/switch";
+import { Switch } from "@pcx.agency/design-system/components/switch";
+import { measuresForSwitch as measures } from "@pcx.agency/design-system/measures/switch";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

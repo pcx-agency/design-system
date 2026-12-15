@@ -3,8 +3,8 @@
 // studio, the invoices of its clients, the projects it runs and the pages of the Studio website.
 // Each example shows something else the tool of the team holds, so no two tables are the same.
 
-import type { BadgeProps } from "@pcx-agency/design-system/components/badge";
-import { tableMeasures as measures } from "@pcx-agency/design-system/measures/table";
+import type { BadgeProps } from "@pcx.agency/design-system/components/badge";
+import { tableMeasures as measures } from "@pcx.agency/design-system/measures/table";
 
 import { avatarPeople } from "./avatar-data";
 import type { AvatarPerson } from "./avatar-data";

@@ -1,5 +1,5 @@
-import { ContentForHoverCard } from "@pcx-agency/design-system/components/hover-card";
-import type { PropsForContentForHoverCard } from "@pcx-agency/design-system/components/hover-card";
+import { ContentForHoverCard } from "@pcx.agency/design-system/components/hover-card";
+import type { PropsForContentForHoverCard } from "@pcx.agency/design-system/components/hover-card";
 import { Fragment } from "react";
 
 import { projectPreview } from "./hover-card-data";

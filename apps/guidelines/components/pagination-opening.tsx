@@ -1,4 +1,4 @@
-import { paginationMeasures as measures } from "@pcx-agency/design-system/measures/pagination";
+import { paginationMeasures as measures } from "@pcx.agency/design-system/measures/pagination";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

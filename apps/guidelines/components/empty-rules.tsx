@@ -1,4 +1,4 @@
-import { emptyMeasures as measures } from "@pcx-agency/design-system/measures/empty";
+import { emptyMeasures as measures } from "@pcx.agency/design-system/measures/empty";
 
 import { RuleList } from "./rule-list";
 import { Section, Tag } from "./section";

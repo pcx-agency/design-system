@@ -1,19 +1,19 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { IconSearch } from "@pcx-agency/design-system/components/icons";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { IconSearch } from "@pcx.agency/design-system/components/icons";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@pcx-agency/design-system/components/input-group";
-import { Label } from "@pcx-agency/design-system/components/label";
+} from "@pcx.agency/design-system/components/input-group";
+import { Label } from "@pcx.agency/design-system/components/label";
 import {
   MenuGroup,
   MenuItem,
   MenuSeparator,
   MenuShortcut,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
 
 import {

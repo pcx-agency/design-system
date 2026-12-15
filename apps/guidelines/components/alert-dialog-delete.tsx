@@ -8,8 +8,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@pcx-agency/design-system/components/alert-dialog";
-import { Button } from "@pcx-agency/design-system/components/button";
+} from "@pcx.agency/design-system/components/alert-dialog";
+import { Button } from "@pcx.agency/design-system/components/button";
 import type { ReactNode } from "react";
 
 import { deleteRows, deleteWords } from "./alert-dialog-data";

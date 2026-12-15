@@ -1,7 +1,7 @@
 "use client";
 
-import { Field } from "@pcx-agency/design-system/components/field";
-import { Switch } from "@pcx-agency/design-system/components/switch";
+import { Field } from "@pcx.agency/design-system/components/field";
+import { Switch } from "@pcx.agency/design-system/components/switch";
 import { useState } from "react";
 
 import { inWords } from "./opening-facts";

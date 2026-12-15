@@ -1,4 +1,4 @@
-import { Slider } from "@pcx-agency/design-system/components/slider";
+import { Slider } from "@pcx.agency/design-system/components/slider";
 
 import { CopyButton } from "./copy-button";
 import { inWords } from "./opening-facts";

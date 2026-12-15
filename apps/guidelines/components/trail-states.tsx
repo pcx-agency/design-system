@@ -6,7 +6,7 @@ import {
   ItemForTrail,
   ListForTrail,
   PageForTrail,
-} from "@pcx-agency/design-system/components/trail";
+} from "@pcx.agency/design-system/components/trail";
 import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";

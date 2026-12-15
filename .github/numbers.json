@@ -7,7 +7,7 @@
   "approved": [
     {
       "file": ".github/workflows/checks.yml",
-      "match": "commit-range: ${{ github.event.pull_request.base.sha && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || '' }}",
+      "match": "PCX_COMMITS: ${{ github.event.pull_request.base.sha && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || '' }}",
       "kind": "outside tool",
       "reason": "GitHub's format function numbers its placeholders from zero."
     },

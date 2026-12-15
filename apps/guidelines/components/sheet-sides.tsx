@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Sheet,
   SheetClose,
@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@pcx-agency/design-system/components/sheet";
+} from "@pcx.agency/design-system/components/sheet";
 import { useState } from "react";
 
 import { Readout } from "./readout";

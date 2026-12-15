@@ -123,7 +123,7 @@ test("a row is the row of the Select, with its Electric Blue field under the poi
   );
   assert.equal(pixelsOf(row, "h"), own.row.height);
   assert.equal(pixelsOf(row, "px"), own.row.padding);
-  assert.ok(!row.some((name) => name.startsWith("pointer-coarse")));
+  assert.ok(row.includes("pointer-coarse:min-h-11"));
 });
 
 test("a chosen row shows the check in the Select's column of 16 pixels, at the start", () => {

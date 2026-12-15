@@ -1,8 +1,8 @@
 import {
   SideBar,
   SideBarProvider,
-} from "@pcx-agency/design-system/components/side-bar";
-import { sideBarMeasures as measures } from "@pcx-agency/design-system/measures/side-bar";
+} from "@pcx.agency/design-system/components/side-bar";
+import { sideBarMeasures as measures } from "@pcx.agency/design-system/measures/side-bar";
 
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";

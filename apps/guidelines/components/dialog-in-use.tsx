@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Dialog,
   DialogContent,
   DialogTrigger,
-} from "@pcx-agency/design-system/components/dialog";
+} from "@pcx.agency/design-system/components/dialog";
 import { useState } from "react";
 import type { FormEvent } from "react";
 

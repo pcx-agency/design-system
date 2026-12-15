@@ -4,7 +4,7 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@pcx-agency/design-system/components/tabs";
+} from "@pcx.agency/design-system/components/tabs";
 import { useState } from "react";
 
 import { projectStory } from "./project-story";

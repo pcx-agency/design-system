@@ -3,7 +3,7 @@
 import {
   MenuItem,
   MenuSeparator,
-} from "@pcx-agency/design-system/components/menu";
+} from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
 
 import { focusHeld } from "./focus-held";

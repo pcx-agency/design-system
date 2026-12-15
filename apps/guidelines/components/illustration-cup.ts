@@ -1,10 +1,10 @@
-import type { Drawing } from "@pcx-agency/design-system/illustration";
+import type { Drawing } from "@pcx.agency/design-system/illustration";
 import {
   band,
   circle,
   handle,
   paper,
-} from "@pcx-agency/design-system/illustration/parts";
+} from "@pcx.agency/design-system/illustration/parts";
 
 // A cup of coffee: its wall in two tones of
 // paper, its rim, the coffee in the accent,

@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 import {
   Sheet,
   SheetClose,
@@ -12,7 +12,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@pcx-agency/design-system/components/sheet";
+} from "@pcx.agency/design-system/components/sheet";
 import { useState } from "react";
 
 import { projectStory } from "./project-story";

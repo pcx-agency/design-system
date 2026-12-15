@@ -3,8 +3,8 @@
 import {
   MenuItem,
   MenuShortcut,
-} from "@pcx-agency/design-system/components/menu";
-import { menuMeasures as measures } from "@pcx-agency/design-system/measures/menu";
+} from "@pcx.agency/design-system/components/menu";
+import { menuMeasures as measures } from "@pcx.agency/design-system/measures/menu";
 
 import { projectPointed, projectRows } from "./menu-data";
 import { MenuShown, rowPointed } from "./menu-shown";

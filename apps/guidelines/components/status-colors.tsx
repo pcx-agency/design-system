@@ -1,4 +1,4 @@
-import { color } from "@pcx-agency/design-system/color";
+import { color } from "@pcx.agency/design-system/color";
 
 import { Section } from "./section";
 
@@ -17,7 +17,7 @@ export const StatusColors = function StatusColors() {
           // one line, however many lines the use above them takes.
           <li key={status.key} className="flex flex-col">
             <div
-              className={`relative flex aspect-[5/2] items-end rounded-field px-[18px] py-3.5 text-[56px] leading-none font-semibold tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px] ${status.utilities.wash} ${status.utilities.ink}`}>
+              className={`font-semibold relative flex aspect-[5/2] items-end rounded-field px-[18px] py-3.5 text-[56px] leading-none tracking-[-0.04em] inner-ring max-tablet:text-[44px] max-phone:text-[40px] ${status.utilities.wash} ${status.utilities.ink}`}>
               {/* The tag sits one step of 16 pixels inside the corner of the field, so it takes
                   the nested corner. */}
               <span className="absolute top-4 right-4 rounded-field-in-4 border border-current/line px-2 py-0.5 text-label">

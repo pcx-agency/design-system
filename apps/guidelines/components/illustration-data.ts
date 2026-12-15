@@ -5,8 +5,8 @@ import {
   platformCorner,
   platformMargin,
   platformSteps,
-} from "@pcx-agency/design-system/illustration";
-import type { ColorFamily } from "@pcx-agency/design-system/illustration";
+} from "@pcx.agency/design-system/illustration";
+import type { ColorFamily } from "@pcx.agency/design-system/illustration";
 
 // The numbers and words of the Illustration page, read from the rules of the package, so the
 // page says what the drawings do.
@@ -66,13 +66,13 @@ export const accents: readonly { family: ColorFamily; name: string }[] = [
 
 // The code of the small subject the page draws, as the file of the cup holds it, so a reader
 // copies the code that draws the cup beside it. A test holds the two together.
-export const cupCode = `import type { Drawing } from "@pcx-agency/design-system/illustration";
+export const cupCode = `import type { Drawing } from "@pcx.agency/design-system/illustration";
 import {
   band,
   circle,
   handle,
   paper,
-} from "@pcx-agency/design-system/illustration/parts";
+} from "@pcx.agency/design-system/illustration/parts";
 
 // A cup of coffee: its wall in two tones of
 // paper, its rim, the coffee in the accent,

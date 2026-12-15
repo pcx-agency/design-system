@@ -1,5 +1,5 @@
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Spinner } from "@pcx-agency/design-system/components/spinner";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Spinner } from "@pcx.agency/design-system/components/spinner";
 
 import { focusHeld } from "./focus-held";
 import { StatesSection } from "./states-section";

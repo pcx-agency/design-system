@@ -1,7 +1,7 @@
 import {
   Collapsible,
   CollapsibleContent,
-} from "@pcx-agency/design-system/components/collapsible";
+} from "@pcx.agency/design-system/components/collapsible";
 
 import {
   collapsibleStates,

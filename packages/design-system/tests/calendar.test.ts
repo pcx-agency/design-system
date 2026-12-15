@@ -228,7 +228,17 @@ test("the focus outline is the button's, inside the day, and a ring inside a cho
 
 test("the package moves the focus itself: the part adds no effect of its own", () => {
   assert.doesNotMatch(source, /useEffect|\.focus\(/);
-  assert.doesNotMatch(source, /DayButton:/);
+  // A component of its own for the day buttons, not the words of their names.
+  assert.doesNotMatch(source, /\bDayButton:/);
+});
+
+test("a day is named with its number as the button shows it, so the name holds what is seen", () => {
+  assert.match(
+    source,
+    /labelDayButton: \(date, modifiers, options, dates\) =>/,
+  );
+  assert.match(source, /"EEEE, MMMM d, yyyy"/);
+  assert.doesNotMatch(source, /"PPPP"/);
 });
 
 test("the buttons for the months are the ghost Button in the ink, 40 pixels, with our words", () => {

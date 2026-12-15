@@ -1,7 +1,7 @@
 "use client";
 
-import { Input } from "@pcx-agency/design-system/components/input";
-import { Label } from "@pcx-agency/design-system/components/label";
+import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
 import { useState } from "react";
 
 import { inUseForLabel } from "./label-data";

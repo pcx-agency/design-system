@@ -1,4 +1,4 @@
-import { drawerMeasures as measures } from "@pcx-agency/design-system/measures/drawer";
+import { drawerMeasures as measures } from "@pcx.agency/design-system/measures/drawer";
 
 import { DrawerHeld } from "./drawer-held";
 import { Opening, PartFigure } from "./opening";

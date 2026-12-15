@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { buttonMeasures } from "@pcx-agency/design-system/measures/button";
-import { iconMeasures } from "@pcx-agency/design-system/measures/icon";
-import { inputGroupMeasures } from "@pcx-agency/design-system/measures/input-group";
-import { menuMeasures } from "@pcx-agency/design-system/measures/menu";
-import { motionIconMeasures } from "@pcx-agency/design-system/measures/motion-icon";
+import { buttonMeasures } from "@pcx.agency/design-system/measures/button";
+import { iconMeasures } from "@pcx.agency/design-system/measures/icon";
+import { inputGroupMeasures } from "@pcx.agency/design-system/measures/input-group";
+import { menuMeasures } from "@pcx.agency/design-system/measures/menu";
+import { motionIconMeasures } from "@pcx.agency/design-system/measures/motion-icon";
 import * as ts from "typescript";
 
 import {
@@ -85,14 +85,14 @@ test("no file of the page imports Lucide: its icons come from the package and th
       )
       .map(
         (file) =>
-          `${file}: imports Lucide. Take the icon from @pcx-agency/design-system/components/icons.`,
+          `${file}: imports Lucide. Take the icon from @pcx.agency/design-system/components/icons.`,
       ),
   );
 });
 
 test("the sizes, lines and gaps of the page come from one measures file, true to the package", () => {
   assert.ok(
-    importsOf(measuresFile).includes("@pcx-agency/design-system/measures/icon"),
+    importsOf(measuresFile).includes("@pcx.agency/design-system/measures/icon"),
   );
   // The measures are the ones the stylesheet of the components draws.
   const stylesheet = sourceText(
@@ -221,8 +221,9 @@ test("the rules of the page are words only", () => {
 // reads the folder, on the server.
 test("the files of the motion icons stay out of git, and the section stands without them", () => {
   const ignored = sourceText("../../.gitignore").split("\n");
-  assert.ok(ignored.includes("apps/guidelines/public/fonts/"));
-  assert.ok(ignored.includes("apps/guidelines/public/motion/"));
+  // With no slash at the end, a link to either folder, as a worktree has, is ignored too.
+  assert.ok(ignored.includes("apps/guidelines/public/fonts"));
+  assert.ok(ignored.includes("apps/guidelines/public/motion"));
   const section = "components/iconography-motion.tsx";
   const code = sourceText(section);
   // The case of the six is drawn only when every file is there; the rules always are.
@@ -245,7 +246,7 @@ test("the files of the motion icons stay out of git, and the section stands with
   // The case is a client piece that the server piece draws, and the only one with a motion icon.
   const users = pageFiles.filter((file) =>
     importsOf(file).includes(
-      "@pcx-agency/design-system/components/motion-icon",
+      "@pcx.agency/design-system/components/motion-icon",
     ),
   );
   assert.deepEqual(users, ["components/iconography-motion-case.tsx"]);

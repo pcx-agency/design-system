@@ -1,7 +1,7 @@
 "use client";
 
-import type { ToastOptions } from "@pcx-agency/design-system/components/toast";
-import { toast, Toaster } from "@pcx-agency/design-system/components/toast";
+import type { ToastOptions } from "@pcx.agency/design-system/components/toast";
+import { toast, Toaster } from "@pcx.agency/design-system/components/toast";
 import { useEffect, useId } from "react";
 import type { ReactNode } from "react";
 

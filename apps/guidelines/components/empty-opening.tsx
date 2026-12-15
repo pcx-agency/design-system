@@ -1,13 +1,13 @@
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyMedia,
   EmptyTitle,
-} from "@pcx-agency/design-system/components/empty";
-import { IconSearch } from "@pcx-agency/design-system/components/icons";
-import { emptyMeasures as measures } from "@pcx-agency/design-system/measures/empty";
+} from "@pcx.agency/design-system/components/empty";
+import { IconSearch } from "@pcx.agency/design-system/components/icons";
+import { emptyMeasures as measures } from "@pcx.agency/design-system/measures/empty";
 
 import { filterWords } from "./empty-data";
 import { Opening, PartFigure } from "./opening";

@@ -8,7 +8,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@pcx-agency/design-system/components/pagination";
+} from "@pcx.agency/design-system/components/pagination";
 import type { MouseEvent } from "react";
 
 import { countForPagination, rangeForPagination } from "./pagination-data";

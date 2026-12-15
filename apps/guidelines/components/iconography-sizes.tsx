@@ -1,17 +1,17 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyMedia,
   EmptyTitle,
-} from "@pcx-agency/design-system/components/empty";
+} from "@pcx.agency/design-system/components/empty";
 import {
   IconFile,
   IconPicture,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 import {
   Item,
   ItemContent,
@@ -20,7 +20,7 @@ import {
   ItemMedia,
   ItemTitle,
   ItemValue,
-} from "@pcx-agency/design-system/components/item";
+} from "@pcx.agency/design-system/components/item";
 import {
   Table,
   TableBody,
@@ -28,7 +28,7 @@ import {
   TableHeader,
   TableHeading,
   TableRow,
-} from "@pcx-agency/design-system/components/table";
+} from "@pcx.agency/design-system/components/table";
 import type { FunctionComponent } from "react";
 
 import {

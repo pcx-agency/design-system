@@ -1,18 +1,18 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Hint,
   HintContent,
   HintProvider,
   HintTrigger,
-} from "@pcx-agency/design-system/components/hint";
+} from "@pcx.agency/design-system/components/hint";
 import {
   IconCheck,
   IconChevron,
   IconClose,
   IconMore,
-} from "@pcx-agency/design-system/components/icons";
+} from "@pcx.agency/design-system/components/icons";
 import { useState } from "react";
 import type { ReactNode } from "react";
 

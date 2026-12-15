@@ -1,4 +1,4 @@
-import { aspectRatioMeasures as measures } from "@pcx-agency/design-system/measures/aspect-ratio";
+import { aspectRatioMeasures as measures } from "@pcx.agency/design-system/measures/aspect-ratio";
 
 import { ratioKinds, ratioNumbers } from "./aspect-ratio-data";
 import { RatioPicture } from "./aspect-ratio-specimen";

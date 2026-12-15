@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
+import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Drawer,
   DrawerClose,
@@ -10,7 +10,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@pcx-agency/design-system/components/drawer";
+} from "@pcx.agency/design-system/components/drawer";
 import { useState } from "react";
 
 import { DrawerActivity } from "./drawer-activity";

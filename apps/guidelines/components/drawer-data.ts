@@ -2,7 +2,7 @@
 // from the measures of the part, and the words of an example are plain words about an imaginary
 // project.
 
-import type { DrawerProps } from "@pcx-agency/design-system/components/drawer";
+import type { DrawerProps } from "@pcx.agency/design-system/components/drawer";
 
 import { editorName } from "./project-people";
 import {

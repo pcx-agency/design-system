@@ -3,7 +3,7 @@
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@pcx-agency/design-system/components/toggle-group";
+} from "@pcx.agency/design-system/components/toggle-group";
 import { useId, useState } from "react";
 
 import { inWords } from "./opening-facts";

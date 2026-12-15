@@ -1,4 +1,4 @@
-import { toastMeasures as measures } from "@pcx-agency/design-system/measures/toast";
+import { toastMeasures as measures } from "@pcx.agency/design-system/measures/toast";
 
 import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";

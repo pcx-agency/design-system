@@ -320,6 +320,9 @@ const typographyCss = function typographyCss(): string[] {
   for (const family of families(document)) {
     lines.push(`  --font-${family.key}: ${familyCss(family)};`);
   }
+  // Only the weights the typeface ships stand, so a default of Tailwind such as font-semibold
+  // or font-normal can't slip in beside them.
+  lines.push("  --font-weight-*: initial;");
   for (const weight of weights(document)) {
     lines.push(
       `  --font-weight-${weight.key}: ${weight.alias === null ? weight.value : `var(--font-weight-${weight.alias})`};`,

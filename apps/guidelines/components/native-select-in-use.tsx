@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@pcx-agency/design-system/components/button";
-import { Label } from "@pcx-agency/design-system/components/label";
+import { Button } from "@pcx.agency/design-system/components/button";
+import { Label } from "@pcx.agency/design-system/components/label";
 import {
   NativeSelect,
   NativeSelectOption,
-} from "@pcx-agency/design-system/components/native-select";
+} from "@pcx.agency/design-system/components/native-select";
 import { useState } from "react";
 
 import { NativeTypeChoices } from "./native-select-choices";

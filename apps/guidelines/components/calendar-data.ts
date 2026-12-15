@@ -9,8 +9,8 @@
 import type {
   CalendarMatcher,
   CalendarRange,
-} from "@pcx-agency/design-system/components/calendar";
-import { calendarMeasures } from "@pcx-agency/design-system/measures/calendar";
+} from "@pcx.agency/design-system/components/calendar";
+import { calendarMeasures } from "@pcx.agency/design-system/measures/calendar";
 
 import { storyProjects, typeName } from "./project-story";
 

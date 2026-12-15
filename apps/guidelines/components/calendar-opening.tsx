@@ -1,5 +1,5 @@
-import { calendarMeasures } from "@pcx-agency/design-system/measures/calendar";
-import { datePickerMeasures } from "@pcx-agency/design-system/measures/date-picker";
+import { calendarMeasures } from "@pcx.agency/design-system/measures/calendar";
+import { datePickerMeasures } from "@pcx.agency/design-system/measures/date-picker";
 
 import { CalendarFigure } from "./calendar-figure";
 import { Opening, PartFigure } from "./opening";

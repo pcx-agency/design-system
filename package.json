@@ -9,8 +9,8 @@
     "node": "^22.18.0 || >=23.6.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @pcx-agency/guidelines run dev",
-    "generate": "pnpm --filter @pcx-agency/design-system run generate",
+    "dev": "pnpm --filter @pcx.agency/guidelines run dev",
+    "generate": "pnpm --filter @pcx.agency/design-system run generate",
     "typecheck": "pnpm --recursive run typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -18,11 +18,13 @@
     "format:lock": "prettier --write pnpm-lock.yaml",
     "test": "pnpm --recursive run test",
     "build": "pnpm --recursive run build",
-    "check:pages": "pnpm --filter @pcx-agency/guidelines run check:pages",
+    "check:pages": "pnpm --filter @pcx.agency/guidelines run check:pages",
     "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:pages",
+    "check:pcx": "pcx-checks files && pcx-checks writing && pcx-checks numbers",
     "postinstall": "prettier --write pnpm-lock.yaml"
   },
   "devDependencies": {
+    "@pcx.agency/checks": "0.5.0",
     "@pcx.agency/eslint-config": "0.3.1",
     "@pcx.agency/prettier-config": "0.2.1",
     "@pcx.agency/typescript-config": "0.2.1",

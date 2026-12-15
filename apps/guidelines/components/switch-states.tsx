@@ -1,4 +1,4 @@
-import { Switch } from "@pcx-agency/design-system/components/switch";
+import { Switch } from "@pcx.agency/design-system/components/switch";
 
 import { projectStory } from "./project-story";
 import { Row } from "./row";

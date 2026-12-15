@@ -3,7 +3,7 @@
 // reserved address, so no example leads to a real one. They are plain words about an imaginary
 // project, taken from the story of the examples, not the words of PCX.
 
-import { navigationMenuMeasures as measures } from "@pcx-agency/design-system/measures/navigation-menu";
+import { navigationMenuMeasures as measures } from "@pcx.agency/design-system/measures/navigation-menu";
 
 import { editorName, nextEditorName, ownerName } from "./project-people";
 import { projectStory, storyProjects } from "./project-story";

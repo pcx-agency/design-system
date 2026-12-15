@@ -5,7 +5,7 @@ import {
   SelectContent,
   SelectTrigger,
   SelectValue,
-} from "@pcx-agency/design-system/components/select";
+} from "@pcx.agency/design-system/components/select";
 import type { ReactNode } from "react";
 
 import { focusHeld } from "./focus-held";
