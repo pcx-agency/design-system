@@ -97,6 +97,18 @@ The rules a coding agent follows when it builds with the design system ship with
 
 Every pair of words and ground that the package allows reaches WCAG AA in the light and the dark theme, a focus outline can be seen on every ground, and a control that stands alone takes a touch target of 44 pixels on a touch screen. `packages/design-system/tests/contrast.test.ts` holds the contrast, and the rendered checks of the website hold the touch targets.
 
+## Release
+
+The package goes to the public npm registry, under the `@pcx.agency` scope, so anyone installs it without a token. Versions and change logs come from ChangeSets, as in the dev kit.
+
+- A pull request that changes the package adds a changeset file by hand in `.changeset/`, named with a few plain words. Its front matter names the package and the bump type (`patch`, `minor` or `major`), and the text below it becomes the change log line.
+- `pnpm run release:version` turns the changeset files into a new version and change log, moves a version that ends in an odd digit other than 5 on to the next patch that ends well, and formats everything. The release pull request uses the commit type `Release`.
+- The `Release` workflow is the only way to publish. Someone starts it by hand on main, after Shawqi's yes. It checks the package, stages the new version, tags it and pushes the tag. It never runs on its own, so a merge spends no minutes on it.
+- A staged version stays private until Shawqi approves it with his two-factor code, in the Staged Packages tab on npmjs.com or with `pnpm stage approve`. He can reject it there too.
+- The workflow reads the npm token from the organization secret `NPM_TOKEN`, a stage-only token for the `@pcx.agency` scope, and only the stage step sees it. The token can't make a version live by itself.
+- Staging needs PNPM 11.3.0 or later, so `packageManager` pins PNPM 11.29.0, as the dev kit does.
+- `pnpm pack` and the release build the package first, through its `prepack` script.
+
 ## For the team
 
 After cloning, run these two commands inside the repository, then start a new session. They switch on the team's plugin, which only the team can install.

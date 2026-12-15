@@ -1,0 +1,56 @@
+# Started by hand, only after the owner's yes, so it spends no minutes on a merge or a push. It
+# stages the version of the package that is not live in the public npm registry yet. A staged
+# version goes live only when the owner approves it on npm with his two-factor code.
+# The token is the secret NPM_TOKEN, a stage-only token that the owner creates on npm and stores
+# as an organization secret on GitHub. Only the stage step sees it.
+# PNPM uploads by itself, so the npm CLI on the runner plays no part. The README describes the
+# whole flow.
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Enable pnpm
+        run: corepack enable
+      - name: Install the packages
+        run: pnpm install --frozen-lockfile
+      # Every pull request ran the whole check before its merge, so the release checks only what
+      # it stages: the types and the tests of the package. The pack builds it.
+      - name: Check the package
+        run: pnpm --filter @pcx.agency/design-system run typecheck && pnpm --filter @pcx.agency/design-system run test
+      # The stage step creates annotated tags, and git refuses those without an identity.
+      - name: Set the git identity for the tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # ChangeSets stages the version, because stagedPublishing is on, and tags it right after.
+      - name: Stage the new package version
+        id: publish
+        run: pnpm run release:publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Runs after a failed stage too, so the tag of a version that did get staged is kept.
+      - name: Push the tags
+        if: ${{ !cancelled() && steps.publish.conclusion != 'skipped' }}
+        run: git push --follow-tags origin main

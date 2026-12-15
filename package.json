@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "The PCX design system: color tokens and the brand guidelines website.",
-  "packageManager": "pnpm@10.13.1",
+  "packageManager": "pnpm@11.29.0",
   "engines": {
     "node": "^22.18.0 || >=23.6.0"
   },
@@ -23,9 +23,13 @@
     "pdf": "pnpm --filter @pcx.agency/guidelines run pdf",
     "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:pages",
     "check:pcx": "pcx-checks files && pcx-checks writing && pcx-checks numbers",
-    "postinstall": "prettier --write pnpm-lock.yaml"
+    "postinstall": "prettier --write pnpm-lock.yaml",
+    "changeset": "changeset",
+    "release:version": "changeset version && node packages/design-system/scripts/release-version.ts && pnpm install --lockfile-only && pnpm run format && pnpm run format:lock",
+    "release:publish": "changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "3.1.0",
     "@pcx.agency/checks": "0.5.0",
     "@pcx.agency/eslint-config": "0.3.1",
     "@pcx.agency/prettier-config": "0.2.1",
