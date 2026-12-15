@@ -231,7 +231,8 @@ export const iconographyRuleNumbers = {
 
 // The motion icons. Their Lottie files come from Iconly under a license that forbids passing
 // them on, so they stay out of the repository, in a folder of the website that git ignores. The
-// page shows them only when every file is there.
+// page plays the baked file of each, which `pnpm motion:bake` writes beside the original, and
+// shows them only when every baked file is there.
 export const motionFolder = "/motion/";
 
 export const motionIcons = [
@@ -243,9 +244,9 @@ export const motionIcons = [
   { key: "search", name: "Search" },
 ] as const;
 
-// The address of the file of a motion icon, such as "/motion/success.json".
+// The address of the baked file of a motion icon, such as "/motion/success.baked.json".
 export const motionAddress = function motionAddress(key: string) {
-  return `${motionFolder}${key}.json`;
+  return `${motionFolder}${key}.baked.json`;
 };
 
 // The case of the six, with the size they show at: twice the least size of a motion icon, the
@@ -256,7 +257,7 @@ export const motionCase = {
     "Each plays once when it comes into view, then rests on its last frame. Its line takes the color of the words around it, in both themes.",
   value: inPixels(motionIconMeasures.size * 2),
   detail: `Line ${inPixels(motionIconMeasures.line)}`,
-  code: `<MotionIcon source="${motionFolder}success.json" />`,
+  code: `<MotionIcon source="${motionAddress("success")}" />`,
   sizeClass: "size-12",
   again: "Play again",
 } as const;

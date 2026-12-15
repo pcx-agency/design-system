@@ -46,6 +46,17 @@ Gilroy, the typeface of every word, is commercial, so its files never enter the 
 
 JetBrains Mono, the code font, is free under the SIL Open Font License. It comes with the package through `@fontsource/jetbrains-mono`.
 
+## Motion icons
+
+The motion icons come from Iconly, whose license forbids passing its files on, so they never enter the repository or the package, baked or not. Each Mac of the team places them in `apps/guidelines/public/motion/`, a folder git ignores, and a test fails if one is ever tracked.
+
+The Motion icon plays a file on the light player of Lottie, which runs no expression, so the script policy of the website needs no eval. A file from Iconly moves on expressions for its spring, so it is baked first. To add an icon:
+
+- Put its Lottie file in `apps/guidelines/public/motion/`, named for the icon, such as `success.json`.
+- Bake it with `pnpm motion:bake`. Each file plays once in Chrome on the full player, and what its expressions give, four times a frame, is written as plain keyframes in `success.baked.json` beside it. The original stays.
+- Check it with `pnpm check`. The checks of the pages play each baked file beside its original and fail where a frame stands more than 5 percent apart. They also fail unless every motion icon on the Iconography page draws under the script policy, with nothing blocked. A machine without the files skips both and says why.
+- For the Iconography page to show it, name it in `motionIcons` in `apps/guidelines/components/iconography-data.ts`.
+
 ## Shared settings
 
 The lint, format and TypeScript settings come from the public packages `@pcx.agency/eslint-config`, `@pcx.agency/prettier-config` and `@pcx.agency/typescript-config`.

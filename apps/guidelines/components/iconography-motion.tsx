@@ -11,8 +11,8 @@ import { IconographyMotionCase } from "./iconography-motion-case";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Whether every file of the motion icons is in the folder of the website. The files stay out of
-// the repository, so a checkout without them, such as the checks of GitHub, finds none.
+// Whether the baked file of every motion icon is in the folder of the website. The files stay
+// out of the repository, so a checkout without them, such as the checks of GitHub, finds none.
 const hasEveryFile = function hasEveryFile() {
   return motionIcons.every((icon) =>
     existsSync(join(process.cwd(), "public", motionAddress(icon.key))),

@@ -10,12 +10,13 @@ type CopyButtonProps = {
   align?: "start" | "end" | "right";
   // True for a code longer than a line of a phone, such as the render of a trigger. Where its
   // row is narrower than it, the code breaks at a space into lines of even length, from the
-  // start of the row, and it never runs past the row.
+  // start of the row, and it never runs past the row. A word longer than the row, such as a long
+  // address, breaks inside itself.
   isWrapping?: boolean;
 };
 
 const wrapping =
-  "shrink justify-start text-start text-balance whitespace-normal";
+  "shrink justify-start text-start text-balance whitespace-normal wrap-anywhere";
 
 const alignment = {
   start: "-ml-2",
@@ -73,7 +74,7 @@ export const CopyButton = function CopyButton({
         size="small"
         onClick={copy}
         aria-label={`Copy ${code}`}
-        className={`h-auto max-w-full border-0 px-2 py-1 text-code font-medium select-text max-phone:wrap-break-word max-phone:whitespace-normal ${alignment[align]} ${isWrapping ? wrapping : ""}`}>
+        className={`h-auto max-w-full border-0 px-2 py-1 text-code font-medium select-text max-phone:whitespace-normal ${alignment[align]} ${isWrapping ? wrapping : "max-phone:wrap-break-word"}`}>
         {words[outcome]}
       </Button>
       <span role="status" className="sr-only">
