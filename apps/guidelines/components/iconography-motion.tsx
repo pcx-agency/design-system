@@ -1,7 +1,12 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { motionAddress, motionIcons, motionRules } from "./iconography-data";
+import {
+  motionAddress,
+  motionIcons,
+  motionRules,
+  motionText,
+} from "./iconography-data";
 import { IconographyMotionCase } from "./iconography-motion-case";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
@@ -19,10 +24,7 @@ const hasEveryFile = function hasEveryFile() {
 export const IconographyMotion = function IconographyMotion() {
   const isShown = hasEveryFile();
   return (
-    <Section
-      id="motion"
-      title="Motion"
-      text="A few icons move once, to mark a moment. They come from Iconly, and follow the size and the color of every icon.">
+    <Section id="motion" title="Motion" text={motionText}>
       {isShown ? (
         <ul className="mb-12 dash-between">
           <IconographyMotionCase />

@@ -38,8 +38,6 @@ export const TypeWeights = function TypeWeights() {
     return null;
   }
 
-  const isDisplay = current.key === displayWeight?.alias;
-
   return (
     <Section
       id="weights"
@@ -63,9 +61,8 @@ export const TypeWeights = function TypeWeights() {
               align="start"
             />
           </div>
-          <p className="text-body text-pretty text-muted-ink">
+          <p className="text-reading text-pretty text-muted-ink">
             {current.description}
-            {isDisplay ? " This is the display weight." : ""}
           </p>
         </div>
       }>

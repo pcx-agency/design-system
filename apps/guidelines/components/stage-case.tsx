@@ -23,6 +23,9 @@ type StageCaseProps = {
   width?: keyof typeof widths;
   // True when the example only pictures a moment, so a screen reader passes it by.
   isPicture?: boolean;
+  // False for an example that draws a panel of its own, such as a menu held open: it stands on
+  // the ground of the page, with the same room around it, so no card stands in a card.
+  hasFrame?: boolean;
   // The example: a piece of the sample tool.
   children: ReactNode;
 };
@@ -40,6 +43,7 @@ export const StageCase = function StageCase({
   isCodeBelow = false,
   width = "medium",
   isPicture = false,
+  hasFrame = true,
   children,
 }: StageCaseProps) {
   const hasCodeAtEnd = code !== undefined && !isCodeBelow;
@@ -48,7 +52,7 @@ export const StageCase = function StageCase({
       <div className="flex items-start justify-between gap-x-8 gap-y-3 max-narrow:flex-col">
         <div className="max-w-[36em] min-w-0">
           <h3 className="text-heading text-ink">{name}</h3>
-          <p className="mt-1 text-body text-pretty text-muted-ink">
+          <p className="mt-1 text-reading text-pretty text-muted-ink">
             {description}
           </p>
           {code !== undefined && isCodeBelow ? (
@@ -62,7 +66,7 @@ export const StageCase = function StageCase({
             <p className="text-heading numeral text-ink">{value}</p>
           )}
           {detail === undefined ? null : (
-            <p className="text-small text-muted-ink">{detail}</p>
+            <p className="text-note text-muted-ink">{detail}</p>
           )}
           {hasCodeAtEnd ? (
             <div className="flex max-narrow:-ml-2">
@@ -74,7 +78,7 @@ export const StageCase = function StageCase({
       {/* A picture is inert: it takes no focus and no press, and a screen reader passes it
           by. `aria-hidden` says the same to a browser too old to know `inert`. */}
       <div
-        className="mt-8 flex justify-center rounded-control border border-line px-10 py-10 max-phone:px-5 max-phone:py-8"
+        className={`mt-8 flex justify-center px-10 py-10 max-phone:px-5 max-phone:py-8 ${hasFrame ? "rounded-control border border-line" : ""}`}
         inert={isPicture || undefined}
         aria-hidden={isPicture || undefined}>
         <div className={`w-full min-w-0 ${widths[width]}`}>{children}</div>

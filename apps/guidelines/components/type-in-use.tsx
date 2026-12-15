@@ -85,7 +85,7 @@ export const TypeInUse = function TypeInUse() {
         </p>
       </Part>
       <Part style="code" space="mt-5">
-        <p className="code">text-small</p>
+        <p className="code">font-extra-bold</p>
       </Part>
     </Section>
   );

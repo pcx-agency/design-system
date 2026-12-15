@@ -166,7 +166,7 @@ test("the page shows the four sizes of an icon, smallest first", () => {
   ]);
   assert.match(
     data,
-    /detail: `\$\{sizes\.tight\}, \$\{sizes\.small\}, \$\{sizes\.medium\} and \$\{sizes\.large\}`/,
+    /detail: `Four, \$\{sizes\.tight\} to \$\{sizes\.large\}`/,
   );
   assert.match(
     sourceText("components/iconography-rules.tsx"),
@@ -175,11 +175,14 @@ test("the page shows the four sizes of an icon, smallest first", () => {
 });
 
 // The one size past 24 is the size the motion icons show at, twice their least size, written once
-// in the data of the page.
+// in the data of the page. The opening draws one icon large on the grid it is made on, as the
+// Logo page draws the mark on its construction: a drawing of the grid, written once.
 const motionSize = 'sizeClass: "size-12"';
+const openingGrid = 'export const sizeOnGrid = "size-60 max-phone:size-48";';
 
-test("the page draws no still icon larger than 24 pixels, and never enlarges one", () => {
+test("the page draws no still icon larger than 24 pixels, but the one on its grid", () => {
   assert.ok(sourceText(measuresFile).includes(motionSize));
+  assert.ok(sourceText(measuresFile).includes(openingGrid));
   assert.equal(12 * 4, motionIconMeasures.size * 2);
   assert.ok(Object.values(iconMeasures.sizes).every((size) => size <= 24));
   // A class of Tailwind counts in steps of 4 pixels.
@@ -191,6 +194,7 @@ test("the page draws no still icon larger than 24 pixels, and never enlarges one
       [
         ...sourceText(file)
           .replace(motionSize, "")
+          .replace(openingGrid, "")
           .matchAll(/\b(?:scale|zoom)-[\w[\]]+|\bsize-(\d+)\b/g),
       ]
         .filter(
@@ -256,12 +260,10 @@ test("the files of the motion icons stay out of git, and the section stands with
 // so: the opening never gives Lucide the icons that move, and the four sizes bind still icons
 // only, as a motion icon is the large size or larger.
 test("the opening and the rules tell the still icons from the ones that move", () => {
-  // A space between a link and the words after it is written out, or JSX drops it.
   const opening = sourceText("components/iconography-opening.tsx");
-  assert.match(opening, /takes its still icons from\{" "\}\s*<a/);
   assert.match(
     opening,
-    /<Highlight>Lucide<\/Highlight>\s*<\/a>\{" "\}\s*and the few that move from Iconly,/,
+    /takes its still icons from\{" "\}\s*<Highlight>Lucide<\/Highlight> and the few that move from Iconly Pro,/,
   );
   assert.match(
     sourceText("components/iconography-rules.tsx"),

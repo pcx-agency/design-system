@@ -523,7 +523,7 @@
     },
     {
       "file": "apps/guidelines/components/type-scale.tsx",
-      "match": "<p className=\"text-body text-pretty text-muted-ink tablet:min-h-[3lh]\">",
+      "match": "<p className=\"text-reading text-pretty text-muted-ink tablet:min-h-[3lh]\">",
       "kind": "count",
       "reason": "A count of lines of text."
     },

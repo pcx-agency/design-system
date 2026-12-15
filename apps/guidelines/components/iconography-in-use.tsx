@@ -12,7 +12,6 @@ import {
   MenuGroup,
   MenuItem,
   MenuSeparator,
-  MenuShortcut,
 } from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
 
@@ -22,7 +21,9 @@ import {
   ExampleIconTrash,
 } from "./example-icons";
 import { iconsInUse } from "./iconography-data";
+import { MenuKeys } from "./menu-keys";
 import { MenuShown } from "./menu-shown";
+import { ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { StageCase } from "./stage-case";
 import { actionIcons, projectMarks } from "./story-marks";
@@ -99,13 +100,11 @@ const SceneField = function SceneField() {
         />
       </InputGroup>
       <p className="mt-3 text-small text-muted-ink">{field.count}</p>
-      <ul className="mt-4 dash-between dash-top">
+      <ScreenList className="mt-4">
         {field.projects.map((project) => {
           const Mark = projectMarks[project.type];
           return (
-            <li
-              key={project.name}
-              className="flex items-center justify-between gap-6 py-3 last:pb-0">
+            <ScreenRow key={project.name}>
               <p className="flex min-w-0 items-center gap-2 text-body font-semi-bold text-ink">
                 <Mark className={`shrink-0 ${field.sizeClass}`} />
                 <span className="truncate">{project.name}</span>
@@ -113,10 +112,10 @@ const SceneField = function SceneField() {
               <p className="shrink-0 text-small text-muted-ink">
                 {project.end}
               </p>
-            </li>
+            </ScreenRow>
           );
         })}
-      </ul>
+      </ScreenList>
     </div>
   );
 };
@@ -135,12 +134,12 @@ const SceneMenu = function SceneMenu() {
               <MenuItem aria-keyshortcuts={rows.open.keysNamed}>
                 <ExampleIconFolderOpen />
                 {rows.open.name}
-                <MenuShortcut>{rows.open.keys}</MenuShortcut>
+                <MenuKeys keys={rows.open.keys} />
               </MenuItem>
               <MenuItem aria-keyshortcuts={rows.duplicate.keysNamed}>
                 <DuplicateIcon />
                 {rows.duplicate.name}
-                <MenuShortcut>{rows.duplicate.keys}</MenuShortcut>
+                <MenuKeys keys={rows.duplicate.keys} />
               </MenuItem>
             </MenuGroup>
             <MenuSeparator />
@@ -164,7 +163,7 @@ const SceneMenu = function SceneMenu() {
               aria-keyshortcuts={rows.delete.keysNamed}>
               <ExampleIconTrash />
               {rows.delete.name}
-              <MenuShortcut>{rows.delete.keys}</MenuShortcut>
+              <MenuKeys keys={rows.delete.keys} />
             </MenuItem>
           </Fragment>
         )}
@@ -209,7 +208,8 @@ export const IconographyInUse = function IconographyInUse() {
           value={menu.value}
           detail={menu.detail}
           code={menu.code}
-          isCodeBelow>
+          isCodeBelow
+          hasFrame={false}>
           <SceneMenu />
         </StageCase>
       </ul>

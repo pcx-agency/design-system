@@ -2,7 +2,7 @@ import { color } from "@pcx.agency/design-system/color";
 import { Fragment } from "react";
 
 import { FlatMark } from "./logo";
-import { Highlight, Opening } from "./opening";
+import { Highlight, Opening, OpeningFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const firstStep = color.steps[0];
@@ -25,18 +25,15 @@ export const ColorOpening = function ColorOpening() {
       isTitleBeside
       lead={
         <Fragment>
-          Four brand colors with <Highlight>fixed codes</Highlight>, Slate for
-          the neutrals, and a scale of shades for each.
+          Four brand colors with <Highlight>fixed codes</Highlight> and Slate do
+          every job, errors and warnings included, each with a scale of shades.
         </Fragment>
       }
       facts={facts}
       figure={
-        <figure className="col-start-2 flex flex-col items-center justify-center gap-2 overflow-hidden border-l border-line px-frame-padding py-10 max-tablet:border-t max-tablet:border-l-0 max-tablet:pt-7 max-tablet:pb-9">
+        <OpeningFigure caption="The mark, flat, in one color">
           <FlatMark />
-          <figcaption className="label">
-            The mark, flat, in one color
-          </figcaption>
-        </figure>
+        </OpeningFigure>
       }
     />
   );

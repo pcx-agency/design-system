@@ -1,33 +1,18 @@
-import {
-  IconCalendar,
-  IconFile,
-  IconGlobe,
-  IconNewPage,
-  IconPicture,
-  IconSearch,
-} from "@pcx.agency/design-system/components/icons";
+import { IconSearch } from "@pcx.agency/design-system/components/icons";
 import { Fragment } from "react";
 
-import {
-  iconographyFacts,
-  lucideAddress,
-  openingClass,
-} from "./iconography-data";
-import { Highlight, Opening } from "./opening";
+import { sizeOnGrid, iconographyFacts } from "./iconography-data";
+import { Highlight, Opening, OpeningFigure } from "./opening";
+import { StagePoints } from "./stage-points";
 
-// The six icons of the figure, all from the package.
-const figureIcons = [
-  IconSearch,
-  IconFile,
-  IconNewPage,
-  IconPicture,
-  IconCalendar,
-  IconGlobe,
-] as const;
+// The lines of the grid of 24 by 24 that every Lucide icon is drawn on, one at each cell.
+const linesOnGrid = Array.from({ length: 26 }, (_, index) => index).filter(
+  (index) => index <= 24,
+);
 
 // The long title takes a row of its own, as on the Typography and Devices pages. The figure is
-// one quiet row of six icons at the large size, in the ink, and nothing else. The link to Lucide
-// is the highlight of the lead, as on the other pages.
+// one icon of the package, large, on the grid of 24 by 24 it is drawn on, inside the guides, as
+// the Logo page shows the mark on its construction. Its line grows with it, as on the grid.
 export const IconographyOpening = function IconographyOpening() {
   return (
     <Opening
@@ -35,22 +20,45 @@ export const IconographyOpening = function IconographyOpening() {
       lead={
         <Fragment>
           The design system takes its still icons from{" "}
-          <a
-            href={lucideAddress}
-            className="relative after:absolute after:inset-x-0 after:-inset-y-2.5">
-            <Highlight>Lucide</Highlight>
-          </a>{" "}
-          and the few that move from Iconly, and this page fixes their size,
-          their line, their color and their motion.
+          <Highlight>Lucide</Highlight> and the few that move from Iconly Pro,
+          and this page fixes their size, their line, their color and their
+          motion.
         </Fragment>
       }
       facts={iconographyFacts}
       figure={
-        <figure className="col-start-2 flex items-center justify-center gap-10 border-t border-l border-line px-frame-padding py-10 text-ink max-tablet:border-l-0 max-tablet:py-12 max-phone:gap-7">
-          {figureIcons.map((Icon) => (
-            <Icon key={Icon.name} className={openingClass} />
-          ))}
-        </figure>
+        <OpeningFigure caption="The grid of every icon">
+          <div
+            className={`guides relative ${sizeOnGrid}`}
+            role="img"
+            aria-label="The search icon, drawn on the grid of 24 by 24 of every icon.">
+            <svg
+              viewBox="0 0 24 24"
+              className="absolute inset-0 size-full stroke-(--role-line)"
+              aria-hidden="true">
+              {linesOnGrid.map((line) => (
+                <Fragment key={line}>
+                  <line
+                    x1={line}
+                    y1={0}
+                    x2={line}
+                    y2={24}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <line
+                    x1={0}
+                    y1={line}
+                    x2={24}
+                    y2={line}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </Fragment>
+              ))}
+            </svg>
+            <IconSearch className="relative size-full text-ink" />
+            <StagePoints />
+          </div>
+        </OpeningFigure>
       }
     />
   );
