@@ -18,8 +18,7 @@ const states: readonly State[] = [
   {
     key: "rest",
     name: "Rest",
-    description:
-      "Off and untouched, the letters stand in the ink of its color, with no fill.",
+    description: "Off and untouched, the letters stand quiet, with no fill.",
     code: 'variant="ghost"',
     held: "",
     isPressed: false,

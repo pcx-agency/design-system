@@ -22,7 +22,7 @@ const states: readonly State[] = [
     key: "rest",
     name: "Rest",
     description:
-      "Off and untouched, the letters of every item stand quiet, with no fill.",
+      "Off and untouched, the letters of every item stand in the ink of the color, with no fill.",
     code: "ToggleGroupItem",
     held: "",
     value: [],
