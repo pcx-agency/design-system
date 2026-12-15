@@ -63,7 +63,7 @@ const HintPicture = function HintPicture() {
 // so the keys show the letters of the highlighted row.
 const MenuPicture = function MenuPicture() {
   return (
-    <LayerHeld className="h-[130px] w-64 contain-paint">
+    <LayerHeld className="h-32.5 w-64 contain-paint">
       {(container) => (
         <Menu open modal={false}>
           <MenuTrigger

@@ -76,7 +76,7 @@ export const LogoAppIcon = function LogoAppIcon({ title }: LogoAppIconProps) {
           <div className="flex grow items-center justify-center py-16">
             {/* The square of the icon, in line: the two bands of room, and the mark between
                 them in the ink of the page. */}
-            <div className="relative size-[180px] overflow-hidden rounded-field border border-frame-ink">
+            <div className="relative size-45 overflow-hidden rounded-field border border-frame-ink">
               <i
                 className={`left-0 border-r border-dashed ${band}`}
                 style={{ width: share(iconShares.room) }}

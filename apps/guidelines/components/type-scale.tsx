@@ -112,7 +112,7 @@ export const TypeScale = function TypeScale() {
         </div>
       }>
       <TypeStage
-        height="h-[400px] grow max-tablet:h-[340px] max-phone:h-[280px]"
+        height="h-100 grow max-tablet:h-85 max-phone:h-70"
         isTight={current.isFluid}
         specimen={specimenOf(current)}>
         {specimens[current.key]}

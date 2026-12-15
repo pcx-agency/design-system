@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import * as ts from "typescript";
 
+import { valuesApart } from "./values-apart.ts";
 import {
   codeFiles,
   lineOf,
@@ -236,24 +237,43 @@ test("no file of the website retypes a color of the Tailwind palette", () => {
   );
 });
 
-// The families a file types in a style, as `fontFamily` in an object, with the name bare or
-// quoted. The strings alone don't show them, since the name of the property stands outside them.
-const familiesOutsideTokens = function familiesOutsideTokens(
-  tree: ts.SourceFile,
-): ts.PropertyAssignment[] {
-  return nodesOf(tree).filter(
-    (node): node is ts.PropertyAssignment =>
-      ts.isPropertyAssignment(node) &&
-      (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)) &&
-      node.name.text === "fontFamily" &&
-      !(
-        ts.isStringLiteralLike(node.initializer) &&
-        node.initializer.text.startsWith("var(--font-")
-      ),
+// Whether a value names a family through a token, as var(--font-sans) does.
+const isFamilyToken = function isFamilyToken(value: ts.Node | undefined) {
+  return (
+    value !== undefined &&
+    ts.isStringLiteralLike(value) &&
+    value.text.startsWith("var(--font-")
   );
 };
 
-test("the check of a typed family reads a family in a style", () => {
+// The families a file types in a style, as `fontFamily` in an object, with the name bare or
+// quoted, and in an attribute of a drawing, as `fontFamily` or `font-family` on a text of SVG.
+// The strings alone don't show them, since the name stands outside them.
+const familiesOutsideTokens = function familiesOutsideTokens(
+  tree: ts.SourceFile,
+): (ts.PropertyAssignment | ts.JsxAttribute)[] {
+  return nodesOf(tree).filter(
+    (node): node is ts.PropertyAssignment | ts.JsxAttribute => {
+      if (ts.isJsxAttribute(node)) {
+        const value =
+          node.initializer !== undefined && ts.isJsxExpression(node.initializer)
+            ? node.initializer.expression
+            : node.initializer;
+        return (
+          /^font-?family$/i.test(node.name.getText()) && !isFamilyToken(value)
+        );
+      }
+      return (
+        ts.isPropertyAssignment(node) &&
+        (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)) &&
+        node.name.text === "fontFamily" &&
+        !isFamilyToken(node.initializer)
+      );
+    },
+  );
+};
+
+test("the check of a typed family reads a family in a style and in a drawing", () => {
   const sample = (code: string) =>
     ts.createSourceFile(
       "sample.tsx",
@@ -283,6 +303,21 @@ test("the check of a typed family reads a family in a style", () => {
     ).length,
     0,
   );
+  assert.equal(
+    familiesOutsideTokens(sample('<text fontFamily="Arial">PCX</text>')).length,
+    1,
+  );
+  assert.equal(
+    familiesOutsideTokens(sample('<text font-family="Arial">PCX</text>'))
+      .length,
+    1,
+  );
+  assert.equal(
+    familiesOutsideTokens(
+      sample('<text fontFamily="var(--font-sans)">PCX</text>'),
+    ).length,
+    0,
+  );
 });
 
 // A family and a weight come from the tokens, through `font-sans`, `font-mono`, the weights of the
@@ -305,7 +340,7 @@ test("no file of the website types a font", () => {
     ...codeStrings
       .filter(
         ({ file, text }) =>
-          /font-family\s*:(?!\s*(?:var\(--font-|inherit))/.test(text) &&
+          /font-family\s*[:=](?!\s*["']?(?:var\(--font-|inherit))/.test(text) &&
           !faces(text, file),
       )
       .map(
@@ -372,5 +407,313 @@ test("no file of the website types a time, an offset or a strength the package n
       "Write outline-offset-focus, the offset of the package.",
     ),
     ...strengths,
+  ]);
+});
+
+// The class of a token, after its variants: `h-14` in `max-phone:h-14`. A colon inside brackets
+// or parentheses belongs to the class or to a variant, never between the two.
+const utilityOf = function utilityOf(token: string): string {
+  let depth = 0;
+  let start = 0;
+  for (const [index, character] of [...token].entries()) {
+    if (character === "[" || character === "(") {
+      depth += 1;
+    } else if (character === "]" || character === ")") {
+      depth -= 1;
+    } else if (character === ":" && depth === 0) {
+      start = index + 1;
+    }
+  }
+  return token.slice(start);
+};
+
+// The values the classes of a string type, by the rule of the package: a length, a number or a
+// calculation in square brackets, as a value or as a breakpoint. A bracket that only passes a
+// variable, of Tailwind (`--spacing(4)`) or of a part (`var(--frame-bar)`), types nothing: the
+// variables are cut away first, and what is left types a value where it holds a digit or a
+// function of math.
+const valuesTyped = function valuesTyped(text: string): string[] {
+  return text
+    .split(/\s+/)
+    .filter((token) => token.length > 0)
+    .flatMap((token) => {
+      const utility = utilityOf(token);
+      const variants = token.slice(0, token.length - utility.length);
+      const value = /^(?:[\w-]*-)?\[(.*)\](?:\/\S*)?!?$/.exec(utility)?.[1];
+      const left = (value ?? "")
+        .replace(/var\(--[\w-]+\)/g, "")
+        .replace(/--spacing\([\d.]+\)/g, "")
+        .replace(/--[\w-]+/g, "");
+      const isTyped = /\d|\b(?:calc|min|max|clamp)\(/.test(left);
+      const isBreakpoint = /(?:^|:)@?(?:min|max)-\[[^\]]*\d/.test(variants);
+      return [
+        ...(isTyped ? [utility] : []),
+        ...(isBreakpoint ? [variants] : []),
+      ];
+    });
+};
+
+test("the check of a value in square brackets reads it as the package does", () => {
+  assert.deepEqual(
+    valuesTyped(
+      "h-[56px] w-(--frame) p-[var(--room)] max-phone:min-h-[2lh] @max-[440px]:flex grid-cols-[minmax(0,2fr)_auto] data-[state=open]:block p-(--spacing-frame)",
+    ),
+    [
+      "h-[56px]",
+      "min-h-[2lh]",
+      "@max-[440px]:",
+      "grid-cols-[minmax(0,2fr)_auto]",
+    ],
+  );
+});
+
+// A size of text in square brackets stands on sizesTyped, with its reason, so this rule leaves
+// it to that list.
+const sizeClassForText = /^text-\[(?!color:|var\()/;
+
+test("every value a class types in square brackets stands on the list, with its reason", () => {
+  const recorded = new Set(
+    valuesApart.flatMap(({ values }) =>
+      Object.entries(values).flatMap(([file, typed]) =>
+        typed.map((value) => `${file} ${value}`),
+      ),
+    ),
+  );
+  const valuesInCode = codeStrings.flatMap(({ file, line, text }) =>
+    valuesTyped(text)
+      .filter((value) => !sizeClassForText.test(value))
+      .map((value) => ({ file, line, value })),
+  );
+  const seen = new Set(
+    valuesInCode.map(({ file, value }) => `${file} ${value}`),
+  );
+  noBreach([
+    ...valuesInCode
+      .filter(({ file, value }) => !recorded.has(`${file} ${value}`))
+      .map(
+        ({ file, line, value }) =>
+          `${file}:${line}: "${value}" types a value in square brackets. Use a utility of the theme, such as a step of space, or record it with its reason in tests/source/values-apart.ts.`,
+      ),
+    ...[...recorded]
+      .filter((entry) => !seen.has(entry))
+      .map(
+        (entry) =>
+          `${entry}: the value is gone from the file. Take it out of tests/source/values-apart.ts.`,
+      ),
+  ]);
+});
+
+// The colors CSS names, such as red or white. The theme names every color of the website, so a
+// named color in a style, a stylesheet or a bracket stands outside it. The words a style needs
+// that are no color, such as transparent and currentColor, are not on the list.
+const colorsByName = new Set(
+  "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen".split(
+    " ",
+  ),
+);
+
+// The named colors in a value, each a whole word: "1px solid red" holds red, while "reduce" and
+// the name of a token such as deep-tech-purple hold none.
+const colorsByNameIn = function colorsByNameIn(value: string): string[] {
+  return (value.toLowerCase().match(/[a-z][a-z-]*/g) ?? []).filter((word) =>
+    colorsByName.has(word),
+  );
+};
+
+// The object literals that style an element: the value of a `style` attribute, through a choice
+// between two styles too, and an object typed or checked as CSSProperties.
+const stylesOf = function stylesOf(
+  tree: ts.SourceFile,
+): ts.ObjectLiteralExpression[] {
+  return nodesOf(tree).filter((node): node is ts.ObjectLiteralExpression => {
+    if (!ts.isObjectLiteralExpression(node)) return false;
+    let { parent } = node;
+    while (
+      ts.isParenthesizedExpression(parent) ||
+      ts.isConditionalExpression(parent)
+    ) {
+      ({ parent } = parent);
+    }
+    if (ts.isJsxExpression(parent)) {
+      return (
+        ts.isJsxAttribute(parent.parent) &&
+        parent.parent.name.getText() === "style"
+      );
+    }
+    if (ts.isAsExpression(parent) || ts.isSatisfiesExpression(parent)) {
+      return parent.type.getText().endsWith("CSSProperties");
+    }
+    return (
+      ts.isVariableDeclaration(parent) &&
+      parent.type?.getText().endsWith("CSSProperties") === true
+    );
+  });
+};
+
+// The properties of a style that set a size: of type, of a box, of its room or of its place.
+const propertyForSize =
+  /^(?:fontSize|lineHeight|letterSpacing|(?:min|max)?(?:Width|Height)|width|height|padding\w*|margin\w*|gap|rowGap|columnGap|inset\w*|top|right|bottom|left|borderRadius|border\w*Width)$/;
+
+// A value written out in the code, not made from a token or a measure: a number other than
+// zero, or a string or a template without parts that holds a digit.
+const isWrittenOut = function isWrittenOut(value: ts.Expression): boolean {
+  if (ts.isNumericLiteral(value)) return value.text !== "0";
+  if (
+    ts.isPrefixUnaryExpression(value) &&
+    value.operator === ts.SyntaxKind.MinusToken
+  ) {
+    return isWrittenOut(value.operand);
+  }
+  return ts.isStringLiteralLike(value) && /\d/.test(value.text);
+};
+
+// What a style may hold, each with its file and its reason.
+const stylesApart: Record<string, string> = {
+  'app/opengraph-image.tsx width: "100%"':
+    "The image of a shared link is drawn from styles alone, with no stylesheet, and its frame fills the image.",
+  'app/opengraph-image.tsx height: "100%"':
+    "The image of a shared link is drawn from styles alone, with no stylesheet, and its frame fills the image.",
+  "components/brand-core-highlighters.tsx fontSize: 40":
+    "The size of an em on a pen of the drawing, in its own units: the float of the pens rises by 0.14em, so it moves by the same share of the drawing at every size.",
+};
+
+// The size or the named color a style writes out, as a line that names the file and the place.
+const breachesInStyles = function breachesInStyles(
+  file: string,
+  tree: ts.SourceFile,
+): string[] {
+  return stylesOf(tree).flatMap((style) =>
+    style.properties.flatMap((property) => {
+      if (!ts.isPropertyAssignment(property)) return [];
+      const name = property.name.getText().replaceAll(/["']/g, "");
+      const text = property.getText().replaceAll(/\s+/g, " ");
+      const value = property.initializer;
+      const colors = ts.isStringLiteralLike(value)
+        ? colorsByNameIn(value.text)
+        : [];
+      return [
+        ...(propertyForSize.test(name) &&
+        isWrittenOut(value) &&
+        !(`${file} ${text}` in stylesApart)
+          ? [
+              `${file}:${lineOf(property)}: "${text}" writes out a size. Use a size of the theme through its variable, or record it with its reason in stylesApart.`,
+            ]
+          : []),
+        ...colors.map(
+          (color) =>
+            `${file}:${lineOf(property)}: "${text}" names the color ${color}. Use a color token of the theme.`,
+        ),
+      ];
+    }),
+  );
+};
+
+test("the check of a style reads a written size and a named color", () => {
+  const sample = (code: string) =>
+    breachesInStyles(
+      "sample.tsx",
+      ts.createSourceFile(
+        "sample.tsx",
+        code,
+        ts.ScriptTarget.Latest,
+        true,
+        ts.ScriptKind.TSX,
+      ),
+    ).length;
+  assert.equal(sample('<p style={{ fontSize: 14, color: "red" }} />'), 2);
+  assert.equal(sample('<p style={isOn ? { width: "200px" } : {}} />'), 1);
+  assert.equal(
+    sample(
+      'const box: CSSProperties = { padding: "4px", border: "1px solid black" };',
+    ),
+    2,
+  );
+  assert.equal(
+    sample(
+      '<p style={{ width: `${size}px`, height: measure, color: "var(--color-ink)", flexBasis: 0 }} />',
+    ),
+    0,
+  );
+  assert.equal(sample('const data = { width: 1200, color: "red" };'), 0);
+});
+
+test("no style of the website writes out a size or names a color", () => {
+  const recorded = Object.keys(stylesApart);
+  const written = codeFiles.flatMap((file) =>
+    stylesOf(treeOf(file)).flatMap((style) =>
+      style.properties.map(
+        (property) => `${file} ${property.getText().replaceAll(/\s+/g, " ")}`,
+      ),
+    ),
+  );
+  noBreach([
+    ...codeFiles.flatMap((file) => breachesInStyles(file, treeOf(file))),
+    ...recorded
+      .filter((entry) => !written.includes(entry))
+      .map(
+        (entry) =>
+          `${entry}: the style is gone. Take it out of stylesApart in tests/source/looks.test.ts.`,
+      ),
+  ]);
+});
+
+// The properties of a stylesheet that set a size, as the properties of a style above.
+const declarationForSize =
+  /(?<![\w-])(?:font-size|line-height|letter-spacing|(?:min-|max-)?(?:width|height)|padding(?:-[a-z-]+)?|margin(?:-[a-z-]+)?|(?:row-|column-)?gap|inset(?:-[a-z-]+)?|top|right|bottom|left|border-radius|border(?:-[a-z]+)?-width)\s*:\s*([^;{}]+)/g;
+
+test("no stylesheet of the website writes out a size or names a color", () => {
+  const lines = codeStrings.filter(({ file }) => file.endsWith(".css"));
+  noBreach([
+    // A variable of the theme, such as --text-title, defines a token: it stands outside the rule.
+    ...lines
+      .filter(({ text }) => !/^\s*--/.test(text))
+      .flatMap(({ file, line, text }) =>
+        [...text.matchAll(declarationForSize)]
+          .filter(([, value = ""]) => {
+            const left = value.replaceAll(/var\(--[\w-]+(?:,[^)]*)?\)/g, "");
+            return /\d/.test(left) && !/^\s*0\s*$/.test(left);
+          })
+          .map(
+            ([declaration]) =>
+              `${file}:${line}: "${declaration.trim()}" writes out a size. Use a size of the theme through its variable.`,
+          ),
+      ),
+    ...lines.flatMap(({ file, line, text }) =>
+      [...text.matchAll(/(?<![\w-])[a-z-]+\s*:\s*([^;{}]+)/g)].flatMap(
+        ([declaration, value = ""]) =>
+          colorsByNameIn(value).map(
+            (color) =>
+              `${file}:${line}: "${declaration.trim()}" names the color ${color}. Use a color token of the theme.`,
+          ),
+      ),
+    ),
+  ]);
+});
+
+// The theme takes out the sizes of text of Tailwind and its white and black, so a class that
+// names one of them draws nothing at all. A color or a value in square brackets that names a
+// color stands outside the theme too.
+test("no class names a size of text, a white or a black of Tailwind, or a named color", () => {
+  noBreach([
+    ...found(
+      new RegExp(
+        `${classStart}text-(?:xs|sm|base|lg|xl|[2-9]xl)(?:/\\S+)?(?![\\w-])`,
+      ),
+      "The theme has no such size. Use a size of the type scale, such as text-body or text-small.",
+    ),
+    ...found(
+      new RegExp(
+        `${classStart}-?[a-z-]*(?:text|bg|border|fill|stroke|outline|ring|decoration|divide|caret|accent|placeholder|from|via|to|shadow)-(?:white|black)(?:/\\S+)?(?![\\w-])`,
+      ),
+      "The theme has no white or black. Use a color token, such as bg-ground or text-ink.",
+    ),
+    ...codeStrings.flatMap(({ file, line, text }) =>
+      [...text.matchAll(/\[[^\]\s]*\]/g)].flatMap(([bracket]) =>
+        colorsByNameIn(bracket).map(
+          (color) =>
+            `${file}:${line}: "${bracket}" names the color ${color}. Use a color token of the theme.`,
+        ),
+      ),
+    ),
   ]);
 });

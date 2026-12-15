@@ -30,7 +30,7 @@ export const MenuOpening = function MenuOpening() {
       facts={facts}
       figure={
         <PartFigure caption="The menu of a project, held open">
-          <MenuShown trigger="Project" box="h-[170px] w-56">
+          <MenuShown trigger="Project" box="h-42.5 w-56">
             {(container) =>
               projectRows.map((entry) => (
                 <MenuItem

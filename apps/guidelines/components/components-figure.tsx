@@ -51,7 +51,7 @@ export const ComponentsFigure = function ComponentsFigure() {
   const [chosen, setChosen] = useState<ColorKey>("electric-blue");
   return (
     <Fragment>
-      <ComponentStage size="h-[232px] w-full max-phone:h-48" isTight>
+      <ComponentStage size="h-58 w-full max-phone:h-48" isTight>
         <div className="flex [zoom:1.25] compact:[zoom:1.5] phone:[zoom:2.5] tablet:[zoom:2] laptop:[zoom:2.25] wide:[zoom:2.5]">
           <Button size="large" color={chosen}>
             Start a project

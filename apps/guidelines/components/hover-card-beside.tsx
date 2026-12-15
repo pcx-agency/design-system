@@ -21,11 +21,10 @@ type Side = NonNullable<PropsForContentForHoverCard["side"]>;
 // width of the row, and its words take a line more. The measures of the Hover card and the
 // words of its card set these.
 const boxes: Partial<Record<Side, string>> = {
-  top: "w-64 flex-col items-center justify-end pt-[190px]",
-  right:
-    "h-[182px] items-center pr-[264px] max-phone:h-[202px] max-phone:pr-[216px]",
-  bottom: "w-64 items-start justify-center pb-[190px]",
-  left: "h-[182px] items-center justify-end pl-[264px] max-phone:h-[202px] max-phone:pl-[216px]",
+  top: "w-64 flex-col items-center justify-end pt-47.5",
+  right: "h-45.5 items-center pr-66 max-phone:h-50.5 max-phone:pr-54",
+  bottom: "w-64 items-start justify-center pb-47.5",
+  left: "h-45.5 items-center justify-end pl-66 max-phone:h-50.5 max-phone:pl-54",
 };
 
 // The narrower card of a phone, at the start or the end of its link.

@@ -82,7 +82,7 @@ export const CorePrinciples = function CorePrinciples() {
         {principles.map((principle) => (
           <li
             key={principle.name}
-            className="flex min-h-[380px] flex-col justify-between gap-12 bg-(color:--role-ground) px-frame-padding pt-8 pb-10 max-roomy:px-6 max-tablet:min-h-[320px] max-tablet:px-frame-padding max-phone:min-h-0 max-phone:gap-9">
+            className="flex min-h-95 flex-col justify-between gap-12 bg-(color:--role-ground) px-frame-padding pt-8 pb-10 max-roomy:px-6 max-tablet:min-h-80 max-tablet:px-frame-padding max-phone:min-h-0 max-phone:gap-9">
             <div>
               <h3 className="-ml-[0.04em] max-w-[8em] text-[clamp(32px,3.6vw,52px)] leading-[0.98] font-extra-bold tracking-[-0.05em] text-balance text-ink">
                 {principle.name}

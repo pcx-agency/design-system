@@ -10,7 +10,7 @@ import { narrowPanels, ShareRows } from "./share-inner-menu";
 // of padding and line. Both are as wide as the two panels, the inner one 4 pixels beyond the
 // edge of its parent, so the closed menu starts on the line of the open one, and the room
 // beside it is where its inner panel opens.
-const box = "h-[170px] w-[388px] max-phone:w-[292px]";
+const box = "h-42.5 w-97 max-phone:w-73";
 
 // A row that opens a second panel at its side: closed, then with its panel open, as the
 // Context menu page shows it. Each trigger opens its menu for real, and its inner menu opens

@@ -42,7 +42,7 @@ const inputForSearch = "iconography-search";
 // The size of the box of the menu: its trigger of 32 pixels, the 8 pixels under it, and a
 // panel of six rows of 40, two separators of 10, and 10 of padding and line. The Menu's
 // measures set them.
-const menuBox = "h-[310px] w-60";
+const menuBox = "h-77.5 w-60";
 
 // The head of the project, with its actions: two buttons with an icon before the label, one
 // with only an icon and its name, and the main action with its icon after the label, as it

@@ -22,8 +22,8 @@ export const OpeningForHoverCard = function OpeningForHoverCard() {
       figure={
         <PartFigure
           caption="The hover card, held open on its guides"
-          size="h-[320px]"
-          phoneSize="max-phone:h-[288px]">
+          size="h-80"
+          phoneSize="max-phone:h-72">
           <PictureForHoverCard />
         </PartFigure>
       }

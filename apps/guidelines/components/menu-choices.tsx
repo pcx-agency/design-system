@@ -10,8 +10,8 @@ import { Section } from "./section";
 // The size of each box: the trigger, 8 pixels, and a panel of a label of 32 pixels, rows of
 // 40, and 10 of padding and line.
 const boxes = {
-  checks: "h-[162px] w-56",
-  dots: "h-[202px] w-56",
+  checks: "h-40.5 w-56",
+  dots: "h-50.5 w-56",
 };
 
 // Rows that are on or off, and rows of which one is on, each menu shown open under its

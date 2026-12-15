@@ -54,14 +54,14 @@ export const boxes = {
   // The bar alone.
   bar: `h-10 ${barWidth}`,
   // The bar and the File menu: four rows, a line and 10 of padding.
-  file: `h-[228px] ${barWidth}`,
+  file: `h-57 ${barWidth}`,
   // The bar and the Edit menu: three rows and a line, under the second trigger.
-  edit: `h-[188px] ${barWidth}`,
+  edit: `h-47 ${barWidth}`,
   // The bar and the Help menu: two rows, under the third trigger.
-  help: `h-[138px] ${barWidth}`,
+  help: `h-34.5 ${barWidth}`,
   // The figure: the bar and the File menu with its three first rows, so it stands on its
   // guides with room around it.
-  figure: "h-[178px] w-56 max-phone:w-40",
+  figure: "h-44.5 w-56 max-phone:w-40",
 } as const;
 
 export type BarExample = {

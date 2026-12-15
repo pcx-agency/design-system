@@ -64,7 +64,7 @@ export const AccessibilityOpening = function AccessibilityOpening() {
       facts={facts}
       caption="One button, and what it is held to"
       figure={
-        <div className="grid h-full min-h-[280px] grid-cols-[minmax(0,4fr)_minmax(0,6fr)] items-center gap-10 px-frame-padding py-12 max-phone:grid-cols-1 max-phone:gap-8">
+        <div className="grid h-full min-h-70 grid-cols-[minmax(0,4fr)_minmax(0,6fr)] items-center gap-10 px-frame-padding py-12 max-phone:grid-cols-1 max-phone:gap-8">
           <div className="flex justify-center" inert aria-hidden>
             <Button className={focusHeld}>Save the project</Button>
           </div>

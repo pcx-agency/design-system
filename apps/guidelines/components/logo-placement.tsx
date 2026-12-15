@@ -91,13 +91,13 @@ export const LogoPlacement = function LogoPlacement() {
           className="relative flex grow flex-col overflow-hidden"
           aria-hidden="true">
           <div
-            className={`relative flex flex-none items-center gap-[50px] border-b border-line ${barHeight} ${start}`}>
+            className={`relative flex flex-none items-center gap-12.5 border-b border-line ${barHeight} ${start}`}>
             <Middle />
             <Measure height={heights.topBar} look="text-ink" />
             {/* The links of the bar keep the size the bar gives them, and the drawing enlarges
                 them. The line before them stays a hairline, as every line of the drawing. */}
             <div className="relative h-20 flex-none border-l border-line max-tablet:hidden">
-              <div className="absolute top-1/2 left-[30px] flex origin-left -translate-y-1/2 scale-[2.5] items-center gap-1">
+              <div className="absolute top-1/2 left-7.5 flex origin-left -translate-y-1/2 scale-[2.5] items-center gap-1">
                 {halves.map((half) => {
                   const isCurrent = half.pages.some(
                     (page) => page.path === current,
@@ -127,7 +127,7 @@ export const LogoPlacement = function LogoPlacement() {
             <span className="pl-5 label">The edge the content starts on</span>
           </div>
           <div
-            className={`relative flex flex-none items-center border-t border-line py-[70px] ${start}`}>
+            className={`relative flex flex-none items-center border-t border-line py-17.5 ${start}`}>
             <Middle />
             <Measure height={heights.foot} look="text-muted-ink" />
           </div>

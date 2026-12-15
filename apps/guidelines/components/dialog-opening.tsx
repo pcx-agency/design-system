@@ -24,7 +24,7 @@ export const DialogOpening = function DialogOpening() {
       facts={facts}
       figure={
         <PartFigure caption="The dialog, held open with no scrim" isTight>
-          <DialogHeld kind="export" height="h-46 max-phone:h-[210px]" />
+          <DialogHeld kind="export" height="h-46 max-phone:h-52.5" />
         </PartFigure>
       }
     />

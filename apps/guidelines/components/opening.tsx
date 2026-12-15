@@ -131,7 +131,7 @@ type PartFigureProps = {
 export const PartFigure = function PartFigure({
   caption,
   isTight = false,
-  size = "h-[280px]",
+  size = "h-70",
   phoneSize = "max-phone:h-60",
   children,
 }: PartFigureProps) {

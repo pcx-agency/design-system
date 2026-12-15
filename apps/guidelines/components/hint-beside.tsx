@@ -22,9 +22,9 @@ type Side = NonNullable<HintContentProps["side"]>;
 // on its side hold it. The measures of the Hint and its words set these.
 const boxes: Partial<Record<Side, string>> = {
   top: "w-32 flex-col items-center justify-end pt-10",
-  right: "h-10 items-center pr-[120px]",
+  right: "h-10 items-center pr-30",
   bottom: "w-32 items-start justify-center pb-10",
-  left: "h-10 items-center justify-end pl-[120px]",
+  left: "h-10 items-center justify-end pl-30",
 };
 
 // The wash a button keeps while the pointer rests on it, held on while the picture stands.

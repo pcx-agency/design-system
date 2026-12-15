@@ -12,7 +12,7 @@ type ChipFactProps = {
 // its name.
 export const ChipFact = function ChipFact({ term, children }: ChipFactProps) {
   return (
-    <div className="flex min-h-[38px] items-center justify-between gap-3 max-wide:grid max-wide:gap-0.5 max-wide:py-2">
+    <div className="flex min-h-9.5 items-center justify-between gap-3 max-wide:grid max-wide:gap-0.5 max-wide:py-2">
       <dt className="label">{term}</dt>
       {children}
     </div>

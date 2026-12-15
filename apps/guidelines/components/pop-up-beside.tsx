@@ -21,18 +21,18 @@ type Align = NonNullable<PopUpContentProps["align"]>;
 // tall, 256 wide on a phone, and stands 8 pixels from its trigger: that is the padding of the
 // box on its side. The measures of the Pop-up and the words of its panel set these.
 const sideBoxes: Partial<Record<Side, string>> = {
-  top: "w-72 flex-col items-start justify-end pt-[166px] max-phone:w-64",
-  right: "h-[158px] items-start pr-[296px] max-phone:pr-[264px]",
-  bottom: "w-72 items-start justify-start pb-[166px] max-phone:w-64",
-  left: "h-[158px] items-start justify-end pl-[296px] max-phone:pl-[264px]",
+  top: "w-72 flex-col items-start justify-end pt-41.5 max-phone:w-64",
+  right: "h-39.5 items-start pr-74 max-phone:pr-66",
+  bottom: "w-72 items-start justify-start pb-41.5 max-phone:w-64",
+  left: "h-39.5 items-start justify-end pl-74 max-phone:pl-66",
 };
 
 // The box of each alignment, with the panel under the trigger: the trigger stands where the
 // panel lines up with it.
 const alignBoxes: Record<Align, string> = {
-  start: "w-72 items-start justify-start pb-[166px] max-phone:w-64",
-  center: "w-72 items-start justify-center pb-[166px] max-phone:w-64",
-  end: "w-72 items-start justify-end pb-[166px] max-phone:w-64",
+  start: "w-72 items-start justify-start pb-41.5 max-phone:w-64",
+  center: "w-72 items-start justify-center pb-41.5 max-phone:w-64",
+  end: "w-72 items-start justify-end pb-41.5 max-phone:w-64",
 };
 
 // The wash an outline button keeps while its panel is open, held on while the picture stands.

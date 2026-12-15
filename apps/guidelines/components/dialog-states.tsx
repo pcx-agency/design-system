@@ -13,7 +13,7 @@ export const DialogStates = function DialogStates() {
       {(state) => (
         <DialogHeld
           kind="page"
-          height="h-67 max-phone:h-[294px]"
+          height="h-67 max-phone:h-73.5"
           isFocused={state.key === "focus"}
         />
       )}

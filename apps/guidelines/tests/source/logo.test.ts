@@ -342,7 +342,8 @@ test("the icons take the corners of the design system", () => {
     section,
     /rounded-field">\s*<LogoIcon size=\{iconSizes\.appIcon\}/,
   );
-  assert.ok(section.includes("size-[180px] overflow-hidden rounded-field"));
+  // A step of space of 45 is the 180 pixels of a home screen icon.
+  assert.ok(section.includes("size-45 overflow-hidden rounded-field"));
   // The file of a tab rounds its own corners. A phone rounds the file of a home screen.
   assert.ok(sourceText("app/icon.tsx").includes("isRounded"));
   assert.ok(!sourceText("app/apple-icon.tsx").includes("isRounded"));

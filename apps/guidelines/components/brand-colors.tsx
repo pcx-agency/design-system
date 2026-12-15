@@ -23,12 +23,12 @@ export const ColorsForBrand = function ColorsForBrand() {
         {color.brands.map((brand, index) => (
           <article
             key={brand.key}
-            className={`border-line px-5 pt-5 pb-7 max-tablet:px-3.5 max-tablet:pt-3.5 max-tablet:pb-[22px] ${chipBorders[index] ?? ""}`}>
+            className={`border-line px-5 pt-5 pb-7 max-tablet:px-3.5 max-tablet:pt-3.5 max-tablet:pb-5.5 ${chipBorders[index] ?? ""}`}>
             <div
               className="h-80 rounded-field inner-ring max-tablet:h-52 max-phone:h-34"
               style={{ backgroundColor: brand.css }}
             />
-            <h3 className="mt-6 text-heading text-ink max-tablet:mt-[18px] max-tablet:text-sub-heading max-tablet:font-bold">
+            <h3 className="mt-6 text-heading text-ink max-tablet:mt-4.5 max-tablet:text-sub-heading max-tablet:font-bold">
               {brand.name}
             </h3>
             <dl className="mt-2 dash-between">

@@ -24,8 +24,8 @@ export const DrawerOpening = function DrawerOpening() {
           caption="The drawer, held open in a window"
           isTight
           size="h-76"
-          phoneSize="max-phone:h-[370px]">
-          <DrawerHeld box="h-70 w-lg max-phone:h-[346px]" headingLevel={2} />
+          phoneSize="max-phone:h-92.5">
+          <DrawerHeld box="h-70 w-lg max-phone:h-86.5" headingLevel={2} />
         </PartFigure>
       }
     />
