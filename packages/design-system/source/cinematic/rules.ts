@@ -4,11 +4,11 @@
 // looks, and the tokens that give each measure of a scene. A tool or a page draws a scene from
 // it, and the tests hold it to the rules.
 //
-// The values are those of the shots tool of the studio repository, which keeps its own copy of
-// them until this package is published. A scene types no color and no measure of its own: it
-// takes them from the tokens of the page it shows. A scene stands in one family of the brand.
-// No look and no background draws a shadow, a glow or a gradient of color, and only the focus
-// look blurs, on the far side and the near side of the scene. No background shows the mark.
+// The shots tool of the studio repository draws its scenes from these values. A scene types no
+// color and no measure of its own: it takes them from the tokens of the page it shows. A scene
+// stands in one family of the brand. No look and no background draws a shadow, a glow or a gradient
+// of color, and only the focus look blurs, on the far side and the near side of the scene. No
+// background shows the mark.
 //
 // Every number here is even, or 5, as every measure of PCX is.
 

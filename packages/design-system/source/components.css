@@ -1,9 +1,10 @@
 /* The stylesheet of the components. Import it last, after tailwindcss, theme.css, fonts.css and
    devices.css, in that order: the parts use the utilities of theme.css and devices.css, and the
    code font of fonts.css.
-   Tailwind doesn't read the files of a package on its own, so this names the components:
-   every class they use is kept. */
+   Tailwind doesn't read the files of a package on its own, so this names the components, and
+   the code theme, whose utilities color the pieces of code: every class they use is kept. */
 @source "./components";
+@source "./code-theme.ts";
 
 /* The bars of the browser take the look of the bar of the Scroll area, on every element that
    scrolls and on the page itself, with no class on any part: a lane of 12 pixels with no track,

@@ -343,6 +343,10 @@ const notParts: Record<string, string> = {
   "button-classes.ts": "the classes of the button that other parts take",
   "button-group-classes.ts":
     "the classes of the Button group, which a server can call",
+  "code-block-classes.ts":
+    "the classes of the Code block, which a server can call",
+  "code-highlight.tsx":
+    "the hook that colors code in the browser, and loads the highlighter only when it runs",
   "dialog-classes.ts":
     "the classes of the Dialog and the Alert dialog, which a server can use",
   "icon-measures.ts":
@@ -758,6 +762,8 @@ const withoutOutline: Record<string, string> = {
   "menu.tsx MenuCheck": menuRow,
   "menu.tsx MenuRadioItem": menuRow,
   "select.tsx SelectItem": selectRow,
+  "code-block.tsx ContentForCodeBlock":
+    "The code scrolls inside the block, so the block draws the outline around it, where no line of the code covers it (code-block-classes.ts).",
 };
 
 // The focus outline is the button's: its color named at all times, and its line, the strong
@@ -797,6 +803,8 @@ const withoutBoxForTouch: Record<string, string> = {
     "The area has no look of its own: the caller gives it a width and a height.",
   "dialog.tsx DialogBody":
     "The body takes the keyboard, so the arrow keys scroll it. It takes no press.",
+  "code-block.tsx ContentForCodeBlock":
+    "The code takes the keyboard, so the arrow keys scroll it. It takes no press.",
   "sheet.tsx SheetBody":
     "The body takes the keyboard, so the arrow keys scroll it. It takes no press.",
   "tabs.tsx TabsContent":
@@ -951,6 +959,8 @@ const markerInEm =
   "The room of a Marker is a share of the size of the type it marks, in em, so it grows with that type.";
 
 const valuesApart: Record<string, string> = {
+  "code-block-classes.ts grid-cols-[auto_minmax(0,2fr)]":
+    "The numbers of the lines take the room they need and the code takes the rest: no utility of Tailwind CSS names that pair of columns.",
   "marker.tsx px-[0.2em]": markerInEm,
   "marker.tsx py-[0.04em]": markerInEm,
   "marker.tsx rounded-[0.14em]": markerInEm,

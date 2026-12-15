@@ -20,7 +20,10 @@ export const halves = [
   {
     key: "system",
     name: "System",
-    pages: [{ path: "/components", name: "Components" }],
+    pages: [
+      { path: "/components", name: "Components" },
+      { path: "/claude-code", name: "Claude Code" },
+    ],
   },
 ] as const;
 

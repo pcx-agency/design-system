@@ -69,6 +69,11 @@ export const parts = [
     note: "A box for a choice that is on or off, in seven colors.",
   },
   {
+    id: "code-block",
+    name: "Code block",
+    note: "Code in color, with a copy button, line numbers and marked lines.",
+  },
+  {
     id: "collapsible",
     name: "Collapsible",
     note: "A panel that opens and closes, with no look of its own.",

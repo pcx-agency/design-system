@@ -29,6 +29,10 @@
     "./illustration/parts": "./source/illustration/parts.ts",
     "./illustration/drawing/*": "./source/illustration/*-drawing.ts",
     "./illustration/*": "./source/illustration/*.tsx",
+    "./rules": "./source/rules.ts",
+    "./code-theme": "./source/code-theme.ts",
+    "./code-highlighter": "./source/code-highlighter.ts",
+    "./code-themes/*": "./generated/code-theme-*.json",
     "./tokens/*": "./tokens/*",
     "./package.json": "./package.json"
   },
@@ -50,6 +54,7 @@
     "react-is": "19.3.1",
     "react-resizable-panels": "4.27.2",
     "recharts": "3.8.0",
+    "shiki": "4.6.1",
     "sonner": "2.0.8"
   },
   "peerDependencies": {

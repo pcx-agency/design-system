@@ -45,8 +45,8 @@ const nextConfiguration: NextConfig = {
   poweredByHeader: false,
   // The design system ships its data as TypeScript, so Next compiles it.
   transpilePackages: ["@pcx.agency/design-system"],
-  // Next writes agent instructions as markdown by default. The team keeps them in the command
-  // center.
+  // Next writes agent instructions as markdown by default. The rules for coding agents ship with
+  // the package, in source/rules.ts.
   agentRules: false,
   experimental: { agentUpgrade: false },
   // Next draws no badge of its own over the page.

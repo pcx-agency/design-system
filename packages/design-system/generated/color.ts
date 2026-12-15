@@ -68,7 +68,16 @@ export const color = {
     "error-fill-ink",
     "warning-ink",
     "success-ink",
-    "note-ink"
+    "note-ink",
+    "code-text",
+    "code-comment",
+    "code-punctuation",
+    "code-keyword",
+    "code-string",
+    "code-function",
+    "code-type",
+    "code-property",
+    "code-constant"
   ],
   "brands": [
     {
@@ -1101,7 +1110,216 @@ export const color = {
     "width": 1500,
     "height": 720,
     "path": "M380.318 7.5A10 10 0 0 1 399.682 7.5A150 150 0 0 0 544.92 120L1320 120A180 180 0 0 1 1500 300L1500 370A10 10 0 0 1 1480.078 371.25A150 150 0 0 0 1331.255 240L559.706 240A180 180 0 0 1 390 120A180 180 0 0 1 220.294 240L168.745 240A150 150 0 0 0 19.922 371.25A10 10 0 0 1 0 370L0 300A180 180 0 0 1 180 120L235.08 120A150 150 0 0 0 380.318 7.5ZM0 470A10 10 0 0 1 19.922 468.75A150 150 0 0 0 168.745 600L1331.255 600A150 150 0 0 0 1480.078 468.75A10 10 0 0 1 1500 470L1500 540A180 180 0 0 1 1320 720L180 720A180 180 0 0 1 0 540Z"
-  }
+  },
+  "code": [
+    {
+      "name": "Text",
+      "role": "code-text",
+      "utility": "text-code-text",
+      "themes": {
+        "dark": {
+          "token": "slate-200",
+          "name": "Slate 200",
+          "hex": "#E2E8F0",
+          "css": "var(--color-slate-200)",
+          "ratio": 16.35,
+          "lowest": 14.62
+        },
+        "light": {
+          "token": "slate-800",
+          "name": "Slate 800",
+          "hex": "#1D293D",
+          "css": "var(--color-slate-800)",
+          "ratio": 13.97,
+          "lowest": 11.65
+        }
+      }
+    },
+    {
+      "name": "Comment",
+      "role": "code-comment",
+      "utility": "text-code-comment",
+      "themes": {
+        "dark": {
+          "token": "slate-400",
+          "name": "Slate 400",
+          "hex": "#90A1B9",
+          "css": "var(--color-slate-400)",
+          "ratio": 7.66,
+          "lowest": 6.85
+        },
+        "light": {
+          "token": "slate-600",
+          "name": "Slate 600",
+          "hex": "#45556C",
+          "css": "var(--color-slate-600)",
+          "ratio": 7.25,
+          "lowest": 6.04
+        }
+      }
+    },
+    {
+      "name": "Punctuation",
+      "role": "code-punctuation",
+      "utility": "text-code-punctuation",
+      "themes": {
+        "dark": {
+          "token": "slate-300",
+          "name": "Slate 300",
+          "hex": "#CAD5E2",
+          "css": "var(--color-slate-300)",
+          "ratio": 13.56,
+          "lowest": 12.13
+        },
+        "light": {
+          "token": "slate-700",
+          "name": "Slate 700",
+          "hex": "#314158",
+          "css": "var(--color-slate-700)",
+          "ratio": 9.9,
+          "lowest": 8.25
+        }
+      }
+    },
+    {
+      "name": "Keyword",
+      "role": "code-keyword",
+      "utility": "text-code-keyword",
+      "themes": {
+        "dark": {
+          "token": "digital-pink-400",
+          "name": "Digital Pink",
+          "hex": "#FF4FA3",
+          "css": "var(--color-digital-pink-400)",
+          "ratio": 6.62,
+          "lowest": 5.92
+        },
+        "light": {
+          "token": "digital-pink-700",
+          "name": "Digital Pink 700",
+          "hex": "#B8004A",
+          "css": "var(--color-digital-pink-700)",
+          "ratio": 6.4,
+          "lowest": 5.33
+        }
+      }
+    },
+    {
+      "name": "String",
+      "role": "code-string",
+      "utility": "text-code-string",
+      "themes": {
+        "dark": {
+          "token": "innovation-yellow-300",
+          "name": "Innovation Yellow",
+          "hex": "#FFD84D",
+          "css": "var(--color-innovation-yellow-300)",
+          "ratio": 14.57,
+          "lowest": 13.03
+        },
+        "light": {
+          "token": "innovation-yellow-800",
+          "name": "Innovation Yellow 800",
+          "hex": "#854C1C",
+          "css": "var(--color-innovation-yellow-800)",
+          "ratio": 6.59,
+          "lowest": 5.49
+        }
+      }
+    },
+    {
+      "name": "Function",
+      "role": "code-function",
+      "utility": "text-code-function",
+      "themes": {
+        "dark": {
+          "token": "electric-blue-400",
+          "name": "Electric Blue 400",
+          "hex": "#53ABFF",
+          "css": "var(--color-electric-blue-400)",
+          "ratio": 8.29,
+          "lowest": 7.41
+        },
+        "light": {
+          "token": "electric-blue-700",
+          "name": "Electric Blue 700",
+          "hex": "#005AD1",
+          "css": "var(--color-electric-blue-700)",
+          "ratio": 5.93,
+          "lowest": 4.95
+        }
+      }
+    },
+    {
+      "name": "Type",
+      "role": "code-type",
+      "utility": "text-code-type",
+      "themes": {
+        "dark": {
+          "token": "deep-tech-purple-300",
+          "name": "Deep Tech Purple 300",
+          "hex": "#B4B8FF",
+          "css": "var(--color-deep-tech-purple-300)",
+          "ratio": 10.79,
+          "lowest": 9.65
+        },
+        "light": {
+          "token": "deep-tech-purple-600",
+          "name": "Deep Tech Purple 600",
+          "hex": "#6740FA",
+          "css": "var(--color-deep-tech-purple-600)",
+          "ratio": 5.44,
+          "lowest": 4.53
+        }
+      }
+    },
+    {
+      "name": "Property",
+      "role": "code-property",
+      "utility": "text-code-property",
+      "themes": {
+        "dark": {
+          "token": "digital-pink-200",
+          "name": "Digital Pink 200",
+          "hex": "#FFCDE4",
+          "css": "var(--color-digital-pink-200)",
+          "ratio": 14.5,
+          "lowest": 12.97
+        },
+        "light": {
+          "token": "digital-pink-900",
+          "name": "Digital Pink 900",
+          "hex": "#880037",
+          "css": "var(--color-digital-pink-900)",
+          "ratio": 9.55,
+          "lowest": 7.96
+        }
+      }
+    },
+    {
+      "name": "Constant",
+      "role": "code-constant",
+      "utility": "text-code-constant",
+      "themes": {
+        "dark": {
+          "token": "electric-blue-300",
+          "name": "Electric Blue 300",
+          "hex": "#8FC9FE",
+          "css": "var(--color-electric-blue-300)",
+          "ratio": 11.47,
+          "lowest": 10.26
+        },
+        "light": {
+          "token": "electric-blue-900",
+          "name": "Electric Blue 900",
+          "hex": "#103C86",
+          "css": "var(--color-electric-blue-900)",
+          "ratio": 9.97,
+          "lowest": 8.31
+        }
+      }
+    }
+  ]
 } as const;
 
 export type ColorData = typeof color;

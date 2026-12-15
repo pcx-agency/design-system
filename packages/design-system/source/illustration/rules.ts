@@ -5,7 +5,7 @@
 // The platform is the same in every picture, so the pictures make one family: a thin square
 // slab, its top a quiet step of the theme with a hairline round it, its two sides in steps of
 // the brand color of the picture. The subject stands in its middle, large, a true and simple
-// thing: white and light grey faces, the tones of paper, and a few parts in the same brand color.
+// thing: white and light gray faces, the tones of paper, and a few parts in the same brand color.
 //
 // A picture takes exactly one brand color, its accent, and no other: a paint names a step of the
 // accent, never a family, so a second family cannot be written. A volume shows three faces in
