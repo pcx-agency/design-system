@@ -49,7 +49,7 @@ const forms: readonly IconForm[] = [
 export const ButtonIcons = function ButtonIcons() {
   return (
     <IconForms
-      text="An icon beside the text, or alone. It grows with the size of its button."
+      text="An icon stands beside the text, or alone in a square button. It grows with the size of its button."
       forms={forms}
     />
   );

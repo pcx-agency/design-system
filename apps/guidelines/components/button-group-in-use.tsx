@@ -40,7 +40,7 @@ const facts = {
 // The toolbar of a project page: undo and redo joined, a share button, and a filled save button
 // split from its menu. The groups stand apart, and the last action is read out beside the page.
 export const ButtonGroupInUse = function ButtonGroupInUse() {
-  const [last, setLast] = useState<string>(readoutWords.nothing);
+  const [last, setLast] = useState<string>(readoutWords.none);
   const run = function run(action: string) {
     return () => setLast(action);
   };

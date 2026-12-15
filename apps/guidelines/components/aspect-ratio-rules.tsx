@@ -2,8 +2,7 @@ import { ratioNumbers } from "./aspect-ratio-data";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the aspect ratio already follows, with the numbers read from its measures. The
-// owner sets the rules.
+// The rules of the aspect ratio, in words.
 export const AspectRatioRules = function AspectRatioRules() {
   const rules = [
     "The box holds its child at a ratio of width to height with the CSS property `aspect-ratio`, set on the element itself. No script measures anything.",

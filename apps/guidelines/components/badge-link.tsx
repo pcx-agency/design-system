@@ -13,7 +13,7 @@ export const BadgeLink = function BadgeLink() {
     <Section
       id="link"
       title="As a link"
-      text="With render, the badge becomes a link or a button. Only then does it answer the pointer and the keyboard."
+      text="With render, the badge becomes a link, as the first one of each column does, or a button, as the second does. Only then does it answer the pointer and the keyboard."
       isFlush>
       <div className={`grow ${threeCells}`}>
         {badgeLooks.map((look, index) => (
@@ -26,7 +26,7 @@ export const BadgeLink = function BadgeLink() {
                 variant={look.key}
                 // The badge puts its text into the link it renders.
                 // eslint-disable-next-line jsx-a11y/anchor-has-content
-                render={<a href="#link" />}>
+                render={<a href="#in-use" />}>
                 Open drafts
               </Badge>
               <Badge
@@ -39,12 +39,12 @@ export const BadgeLink = function BadgeLink() {
             <h3 className="mt-8 text-heading text-ink">{look.name}</h3>
             <div className="mt-1 flex">
               <CopyButton
-                code='render={<a href="#link" />}'
+                code={`variant="${look.key}"`}
                 align="start"
                 isWrapping
               />
             </div>
-            <p className="mt-4 text-body text-pretty text-muted-ink">
+            <p className="mt-4 text-reading text-pretty text-muted-ink">
               {look.key === "outline" &&
                 `Under the pointer, a field of the ink at ${measures.washes.quiet} percent fills the line.`}
               {look.key === "soft" &&

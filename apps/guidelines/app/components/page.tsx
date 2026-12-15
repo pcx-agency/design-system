@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { PartNames } from "../../components/components-names";
 import { ComponentsOpening } from "../../components/components-opening";
 import { PageFrame } from "../../components/page-frame";
 import { metadataFor } from "../../components/page-metadata";
@@ -11,6 +12,7 @@ export const metadata: Metadata = metadataFor("/components");
 
 const links = [
   { id: "parts", name: "Parts" },
+  { id: "names", name: "Names of the parts" },
   { id: "status-colors", name: "Status colors" },
 ];
 
@@ -20,6 +22,7 @@ const ComponentsPage = function ComponentsPage() {
       <ComponentsOpening />
       <Band />
       <PartsList />
+      <PartNames />
       <StatusColors />
     </PageFrame>
   );

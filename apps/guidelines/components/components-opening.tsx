@@ -2,16 +2,16 @@ import { Fragment } from "react";
 
 import { buttonColors } from "./button-data";
 import { ComponentsFigure } from "./components-figure";
-import { Highlight, Opening } from "./opening";
-import { countOf, parts, partsPlanned } from "./parts";
+import { Highlight, Opening, OpeningFigure } from "./opening";
+import { countOf, parts } from "./parts";
 
 const facts = [
-  { term: "Built", detail: countOf(parts.length) },
-  { term: "Planned", detail: countOf(partsPlanned) },
-  { term: "To build", detail: countOf(partsPlanned - parts.length) },
+  { term: "Parts", detail: countOf(parts.length) },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: countOf(buttonColors.length) },
+  { term: "Themes", detail: "Dark and light" },
+  { term: "Icons", detail: "Lucide" },
 ];
 
 export const ComponentsOpening = function ComponentsOpening() {
@@ -20,17 +20,17 @@ export const ComponentsOpening = function ComponentsOpening() {
       title="Components"
       lead={
         <Fragment>
-          {countOf(parts.length)} of {countOf(partsPlanned)} parts are built.
-          Each one starts from ShadCN, and takes its colors, its type and its
-          corners from <Highlight>the tokens</Highlight>.
+          The design system holds {countOf(parts.length).toLowerCase()} parts.
+          All but the Marker start from ShadCN, and every one takes its colors,
+          its type and its corners from <Highlight>the tokens</Highlight>.
         </Fragment>
       }
       facts={facts}
       figure={
         // The figure draws its own caption: the code of the color it shows.
-        <figure className="col-start-2 flex flex-col items-center justify-center border-t border-l border-line max-tablet:border-l-0">
+        <OpeningFigure isFlush>
           <ComponentsFigure />
-        </figure>
+        </OpeningFigure>
       }
     />
   );

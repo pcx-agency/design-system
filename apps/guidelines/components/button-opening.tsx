@@ -8,6 +8,7 @@ import { inWords } from "./opening-facts";
 const heights = buttonSizes.map((size) => size.height);
 
 const facts = [
+  { term: "Parts", detail: "One" },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   {
@@ -15,7 +16,6 @@ const facts = [
     detail: `${Math.min(...heights)} to ${Math.max(...heights)}px`,
   },
   { term: "Colors", detail: inWords(buttonColors.length) },
-  { term: "Looks", detail: inWords(buttonLooks.length) },
   { term: "Sizes", detail: inWords(buttonSizes.length) },
 ];
 
@@ -26,9 +26,10 @@ export const ButtonOpening = function ButtonOpening() {
       lead={
         <Fragment>
           An action, in {inWords(buttonLooks.length).toLowerCase()} looks and{" "}
-          {inWords(buttonColors.length).toLowerCase()} colors. It starts from
-          ShadCN, and takes its colors, its type and its corners from{" "}
-          <Highlight>the tokens</Highlight>.
+          <Highlight>
+            {inWords(buttonColors.length).toLowerCase()} colors
+          </Highlight>
+          .
         </Fragment>
       }
       facts={facts}

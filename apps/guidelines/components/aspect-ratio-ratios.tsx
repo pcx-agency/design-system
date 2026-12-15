@@ -5,8 +5,8 @@ import { Section } from "./section";
 
 // The four ratios. First as shapes: one row of pictures, each with a share of the row that
 // matches its ratio, so all four come out at one height and the width alone shows the ratio.
-// The row is a picture of the list under it, so a screen reader passes it by, and the names on
-// the pictures show only where the narrowest picture has room for its name. Then the list: the
+// The row is a picture of the list under it, so a screen reader passes it by, and the numbers on
+// the pictures show only where the narrowest picture has room for them. Then the list: the
 // numbers of each ratio in thick digits, its name, what it suits and its code.
 export const AspectRatioRatios = function AspectRatioRatios() {
   return (
@@ -20,8 +20,8 @@ export const AspectRatioRatios = function AspectRatioRatios() {
         {ratioKinds.map((kind) => (
           <div key={kind.key} className={`min-w-0 ${ratioShares[kind.key]}`}>
             <RatioPicture kind={kind.key} color="deep-tech-purple">
-              <span className="text-heading max-narrow:hidden">
-                {kind.name}
+              <span className="text-heading numeral max-phone:hidden">
+                {ratioNumbers(kind.key)}
               </span>
             </RatioPicture>
           </div>

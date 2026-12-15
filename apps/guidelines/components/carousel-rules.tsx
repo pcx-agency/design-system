@@ -3,11 +3,10 @@ import { measuresForCarousel as measures } from "@pcx.agency/design-system/measu
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the carousel already follows. The owner sets the rules.
+// The rules of the carousel, in words.
 export const RulesForCarousel = function RulesForCarousel() {
   const rules = [
-    "The carousel stands on `embla-carousel-react`, version 8.6.0, which only the file of the part names, so a change of package stays there. The package brings no style sheet: its look comes from the classes of the design system alone.",
+    "The carousel stands on `embla-carousel-react`, version 8.6.0, which only the file of the part names, so a change of package stays there. The package brings no stylesheet: its look comes from the classes of the design system alone.",
     "A slide holds words a person can skip, never the only way to a thing. Every project in a slide also stands in a page of its own.",
     `Two slides stand ${measures.gap} pixels apart, and ${measures.room} pixels stand between the slides and the row of buttons under them. The caller sets the width of a slide with a class, a plain fraction such as half, because each slide holds the room between slides.`,
     `The buttons are the ghost look of the Button in the ink, ${measures.button} pixels tall and wide. They stand where the caller puts them inside the carousel, never outside its box, so a narrow window never scrolls sideways.`,

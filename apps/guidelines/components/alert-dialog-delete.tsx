@@ -64,7 +64,7 @@ export const AlertDialogDelete = function AlertDialogDelete() {
     <Section
       id="deleting"
       title="Deleting"
-      text="A button that deletes is Digital Pink, and it stands in an alert dialog, which asks first. Three buttons take part, each in its own look.">
+      text="Three buttons take part in a deletion, each in its own look.">
       <ul className="dash-between">
         {deleteRows.map((row) => (
           <Row

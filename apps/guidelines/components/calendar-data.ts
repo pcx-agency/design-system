@@ -77,7 +77,7 @@ export const designWeeks: CalendarRange = {
 export const firstMonth = planDay("June", 1);
 export const lastMonth = dueDayOf(storyProjects.city.due);
 
-// The days the studio is closed: Sunday and Saturday.
+// The days the team takes off: Sunday and Saturday.
 export const weekend: CalendarMatcher = { dayOfWeek: [0, 6] };
 
 // The days a due day can't move to: the days before today, and the weekends.
@@ -164,7 +164,7 @@ export const calendarLimits: readonly CalendarLimit[] = [
     key: "days",
     name: "Days that can't be chosen",
     description:
-      "The weekends and the days before today are half as strong and take no press, because the studio never delivers a page on them.",
+      "The weekends and the days before today are half as strong and take no press, because the team never delivers a page on them.",
     code: "disabled",
   },
   {
@@ -215,7 +215,7 @@ export const calendarStates: readonly CalendarState[] = [
     key: "hover",
     name: "Hover",
     description: `Under the pointer a day takes the wash of the ink at ${wash} percent, as a ghost button does.`,
-    code: "hover:bg-ink/10",
+    code: "hover:bg-ink/quiet",
   },
   {
     key: "focus",
@@ -239,7 +239,7 @@ export const calendarStates: readonly CalendarState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "A day that can't be chosen is half as strong and takes no press. Here the studio is closed on the weekend.",
+      "A day that can't be chosen is half as strong and takes no press. Here the team takes the weekend off.",
     code: "data-disabled",
   },
 ];

@@ -17,7 +17,7 @@ import {
 } from "./calendar-data";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
 import { Section } from "./section";
 
 const [first, ...others] = projectDueDays;
@@ -33,7 +33,7 @@ export const CalendarInUse = function CalendarInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The plan of a team, with the due day of each project. A date picker moves the first one, and only to a day the studio is open."
+      text="The plan of a team, with the due day of each project. A date picker moves the first one, and only to a day the team works."
       head={
         <Readout label={planWords.readout} className="mt-7">
           {change}
@@ -47,10 +47,7 @@ export const CalendarInUse = function CalendarInUse() {
       <ScreenList>
         {first ? (
           <ScreenRow>
-            <span className="grid min-w-0 gap-1">
-              <span className="text-body text-ink">{first.name}</span>
-              <span className="text-small text-muted-ink">{first.type}</span>
-            </span>
+            <RowWords name={first.name} detail={first.type} />
             <DatePicker
               size="small"
               label={planWords.label}
@@ -70,10 +67,7 @@ export const CalendarInUse = function CalendarInUse() {
         ) : null}
         {others.map((project) => (
           <ScreenRow key={project.name}>
-            <span className="grid min-w-0 gap-1">
-              <span className="text-body text-ink">{project.name}</span>
-              <span className="text-small text-muted-ink">{project.type}</span>
-            </span>
+            <RowWords name={project.name} detail={project.type} />
             <span className="text-small text-ink tabular-nums">
               {dateInWords(project.due)}
             </span>

@@ -7,14 +7,13 @@ import { Section } from "./section";
 // The version of the package the calendar is drawn with, which the tests of the part pin.
 const packageVersion = "10.0.2";
 
-// The measures come from the data beside the parts, so a size is never typed twice. Only rules
-// the calendar and the date picker already follow. The owner sets the rules.
+// The rules of the calendar, in words.
 export const CalendarRules = function CalendarRules() {
   const { day, tile, between, week, width, today, wash } = measures;
   const rules = [
-    `The calendar is drawn by the package \`react-day-picker\` ${packageVersion}, inside the part. Its own style sheet is never loaded, so the look is the classes of the design system alone.`,
+    `The calendar is drawn by the package \`react-day-picker\` ${packageVersion}, inside the part. Its own stylesheet is never loaded, so the look is the classes of the design system alone.`,
     `A day is a real button, drawn as a tile of ${tile} pixels, with ${between} pixels between two days, so two chosen days never touch. It takes a press in ${day} pixels, and ${inWords(week).toLowerCase()} days with the room around them make ${width} pixels, which fits a phone.`,
-    `Today is a line of ${today.line} pixels under its number, never a fill. A chosen day is filled in Electric Blue.`,
+    `Today is a line of ${today.line} pixels under its number, never a fill, so it is never taken for a chosen day. A chosen day is filled in Electric Blue.`,
     `The days between the ends of a range share a wash of the ink at ${wash} percent, as one bar in each week. A bar that ends at the edge of its week ends in the corner of a control.`,
     "Nothing is said by color alone: a screen reader hears each day with its full date, and with the words today and selected where they hold.",
     "The left and right arrow keys move a day, and the up and down arrow keys a week. With Shift, the left and right arrow keys move a month, and the up and down arrow keys a year.",

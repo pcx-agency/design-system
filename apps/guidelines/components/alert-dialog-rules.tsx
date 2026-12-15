@@ -3,8 +3,7 @@ import { alertDialogMeasures as measures } from "@pcx.agency/design-system/measu
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the alert dialog already follows, with the numbers read from its measures. The
-// owner sets the rules.
+// The rules of the alert dialog, in words.
 const rules = [
   "A button that deletes is Digital Pink, and it stands in an alert dialog, which asks first. The action is the filled look, last in the footer.",
   "The alert dialog has the surface of the Dialog: the solid ground with the strong line, on a flat scrim, as wide as the window less " +

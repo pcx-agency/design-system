@@ -13,7 +13,7 @@ import { useState } from "react";
 import { alertPages, alertScreen, statusButtonColors } from "./alert-data";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
 import { Section } from "./section";
 
 // The pages of the sample website in the tool, with the warning above the list it speaks about:
@@ -52,10 +52,7 @@ export const AlertInUse = function AlertInUse() {
       <ScreenList>
         {alertPages.map((page) => (
           <ScreenRow key={page.name}>
-            <div className="min-w-0">
-              <p className="text-body font-semi-bold text-ink">{page.name}</p>
-              <p className="text-small text-muted-ink">{page.path}</p>
-            </div>
+            <RowWords name={page.name} detail={page.path} />
             <div className="flex shrink-0 items-center gap-4">
               <Badge
                 color={page.isDescribed ? "ink" : "innovation-yellow"}

@@ -86,17 +86,17 @@ export const AlertActions = function AlertActions() {
             <AlertDescription>{alertOnTwoButtons.words.text}</AlertDescription>
             <AlertAction>
               <Button
-                color={statusButtonColors[alertOnTwoButtons.status]}
-                size="small"
-                onClick={() => setChosen(alertOnTwoButtons.result)}>
-                {alertOnTwoButtons.action}
-              </Button>
-              <Button
                 variant="ghost"
                 color="ink"
                 size="small"
                 onClick={() => setChosen(alertOnTwoButtons.laterResult)}>
                 {alertOnTwoButtons.second}
+              </Button>
+              <Button
+                color={statusButtonColors[alertOnTwoButtons.status]}
+                size="small"
+                onClick={() => setChosen(alertOnTwoButtons.result)}>
+                {alertOnTwoButtons.action}
               </Button>
             </AlertAction>
           </Alert>

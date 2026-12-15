@@ -103,7 +103,7 @@
     },
     {
       "file": "apps/guidelines/components/card-kinds.tsx",
-      "match": "<AspectRatio ratio={16 / 9} className=\"rounded-control-in-1\">",
+      "match": "<AspectRatio ratio={16 / 9} className=\"-mx-6 -mt-6 w-auto\">",
       "kind": "aspect ratio",
       "reason": "The two whole numbers of an aspect ratio."
     },

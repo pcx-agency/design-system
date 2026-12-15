@@ -14,9 +14,9 @@ import { Band } from "../../../components/section";
 export const metadata: Metadata = metadataFor("/components/avatar");
 
 const links = [
+  { id: "colors", name: "Colors" },
   { id: "sizes", name: "Sizes" },
   { id: "shapes", name: "Shapes" },
-  { id: "colors", name: "Colors" },
   { id: "group", name: "Group" },
   { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
@@ -27,9 +27,9 @@ const AvatarPage = function AvatarPage() {
     <PageFrame current="/components" links={links}>
       <AvatarOpening />
       <Band />
+      <AvatarColors />
       <AvatarSizes />
       <AvatarShapes />
-      <AvatarColors />
       <AvatarGroups />
       <AvatarInUse />
       <AvatarRules />

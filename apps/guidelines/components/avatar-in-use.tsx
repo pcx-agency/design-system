@@ -9,7 +9,7 @@ import { PersonAvatar } from "./avatar-person";
 import { storyProjects } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
 import { Section } from "./section";
 
 // The words on the button of each row. Its name starts with them and adds whose role it is, so a
@@ -48,14 +48,7 @@ export const AvatarInUse = function AvatarInUse() {
               <PersonAvatar person={person} isNamed={false}>
                 {person.isActive ? <AvatarBadge /> : null}
               </PersonAvatar>
-              <span className="grid min-w-0">
-                <span className="text-body leading-5 text-ink">
-                  {person.name}
-                </span>
-                <span className="text-small text-muted-ink">
-                  {person.presence}
-                </span>
-              </span>
+              <RowWords name={person.name} detail={person.presence} />
             </div>
             <Button
               variant="ghost"
