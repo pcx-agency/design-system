@@ -70,6 +70,8 @@ The components live in the package, in `packages/design-system/source/components
 - A page imports a component by its file, such as `@pcx.agency/design-system/components/button`.
 - The numbers a page shows about a part live beside the part, in `source/components/<part>-measures.ts`, and a test holds the part's classes to them.
 - The test `tests/parts.test.ts` holds the house rules for every component file: no gradient, no glow, no shadow, no typed color, no typed font and no icon library outside `icons.tsx`.
+- The test `apps/guidelines/tests/source/looks.test.ts` holds the website to the same rules. Every value a class of the website types in square brackets stands, with its reason, in `apps/guidelines/tests/source/values-apart.ts`, as the package records its own. No style or stylesheet writes out a size or names a color such as red, and no drawing names a family outside the tokens.
+- The theme takes out what Tailwind gives by default and the brand doesn't use: its weights, its sizes of text, and its white and black. A class such as `text-sm` or `bg-white` draws nothing, and the test of the website fails on it.
 - Each part has its page at `apps/guidelines/app/components/<part>/page.tsx`, with its pieces in `apps/guidelines/components/<part>-*.tsx`, and is named in `apps/guidelines/components/parts.ts`, which the Components page reads.
 
 ## Code block and code theme
