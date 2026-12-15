@@ -3,12 +3,16 @@ import type { NextConfig } from "next";
 const isProduction = process.env.NODE_ENV === "production";
 
 // What a page may load: everything comes from the website itself. Next writes its own scripts
-// and styles into the page, so those may stand inline: a nonce would make every page dynamic, and
-// the website takes no input from a visitor. The development server also evaluates
-// code and talks over a socket, so the policy is set on a built website only.
+// and styles into each page, so those may stand inline. A nonce would make every page render on
+// request, and the hashes of those scripts change with each page and each build, so the pages
+// stay static, and the website takes no input from a visitor. An inline handler, such as an
+// onclick attribute, never runs: no page has one, and it is the usual way an injected tag runs
+// code. The development server also evaluates code and talks over a socket, so the policy is
+// set on a built website only.
 const contentPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
+  "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
