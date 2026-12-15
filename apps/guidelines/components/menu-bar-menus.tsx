@@ -1,5 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { Fragment } from "react";
+
+import { inlineLink } from "./inline-link";
 import { menuExamples } from "./menu-bar-data";
 import { editMenu, fileMenu, helpMenu } from "./menu-bar-rows";
 import { MenuBarShown } from "./menu-bar-shown";
@@ -7,8 +11,8 @@ import { Row } from "./row";
 import { Section } from "./section";
 
 // The bar and its three menus, each row holding one of them open under its trigger, as the
-// Menu page shows its panels. Every row shows the same bar with another menu open, and each
-// picture stands in the middle of its room. Each trigger opens its menu for real.
+// Menu page shows its panels. Every row shows the same bar with another menu open, at one
+// place. Each trigger opens its menu for real.
 export const MenuBarMenus = function MenuBarMenus() {
   const menus = [fileMenu(), editMenu(), helpMenu()];
 
@@ -16,7 +20,16 @@ export const MenuBarMenus = function MenuBarMenus() {
     <Section
       id="menus"
       title="Menus"
-      text="Each word of the bar opens a menu of rows, with their keys at the end and a line where the rows part. Press a word to open its menu.">
+      text={
+        <Fragment>
+          Each word of the bar opens a{" "}
+          <Link href="/components/menu" className={inlineLink}>
+            Menu
+          </Link>
+          , with its rows, keys, groups, checks, dots and inner menus. Press a
+          word to open its menu.
+        </Fragment>
+      }>
       <ul className="dash-between">
         {menuExamples.map((example) => (
           <Row

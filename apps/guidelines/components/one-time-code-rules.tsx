@@ -5,7 +5,7 @@ import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the one-time code already follows. The owner sets the rules.
+// The rules of the one time code, in words.
 export const OneTimeCodeRules = function OneTimeCodeRules() {
   const { height, separator, lineContrast, touch } = measures;
   // The letters of a character, which a phone reads to decide whether to zoom the page.
@@ -19,7 +19,7 @@ export const OneTimeCodeRules = function OneTimeCodeRules() {
     `At rest the line is Slate, the color of quiet lines, and it reaches ${inWords(lineContrast).toLowerCase()} to one against the ground in both themes, as the line of every field does.`,
     "An error turns the line to the ink of an error, read from `aria-invalid` and `data-invalid` alike.",
     "Its focus is the outline of the Button. It stands around the whole code while any character has the focus, and never moves from one character to the next.",
-    "The character with the focus shows the caret on a quiet field of the focus color.",
+    "The character with the focus shows the caret on a quiet field of the focus color, so a person sees which character takes the next digit.",
     "A disabled code is half as strong and takes no press.",
     "The characters are one stop in the tab order. The left and right arrow keys move between them, and with Control or Command they jump to the first character and to the next empty one.",
     "Home and the up arrow key go to the first character. End and the down arrow key go to the next empty one.",

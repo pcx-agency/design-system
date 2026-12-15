@@ -88,7 +88,7 @@ export const statesForPagination: readonly StateForPagination[] = [
     name: "Hover",
     description:
       "Under the pointer a wash of the ink stands behind the number that a press would open.",
-    code: "hover:bg-(color:--button-ink)/10",
+    code: "hover:bg-(color:--button-ink)/quiet",
   },
   {
     key: "current",

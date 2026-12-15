@@ -13,7 +13,7 @@ import { inWords } from "./opening-facts";
 import { projectStory, storyCounts } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { TypeChoices } from "./select-choices";
 import { typeProjects, typeItems } from "./select-data";
@@ -51,12 +51,7 @@ export const SelectInUse = function SelectInUse() {
         <ScreenList>
           {typeProjects.map((project) => (
             <ScreenRow key={project.name} gap={8} isWideEnd>
-              <div className="grid min-w-0 gap-1">
-                <p className="text-body text-ink">{project.name}</p>
-                <p className="text-small text-pretty text-muted-ink">
-                  {project.detail}
-                </p>
-              </div>
+              <RowWords name={project.name} detail={project.detail} />
               <div className="w-56 shrink-0 max-narrow:w-full">
                 <Select
                   name={`type-${project.type}`}

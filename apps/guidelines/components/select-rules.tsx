@@ -3,8 +3,7 @@ import { selectMeasures as measures } from "@pcx.agency/design-system/measures/s
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the select already follows, with the numbers read from its measures. The owner
-// sets the rules.
+// The rules of the select, in words.
 const rules = [
   "The keyboard, the type-ahead and the screen reader come from Base UI.",
   "A long list on a phone, or a form that must work before scripts load, takes the Native select instead.",
@@ -21,6 +20,7 @@ const rules = [
   "A disabled select is half as strong and takes no press.",
   `The panel opens in ${measures.motion} milliseconds. With reduced motion it only appears.`,
   "Outside a Field, the select takes a `SelectLabel` or an `aria-label`. Inside a Field, the Field names it. The `SelectLabel` is not a native label, so a press on it moves the focus to the trigger and opens nothing.",
+  "Up to five choices that a person should see at once are a Radio group instead, because a Select hides them until it opens.",
 ];
 
 export const SelectRules = function SelectRules() {

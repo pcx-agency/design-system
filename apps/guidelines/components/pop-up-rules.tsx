@@ -3,8 +3,7 @@ import { popUpMeasures as measures } from "@pcx.agency/design-system/measures/po
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the pop-up already follows, with the numbers read from its measures. The owner
-// sets the rules.
+// The rules of the pop up, in words.
 const rules = [
   `The panel is the panel of the Menu: a hairline in the strong line, the ground at ${measures.wash} percent with a blur of ${measures.blur} pixels, and no shadow.`,
   `It is ${measures.width} pixels wide, with ${measures.padding} pixels of padding and ${measures.gap} pixels between its blocks. Its words wrap inside it.`,

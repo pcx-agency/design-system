@@ -1,7 +1,6 @@
 import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
 
 import { markerColorList } from "./marker-data";
-import { inWords } from "./opening-facts";
 import { Row } from "./row";
 import { Section } from "./section";
 
@@ -13,7 +12,7 @@ export const MarkerColors = function MarkerColors() {
     <Section
       id="colors"
       title="Colors"
-      text={`The four brand colors and Slate. Each color draws the line from its ink and the wash from its fill, at the strong strength. ${inWords(markerColorList.length)} colors in all.`}>
+      text={`A marker comes in the four brand colors and in Slate. Each color draws the line from its ink and the wash from its fill, at the strong strength.`}>
       <ul className="dash-between">
         {markerColorList.map((color) => (
           <Row

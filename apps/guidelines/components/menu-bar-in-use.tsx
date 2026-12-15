@@ -21,7 +21,7 @@ import { editMenu, fileMenu, helpMenu } from "./menu-bar-rows";
 import { projectStory } from "./project-story";
 import { Readouts } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 type Sorting = (typeof sortings)[number];
@@ -47,7 +47,7 @@ export const MenuBarInUse = function MenuBarInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The projects of a studio, with a menu bar over the list. Choose a row of a menu and the action is read out, or change how the list shows."
+      text="The projects of a team, with a menu bar over the list. Choose a row of a menu and the action is read out, or change how the list shows."
       head={
         <Readouts
           className="mt-7"
@@ -107,12 +107,7 @@ export const MenuBarInUse = function MenuBarInUse() {
       <ScreenList isLive>
         {projects.map((project) => (
           <ScreenRow key={project.name}>
-            <span className="grid gap-1">
-              <span className="text-body text-ink">{project.name}</span>
-              <span className="text-small text-muted-ink">
-                Led by {project.lead}
-              </span>
-            </span>
+            <RowWords name={project.name} detail={`Led by ${project.lead}`} />
             {isDueShown ? (
               <span className="text-small text-muted-ink tabular-nums">
                 Due {project.due}

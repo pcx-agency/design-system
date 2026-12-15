@@ -1,11 +1,10 @@
 // What the Menu bar pages say about the menu bar. The classes live with the part, and every
 // number comes from its measures. The words are those of the sample project: the menus of the
-// tool a studio keeps its projects in. The rows are the rows of the Menu, so the Menu page and
+// tool a team keeps its projects in. The rows are the rows of the Menu, so the Menu page and
 // the Context menu page show the same parts.
 
 import { menuBarMeasures as measures } from "@pcx.agency/design-system/measures/menu-bar";
 
-import { dotsDescription } from "./board-choices-data";
 import { inWords } from "./opening-facts";
 import { storyCounts, storyProjects } from "./project-story";
 
@@ -38,44 +37,31 @@ export const editLast: BarRow = {
 // The menu of where to go for answers.
 export const helpRows: readonly BarRow[] = [
   { name: "Read the guide", keys: "⌘/", keysNamed: "Meta+/" },
-  { name: "Contact the studio" },
+  { name: "Contact the team" },
 ];
 
-// The rows of the File menu around its inner menu, the one before it and the one after.
-export const innerRows = {
-  first: "Open project",
-  last: "Archive project",
-};
-
-// The classes of a panel, as whole classes so Tailwind finds them. A panel of the bar is 192
+// The classes of a panel, as whole classes so Tailwind finds them. A panel of the bar is 224
 // pixels wide, and on a phone 160, so the panel of the third trigger fits a column of 264.
-export const narrowPanel = "w-48 max-phone:w-40 max-phone:min-w-0";
+export const narrowPanel = "w-56 max-phone:w-40 max-phone:min-w-0";
 
 // The size of each picture, as whole classes. A bar is 40 pixels tall, a panel stands 8 under
 // it, a row is 40, a line with its room is nine, a label is 32, and a panel adds 10 of padding
-// and line. A box is as wide as what stands in it, so the bar and its open menu stand in the
-// middle of their room: the panel, or the start of its trigger and the panel. The second
-// trigger of a bar starts 50 pixels in, and the third just past 100. A change to the measures
-// of the Menu or of the bar changes these.
+// and line. The bar, the File menu, the Edit menu and the Help menu stand in boxes of one width,
+// so the bar stays at one place from row to row and each panel opens under its own word. A change
+// to the measures of the Menu or of the bar changes these.
+const barWidth = "w-84 max-phone:w-66";
 export const boxes = {
-  // The bar alone, as wide as the box of its File menu, so the bars of a list line up.
-  bar: "h-10 w-48 max-phone:w-40",
+  // The bar alone.
+  bar: `h-10 ${barWidth}`,
   // The bar and the File menu: four rows, a line and 10 of padding.
-  file: "h-[228px] w-48 max-phone:w-40",
+  file: `h-[228px] ${barWidth}`,
   // The bar and the Edit menu: three rows and a line, under the second trigger.
-  edit: "h-[188px] w-61 max-phone:w-53",
+  edit: `h-[188px] ${barWidth}`,
   // The bar and the Help menu: two rows, under the third trigger.
-  help: "h-[138px] w-74 max-phone:w-66",
-  // The bar and a menu of two checks under a label.
-  checks: "h-[170px] w-48 max-phone:w-40",
-  // The bar and a menu of three dots under a label, under the second trigger, which starts
-  // near 60 pixels in.
-  dots: "h-[210px] w-63 max-phone:w-55",
-  // The bar, the File menu with three rows, and its inner panel beside it.
-  inner: "h-[178px] w-[388px] max-phone:w-[292px]",
+  help: `h-[138px] ${barWidth}`,
   // The figure: the bar and the File menu with its three first rows, so it stands on its
   // guides with room around it.
-  figure: "h-[178px] w-48 max-phone:w-40",
+  figure: "h-[178px] w-56 max-phone:w-40",
 } as const;
 
 export type BarExample = {
@@ -116,45 +102,6 @@ export const menuExamples: readonly BarExample[] = [
   },
 ];
 
-// The two rows of the choices.
-export const choiceExamples: readonly BarExample[] = [
-  {
-    key: "checks",
-    name: "Checks",
-    description:
-      "A row with a check turns one thing on or off. The menu stays open while a person changes it, so several rows change in one visit.",
-    code: "MenuCheck",
-    box: boxes.checks,
-  },
-  {
-    key: "dots",
-    name: "Dots",
-    description: dotsDescription,
-    code: "MenuRadioItem",
-    box: boxes.dots,
-  },
-];
-
-// The two rows of the inner menu.
-export const innerExamples: readonly BarExample[] = [
-  {
-    key: "closed",
-    name: "Closed",
-    description:
-      "A row with a chevron at its end holds a second panel. The pointer at rest on it, or the right arrow key, opens that panel.",
-    code: "MenuInnerTrigger",
-    box: boxes.inner,
-  },
-  {
-    key: "open",
-    name: "Open",
-    description:
-      "The second panel opens at the side of its row, level with it, and its row keeps a wash of the ink. The left arrow key closes it and returns to the row.",
-    code: "MenuInnerContent",
-    box: boxes.inner,
-  },
-];
-
 export type BarState = {
   key: "rest" | "hover" | "open" | "focus" | "disabled";
   name: string;
@@ -175,7 +122,7 @@ export const barStates: readonly BarState[] = [
     key: "hover",
     name: "Hover",
     description: `Under the pointer a trigger takes a wash of the ink at ${measures.wash} percent. Once a menu is open, the pointer on another trigger opens that menu at once.`,
-    code: `hover:bg-ink/${measures.wash}`,
+    code: "hover:bg-ink/quiet",
   },
   {
     key: "open",

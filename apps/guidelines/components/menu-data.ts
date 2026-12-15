@@ -67,15 +67,11 @@ export const menuLooks: readonly (MenuExample & { key: ButtonLook["key"] })[] =
     name: look.name,
     code: `render={<Button variant="${look.key}" />}`,
     description: {
-      default:
-        "For the one menu of a view that holds its main actions, such as the actions of the project a person has open.",
-      secondary:
-        "For a menu that stands beside the main action, on a soft fill of its own color.",
-      outline:
-        "For a quiet menu inside a line, such as the menu at the end of a row of a list.",
-      ghost:
-        "For a menu in a bar of other actions, with a soft fill only under the pointer and while it is open.",
-      link: "For a menu in a line of words, which reads as a link until a person opens it.",
+      default: "The main menu of a view, where the eye starts",
+      secondary: "A menu that stands beside the main action",
+      outline: "A menu at the end of a row of a list",
+      ghost: "A menu in a bar of actions or tools",
+      link: "A menu that opens from a line of words",
     }[look.key],
   }));
 
@@ -92,7 +88,7 @@ export const menuSections: readonly MenuExample[] = [
     key: "icons",
     name: "Icons and keys",
     description:
-      "An icon before the words shows the kind of action at a glance, in the muted ink. The keys of a row stand at its end, in the code type.",
+      "An icon before the words shows the kind of action at a glance, in the muted ink. The keys of a row stand at its end, as Keys.",
     code: "MenuShortcut",
   },
 ];

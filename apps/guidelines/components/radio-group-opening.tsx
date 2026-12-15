@@ -10,22 +10,22 @@ import { projectStory } from "./project-story";
 import { radioGroupColors, radioGroupStates } from "./radio-group-data";
 
 const facts = [
+  { term: "Parts", detail: "Two" },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: inWords(radioGroupColors.length) },
   { term: "Circle", detail: `${measures.circle}px` },
   { term: "States", detail: inWords(radioGroupStates.length) },
-  { term: "Touch", detail: `${measures.touch}px` },
 ];
 
 export const RadioGroupOpening = function RadioGroupOpening() {
   return (
     <Opening
       title="Radio group"
-      lead="One choice out of a few. The group lays its circles in a column, or in a row, and gives them its color. A circle has no label of its own."
+      lead="A set of circles for one choice out of a few. The group lays its circles in a column, or in a row, and gives them its color. A circle has no label of its own."
       facts={facts}
       figure={
-        <PartFigure caption="The circles on their guides, enlarged" isTight>
+        <PartFigure caption="Off and chosen, enlarged" isTight>
           <span className="grid h-24 w-48 place-items-center">
             <RadioGroup
               orientation="horizontal"

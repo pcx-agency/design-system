@@ -6,7 +6,7 @@ import {
 } from "@pcx.agency/design-system/components/pagination";
 import type { ReactNode } from "react";
 
-import { focusHeld } from "./focus-held";
+import { focusHeld, quietWash } from "./focus-held";
 import { statesForPagination } from "./pagination-data";
 import { sampleAddress, stayOnPage } from "./sample-link";
 import { StatesSection } from "./states-section";
@@ -21,7 +21,7 @@ const controls: Record<string, ReactNode> = {
   ),
   // The wash of the ink under the pointer, held on, so the row shows it without a pointer.
   hover: (
-    <PaginationLink href={address} className="bg-(color:--button-ink)/10">
+    <PaginationLink href={address} className={quietWash}>
       4
     </PaginationLink>
   ),

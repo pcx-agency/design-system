@@ -27,10 +27,10 @@ export const SelectOpening = function SelectOpening() {
   return (
     <Opening
       title="Select"
-      lead="A field that picks one value, or many, from a list. It looks like an input, and its panel is the panel of the menu."
+      lead="A field that picks one value, or many, from a list. It has the look of the Input, and its panel is the panel of the Menu."
       facts={facts}
       figure={
-        <PartFigure caption="The select on its guides">
+        <PartFigure caption="A project type, chosen">
           <div className="w-64 max-w-full">
             <Select items={typeItems} defaultValue={typeValue}>
               <SelectTrigger aria-label={projectStory.type.label}>

@@ -24,7 +24,7 @@ export const OneTimeCodeOpening = function OneTimeCodeOpening() {
       lead="A field for the short code that arrives by email or by message. Each character is its own box, and a code that is pasted, or offered by a phone, fills them all at once."
       facts={facts}
       figure={
-        <PartFigure caption="The one-time code on its guides">
+        <PartFigure caption="A code of six digits, half typed">
           <CodeSample
             defaultValue={confirmation.cutOff}
             focusAt={confirmation.cutOff.length}

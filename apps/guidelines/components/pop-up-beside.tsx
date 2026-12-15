@@ -7,6 +7,7 @@ import {
 } from "@pcx.agency/design-system/components/pop-up";
 import type { PopUpContentProps } from "@pcx.agency/design-system/components/pop-up";
 
+import { quietWash } from "./focus-held";
 import { LayerBeside } from "./layer-beside";
 import { stayInPlace } from "./layer-held";
 import { popUpWords } from "./pop-up-data";
@@ -35,7 +36,7 @@ const alignBoxes: Record<Align, string> = {
 };
 
 // The wash an outline button keeps while its panel is open, held on while the picture stands.
-const triggerOpen = "bg-(color:--button-ink)/10";
+const triggerOpen = quietWash;
 
 type PropsForPopUpBeside = {
   side?: Side;

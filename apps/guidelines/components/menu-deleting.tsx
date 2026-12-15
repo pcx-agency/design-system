@@ -13,7 +13,6 @@ import {
 import {
   MenuItem,
   MenuSeparator,
-  MenuShortcut,
 } from "@pcx.agency/design-system/components/menu";
 import { Fragment, useState } from "react";
 import type { ReactNode } from "react";
@@ -25,6 +24,7 @@ import {
   deletingRows,
   menuDeleting as example,
 } from "./menu-data";
+import { MenuKeys } from "./menu-keys";
 import { MenuShown } from "./menu-shown";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
@@ -78,9 +78,7 @@ export const MenuDeleting = function MenuDeleting() {
                     onClick={() => setLast(row.name)}>
                     {icons[row.key]}
                     {row.name}
-                    {"keys" in row ? (
-                      <MenuShortcut>{row.keys}</MenuShortcut>
-                    ) : null}
+                    {"keys" in row ? <MenuKeys keys={row.keys} /> : null}
                   </MenuItem>
                 ))}
                 <MenuSeparator />
@@ -90,7 +88,7 @@ export const MenuDeleting = function MenuDeleting() {
                   onClick={() => setIsAsking(true)}>
                   <ExampleIconTrash />
                   {deletingLast.name}
-                  <MenuShortcut>{deletingLast.keys}</MenuShortcut>
+                  <MenuKeys keys={deletingLast.keys} />
                 </MenuItem>
               </Fragment>
             )}

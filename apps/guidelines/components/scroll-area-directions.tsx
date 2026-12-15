@@ -21,7 +21,7 @@ import {
 import type { DirectionForScroll } from "./scroll-area-data";
 import { Section } from "./section";
 
-// The projects of the studio on one line that is wider than its window: a picture in a brand
+// The projects of the team on one line that is wider than its window: a picture in a brand
 // color for each, with its type, its name in thick type and the day it is due on it. The edge of
 // the window cuts the next picture in the room before its words, at either width, so a field of
 // color says there is more and no word is cut.
@@ -32,6 +32,7 @@ const Strip = function Strip() {
         <li key={project.name} className="h-40 w-60 rounded-control">
           <Cover
             color={coverColorAt(index)}
+            hasLine={false}
             className="flex flex-col justify-between p-6">
             <span className="text-small">{project.type}</span>
             <span className="grid">
@@ -87,13 +88,13 @@ const ChangesTable = function ChangesTable() {
 // above the words of a row, and its columns put the end edge in the room after a column.
 const specimens: Record<DirectionForScroll["key"], ReactNode> = {
   vertical: (
-    <AreaForScroll label="Changes to the project" className="h-91 w-full">
+    <AreaForScroll label="Changes to the project" className="h-92 w-full">
       <ChangesForScroll changes={changesForScroll} />
     </AreaForScroll>
   ),
   horizontal: (
     <AreaForScroll
-      label="Projects of the studio"
+      label="Projects of the team"
       orientation="horizontal"
       className="w-full">
       <Strip />

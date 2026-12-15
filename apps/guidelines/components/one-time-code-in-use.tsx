@@ -14,7 +14,7 @@ import type { FormEvent } from "react";
 import { confirmation } from "./one-time-code-data";
 import { Readouts } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { StatusMessage } from "./status-message";
 
@@ -33,7 +33,7 @@ const mistakes = {
   wrong: "The code is not the one we sent. Check it and try again.",
 } as const;
 
-// The screen of the sample tool that confirms the address of the studio. The code is typed or
+// The screen of the sample tool that confirms the address of the team. The code is typed or
 // pasted, and what stands in it so far is read out. Confirm checks it, and says under the code
 // what is wrong, in its own words: the form leaves out the browser's check, whose bubble would
 // stop a short code before Confirm can say so. The part stands outside a Field here, with a
@@ -69,20 +69,7 @@ export const OneTimeCodeInUse = function OneTimeCodeInUse() {
     <Section
       id="in-use"
       title="In use"
-      text={`The screen that confirms the address of the studio. The code of this example is ${value}: type it, or paste it, and the read-out follows each digit.`}
-      head={
-        <Readouts
-          className="mt-7"
-          items={[
-            {
-              label: "Code so far",
-              value: code === "" ? readoutWords.none : code,
-              isSilent: true,
-            },
-            { label: "Last result", value: result },
-          ]}
-        />
-      }>
+      text={`The screen that confirms the address of the team. The code of this example is ${value}: type it, or paste it, and the read-out follows each digit.`}>
       <form onSubmit={confirm} noValidate>
         <ScreenHead
           title="Confirm the address"
@@ -130,12 +117,11 @@ export const OneTimeCodeInUse = function OneTimeCodeInUse() {
             </div>
           </li>
           <ScreenRow>
-            <div className="grid gap-1">
-              <p className="text-body text-ink">The message did not arrive</p>
-              <p className="text-small text-muted-ink">
-                A new code replaces the old one, so use only the latest message.
-              </p>
-            </div>
+            <RowWords
+              name="The message did not arrive"
+              isSentence
+              detail="A new code replaces the old one, so use only the latest message."
+            />
             <Button
               type="button"
               variant="outline"
@@ -147,6 +133,18 @@ export const OneTimeCodeInUse = function OneTimeCodeInUse() {
           </ScreenRow>
         </ScreenList>
       </form>
+      <Readouts
+        layout="beside"
+        className="mt-10"
+        items={[
+          {
+            label: "Code so far",
+            value: code === "" ? readoutWords.none : code,
+            isSilent: true,
+          },
+          { label: "Last result", value: result },
+        ]}
+      />
     </Section>
   );
 };

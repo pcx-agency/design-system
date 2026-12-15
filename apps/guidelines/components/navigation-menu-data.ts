@@ -141,7 +141,7 @@ export const navigationMenuStates: readonly NavigationMenuState[] = [
     key: "hover",
     name: "Hover",
     description: `A wash of the ink at ${measures.wash} percent under the pointer. After ${measures.delay} milliseconds the panel opens under the trigger.`,
-    code: `hover:bg-ink/${measures.wash}`,
+    code: "hover:bg-ink/quiet",
   },
   {
     key: "open",

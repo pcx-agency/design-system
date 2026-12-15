@@ -55,14 +55,20 @@ const specimens: Record<MarkerForm, ReactNode> = {
   ),
 };
 
-// The three forms, one row for each, then the phrase, which keeps a mark of punctuation beside
-// its marker.
+// The forms of the Marker: one for each kind of type, then the phrase, which keeps a mark of
+// punctuation beside its marker.
+export const markerFormNames = [
+  ...markerForms.map((form) => form.name),
+  "Phrase",
+];
+
+// The forms, one row for each.
 export const MarkerForms = function MarkerForms() {
   return (
     <Section
       id="forms"
       title="Forms"
-      text={`${inWords(markerForms.length)} forms, one for each kind of type. The room of each is a share of the size of the type, so a marker grows with its words.`}>
+      text={`${inWords(markerFormNames.length)} forms: one for each kind of type, and the phrase, which keeps a mark of punctuation beside the marker. The room of each is a share of the size of the type, so a marker grows with its words.`}>
       <ul className="dash-between">
         {markerForms.map((form) => (
           <Row

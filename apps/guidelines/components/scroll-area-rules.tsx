@@ -3,8 +3,7 @@ import { measuresForScroll as measures } from "@pcx.agency/design-system/measure
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the scroll area already follows. The owner sets the rules.
+// The rules of the scroll area, in words.
 export const RulesForScroll = function RulesForScroll() {
   const { bar, thumb, motion, room } = measures;
   const rules = [

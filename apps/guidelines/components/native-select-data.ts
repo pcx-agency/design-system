@@ -50,7 +50,8 @@ export type NativeSetting = {
 export const nativeSettings: readonly NativeSetting[] = [
   {
     label: projectStory.type.label,
-    description: "What the team builds for the client, on the web or a phone.",
+    description:
+      "What the team builds for the client: a website or a web application.",
     value: "website",
   },
   {

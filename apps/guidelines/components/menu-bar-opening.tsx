@@ -19,7 +19,7 @@ const facts = [
   { term: "Motion", detail: `${motion}ms` },
 ];
 
-// The figure holds the bar of the studio's tool with its File menu open under its first
+// The figure holds the bar of the team's tool with its File menu open under its first
 // trigger, alone in the middle of its guides. The menu shows its three first rows, so the
 // figure stands on its four points with room around it. The bar is live and opens the same menus.
 export const MenuBarOpening = function MenuBarOpening() {

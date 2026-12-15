@@ -25,7 +25,7 @@ export const MultiLineInputOpening = function MultiLineInputOpening() {
       lead="A field for more than one line of text. It has the look of the input, starts at a few lines and grows with what a person writes."
       facts={facts}
       figure={
-        <PartFigure caption="The multi-line input on its guides">
+        <PartFigure caption="An empty brief, ready to grow">
           <div className="w-64 max-phone:w-52">
             <MultiLineInput
               aria-label={projectStory.brief.label}

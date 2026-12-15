@@ -25,7 +25,7 @@ export const ProgressOpening = function ProgressOpening() {
       lead="A line that shows how far a task has come, or that it is still under way when no one knows how far. The value stands beside it in words."
       facts={facts}
       figure={
-        <PartFigure caption="The progress on its guides">
+        <PartFigure caption="A file at sixty percent">
           <div className="w-64 max-phone:w-52">
             <Progress value={shownValue}>
               <ProgressLabel>{uploads[0]?.name}</ProgressLabel>

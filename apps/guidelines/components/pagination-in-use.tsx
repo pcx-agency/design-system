@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import { Button } from "@pcx.agency/design-system/components/button";
 import { useState } from "react";
 
@@ -11,7 +12,7 @@ import {
 import { Run } from "./pagination-run";
 import { storyCounts } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 const total = Math.ceil(projectsForPagination.length / sizeForPagination);
@@ -43,11 +44,8 @@ export const PaginationInUse = function PaginationInUse() {
       <ScreenList>
         {shown.map((project) => (
           <ScreenRow key={project.name} gap={4}>
-            <span className="grid gap-1">
-              <span className="text-body text-ink">{project.name}</span>
-              <span className="text-small text-muted-ink">{project.owner}</span>
-            </span>
-            <span className="text-small text-muted-ink">{project.state}</span>
+            <RowWords name={project.name} detail={project.owner} />
+            <Badge point>{project.state}</Badge>
           </ScreenRow>
         ))}
       </ScreenList>

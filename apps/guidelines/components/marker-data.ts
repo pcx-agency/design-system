@@ -11,7 +11,7 @@ import { pagesIn, projectStates, storyProjects } from "./project-story";
 export type MarkerColorEntry = {
   key: MarkerColor;
   name: string;
-  note: string;
+  note?: string;
   // The project of the story that the example of the color names.
   project: (typeof storyProjects)[keyof typeof storyProjects];
 };
@@ -22,25 +22,22 @@ export const markerColorList: readonly MarkerColorEntry[] = [
   {
     key: "deep-tech-purple",
     name: "Deep Tech Purple",
-    note: "Its ink draws the line and the wash. A wash of its fill would read grey.",
+    note: "Its ink draws the line and the wash. A wash of its fill would read gray.",
     project: storyProjects.studio,
   },
   {
     key: "electric-blue",
     name: "Electric Blue",
-    note: "Its ink draws the line, and its fill draws the wash.",
     project: storyProjects.coffee,
   },
   {
     key: "digital-pink",
     name: "Digital Pink",
-    note: "Its ink draws the line, and its fill draws the wash.",
     project: storyProjects.clinic,
   },
   {
     key: "innovation-yellow",
     name: "Innovation Yellow",
-    note: "Its ink draws the line, and its fill draws the wash.",
     project: storyProjects.travel,
   },
   {

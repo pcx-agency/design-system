@@ -172,7 +172,7 @@ export const directionsForScroll: readonly DirectionForScroll[] = [
     key: "horizontal",
     name: "Horizontal",
     description:
-      "The content scrolls left and right, with a bar along the bottom edge. It suits a strip that must stay on one line, such as the projects of the studio, whose words never wrap.",
+      "The content scrolls left and right, with a bar along the bottom edge. It suits a strip that must stay on one line, such as the projects of the team, whose words never wrap.",
     code: 'orientation="horizontal"',
   },
   {

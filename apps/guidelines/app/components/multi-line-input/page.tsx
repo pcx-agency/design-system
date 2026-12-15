@@ -13,7 +13,7 @@ export const metadata: Metadata = metadataFor("/components/multi-line-input");
 
 const links = [
   { id: "grows", name: "How it grows" },
-  { id: "statuses", name: "Statuses" },
+  { id: "states", name: "States and statuses" },
   { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
 ];
