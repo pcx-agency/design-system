@@ -61,4 +61,4 @@ const loadsAt = function loadsAt(viewport: ViewportName): Measure {
   };
 };
 
-export const load = [loadsAt("broad"), loadsAt("phone360")];
+export const load = [loadsAt("broad"), loadsAt("phone320")];

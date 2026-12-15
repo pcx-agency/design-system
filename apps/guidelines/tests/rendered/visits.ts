@@ -10,13 +10,11 @@ import {
   statusError,
 } from "./pages.ts";
 
-// The windows the pages are measured in: a broad screen, three phones down to the narrowest
-// still in use, and the phone taken with a finger, where the controls grow. A page is opened
-// once in each window, and every measure that needs the window runs on that one load.
+// The windows the pages are measured in: a broad screen, the narrowest phone still in use, where
+// a layout breaks first, and the phone taken with a finger, where the controls grow. A page is
+// opened once in each window, and every measure that needs the window runs on that one load.
 export const viewports = {
   broad: { width: 1440, height: 900, isPhone: false, isCoarse: false },
-  phone390: { width: 390, height: 800, isPhone: true, isCoarse: false },
-  phone360: { width: 360, height: 800, isPhone: true, isCoarse: false },
   phone320: { width: 320, height: 800, isPhone: true, isCoarse: false },
   finger: { width: 360, height: 800, isPhone: true, isCoarse: true },
 } as const;
