@@ -63,7 +63,7 @@ export const DrawerInUse = function DrawerInUse() {
                     }
                     onClick={() => setAction(entry.name)}>
                     <span>{entry.name}</span>
-                    <span className="font-normal min-w-0 truncate text-small text-muted-ink max-phone:hidden">
+                    <span className="min-w-0 truncate text-small text-muted-ink max-phone:hidden">
                       {entry.hint}
                     </span>
                   </DrawerClose>

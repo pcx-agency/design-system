@@ -24,6 +24,7 @@ import {
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { Row } from "./row";
+import { RowWords, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 type SnapPoint = NonNullable<DrawerProps["snapPoint"]>;
@@ -103,23 +104,18 @@ const SnapDrawer = function SnapDrawer({
         {shown.length === 0 ? (
           <p className="text-body text-pretty text-muted-ink">{words.empty}</p>
         ) : null}
-        <ul className="dash-between">
+        <ScreenList hasLineAbove={false}>
           {shown.map((project) => (
-            <li
-              key={project.name}
-              className="flex items-center justify-between gap-6 py-3 first:pt-0 last:pb-0">
-              <div className="min-w-0">
-                <p className="text-body text-ink">{project.name}</p>
-                <p className="text-small text-muted-ink">{project.detail}</p>
-              </div>
+            <ScreenRow key={project.name}>
+              <RowWords name={project.name} detail={project.detail} />
               <DrawerClose
                 render={<Button size="small" variant="outline" color="ink" />}
                 aria-label={`${words.open} ${project.name}`}>
                 {words.open}
               </DrawerClose>
-            </li>
+            </ScreenRow>
           ))}
-        </ul>
+        </ScreenList>
         <DrawerFooter>
           <DrawerClose render={<Button variant="ghost" color="ink" />}>
             {words.close}

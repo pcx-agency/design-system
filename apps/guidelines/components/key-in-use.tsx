@@ -7,10 +7,10 @@ import { platformWords, shortcutWords, shortcuts } from "./key-data";
 import type { Platform } from "./key-data";
 import { ShortcutKeys } from "./key-shortcut";
 import { Readout } from "./readout";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
-// The shortcuts of the studio's tool as a list, each with its keys at the end of its row. A
+// The shortcuts of the team's tool as a list, each with its keys at the end of its row. A
 // button switches the keys between a Mac keyboard and a Windows keyboard: the signs of a Mac
 // become words, and each sign carries its name for a screen reader. The keyboard shown is read
 // out beside the list.
@@ -40,12 +40,7 @@ export const KeyInUse = function KeyInUse() {
       <ScreenList>
         {shortcuts.map((shortcut) => (
           <ScreenRow key={shortcut.id}>
-            <span className="grid min-w-0 gap-1">
-              <span className="text-body text-ink">{shortcut.name}</span>
-              <span className="text-small text-muted-ink">
-                {shortcut.detail}
-              </span>
-            </span>
+            <RowWords name={shortcut.name} detail={shortcut.detail} />
             <ShortcutKeys
               shortcut={shortcut}
               platform={platform}

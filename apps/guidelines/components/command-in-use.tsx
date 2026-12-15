@@ -21,7 +21,7 @@ import {
 } from "./command-data";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
 import { Section } from "./section";
 
 // The projects of the team in the sample tool, with one search for every action at the head of
@@ -47,19 +47,14 @@ export const InUseForCommand = function InUseForCommand() {
       }>
       <ScreenHead title={inUseWords.title} text={inUseWords.line}>
         <Button size="small" onClick={() => setIsOpen(true)}>
-          <IconSearch />
+          <IconSearch data-icon="inline-start" />
           {inUseWords.button}
         </Button>
       </ScreenHead>
       <ScreenList>
         {projectRows.map((project) => (
           <ScreenRow key={project.name}>
-            <span className="grid min-w-0 gap-1">
-              <span className="text-body text-ink">{project.name}</span>
-              <span className="text-small text-muted-ink">
-                {project.detail}
-              </span>
-            </span>
+            <RowWords name={project.name} detail={project.detail} />
             <Button
               variant="ghost"
               color="ink"

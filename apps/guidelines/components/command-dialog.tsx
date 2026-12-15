@@ -24,7 +24,7 @@ import { Section } from "./section";
 // The command in its dialog, which the button opens, and Control or Command with K from
 // anywhere on the page. The part binds no key: this example binds that one itself, on the
 // window, once the page runs in the browser, and lets it go when the section leaves the page.
-// The action run last is read out beside it.
+// The action run last is read out under it.
 export const InDialogForCommand = function InDialogForCommand() {
   const [isOpen, setIsOpen] = useState(false);
   const [last, setLast] = useState<string>(readoutWords.none);
@@ -49,22 +49,20 @@ export const InDialogForCommand = function InDialogForCommand() {
       id="in-a-dialog"
       title="In a dialog"
       text="The command sits in a dialog that a button or a key opens. It starts fresh each time, and it closes once an action runs."
-      head={
-        <Readout label={dialogWords.readout} className="mt-7">
-          {last}
-        </Readout>
-      }
       isCentered>
-      <div className="flex flex-col items-center gap-4 text-center">
+      <div className="flex w-full max-w-96 flex-col items-center gap-4 text-center">
         <Button
           onClick={() => setIsOpen(true)}
           aria-keyshortcuts={dialogWords.keysNamed}>
-          <IconSearch />
+          <IconSearch data-icon="inline-start" />
           {dialogWords.button}
         </Button>
         <p className="max-w-[26em] text-body text-pretty text-muted-ink">
           {dialogWords.line}
         </p>
+        <Readout label={dialogWords.readout} className="mt-4 w-full text-start">
+          {last}
+        </Readout>
       </div>
       <DialogForCommand
         open={isOpen}

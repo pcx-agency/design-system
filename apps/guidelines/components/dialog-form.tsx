@@ -26,7 +26,7 @@ import type { WebsitePage } from "./dialog-data";
 import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The pages of the website of the project, as a screen, with the button that adds a page at
@@ -96,16 +96,14 @@ export const DialogForm = function DialogForm() {
           </DialogContent>
         </Dialog>
       </ScreenHead>
-      <ul className="dash-between dash-top" aria-live="polite">
+      <ScreenList isLive>
         {pages.map((page) => (
-          <li
-            key={page.name}
-            className="flex items-center justify-between gap-6 py-4">
+          <ScreenRow key={page.name} align="baseline">
             <p className="min-w-0 truncate text-body text-ink">{page.name}</p>
             <p className="shrink-0 text-small text-muted-ink">{page.edited}</p>
-          </li>
+          </ScreenRow>
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

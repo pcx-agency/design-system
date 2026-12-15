@@ -20,7 +20,7 @@ import {
   historyWords,
 } from "./dialog-data";
 import type { HistoryEntry } from "./dialog-data";
-import { ScreenHead } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 type PropsForChange = { entry: HistoryEntry };
@@ -29,13 +29,10 @@ type PropsForChange = { entry: HistoryEntry };
 // on the middle line of the two. It reads the same on the screen and in the dialog.
 const Change = function Change({ entry }: PropsForChange) {
   return (
-    <li className="flex items-center justify-between gap-6 py-3">
-      <div className="min-w-0">
-        <p className="text-body text-ink">{entry.change}</p>
-        <p className="text-small text-muted-ink">{entry.person}</p>
-      </div>
+    <ScreenRow align="baseline">
+      <RowWords name={entry.change} detail={entry.person} />
       <span className="shrink-0 text-small text-muted-ink">{entry.date}</span>
-    </li>
+    </ScreenRow>
   );
 };
 
@@ -70,11 +67,11 @@ export const DialogScroll = function DialogScroll() {
                   aria-label={group.month}
                   className="not-first:mt-6">
                   <h3 className="pb-1 label">{group.month}</h3>
-                  <ul className="dash-between">
+                  <ScreenList hasLineAbove={false}>
                     {group.entries.map((entry) => (
                       <Change key={entry.change} entry={entry} />
                     ))}
-                  </ul>
+                  </ScreenList>
                 </section>
               ))}
             </DialogBody>
@@ -84,11 +81,11 @@ export const DialogScroll = function DialogScroll() {
           </DialogContent>
         </Dialog>
       </ScreenHead>
-      <ul className="dash-between dash-top">
+      <ScreenList>
         {historyEntries.slice(0, historyShown).map((entry) => (
           <Change key={entry.change} entry={entry} />
         ))}
-      </ul>
+      </ScreenList>
     </Section>
   );
 };

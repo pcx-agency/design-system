@@ -18,7 +18,7 @@ import {
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
 import { Section } from "./section";
 
 // The tasks of the team in the sample tool, each with the combo box of its project at the end
@@ -53,12 +53,7 @@ export const ComboBoxInUse = function ComboBoxInUse() {
         <ScreenList>
           {studioTasks.map((task, index) => (
             <ScreenRow key={task.name} gap={8} isWideEnd>
-              <div className="grid min-w-0 gap-1">
-                <p className="text-body text-ink">{task.name}</p>
-                <p className="text-small text-pretty text-muted-ink">
-                  {task.detail}
-                </p>
-              </div>
+              <RowWords name={task.name} detail={task.detail} />
               <div className="w-64 shrink-0 max-narrow:w-full">
                 <Field
                   label={`${projectWords.label} of the task: ${task.name}`}

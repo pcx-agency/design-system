@@ -136,12 +136,12 @@ export const parts = [
   {
     id: "item",
     name: "Item",
-    note: "A row for one thing: a mark, its words and an action.",
+    note: "A row for one thing: an icon, its words and an action.",
   },
   {
     id: "key",
     name: "Key",
-    note: "A key of the keyboard, to show a shortcut in words.",
+    note: "A key of the keyboard, to show a shortcut in a sentence, a hint or a menu.",
   },
   {
     id: "label",

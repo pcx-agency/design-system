@@ -9,6 +9,7 @@ import {
 import type { HintContentProps } from "@pcx.agency/design-system/components/hint";
 import { IconCheck } from "@pcx.agency/design-system/components/icons";
 
+import { quietWash } from "./focus-held";
 import { hintWords } from "./hint-data";
 import { LayerBeside } from "./layer-beside";
 import { stayInPlace } from "./layer-held";
@@ -27,7 +28,7 @@ const boxes: Partial<Record<Side, string>> = {
 };
 
 // The wash a button keeps while the pointer rests on it, held on while the picture stands.
-const triggerOpen = "bg-(color:--button-ink)/10";
+const triggerOpen = quietWash;
 
 type PropsForHintBeside = {
   side: Side;

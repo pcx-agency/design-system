@@ -95,7 +95,7 @@ export const manyStart: readonly Choice[] = [
 ];
 
 export type StateRow = {
-  key: "rest" | "hover" | "focus" | "open" | "disabled";
+  key: "rest" | "focus" | "open" | "disabled";
   name: string;
   description: string;
   code: string;
@@ -111,13 +111,6 @@ export const comboBoxStates: readonly StateRow[] = [
     code: "data-placeholder",
   },
   {
-    key: "hover",
-    name: "Hover",
-    description:
-      "The row under the pointer or the arrow keys takes a solid field of Electric Blue, and its words and its check turn to the letters of that field.",
-    code: "data-highlighted",
-  },
-  {
     key: "focus",
     name: "Focus",
     description:
@@ -128,8 +121,8 @@ export const comboBoxStates: readonly StateRow[] = [
     key: "open",
     name: "Open",
     description:
-      "Typing, a press or the arrow down key opens the panel under the field, as wide as it.",
-    code: "data-popup-open",
+      "Typing, a press or the arrow down key opens the panel under the field, as wide as it. The row under the pointer or the arrow keys takes a solid field of Electric Blue.",
+    code: "data-popup-open data-highlighted",
   },
   {
     key: "disabled",
@@ -140,7 +133,7 @@ export const comboBoxStates: readonly StateRow[] = [
   },
 ];
 
-// The row the picture of the hover state holds under the pointer.
+// The row the picture of the open panel holds highlighted.
 export const hoverValue = "coffee";
 
 export type StatusRowWords = {

@@ -18,7 +18,7 @@ import {
 import { LayerHeld, stayInPlace } from "./layer-held";
 import { rowPointed } from "./menu-shown";
 
-export type PictureKind = "open" | "hover" | "groups" | "nothing";
+export type PictureKind = "open" | "groups" | "nothing";
 
 // The height of each box: the label of the field, 20, and 8 under it, the field, 40, then 8,
 // and the panel. The panel of the six projects is its two lines, 8 of padding and six rows of
@@ -28,13 +28,12 @@ export type PictureKind = "open" | "hover" | "groups" | "nothing";
 // heights. Each is written in full, so Tailwind finds it.
 const heights: Record<PictureKind, string> = {
   open: "h-[326px]",
-  hover: "h-[326px]",
   groups: "h-[360px]",
   nothing: "h-[126px]",
 };
 
-// The row held under the pointer in the picture of the hover state: the Electric Blue field of
-// a highlighted row, which the combo box shares with the Menu, held on without a pointer.
+// The row held highlighted in the picture of the open panel: the Electric Blue field of a
+// highlighted row, which the combo box shares with the Menu, held on without a pointer.
 const rowHeld = { [hoverValue]: rowPointed };
 
 type PropsForComboBoxHeld = { kind: PictureKind };
@@ -85,7 +84,7 @@ export const ComboBoxHeld = function ComboBoxHeld({
                 anchor={() => inputOf(container)}
                 collisionAvoidance={stayInPlace}
                 className="max-h-none"
-                rowClasses={kind === "hover" ? rowHeld : {}}
+                rowClasses={kind === "open" ? rowHeld : {}}
               />
             )}
           </ComboBox>

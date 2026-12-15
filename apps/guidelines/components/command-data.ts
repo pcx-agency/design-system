@@ -7,7 +7,9 @@ import type {
   ActionForCommand,
   ActionGroupForCommand,
 } from "@pcx.agency/design-system/components/command";
+import { createElement } from "react";
 
+import { ShortcutAsKeys } from "./menu-keys";
 import { projectStory, storyProjects, typeName } from "./project-story";
 import { actionIcons } from "./story-marks";
 
@@ -29,6 +31,11 @@ export const actionsFrom = function actionsFrom(
 ): ActionForCommand[] {
   return words.map((action) => ({
     ...action,
+    // The keys are written as glyphs, such as "⌘O", and shown as Key parts, as in the Menu.
+    shortcut:
+      typeof action.shortcut === "string"
+        ? createElement(ShortcutAsKeys, { keys: action.shortcut })
+        : action.shortcut,
     run: () => onRun(action.label),
   }));
 };
@@ -194,7 +201,7 @@ export const dialogActions: readonly WordsForAction[] = marked([
 ]);
 
 export type ContentForCommand = {
-  key: "groups" | "icons" | "keys" | "disabled";
+  key: "groups" | "icons" | "keys";
   name: string;
   description: string;
   code: string;
@@ -204,7 +211,7 @@ export type ContentForCommand = {
 export const contentsForCommand: readonly ContentForCommand[] = [
   {
     key: "groups",
-    name: "Groups",
+    name: "Named groups",
     description:
       "Actions that belong together stand under a label, and a line parts two groups. A group with no match leaves the list, and its line goes with it.",
     code: "GroupForCommand",
@@ -213,7 +220,7 @@ export const contentsForCommand: readonly ContentForCommand[] = [
     key: "icons",
     name: "Icons",
     description:
-      "An icon at the start of each row says its action at one look, and the words of all rows start on one line. Keys may still close the row.",
+      "An icon at the start of each row says its action at one look, and the words of all rows start on one line. Keys may still stand at the end of the row.",
     code: "icon",
   },
   {
@@ -222,13 +229,6 @@ export const contentsForCommand: readonly ContentForCommand[] = [
     description:
       "A row may show the keys that run its action elsewhere in the tool, at its end. The command only shows them, and the row names them for a screen reader.",
     code: "ShortcutForCommand",
-  },
-  {
-    key: "disabled",
-    name: "Disabled row",
-    description:
-      "An action that can't run now stays in the list, half as strong, so a person still finds it. A press or Enter on its row does nothing.",
-    code: "isDisabled",
   },
 ];
 

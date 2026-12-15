@@ -53,7 +53,7 @@ const details = [
 // words. The form does not leave the page: the name it saved is read out beside it.
 export const InputInUse = function InputInUse() {
   const identity = useId();
-  const [saved, setSaved] = useState<string>(readoutWords.notYet);
+  const [saved, setSaved] = useState<string>(readoutWords.never);
 
   const save = function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

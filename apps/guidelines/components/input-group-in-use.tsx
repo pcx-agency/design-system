@@ -17,7 +17,7 @@ import { teamProjects } from "./input-group-data";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // A search bar over a list of projects. The icon says what the field is for, and a button
@@ -88,12 +88,10 @@ export const InputGroupInUse = function InputGroupInUse() {
       <ScreenList>
         {shown.map((project) => (
           <ScreenRow key={project.name}>
-            <span className="grid min-w-0 gap-1">
-              <span className="text-body text-ink">{project.name}</span>
-              <span className="text-small text-muted-ink">
-                {`${project.lead}, ${project.state.toLowerCase()}`}
-              </span>
-            </span>
+            <RowWords
+              name={project.name}
+              detail={`${project.lead}, ${project.state.toLowerCase()}`}
+            />
             <span className="shrink-0 text-small text-muted-ink tabular-nums">
               {`Updated ${project.updated}`}
             </span>

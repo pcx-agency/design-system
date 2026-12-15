@@ -46,7 +46,7 @@ export const LayoutsForField = function LayoutsForField() {
     <Section
       id="layouts"
       title="Layouts"
-      text="Where the control stands against its label.">
+      text="The control stands under its label, at its start, or at the end of its row. The kind of control sets which: a field to type in, a check box or a radio, or a switch.">
       <ul className="dash-between">
         {layoutsForField.map((layout) => (
           <Row

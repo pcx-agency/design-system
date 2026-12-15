@@ -3,8 +3,7 @@ import { itemMeasures as measures } from "@pcx.agency/design-system/measures/ite
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the item already follows. The owner sets the rules.
+// The rules of the item, in words.
 export const ItemRules = function ItemRules() {
   const { row, lines, media, wash, reach, lineRoom, touch, actions } = measures;
   const rules = [
@@ -20,7 +19,7 @@ export const ItemRules = function ItemRules() {
     `A link in the name makes the whole row pressable. Under the pointer its box takes the ink at ${wash} percent and reaches ${reach} pixels past the row, ${lineRoom} pixels clear of the dashed lines.`,
     "Under the pointer the wash fades in, and with reduced motion it only appears.",
     "Tab moves to the link of each row, then to each control at its end. Enter follows a link, and Enter or Space presses a button. A row with no link takes no focus.",
-    "Its focus outline is the outline of the Button, around the whole row and not around the name.",
+    "Its focus outline is the outline of the Button, around the whole row and not around the name, because a press anywhere in the row follows the link.",
     `The box is always taller than the ${touch} pixels of a touch target. Buttons and switches at the end stand above it and stay pressable on their own.`,
   ];
 

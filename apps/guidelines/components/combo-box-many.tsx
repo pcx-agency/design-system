@@ -17,7 +17,7 @@ import { readoutWords } from "./readout-words";
 import { Section } from "./section";
 
 // The projects a weekly report sums up, chosen in one field: a chip for each project, then the
-// input that finds the next. The projects chosen are read out beside it, so the read-out says
+// input that finds the next. The projects chosen are read out under it, so the read-out says
 // what a press or a key did to the chips.
 export const ComboBoxMany = function ComboBoxMany() {
   const [chosen, setChosen] = useState<Choice[]>([...manyStart]);
@@ -28,11 +28,6 @@ export const ComboBoxMany = function ComboBoxMany() {
       id="many"
       title="Many"
       text="With several choices, each one is a chip in the field, with a button that removes it. The field grows down with its chips."
-      head={
-        <Readout label={manyWords.readout} className="mt-7">
-          {names === "" ? readoutWords.none : names}
-        </Readout>
-      }
       isCentered>
       <div className="w-full max-w-96">
         <Field label={manyWords.label} description={manyWords.description}>
@@ -52,6 +47,9 @@ export const ComboBoxMany = function ComboBoxMany() {
             <ProjectPanel empty={manyWords.empty} />
           </ComboBox>
         </Field>
+        <Readout label={manyWords.readout} className="mt-8">
+          {names === "" ? readoutWords.none : names}
+        </Readout>
       </div>
     </Section>
   );

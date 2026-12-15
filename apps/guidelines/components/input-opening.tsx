@@ -1,21 +1,16 @@
 import { Input } from "@pcx.agency/design-system/components/input";
 
-import {
-  inputMeasures,
-  inputStates,
-  inputStatuses,
-  inputTypes,
-} from "./input-data";
+import { inputMeasures, inputStatuses, inputTypes } from "./input-data";
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 
 const facts = [
+  { term: "Parts", detail: "One" },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Height", detail: `${inputMeasures.height}px` },
   { term: "Statuses", detail: inWords(inputStatuses.length) },
-  { term: "States", detail: inWords(inputStates.length) },
   { term: "Types", detail: inWords(inputTypes.length) },
 ];
 

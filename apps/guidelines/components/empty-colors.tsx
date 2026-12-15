@@ -31,13 +31,13 @@ const marks: Record<EmptyColor["key"], ReactNode> = {
 // the first place of the tool, a list a filter left empty, and a place that failed to load.
 // Electric Blue, the default, stands in every other place of the page, so it has no row here.
 // The main action of a place takes the color of its tile, so each place is one color. A second
-// action stays in the ink, in the outline look, as the second action of an Alert does.
+// action stays in the ink, in the ghost look, as the second action of an Alert does.
 export const EmptyColors = function EmptyColors() {
   return (
     <Section
       id="colors"
       title="Colors"
-      text="The tile takes the brand color of the role of the place, and the main action takes the color of the tile. Electric Blue is the default, for a search and for every other place on this page.">
+      text="The tile takes the brand color of the role of the place, and the main action takes the color of the tile. Electric Blue is the default, as for a search.">
       <ul className="dash-between">
         {emptyColors.map((place) => (
           <Row
@@ -52,7 +52,7 @@ export const EmptyColors = function EmptyColors() {
               <EmptyDescription>{place.text}</EmptyDescription>
               <EmptyContent>
                 {place.second === undefined ? null : (
-                  <Button variant="outline" color="ink" size="small">
+                  <Button variant="ghost" color="ink" size="small">
                     {place.second}
                   </Button>
                 )}

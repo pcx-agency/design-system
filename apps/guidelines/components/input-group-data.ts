@@ -68,7 +68,7 @@ export const inputGroupStatuses: readonly InputGroupRow[] = [
       "Any wrapper around the group takes data-status, and the line turns to the ink of a warning.",
     code: 'data-status="warning"',
     status: "warning",
-    message: "The old website of the studio still uses it.",
+    message: "The old website of the team still uses it.",
   },
   {
     key: "success",
@@ -78,6 +78,7 @@ export const inputGroupStatuses: readonly InputGroupRow[] = [
     code: 'data-status="success"',
     status: "success",
     message: "No other project of the team uses this address.",
+    value: "studio-website",
   },
 ];
 
@@ -105,13 +106,13 @@ export const teamProjects = [
     name: travel.name,
     lead: travel.lead,
     state: travel.state,
-    updated: "April 18",
+    updated: "April 28",
   },
   {
     name: recipe.name,
     lead: recipe.lead,
     state: recipe.state,
-    updated: "April 28",
+    updated: "April 18",
   },
   {
     name: city.name,

@@ -121,7 +121,7 @@ const close: Shortcut = {
   keys: ["Esc"],
 };
 
-// The shortcuts of the studio's tool, in the order of a day of work.
+// The shortcuts of the team's tool, in the order of a day of work.
 export const shortcuts: readonly Shortcut[] = [
   save,
   search,
