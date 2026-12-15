@@ -1,12 +1,12 @@
 name: Checks
 
 # An edit of a pull request's title or body runs only the quick text checks, in text.yml, so it
-# doesn't spend a full run of the project checks.
+# doesn't spend a full run of the project checks. A merge into main runs nothing: the run of each
+# pull request already tests its code joined with main, so a break between two merges shows in the
+# run of the next pull request.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-  push:
-    branches: [main]
 
 permissions:
   contents: read
