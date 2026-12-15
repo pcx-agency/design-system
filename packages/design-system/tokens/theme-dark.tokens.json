@@ -236,6 +236,42 @@
     "note-ink": {
       "$description": "The letters, the icon and the line of a note.",
       "$value": "{role.electric-blue-ink}"
+    },
+    "code-text": {
+      "$description": "Plain code: names, variables and anything the other code roles leave.",
+      "$value": "{slate.200}"
+    },
+    "code-comment": {
+      "$description": "A comment in code, the quietest of the code roles.",
+      "$value": "{slate.400}"
+    },
+    "code-punctuation": {
+      "$description": "Brackets, operators and other marks of punctuation in code.",
+      "$value": "{slate.300}"
+    },
+    "code-keyword": {
+      "$description": "A keyword in code, such as import, const or return.",
+      "$value": "{digital-pink.400}"
+    },
+    "code-string": {
+      "$description": "A string in code, such as a path or a class name in quotes.",
+      "$value": "{innovation-yellow.300}"
+    },
+    "code-function": {
+      "$description": "The name of a function or a method in code.",
+      "$value": "{electric-blue.400}"
+    },
+    "code-type": {
+      "$description": "A type, a class, or the tag of an element or a component in code.",
+      "$value": "{deep-tech-purple.300}"
+    },
+    "code-property": {
+      "$description": "A property, a key or an attribute in code.",
+      "$value": "{digital-pink.200}"
+    },
+    "code-constant": {
+      "$description": "A number, true, false or another fixed value in code.",
+      "$value": "{electric-blue.300}"
     }
   }
 }

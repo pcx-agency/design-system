@@ -109,6 +109,15 @@
   --color-warning-ink: var(--role-warning-ink);
   --color-success-ink: var(--role-success-ink);
   --color-note-ink: var(--role-note-ink);
+  --color-code-text: var(--role-code-text);
+  --color-code-comment: var(--role-code-comment);
+  --color-code-punctuation: var(--role-code-punctuation);
+  --color-code-keyword: var(--role-code-keyword);
+  --color-code-string: var(--role-code-string);
+  --color-code-function: var(--role-code-function);
+  --color-code-type: var(--role-code-type);
+  --color-code-property: var(--role-code-property);
+  --color-code-constant: var(--role-code-constant);
 }
 
 /* The roles of each theme. They stand in the theme layer, so a utility can set a role on the element that names the theme too. */
@@ -166,6 +175,15 @@
     --role-warning-ink: var(--color-innovation-yellow-300);
     --role-success-ink: var(--color-deep-tech-purple-400);
     --role-note-ink: var(--color-electric-blue-500);
+    --role-code-text: var(--color-slate-200);
+    --role-code-comment: var(--color-slate-400);
+    --role-code-punctuation: var(--color-slate-300);
+    --role-code-keyword: var(--color-digital-pink-400);
+    --role-code-string: var(--color-innovation-yellow-300);
+    --role-code-function: var(--color-electric-blue-400);
+    --role-code-type: var(--color-deep-tech-purple-300);
+    --role-code-property: var(--color-digital-pink-200);
+    --role-code-constant: var(--color-electric-blue-300);
   }
 
   [data-theme="light"] {
@@ -220,6 +238,15 @@
     --role-warning-ink: var(--color-innovation-yellow-800);
     --role-success-ink: var(--color-deep-tech-purple-700);
     --role-note-ink: var(--color-electric-blue-700);
+    --role-code-text: var(--color-slate-800);
+    --role-code-comment: var(--color-slate-600);
+    --role-code-punctuation: var(--color-slate-700);
+    --role-code-keyword: var(--color-digital-pink-700);
+    --role-code-string: var(--color-innovation-yellow-800);
+    --role-code-function: var(--color-electric-blue-700);
+    --role-code-type: var(--color-deep-tech-purple-600);
+    --role-code-property: var(--color-digital-pink-900);
+    --role-code-constant: var(--color-electric-blue-900);
   }
 }
 

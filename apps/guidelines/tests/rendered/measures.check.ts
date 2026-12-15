@@ -4,6 +4,7 @@ import type { Browser } from "playwright-core";
 
 import { unrecorded } from "./exceptions.ts";
 import { bar } from "./measures/bar.ts";
+import { heads } from "./measures/heads.ts";
 import { lines } from "./measures/lines.ts";
 import { load } from "./measures/load.ts";
 import { room } from "./measures/room.ts";
@@ -29,6 +30,7 @@ import type { Measure } from "./visits.ts";
 // all, because Node runs each file of checks in a process of its own, which shares nothing.
 const measures: readonly Measure[] = [
   bar,
+  ...heads,
   lines,
   ...load,
   room,

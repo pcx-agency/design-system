@@ -73,6 +73,27 @@ The components live in the package, in `packages/design-system/source/components
 - The test `tests/parts.test.ts` holds the house rules for every component file: no gradient, no glow, no shadow, no typed color, no typed font and no icon library outside `icons.tsx`.
 - Each part has its page at `apps/guidelines/app/components/<part>/page.tsx`, with its pieces in `apps/guidelines/components/<part>-*.tsx`, and is named in `apps/guidelines/components/parts.ts`, which the Components page reads.
 
+## Code block and code theme
+
+The Code block is ShadCN's code block, moved onto the design system. Its code takes the PCX code theme: nine pieces, such as a keyword or a string, each a role of the theme tokens from the brand colors and Slate. A test holds every piece to AA on the ground, and on the wash of a marked line, in both themes.
+
+- The roles are `code-text`, `code-comment`, `code-punctuation`, `code-keyword`, `code-string`, `code-function`, `code-type`, `code-property` and `code-constant`, in `tokens/theme-dark.tokens.json` and `tokens/theme-light.tokens.json`. Each is a utility too, such as `text-code-keyword`.
+- `source/code-theme.ts` names the pieces and the TextMate scopes each one colors. The generator writes the two editor themes from it, `generated/code-theme-dark.json` and `generated/code-theme-light.json`, in the color theme format of VS Code.
+- A server colors code with `highlightCode`, from `@pcx.agency/design-system/code-highlighter`, so a page never sends the highlighter. A client component reads `useCodeHighlight`, which loads the highlighter only when it runs. Both use Shiki.
+- Shiki reads the editor themes as they are: import `@pcx.agency/design-system/code-themes/dark` and `@pcx.agency/design-system/code-themes/light`, and pass both to `createHighlighter` in `themes`. Their names are "PCX Dark" and "PCX Light".
+- VS Code loads a color theme through an extension: a folder with a `package.json` whose `contributes.themes` names each file, with `uiTheme` set to `vs-dark` for the dark theme and to `vs` for the light one. The package ships the theme files, not the extension.
+- The shade of each piece in each theme, and its ratios, are in `@pcx.agency/design-system/color` as `color.code`, so a page shows them without measuring.
+- The header holds `TitleForCodeBlock` (with `file`, its folder stands quiet before the name of the file), then `LanguageForCodeBlock` and the copy button. The copy button is an icon button with a hint, and it turns to a check and the word "Copied".
+- For a terminal, `TitleForCodeBlock` takes `kind="terminal"`, and a line of a command takes `variant="command"`, which draws the prompt before it. A run that failed or passed sets `status` on the block to `error` or `success`: `ResultForCodeBlock` says so in the header with its mark, and the line that failed or passed takes `variant="error"` or `variant="success"`.
+
+## Rules for coding agents
+
+The rules a coding agent follows when it builds with the design system ship with the package, in `packages/design-system/source/rules.ts`. They are data, not a markdown file: each section has a name, one sentence that sums it up, and its rules.
+
+- In a project, an agent reads `node_modules/@pcx.agency/design-system/source/rules.ts`, so it holds the rules of the version the project installs.
+- A script imports them as `agentRules` from `@pcx.agency/design-system/rules`.
+- The Claude Code page of the website draws its rules from the same file, and a test in `apps/guidelines/tests/source/agent-rules.test.ts` holds the page to it. A rule changes in the file, never on the page.
+
 ## Accessibility
 
 Every pair of words and ground that the package allows reaches WCAG AA in the light and the dark theme, a focus outline can be seen on every ground, and a control that stands alone takes a touch target of 44 pixels on a touch screen. `packages/design-system/tests/contrast.test.ts` holds the contrast, and the rendered checks of the website hold the touch targets.

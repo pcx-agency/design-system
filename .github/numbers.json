@@ -18,6 +18,18 @@
       "reason": "A table that pairs a number with its words."
     },
     {
+      "file": "apps/guidelines/components/steps-on-line.tsx",
+      "match": "level?: 3 | 4;",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
+      "file": "apps/guidelines/components/steps-on-line.tsx",
+      "match": "level = 3,",
+      "kind": "heading level",
+      "reason": "A level of an HTML heading."
+    },
+    {
       "file": "apps/guidelines/components/accordion-items.tsx",
       "match": "headingLevel = 3,",
       "kind": "heading level",
@@ -898,6 +910,12 @@
       "match": "\"p-0.75\",",
       "kind": "with the line",
       "reason": "With the line of one pixel, this gap reaches an even distance, so the contents line up."
+    },
+    {
+      "file": "apps/guidelines/components/contributing-figures.tsx",
+      "match": "<div className=\"grid grid-cols-3 gap-x-10 max-tablet:grid-cols-1 max-tablet:gap-y-10\">",
+      "kind": "count",
+      "reason": "One column for each who of the figure: the team, the founder and everyone else."
     },
     {
       "file": "apps/guidelines/components/section.tsx",

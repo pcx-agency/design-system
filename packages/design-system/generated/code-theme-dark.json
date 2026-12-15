@@ -1,0 +1,140 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "PCX Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#020618",
+    "editor.foreground": "#e2e8f0",
+    "editorLineNumber.foreground": "#90a1b9",
+    "editorLineNumber.activeForeground": "#f8fafc",
+    "editor.lineHighlightBackground": "#0f172b",
+    "editor.selectionBackground": "#ff4fa340",
+    "editorCursor.foreground": "#1f8bff"
+  },
+  "tokenColors": [
+    {
+      "name": "Text",
+      "scope": [
+        "variable",
+        "variable.other",
+        "variable.parameter",
+        "meta.embedded"
+      ],
+      "settings": {
+        "foreground": "#e2e8f0"
+      }
+    },
+    {
+      "name": "Comment",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment",
+        "meta.diff.header",
+        "meta.separator"
+      ],
+      "settings": {
+        "foreground": "#90a1b9"
+      }
+    },
+    {
+      "name": "Punctuation",
+      "scope": [
+        "punctuation",
+        "keyword.operator",
+        "meta.brace",
+        "punctuation.definition.tag"
+      ],
+      "settings": {
+        "foreground": "#cad5e2"
+      }
+    },
+    {
+      "name": "Keyword",
+      "scope": [
+        "keyword",
+        "storage",
+        "storage.type",
+        "storage.modifier",
+        "keyword.control",
+        "keyword.operator.new",
+        "keyword.operator.expression",
+        "keyword.control.at-rule",
+        "markup.deleted"
+      ],
+      "settings": {
+        "foreground": "#ff4fa3"
+      }
+    },
+    {
+      "name": "String",
+      "scope": [
+        "string",
+        "string.quoted",
+        "string.template",
+        "punctuation.definition.string",
+        "markup.inline.raw"
+      ],
+      "settings": {
+        "foreground": "#ffd84d"
+      }
+    },
+    {
+      "name": "Function",
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "variable.function",
+        "entity.name.command",
+        "markup.inserted"
+      ],
+      "settings": {
+        "foreground": "#53abff"
+      }
+    },
+    {
+      "name": "Type",
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "entity.other.inherited-class",
+        "support.class",
+        "support.type",
+        "entity.name.tag",
+        "support.class.component",
+        "markup.heading",
+        "entity.name.section"
+      ],
+      "settings": {
+        "foreground": "#b4b8ff"
+      }
+    },
+    {
+      "name": "Property",
+      "scope": [
+        "entity.other.attribute-name",
+        "variable.other.property",
+        "variable.other.object.property",
+        "support.type.property-name",
+        "meta.object-literal.key",
+        "support.variable.property"
+      ],
+      "settings": {
+        "foreground": "#ffcde4"
+      }
+    },
+    {
+      "name": "Constant",
+      "scope": [
+        "constant",
+        "constant.numeric",
+        "constant.language",
+        "constant.character",
+        "support.constant",
+        "keyword.other.unit"
+      ],
+      "settings": {
+        "foreground": "#8fc9fe"
+      }
+    }
+  ]
+}
