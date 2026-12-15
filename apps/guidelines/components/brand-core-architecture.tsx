@@ -7,6 +7,8 @@ import {
 } from "@pcx.agency/design-system/components/marker";
 import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
+import { WideHead, WidePart } from "./section";
+
 // What stands under PCX, from the accepted brand architecture: the two services, the two
 // books, and the project with what belongs to it.
 const branches: {
@@ -109,14 +111,11 @@ export const CoreArchitecture = function CoreArchitecture() {
       id="architecture"
       className="rule"
       aria-labelledby="architecture-title">
-      <div className="px-frame-padding pt-14 pb-12 max-tablet:pt-10 max-tablet:pb-9">
-        <h2 id="architecture-title" className="text-title text-ink">
-          Brand architecture
-        </h2>
-        <p className="mt-3.5 max-w-[34em] text-body text-pretty text-muted-ink">
-          The services and the products carry their own names.
-        </p>
-      </div>
+      <WideHead
+        id="architecture"
+        title="Brand architecture"
+        text="The services and the products carry their own names."
+      />
 
       <div className="border-t border-line px-frame-padding pt-frame-padding">
         <div
@@ -206,9 +205,7 @@ export const CoreArchitecture = function CoreArchitecture() {
         ))}
       </ul>
 
-      <div className="border-t border-line px-frame-padding pt-12 pb-10 max-tablet:pt-9 max-tablet:pb-8">
-        <h3 className="text-title text-ink">How the names are written</h3>
-      </div>
+      <WidePart title="How the names are written" />
       <ul className="grid grid-cols-3 border-t border-line max-tablet:grid-cols-1">
         {rules.map((rule, index) => (
           <li

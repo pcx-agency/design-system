@@ -1,5 +1,6 @@
-import { Badge } from "@pcx.agency/design-system/components/badge";
 import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
+
+import { WideHead } from "./section";
 
 // The four accepted values. Read in order, `before`, `marked` and `after` give the sentence of
 // each value word for word. The marked words are the promise of the value, under the highlight
@@ -36,8 +37,6 @@ const values = [
   },
 ];
 
-const order = ["First", "Second", "Third", "Fourth"];
-
 // Lines between the four cells: two columns, then one on a phone.
 const borders = [
   "",
@@ -51,27 +50,18 @@ const borders = [
 export const CoreValues = function CoreValues() {
   return (
     <section id="values" className="rule" aria-labelledby="values-title">
-      <div className="px-frame-padding pt-14 pb-12 max-tablet:pt-10 max-tablet:pb-9">
-        <h2 id="values-title" className="text-title text-ink">
-          Values
-        </h2>
-        <p className="mt-3.5 max-w-[34em] text-body text-pretty text-muted-ink">
-          PCX began where technology, creativity and digital innovation meet.
-          These four values turn that into how we work.
-        </p>
-      </div>
+      <WideHead
+        id="values"
+        title="Values"
+        text="PCX began where technology, creativity and digital innovation meet. These four values turn that into how we work."
+      />
       <ol className="grid grid-cols-2 border-t border-line max-phone:grid-cols-1">
         {values.map((value, index) => (
           <li
             key={value.name}
             className={`flex min-h-[420px] flex-col justify-between gap-14 border-line px-frame-padding pt-8 pb-10 max-tablet:min-h-[340px] max-phone:min-h-0 max-phone:gap-10 ${borders[index] ?? ""}`}>
             <div>
-              <p>
-                <Badge point color={value.color}>
-                  {order[index]}
-                </Badge>
-              </p>
-              <h3 className="mt-6 -ml-[0.04em] max-w-[10em] text-[clamp(34px,4.6vw,68px)] leading-[0.96] font-extra-bold tracking-[-0.05em] text-balance text-ink">
+              <h3 className="-ml-[0.04em] max-w-[10em] text-[clamp(34px,4.6vw,68px)] leading-[0.96] font-extra-bold tracking-[-0.05em] text-balance text-ink">
                 {value.name}
               </h3>
             </div>

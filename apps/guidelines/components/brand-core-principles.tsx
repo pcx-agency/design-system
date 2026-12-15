@@ -1,6 +1,7 @@
-import { Badge } from "@pcx.agency/design-system/components/badge";
 import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
 import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
+
+import { WideHead } from "./section";
 
 // The six accepted design principles. Read in order, `before`, `marked` and `after` give the
 // sentence of each one word for word.
@@ -21,8 +22,9 @@ const principles: {
   {
     name: "Balanced.",
     before: "Every measure is ",
-    marked: "an even number or 5",
-    after: ", and layouts are centered.",
+    marked: "even or ends in 5",
+    after:
+      ". Every figure and example stands centered, and text starts at the start.",
     color: "electric-blue",
   },
   {
@@ -55,8 +57,6 @@ const principles: {
   },
 ];
 
-const order = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
-
 // The principles as six cells that touch the edges of the block, three to a row, under the
 // sentence that sums them up, set large. Each cell holds the name of a principle in big,
 // thick type and its sentence, with its key words under the highlight. The lines between the
@@ -67,10 +67,7 @@ export const CorePrinciples = function CorePrinciples() {
       id="principles"
       className="rule"
       aria-labelledby="principles-title">
-      <div className="px-frame-padding pt-14 pb-14 max-tablet:pt-10 max-tablet:pb-10">
-        <h2 id="principles-title" className="text-title text-ink">
-          Design principles
-        </h2>
+      <WideHead id="principles" title="Design principles">
         <p className="mt-9 max-w-[18em] text-[clamp(30px,4.6vw,68px)] leading-[1.16] font-extra-bold tracking-[-0.05em] text-ink max-tablet:mt-7">
           PCX designs the way it builds:{" "}
           <MarkerPhrase
@@ -80,21 +77,14 @@ export const CorePrinciples = function CorePrinciples() {
             form="tight"
           />
         </p>
-      </div>
+      </WideHead>
       <ol className="grid grid-cols-3 gap-px border-t border-line bg-(color:--role-line) max-tablet:grid-cols-2 max-phone:grid-cols-1">
-        {principles.map((principle, index) => (
+        {principles.map((principle) => (
           <li
             key={principle.name}
             className="flex min-h-[380px] flex-col justify-between gap-12 bg-(color:--role-ground) px-frame-padding pt-8 pb-10 max-roomy:px-6 max-tablet:min-h-[320px] max-tablet:px-frame-padding max-phone:min-h-0 max-phone:gap-9">
             <div>
-              <p>
-                <Badge
-                  point
-                  color={principle.color === "slate" ? "ink" : principle.color}>
-                  {order[index]}
-                </Badge>
-              </p>
-              <h3 className="mt-6 -ml-[0.04em] max-w-[8em] text-[clamp(32px,3.6vw,52px)] leading-[0.98] font-extra-bold tracking-[-0.05em] text-balance text-ink">
+              <h3 className="-ml-[0.04em] max-w-[8em] text-[clamp(32px,3.6vw,52px)] leading-[0.98] font-extra-bold tracking-[-0.05em] text-balance text-ink">
                 {principle.name}
               </h3>
             </div>

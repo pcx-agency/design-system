@@ -7,6 +7,7 @@ import {
 import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
 import { founder } from "./pcx-people";
+import { WideHead, WidePart } from "./section";
 
 // The accepted voice of PCX, word for word: the five tones by place, each with its example,
 // who speaks, and the always and never lines.
@@ -153,26 +154,6 @@ const rules: {
 // The color of a badge for the color of a highlight: Slate is the ink of the theme.
 const badgeColor = (color: MarkerColor) => (color === "slate" ? "ink" : color);
 
-// The head of a part of the section: a heading, and a line under it where the part has one.
-const PartHead = function PartHead({
-  title,
-  text,
-}: {
-  title: string;
-  text?: string;
-}) {
-  return (
-    <div className="border-t border-line px-frame-padding pt-12 pb-10 max-tablet:pt-9 max-tablet:pb-8">
-      <h3 className="text-title text-ink">{title}</h3>
-      {text === undefined ? null : (
-        <p className="mt-3.5 max-w-[34em] text-body text-pretty text-muted-ink">
-          {text}
-        </p>
-      )}
-    </div>
-  );
-};
-
 // The voice as specimens: the sentence that names it, large; the five tones as cells of
 // different sizes, each example set at the size of its tone, with its key words under the
 // dashed highlight; the four speakers as four highlights at the size of a cell; and always
@@ -180,10 +161,7 @@ const PartHead = function PartHead({
 export const CoreVoice = function CoreVoice() {
   return (
     <section id="voice" className="rule" aria-labelledby="voice-title">
-      <div className="px-frame-padding pt-14 pb-14 max-tablet:pt-10 max-tablet:pb-10">
-        <h2 id="voice-title" className="text-title text-ink">
-          Voice
-        </h2>
+      <WideHead id="voice" title="Voice">
         <p className="mt-9 max-w-[14em] text-[clamp(34px,5.4vw,80px)] leading-[1.12] font-extra-bold tracking-[-0.05em] text-ink max-tablet:mt-7">
           PCX speaks like a{" "}
           <MarkerPhrase
@@ -198,11 +176,11 @@ export const CoreVoice = function CoreVoice() {
           and short sentences. The owner leads every text, so “you” comes before
           “we”.
         </p>
-      </div>
+      </WideHead>
 
-      <PartHead
+      <WidePart
         title="Tones, by place"
-        text="The examples come from the book The Anatomy of a Failing Website. The last one is shortened from it."
+        text="The examples come from The Anatomy of a Failing Website, a book from PCX. The last one is shortened from it."
       />
       <ol className="grid grid-cols-12 border-t border-line">
         {tones.map((tone, index) => (
@@ -234,7 +212,7 @@ export const CoreVoice = function CoreVoice() {
         ))}
       </ol>
 
-      <PartHead title="Who speaks" />
+      <WidePart title="Who speaks" />
       {/* Each speaker stands in a highlight of its own, at the size of a cell, two to a row:
           who it is on top, the word in the middle and where it speaks at the foot. The word
           is sized from the width of the window, as a word sized from its panel collapses in
@@ -245,9 +223,13 @@ export const CoreVoice = function CoreVoice() {
           <div
             key={speaker.word}
             className={`row-span-3 grid grid-rows-subgrid justify-items-center gap-0 rounded-field px-8 pt-8 pb-10 text-center max-phone:pb-8 ${markerSurface} ${markerColors[speaker.color]}`}>
-            <Badge point color={speaker.color}>
-              {speaker.who}
-            </Badge>
+            {/* Who it is and its word are two terms for one description, so a list of terms
+                holds both, and the badge stands in a term of its own. */}
+            <dt>
+              <Badge point color={speaker.color}>
+                {speaker.who}
+              </Badge>
+            </dt>
             {/* PCX is three capitals, so its letters stand a little apart. */}
             <dt
               className={`flex min-h-[280px] items-center py-10 text-[clamp(76px,12.5vw,184px)] leading-[0.82] font-extra-bold text-ink max-tablet:min-h-[200px] max-phone:min-h-0 max-phone:py-8 ${speaker.word === "PCX" ? "tracking-[-0.02em]" : "tracking-[-0.06em]"}`}>

@@ -156,7 +156,7 @@ test("the small drawings of the Construction section stand in the middle of thei
   );
 });
 
-// The loop of the main drawing of the Construction section, as the style sheet times it: its
+// The loop of the main drawing of the Construction section, as the stylesheet times it: its
 // time in seconds, and the share of the loop at which a part that shows in its turn is gone.
 const loop = function loop() {
   const sheet = sourceText("app/globals.css");
@@ -192,7 +192,7 @@ test("the circles of the Construction section show one at a time", () => {
   // Every circle of the mark has its turn within one loop.
   const { circles } = constructLogo();
   assert.ok(circles.length * gone <= 100, "the loop is too short");
-  // The drawing takes its turns from the construction, and names each turn to the style sheet.
+  // The drawing takes its turns from the construction, and names each turn to the stylesheet.
   const construction = sourceText("components/logo-construction.tsx");
   assert.ok(construction.includes("const turns = pieces.flatMap("));
   assert.ok(

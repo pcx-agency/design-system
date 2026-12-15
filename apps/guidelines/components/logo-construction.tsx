@@ -84,7 +84,7 @@ const turns = pieces.flatMap((piece) =>
   }),
 );
 
-// The turn of a part, for the style sheet to time.
+// The turn of a part, for the stylesheet to time.
 const turnOf = function turnOf(index: number) {
   return { "--turn": index } as CSSProperties;
 };
@@ -462,7 +462,7 @@ export const LogoConstruction = function LogoConstruction() {
                 <p className="text-sub-heading text-ink">{part.term}</p>
                 <p className="label">{part.detail}</p>
               </div>
-              <p className="mt-2 max-w-[30em] text-body text-pretty text-muted-ink">
+              <p className="mt-2 max-w-[30em] text-reading text-pretty text-muted-ink">
                 {part.text}
               </p>
             </div>

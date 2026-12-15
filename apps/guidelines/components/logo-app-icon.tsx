@@ -55,7 +55,7 @@ const room = inBars(logoMeasures.iconRoom * bar);
 const homeScale = 3;
 
 // The name under the icon on a home screen, in the words of the owner.
-const homeName = "PCX Agency";
+const homeName = "PCX";
 
 type LogoAppIconProps = {
   // The title of the page, as a browser writes it in a tab.
