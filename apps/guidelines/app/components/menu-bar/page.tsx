@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 
-import { MenuBarChoices } from "../../../components/menu-bar-choices";
 import { MenuBarInUse } from "../../../components/menu-bar-in-use";
-import { MenuBarInnerMenu } from "../../../components/menu-bar-inner-menu";
 import { MenuBarMenus } from "../../../components/menu-bar-menus";
 import { MenuBarOpening } from "../../../components/menu-bar-opening";
 import { MenuBarRules } from "../../../components/menu-bar-rules";
@@ -15,8 +13,6 @@ export const metadata: Metadata = metadataFor("/components/menu-bar");
 
 const links = [
   { id: "menus", name: "Menus" },
-  { id: "choices", name: "Choices" },
-  { id: "inner-menu", name: "Inner menu" },
   { id: "states", name: "States" },
   { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
@@ -28,8 +24,6 @@ const MenuBarPage = function MenuBarPage() {
       <MenuBarOpening />
       <Band />
       <MenuBarMenus />
-      <MenuBarChoices />
-      <MenuBarInnerMenu />
       <MenuBarStates />
       <MenuBarInUse />
       <MenuBarRules />

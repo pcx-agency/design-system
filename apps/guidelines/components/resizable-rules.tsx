@@ -3,12 +3,11 @@ import { resizableMeasures as measures } from "@pcx.agency/design-system/measure
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the resizable already follows. The owner sets the rules.
+// The rules of the resizable, in words.
 export const ResizableRules = function ResizableRules() {
   const { grip, target, step, motion } = measures;
   const rules = [
-    "The resizable stands on the `react-resizable-panels` package, version 4.27.2, which no other file of the design system names. The caller takes the group, the panel, the handle and the hook that holds a panel from the part.",
+    "The resizable stands on the `react-resizable-panels` package. The caller takes the group, the panel, the handle and the hook that holds a panel from the part.",
     "The line between two panels is a hairline in the quiet line in every state, so it never runs into the round corner of the frame. The grip in its middle carries the states, because it is the shape a person aims at.",
     `The grip is a short line, ${grip.thickness} by ${grip.length} pixels, with round ends in Slate, the line of a field. Under the pointer and while it is dragged it turns Electric Blue and grows to ${grip.grown} pixels.`,
     "A panel never scrolls on its own, so every panel keeps a smallest size at which its words still fit, and a panel with no room left shows nothing. A screen reader and the Tab key pass it by too.",

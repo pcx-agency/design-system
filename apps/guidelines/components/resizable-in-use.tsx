@@ -15,7 +15,7 @@ import { readoutWords } from "./readout-words";
 import { inUseWords, projectEntries, sizesLabel } from "./resizable-data";
 import { ResizableFrame } from "./resizable-frame";
 import { useStacking } from "./resizable-stack";
-import { Facts, ScreenHead, ScreenList } from "./screen";
+import { Facts, RowWords, ScreenHead, ScreenList } from "./screen";
 import { Section } from "./section";
 
 const { list, facts } = inUseWords;
@@ -82,17 +82,12 @@ export const ResizableInUse = function ResizableInUse() {
                     variant="ghost"
                     color="ink"
                     aria-current={index === chosen ? "true" : undefined}
-                    className="h-auto w-full justify-start gap-3 py-2 text-left whitespace-normal aria-[current=true]:bg-(color:--button-ink)/10"
+                    className="h-auto w-full justify-start gap-3 py-2 text-left whitespace-normal aria-[current=true]:bg-(color:--button-ink)/quiet"
                     onClick={() => setChosen(index)}>
                     <span className="grid size-4 shrink-0 place-items-center">
                       {index === chosen ? <IconCheck /> : null}
                     </span>
-                    <span className="grid min-w-0 gap-1">
-                      <span className="text-body text-ink">{entry.name}</span>
-                      <span className="text-small text-muted-ink">
-                        Due {entry.due}
-                      </span>
-                    </span>
+                    <RowWords name={entry.name} detail={`Due ${entry.due}`} />
                   </Button>
                 </li>
               ))}

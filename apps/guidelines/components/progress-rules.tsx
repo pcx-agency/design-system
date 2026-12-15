@@ -14,11 +14,11 @@ const shares: Record<number, string> = {
 
 const { track, motion, unknown } = progressMeasures;
 
-// Only rules the progress already follows. The owner sets the rules.
+// The rules of the progress, in words.
 const rules = [
   `The track is ${track.thickness} pixels thick, a pill. Its empty part is the quiet line of the system, and the indicator reaches ${inWords(track.contrast).toLowerCase()} to one against it, in every color and both themes.`,
   "The indicator is the same line in the ink of the color, so it is found on any ground. The default color is Electric Blue.",
-  "A status is never said by color alone: the length, the value in words and the word Done say how far the work is.",
+  "A status is never said by color alone: the length and the value in words say how far the work is.",
   `The width of the indicator moves in ${motion} milliseconds. With reduced motion it jumps.`,
   `With no known end the value is \`null\`, and a block ${inWords(unknown.width).toLowerCase()} ${shares[unknown.parts] ?? ""} of the track wide slides from the start to the end, again and again. With reduced motion it stands still in the middle of the track.`,
   "The bar takes no keys and no focus. A person reads it by moving through the page.",

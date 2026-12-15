@@ -104,12 +104,4 @@ export const progressStates: readonly ProgressState[] = [
     code: "data-complete",
     value: 100,
   },
-  {
-    key: "unknown",
-    name: "Unknown",
-    description:
-      "No one knows how far the work is, so a block slides along the track and the value is left out.",
-    code: "data-indeterminate",
-    value: null,
-  },
 ];

@@ -20,7 +20,7 @@ export const PaginationOpening = function PaginationOpening() {
       lead="A row of links to the pages of a long list. A page number looks like a quiet button, and the page a person is on is filled in Electric Blue."
       facts={facts}
       figure={
-        <PartFigure caption="The pagination on its guides">
+        <PartFigure caption="Page two of three">
           <Run
             page={2}
             total={3}

@@ -4,7 +4,7 @@ import {
   PopUpTrigger,
 } from "@pcx.agency/design-system/components/pop-up";
 
-import { focusHeld } from "./focus-held";
+import { focusHeld, quietWash } from "./focus-held";
 import type { PopUpState } from "./pop-up-data";
 import { popUpStates, popUpWords } from "./pop-up-data";
 import { PopUpSample } from "./pop-up-sample";
@@ -14,7 +14,7 @@ import { StatesSection } from "./states-section";
 // the wash an outline button keeps while what it opens is open.
 const held: Record<PopUpState["key"], string> = {
   rest: "",
-  open: "bg-(color:--button-ink)/10",
+  open: quietWash,
   focus: focusHeld,
   disabled: "",
 };
@@ -25,7 +25,7 @@ const held: Record<PopUpState["key"], string> = {
 export const PopUpStates = function PopUpStates() {
   return (
     <StatesSection
-      text="What the trigger shows at rest, while its panel is open, from the keyboard and when disabled. A pop-up has no statuses: it asks for nothing to be right."
+      text="What the trigger shows at rest, while its panel is open, from the keyboard and when disabled."
       width="large"
       states={popUpStates}
       live="rest">

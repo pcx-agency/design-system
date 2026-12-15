@@ -3,8 +3,7 @@ import { nativeSelectMeasures as measures } from "@pcx.agency/design-system/meas
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the native select already follows, with the numbers read from its measures. The
-// owner sets the rules.
+// The rules of the native select, in words.
 const rules = [
   "The native select is for a long list on a phone, where the system picker is best, and for a form that must work before scripts load.",
   "Rows that need a check, a name over a group, many values or the panel of the Menu take the Select instead.",

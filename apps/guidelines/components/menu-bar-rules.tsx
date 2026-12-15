@@ -3,8 +3,7 @@ import { menuBarMeasures as measures } from "@pcx.agency/design-system/measures/
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the menu bar already follows. The owner sets the rules.
+// The rules of the menu bar, in words.
 export const MenuBarRules = function MenuBarRules() {
   const { trigger, gap, wash, touch, panel, offset, windowRoom, motion } =
     measures;
@@ -13,7 +12,7 @@ export const MenuBarRules = function MenuBarRules() {
     "On a phone a menu bar belongs in a Sheet or in one Menu, because its words wrap onto a second line and a wrapped bar is slow to use.",
     `A trigger is ${trigger.height} pixels tall, with ${gap} pixels between two triggers. The bar has no frame and no fill, and it wraps onto a second line where it has no room, so it never scrolls the page.`,
     `The panel is the panel of the Menu, at least ${panel.minimumWidth} pixels wide, with no shadow. It stands ${offset} pixels under its trigger, lined up with its start, and keeps ${windowRoom} pixels inside the window.`,
-    `A trigger takes a wash of the ink at ${wash} percent under the pointer and while its menu is open.`,
+    `A trigger takes a wash of the ink at ${wash} percent under the pointer and while its menu is open, so a person sees which word the open menu belongs to.`,
     "A disabled trigger is half as strong and takes no press, so its menu never opens. A row that deletes is the Menu's deleting row, in the error ink.",
     `The panel moves and fades in ${motion} milliseconds. With reduced motion it only appears.`,
     "The left and right arrow keys move between the triggers, and the focus loops from the last to the first. Home and End go to the first trigger and the last.",

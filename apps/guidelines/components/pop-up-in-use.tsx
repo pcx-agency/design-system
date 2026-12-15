@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import { Button } from "@pcx.agency/design-system/components/button";
 import { Check } from "@pcx.agency/design-system/components/check";
 import { Label } from "@pcx.agency/design-system/components/label";
@@ -18,7 +19,7 @@ import { inWords } from "./opening-facts";
 import { projectsToFilter, projectStates } from "./pop-up-data";
 import type { ProjectState } from "./pop-up-data";
 import { Readout } from "./readout";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The words over the list, with the counts in words.
@@ -82,8 +83,7 @@ export const PopUpInUse = function PopUpInUse() {
             <PopUpHeader>
               <PopUpTitle id={titleId}>Filter projects</PopUpTitle>
               <PopUpDescription>
-                Show only the projects in the states you choose, and hide the
-                rest for now.
+                Show only the projects in the states you choose.
               </PopUpDescription>
             </PopUpHeader>
             <div
@@ -129,11 +129,8 @@ export const PopUpInUse = function PopUpInUse() {
       <ScreenList isLive>
         {shown.map((project) => (
           <ScreenRow key={project.name}>
-            <span className="grid gap-1">
-              <span className="text-body text-ink">{project.name}</span>
-              <span className="text-small text-muted-ink">{project.lead}</span>
-            </span>
-            <span className="label">{project.state}</span>
+            <RowWords name={project.name} detail={project.lead} />
+            <Badge point>{project.state}</Badge>
           </ScreenRow>
         ))}
       </ScreenList>

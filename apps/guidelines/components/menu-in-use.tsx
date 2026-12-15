@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@pcx.agency/design-system/components/badge";
 import { Button } from "@pcx.agency/design-system/components/button";
 import { IconMore } from "@pcx.agency/design-system/components/icons";
 import {
@@ -17,7 +18,7 @@ import { inWords } from "./opening-facts";
 import { projectStates, storyCounts } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 // The words over the list, with the count of the pages that wait for a review in words.
@@ -68,14 +69,9 @@ export const MenuInUse = function MenuInUse() {
           const state = states[page.name] ?? page.state;
           return (
             <ScreenRow key={page.name}>
-              <span className="grid gap-1">
-                <span className="text-body text-ink">{page.name}</span>
-                <span className="text-small text-muted-ink">
-                  {page.address}
-                </span>
-              </span>
+              <RowWords name={page.name} detail={page.address} />
               <span className="flex items-center gap-4">
-                <span className="label">{state}</span>
+                <Badge point>{state}</Badge>
                 <Menu>
                   <MenuTrigger
                     render={

@@ -5,13 +5,13 @@ import {
   MenuItem,
   MenuLabel,
   MenuSeparator,
-  MenuShortcut,
 } from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 
 import { ExampleIconPencil } from "./example-icons";
 import { menuSections, pageGroups, pageIconRows } from "./menu-data";
+import { MenuKeys } from "./menu-keys";
 import { MenuShown } from "./menu-shown";
 import { Row } from "./row";
 import { Section } from "./section";
@@ -50,7 +50,7 @@ const rows: Record<string, ReactNode> = {
       aria-keyshortcuts={"keysNamed" in row ? row.keysNamed : undefined}>
       {icons[row.key]}
       {row.name}
-      {"keys" in row ? <MenuShortcut>{row.keys}</MenuShortcut> : null}
+      {"keys" in row ? <MenuKeys keys={row.keys} /> : null}
     </MenuItem>
   )),
 };

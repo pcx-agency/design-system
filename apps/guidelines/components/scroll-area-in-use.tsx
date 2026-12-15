@@ -37,7 +37,7 @@ const positionOf = function positionOf(viewport: HTMLElement): string {
 // while the rows move. The position of the list and the answer of the button are read out.
 export const InUseForScroll = function InUseForScroll() {
   const [position, setPosition] = useState<string>(readoutWords.none);
-  const [reviewed, setReviewed] = useState<string>(readoutWords.notYet);
+  const [reviewed, setReviewed] = useState<string>(readoutWords.never);
 
   // Scroll events don't bubble, so the capture phase of the panel hears the viewport inside it.
   const heard = function heard(event: UIEvent<HTMLDivElement>) {
@@ -70,7 +70,7 @@ export const InUseForScroll = function InUseForScroll() {
       <div onScrollCapture={heard}>
         <AreaForScroll
           label="Changes since the last handover"
-          className="h-91 w-full max-phone:h-98">
+          className="h-92 w-full max-phone:h-98">
           <ul className="dash-between">
             {changesForScroll.map((change) => (
               <li
@@ -80,7 +80,6 @@ export const InUseForScroll = function InUseForScroll() {
                   person={personNamed(change.editor)}
                   size="small"
                   isNamed={false}
-                  hasPicture
                 />
                 <ChangeLines change={change} />
               </li>

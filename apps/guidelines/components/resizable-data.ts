@@ -217,7 +217,7 @@ export const projectEntries: readonly ProjectEntry[] = [
 
 export const inUseWords = {
   title: "Projects",
-  line: `The ${inWords(projectEntries.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} your team runs. Drag the line to give the list or the facts more room.`,
+  line: `The ${inWords(projectEntries.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} your team runs.`,
   action: "New project",
   list: { id: "use-projects", name: "Projects", size: 40 },
   facts: { id: "use-facts", name: "Facts", size: 60 },

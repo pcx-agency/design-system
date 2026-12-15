@@ -1,7 +1,6 @@
 import {
   MenuItem,
   MenuSeparator,
-  MenuShortcut,
 } from "@pcx.agency/design-system/components/menu";
 import { Fragment } from "react";
 
@@ -14,6 +13,7 @@ import {
   helpRows,
 } from "./menu-bar-data";
 import type { BarMenu } from "./menu-bar-shown";
+import { MenuKeys } from "./menu-keys";
 
 type PropsForBarItem = {
   row: BarRow;
@@ -29,7 +29,7 @@ export const BarItem = function BarItem({ row, onChoose }: PropsForBarItem) {
       aria-keyshortcuts={row.keysNamed}
       onClick={() => onChoose?.(row.name)}>
       {row.name}
-      {row.keys === undefined ? null : <MenuShortcut>{row.keys}</MenuShortcut>}
+      {row.keys === undefined ? null : <MenuKeys keys={row.keys} />}
     </MenuItem>
   );
 };

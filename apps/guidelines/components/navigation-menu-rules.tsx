@@ -5,8 +5,7 @@ import { Section } from "./section";
 
 const { item, row, panel } = measures;
 
-// The measures come from the data beside the menu, so a size is never typed twice. Only rules
-// the menu already follows, and only keys its code answers to. The owner sets the rules.
+// The rules of the navigation menu, in words.
 const rules = [
   `An item of the bar is ${item.height} pixels tall, in the small style at the semi-bold weight, with ${item.padding} pixels at each side and ${item.beside} pixels beside the chevron of a trigger.`,
   `The surface is the panel of the Menu: ${panel.offset} pixels under its trigger, ${measures.windowRoom} pixels inside the window, and never taller than the room under the trigger. It has no shadow and no arrow.`,
@@ -23,6 +22,8 @@ const rules = [
   `Every link is a real link with an address, inside a named \`nav\`. Base UI draws the surface as a \`nav\` of its own, so the menu names it apart from the bar: "Main" and "Main, links" by default.`,
   `On a touch screen an item takes a press within ${measures.touch} pixels each way.`,
   `On a phone the bar wraps onto a second line, the page never scrolls sideways, and the surface is never wider than the window less ${measures.windowRoom} pixels each side. A full menu of a website on a phone belongs in a Sheet.`,
+  "A website leads with a top bar, and a tool with a Side bar. A screen never shows both, so a person has one place to look for the way.",
+  "The top bar suits a website with a few pages and one action that sells. A tool with many places that a person moves between all day takes the Side bar.",
 ];
 
 export const NavigationMenuRules = function NavigationMenuRules() {

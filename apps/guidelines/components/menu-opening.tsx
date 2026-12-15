@@ -1,12 +1,10 @@
 "use client";
 
-import {
-  MenuItem,
-  MenuShortcut,
-} from "@pcx.agency/design-system/components/menu";
+import { MenuItem } from "@pcx.agency/design-system/components/menu";
 import { menuMeasures as measures } from "@pcx.agency/design-system/measures/menu";
 
 import { projectPointed, projectRows } from "./menu-data";
+import { MenuKeys } from "./menu-keys";
 import { MenuShown, rowPointed } from "./menu-shown";
 import { Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
@@ -43,7 +41,7 @@ export const MenuOpening = function MenuOpening() {
                   }>
                   {entry.name}
                   {entry.keys === undefined ? null : (
-                    <MenuShortcut>{entry.keys}</MenuShortcut>
+                    <MenuKeys keys={entry.keys} />
                   )}
                 </MenuItem>
               ))

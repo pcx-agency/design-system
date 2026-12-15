@@ -18,7 +18,7 @@ export const ProgressColors = function ProgressColors() {
     <Section
       id="colors"
       title="Colors"
-      text={`${inWords(progressColors.length)} colors, the same as the button. The indicator takes the ink of the color, the empty part is a quiet line, and the value stands above in words.`}
+      text={`${inWords(progressColors.length)} colors, the colors of the Button. The indicator takes the ink of the color, the empty part is a quiet line, and the value stands above in words.`}
       isFlush>
       <ul className="flex grow flex-col" aria-label="Colors">
         {progressColors.map((entry) => (

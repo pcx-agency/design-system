@@ -4,8 +4,7 @@ import { typography } from "@pcx.agency/design-system/typography";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the menu, so a size is never typed twice. Only rules
-// the menu already follows. The owner sets the rules.
+// The rules of the menu, in words.
 export const MenuRules = function MenuRules() {
   const semiBold = typography.weights.find(
     (weight) => weight.key === "semi-bold",
@@ -19,11 +18,11 @@ export const MenuRules = function MenuRules() {
     `An icon in a row is ${measures.icon} pixels, in the muted ink. A check or a dot stands in a column of ${measures.icon} pixels at the start, and the dot is ${measures.dot} pixels.`,
     "The row under the pointer or the keyboard is a solid field in Electric Blue, and its text, icon and shortcut take the letters of that field.",
     "A disabled row is half as strong and takes no press.",
-    "A row that deletes takes the error ink. The caller puts it last, under a line, and asks first.",
+    "A row that deletes takes the error ink. The caller puts it last, under a line, and asks first, so a press by mistake deletes nothing.",
     `The panel moves and fades in ${measures.motion} milliseconds. With reduced motion it only appears.`,
     "The arrow keys move between the rows, and Home and End go to the first and the last. A letter goes to the row that starts with it.",
-    "Escape closes the menu and returns the focus to its trigger.",
-    `On a touch screen a row takes a press within its own ${measures.row.height} pixels: the rows stand with no room between them, so a taller target would cover the row beside it.`,
+    "Escape closes the menu and returns the focus to its trigger, so the keyboard goes on from where the menu opened.",
+    `On a touch screen a row is ${measures.row.touch} pixels tall, so it takes a press within ${measures.row.touch} pixels.`,
   ];
 
   return (

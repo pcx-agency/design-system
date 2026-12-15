@@ -25,7 +25,7 @@ export const OpeningForScroll = function OpeningForScroll() {
       facts={facts}
       figure={
         <PartFigure
-          caption="The scroll area on its guides"
+          caption="Recent changes in a window that scrolls"
           size="h-80"
           phoneSize="max-phone:h-72">
           <AreaForScroll

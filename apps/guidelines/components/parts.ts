@@ -216,7 +216,7 @@ export const parts = [
   {
     id: "select",
     name: "Select",
-    note: "One choice from a list that opens.",
+    note: "One choice or many, from a list that opens.",
   },
   {
     id: "separator",

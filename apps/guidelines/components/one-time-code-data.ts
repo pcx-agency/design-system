@@ -1,5 +1,5 @@
 // What the One-time code page says about the part. The classes themselves live with the part,
-// in the design system. The code of the examples is the one the studio would receive: six
+// in the design system. The code of the examples is the one the team would receive: six
 // digits, sent to the shared address of the story.
 
 import { oneTimeCodeMeasures } from "@pcx.agency/design-system/measures/one-time-code";

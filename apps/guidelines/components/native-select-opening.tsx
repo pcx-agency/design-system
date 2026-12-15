@@ -23,7 +23,7 @@ export const NativeSelectOpening = function NativeSelectOpening() {
       lead="The browser’s own select, in the look of a field. The browser draws and runs the list, so it works on a phone and before any script has loaded."
       facts={facts}
       figure={
-        <PartFigure caption="The native select on its guides">
+        <PartFigure caption="A project type, chosen">
           <div className="w-64 max-w-full">
             <NativeSelect
               aria-label={projectStory.type.label}

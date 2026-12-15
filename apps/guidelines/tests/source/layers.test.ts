@@ -9,7 +9,6 @@ import { sourceText } from "./website.ts";
 test("the sides and alignments of a small panel hold the panel open beside its words", () => {
   const rows = [
     ["components/pop-up-sides.tsx", "<PopUpBeside"],
-    ["components/pop-up-aligns.tsx", "<PopUpBeside"],
     ["components/hover-card-sides.tsx", "<BesideForHoverCard"],
     ["components/hint-sides.tsx", "<HintBeside"],
   ] as const;
@@ -24,6 +23,12 @@ test("the sides and alignments of a small panel hold the panel open beside its w
       `${file}: the panel of a row is not held open by ${piece}.`,
     );
   }
+  // The alignments of the Pop-up are one row, with its panel held open at the end.
+  const aligns = sourceText("components/pop-up-aligns.tsx");
+  assert.ok(
+    aligns.includes("<PopUpBeside") && aligns.includes('align="end"'),
+    "components/pop-up-aligns.tsx: the panel of the row is not held open at the end.",
+  );
   for (const file of [
     "components/pop-up-beside.tsx",
     "components/hover-card-beside.tsx",

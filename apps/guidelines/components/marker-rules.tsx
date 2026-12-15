@@ -4,10 +4,10 @@ import { inWords } from "./opening-facts";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// Only rules the marker already follows. The owner sets the rules.
+// The rules of the marker, in words.
 const rules = [
-  "A marker is a few words on a wash of one color, inside a dashed line of that color.",
-  `The line is ${inWords(measures.line).toLowerCase()} pixel of the ink of the color, and the wash is its fill at ${measures.wash} percent. Deep Tech Purple washes with its ink, because a wash of its fill reads grey. Slate takes the muted ink and the well.`,
+  "A marker is a few words in large type on a wash of one color, inside a dashed line of that color. A few words in the lead of a page take the dashed underline instead.",
+  `The line is ${inWords(measures.line).toLowerCase()} pixel of the ink of the color, and the wash is its fill at ${measures.wash} percent. Deep Tech Purple washes with its ink, because a wash of its fill reads gray. Slate takes the muted ink and the well.`,
   "The colors are the four brand colors and Slate. A marker says nothing by its color alone: the words must say all.",
   "Its room is in em, a share of the size of the type, so a marker grows with the words it marks.",
   "In running text a marker follows the words over the line breaks. In display type it is tight and keeps to one line. A square holds one letter.",
