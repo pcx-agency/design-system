@@ -4,8 +4,7 @@ import { storyProjects } from "./project-story";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the table already follows, each in the fewest words a builder needs. The owner sets the rules.
+// The rules of the table, in words.
 export const TableRules = function TableRules() {
   const { row, gap, side, wash, hover, touch } = measures;
   const rules = [

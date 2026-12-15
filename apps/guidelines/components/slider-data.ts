@@ -54,3 +54,52 @@ export const sliderStatuses: readonly SliderStatus[] = [
     message: "The client asked for six weeks at the most.",
   },
 ];
+
+export type SliderState = {
+  key: "rest" | "hover" | "focus" | "disabled";
+  name: string;
+  description: string;
+  code: string;
+  // The classes that hold the thumb in the state, so a picture shows it without a pointer.
+  held: string;
+  isDisabled: boolean;
+};
+
+// The states of the slider, in the order of the page. A held thumb is for the eye only.
+export const sliderStates: readonly SliderState[] = [
+  {
+    key: "rest",
+    name: "Rest",
+    description:
+      "The filled part and the line of the thumb take the ink of the color, and the thumb takes its own fill.",
+    code: "bg-(color:--slider-fill)",
+    held: "",
+    isDisabled: false,
+  },
+  {
+    key: "hover",
+    name: "Hover",
+    description:
+      "Under the pointer, and while it is dragged, the thumb takes the strong fill of its color.",
+    code: "hover:bg-(color:--slider-fill-strong)",
+    held: "[&_[data-slot=slider-thumb]]:bg-(color:--slider-fill-strong)",
+    isDisabled: false,
+  },
+  {
+    key: "focus",
+    name: "Focus",
+    description:
+      "From the keyboard, the strong line of the focus color stands around the thumb, outside its own line.",
+    code: "outline-focus",
+    held: "[&_[data-slot=slider-thumb]]:outline-(length:--line-strong) [&_[data-slot=slider-thumb]]:outline-offset-focus [&_[data-slot=slider-thumb]]:outline-focus",
+    isDisabled: false,
+  },
+  {
+    key: "disabled",
+    name: "Disabled",
+    description: "Half as strong, the slider takes no press and no drag.",
+    code: "disabled",
+    held: "",
+    isDisabled: true,
+  },
+];

@@ -25,7 +25,7 @@ const facts = [
   { term: "Selected", detail: `${wash}%` },
 ];
 
-// The figure holds the team of the studio: each person with the avatar, the name over the
+// The figure holds the team: each person with the avatar, the name over the
 // role, and the state as a badge at the end. It is a picture: inert, so its headings leave the
 // outline of the page, and the caption of the figure names it.
 export const TableOpening = function TableOpening() {
@@ -35,7 +35,7 @@ export const TableOpening = function TableOpening() {
       lead="Rows and columns of facts, in a real table: a name with weight at the start of each row, the parts of the system in its cells, and lines that part the rows."
       facts={facts}
       figure={
-        <PartFigure caption="The team of the studio, as a table">
+        <PartFigure caption="The team, as a table">
           <div inert className="w-md max-w-full">
             <Table>
               <TableCaption className="sr-only">

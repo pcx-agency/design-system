@@ -5,9 +5,9 @@ import { Button } from "@pcx.agency/design-system/components/button";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Row } from "./row";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
-import { pagesToPublish as words, toastForPage } from "./toast-data";
+import { pagesToPublish as words, pagesHeld, toastForPage } from "./toast-data";
 import { toastTo, ToastScreen } from "./toast-held";
 
 type PageKey = (typeof words.pages)[number]["key"];
@@ -18,6 +18,7 @@ type PageKey = (typeof words.pages)[number]["key"];
 export const ToastStack = function ToastStack() {
   const id = useId();
   const [live, setLive] = useState<readonly PageKey[]>([]);
+  const [isHeld, setIsHeld] = useState(true);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   // A publish still under way when the page goes is dropped with it.
@@ -25,6 +26,7 @@ export const ToastStack = function ToastStack() {
 
   const publish = function publish() {
     timers.current.forEach(clearTimeout);
+    setIsHeld(false);
     setLive([]);
     timers.current = words.pages.map((page, index) =>
       setTimeout(
@@ -51,8 +53,9 @@ export const ToastStack = function ToastStack() {
           <ToastScreen
             id={id}
             label="Toasts of the pages"
-            room="h-36 max-phone:h-48"
-            hint={words.hint}>
+            room="h-40 max-phone:h-52"
+            held={pagesHeld}
+            isHeld={isHeld}>
             <ScreenHead title={words.title} text={words.line}>
               <Button size="small" onClick={publish}>
                 {words.publish}
@@ -63,14 +66,7 @@ export const ToastStack = function ToastStack() {
                 const isLive = live.includes(page.key);
                 return (
                   <ScreenRow key={page.key}>
-                    <div className="min-w-0">
-                      <p className="text-body font-semi-bold text-ink">
-                        {page.name}
-                      </p>
-                      <p className="mt-0.5 text-small text-pretty text-muted-ink">
-                        {page.line}
-                      </p>
-                    </div>
+                    <RowWords name={page.name} detail={page.line} isSentence />
                     <Badge
                       color={isLive ? "electric-blue" : "ink"}
                       variant={isLive ? "soft" : "outline"}

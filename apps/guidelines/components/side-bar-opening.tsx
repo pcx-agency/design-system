@@ -20,8 +20,8 @@ const facts = [
   { term: "Row", detail: `${row.height}px` },
 ];
 
-// The figure holds the side bar of the studio's tool at one look, live, alone on its guides:
-// the studio in its head, three projects under their label with the project of the story
+// The figure holds the side bar of the team's tool at one look, live, alone on its guides:
+// the team in its head, three projects under their label with the project of the story
 // current, and the person at its foot. It can't close, so it stands on every screen, a phone's
 // too. It is as tall as its rows, so the stage is taller than the stage of other figures: the
 // head of 72, the body of 176 and the foot of 72, with room above and under them.
@@ -33,7 +33,7 @@ export const SideBarOpening = function SideBarOpening() {
       facts={facts}
       figure={
         <PartFigure
-          caption="The studio, its projects and its owner"
+          caption="The team, its projects and its owner"
           size="h-104"
           phoneSize="max-phone:h-104">
           <SideBarProvider className="h-82 w-auto">

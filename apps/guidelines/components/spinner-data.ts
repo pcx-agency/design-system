@@ -5,8 +5,7 @@
 import { buttonMeasures } from "@pcx.agency/design-system/measures/button";
 import { spinnerMeasures } from "@pcx.agency/design-system/measures/spinner";
 
-import { ownerName } from "./project-people";
-import { projectStory, storyCounts, storyProjects } from "./project-story";
+import { projectStory, storyProjects } from "./project-story";
 
 export type SpinnerSize = {
   key: keyof typeof spinnerMeasures.sizes;
@@ -115,15 +114,6 @@ export const savingWord = "Saving";
 
 // The places that wait, each a moment of the sample tool.
 export const spinnerPlaces = {
-  list: {
-    name: "A list that loads",
-    description:
-      "The spinner stands in the middle of the room the list will take, with a sentence under it that says what is coming. The rows then take that room, so nothing under the list jumps.",
-    code: 'className="size-6"',
-    title: "Projects",
-    line: "Every project of the studio, the one due first at the top.",
-    words: `Loading the ${storyCounts.projects.words} projects of the studio`,
-  },
   search: {
     name: "A search that looks",
     description:
@@ -134,7 +124,7 @@ export const spinnerPlaces = {
     // The name already typed when the page opens, while the tool still looks for it.
     typed: "Studio",
     looking: "Looking for the projects that match",
-    none: "No project of the studio has this name.",
+    none: "No project of the team has this name.",
     // How long the sample tool takes to answer, in milliseconds.
     wait: 800,
   },
@@ -165,30 +155,3 @@ export const spinnerSettings = [
     isOn: false,
   },
 ] as const;
-
-// The count of the pages of the website, as the first word of a line or a fact.
-const pagesInWords =
-  storyCounts.pages.words.charAt(0).toUpperCase() +
-  storyCounts.pages.words.slice(1);
-
-// The screen of the section in use: the website of the project on the day it goes live for the
-// first time, published with one press.
-export const spinnerPublish = {
-  title: studio.name,
-  before: `The ${storyCounts.pages.words} pages of the website wait to go live for the first time.`,
-  after: "Every page is live, and nothing waits to be published.",
-  action: "Publish",
-  busy: "Publishing",
-  facts: [
-    { term: "Address", value: "studio.example" },
-    { term: "Pages", value: pagesInWords },
-    { term: "Last preview", value: `Monday, by ${ownerName}` },
-  ],
-  // The label of the read-out beside the screen.
-  stateTerm: "State",
-  waiting: "A draft, not live yet",
-  publishing: `Publishing ${storyCounts.pages.words} pages`,
-  done: "Live, published just now",
-  // How long the sample tool takes to publish, in milliseconds.
-  wait: 1600,
-} as const;

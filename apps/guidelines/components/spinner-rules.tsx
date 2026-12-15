@@ -10,8 +10,7 @@ const circleShares: Record<number, string> = {
   90: "a quarter",
 };
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the spinner already follows. The owner sets the rules.
+// The rules of the spinner, in words.
 export const SpinnerRules = function SpinnerRules() {
   const { size, turn, arc } = measures;
   const rules = [
@@ -21,6 +20,7 @@ export const SpinnerRules = function SpinnerRules() {
     `The spinner turns once in ${turn} milliseconds, smoothly. With reduced motion it does not turn: the arc stands still at the top, and its strength rises and falls slowly.`,
     "The spinner takes no focus and answers to no key. The keys belong to the control it stands in, such as the button that saves.",
     'A screen reader hears it as a status named "Loading". Beside words that already say what is under way, such as "Saving", its `label` is empty and a screen reader passes it by.',
+    "A Spinner never stands alone in the middle of an empty screen. Content on its way is a Skeleton, and an action on its way is a Button that waits.",
   ];
 
   return (

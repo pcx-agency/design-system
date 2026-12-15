@@ -2,13 +2,17 @@
 
 import { Button } from "@pcx.agency/design-system/components/button";
 import { toast } from "@pcx.agency/design-system/components/toast";
-import { useId } from "react";
+import { useId, useState } from "react";
 
 import { Row } from "./row";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import type { ToastMoment } from "./toast-data";
-import { statusesWords as words, waitForWork } from "./toast-data";
+import {
+  statusesHeld,
+  statusesWords as words,
+  waitForWork,
+} from "./toast-data";
 import { toastTo, ToastScreen } from "./toast-held";
 
 // Sends the toast of a row to the toaster of the screen. The row of the brief waits for some
@@ -37,6 +41,7 @@ const send = function send(toasterId: string, moment: ToastMoment) {
 // has its button, and each button sends its toast to the bottom corner of the screen.
 export const ToastStatuses = function ToastStatuses() {
   const id = useId();
+  const [isHeld, setIsHeld] = useState(true);
   return (
     <Section
       id="statuses"
@@ -51,25 +56,27 @@ export const ToastStatuses = function ToastStatuses() {
           <ToastScreen
             id={id}
             label="Toasts of the project"
-            room="h-36 max-phone:h-48"
-            hint={words.hint}>
+            room="h-100 max-phone:h-136"
+            held={statusesHeld}
+            isHeld={isHeld}
+            isExpanded>
             <ScreenHead title={words.title} text={words.line} />
             <ScreenList>
               {words.moments.map((moment) => (
                 <ScreenRow key={moment.key}>
-                  <div className="min-w-0">
-                    <p className="text-body font-semi-bold text-ink">
-                      {moment.name}
-                    </p>
-                    <p className="mt-0.5 text-small text-pretty text-muted-ink">
-                      {moment.line}
-                    </p>
-                  </div>
+                  <RowWords
+                    name={moment.name}
+                    detail={moment.line}
+                    isSentence
+                  />
                   <Button
                     variant="outline"
                     color="ink"
                     size="small"
-                    onClick={() => send(id, moment)}>
+                    onClick={() => {
+                      setIsHeld(false);
+                      send(id, moment);
+                    }}>
                     {moment.send}
                   </Button>
                 </ScreenRow>

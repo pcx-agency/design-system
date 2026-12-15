@@ -31,8 +31,8 @@ const startValues = Object.fromEntries(
   ),
 );
 
-// The settings of the studio's tool: a side bar of its own, with the account of the person and
-// the studio in two groups, and the page of the row chosen beside it, with a switch for each
+// The settings of the team's tool: a side bar of its own, with the account of the person and
+// the team in two groups, and the page of the row chosen beside it, with a switch for each
 // choice. A switch takes hold at once, so the page has nothing to save. The read-outs name the
 // page opened last and the choice changed last.
 export const SideBarInUse = function SideBarInUse() {
@@ -50,7 +50,7 @@ export const SideBarInUse = function SideBarInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The settings of the studio's tool, with a side bar of their own: the account of the person, then the studio. Each choice takes hold at once."
+      text="The settings of the team's tool, with a side bar of their own: the account of the person, then the team. Each choice takes hold at once."
       head={
         <Readouts
           className="mt-7"

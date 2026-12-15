@@ -6,21 +6,23 @@ import { useId, useState } from "react";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
 import { Row } from "./row";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
-import { archiveWords as words } from "./toast-data";
+import { archiveHeld, archiveWords as words } from "./toast-data";
 import { toastTo, ToastScreen } from "./toast-held";
 
-// The projects of the studio, each with "Archive" at its end. An archive takes the project out
+// The projects of the team, each with "Archive" at its end. An archive takes the project out
 // of the list and sends a toast with "Undo", which stays until a person acts or closes it.
 // "Undo" brings the project back to its place and sends a second toast that says so. The
 // action taken last is read out beside the example.
 export const ToastAction = function ToastAction() {
   const id = useId();
   const [archived, setArchived] = useState<readonly string[]>([]);
+  const [isHeld, setIsHeld] = useState(true);
   const [chosen, setChosen] = useState<string>(readoutWords.none);
 
   const archive = function archive(name: string) {
+    setIsHeld(false);
     setArchived((current) => [...current, name]);
     setChosen(`${words.archive} ${name}`);
     toastTo(id, {
@@ -60,19 +62,13 @@ export const ToastAction = function ToastAction() {
             id={id}
             label="Toasts of the projects"
             room="h-48 max-phone:h-60"
-            hint={words.hint}>
+            held={archiveHeld}
+            isHeld={isHeld}>
             <ScreenHead title={words.title} text={words.line} />
             <ScreenList>
               {shown.map((project) => (
                 <ScreenRow key={project.name}>
-                  <div className="min-w-0">
-                    <p className="text-body font-semi-bold text-ink">
-                      {project.name}
-                    </p>
-                    <p className="mt-0.5 text-small text-muted-ink">
-                      Due {project.due}
-                    </p>
-                  </div>
+                  <RowWords name={project.name} detail={`Due ${project.due}`} />
                   <Button
                     variant="ghost"
                     color="ink"

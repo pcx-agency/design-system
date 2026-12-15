@@ -10,7 +10,7 @@ const facts = [
   { term: "Colors", detail: inWords(toggleColors.length) },
   { term: "Looks", detail: inWords(toggleLooks.length) },
   { term: "Sizes", detail: inWords(toggleSizes.length) },
-  { term: "States", detail: "Two" },
+  { term: "States", detail: "Five" },
 ];
 
 export const ToggleOpening = function ToggleOpening() {
@@ -20,7 +20,7 @@ export const ToggleOpening = function ToggleOpening() {
       lead="A button with two states, on and off. It stands at the height of a button, and when it is on it shows its fill."
       facts={facts}
       figure={
-        <PartFigure caption="The toggle on its guides">
+        <PartFigure caption="A toggle that is on, large, on its guides">
           <Toggle size="large" defaultPressed>
             Show grid
           </Toggle>

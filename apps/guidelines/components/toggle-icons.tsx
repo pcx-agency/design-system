@@ -49,7 +49,7 @@ const forms: readonly IconForm[] = [
 export const ToggleIcons = function ToggleIcons() {
   return (
     <IconForms
-      text="An icon beside the text, or alone. It grows with the size of its toggle."
+      text="A toggle holds an icon beside its words, or an icon alone. The icon grows with the size of its toggle."
       forms={forms}
     />
   );

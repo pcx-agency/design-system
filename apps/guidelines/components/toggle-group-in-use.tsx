@@ -11,7 +11,7 @@ import { inWords } from "./opening-facts";
 import { pastProjects, storyCounts, storyProjects } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 const { studio, coffee } = storyProjects;
@@ -96,10 +96,7 @@ export const ToggleGroupInUse = function ToggleGroupInUse() {
       <ScreenList isLive>
         {shown.map((project) => (
           <ScreenRow key={project.name} gap={4}>
-            <div className="min-w-0">
-              <p className="text-body text-ink">{project.name}</p>
-              <p className="mt-1 text-small text-muted-ink">{project.line}</p>
-            </div>
+            <RowWords name={project.name} detail={project.line} />
             {/* The room inside the button is taken back outside it, so its word ends on the
                 edge of the filter over the list. */}
             <Button

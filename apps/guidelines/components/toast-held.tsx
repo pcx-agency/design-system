@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 
 // A toast of an example: its status, its title and the rest of what it holds.
 export type ToastInExample = ToastOptions & {
-  status: "note" | "success" | "warning" | "error";
+  status: "note" | "success" | "warning" | "error" | "waiting";
   title: string;
 };
 
@@ -24,6 +24,13 @@ export const toastTo = function toastTo(
   toasterId: string,
   { status, title, ...options }: ToastInExample,
 ) {
+  if (status === "waiting") {
+    // A toast that waits with the spinner, for work that never ends.
+    return toast.promise(new Promise<never>(() => undefined), {
+      ...options,
+      loading: title,
+    });
+  }
   return senders[status](title, { ...options, toasterId });
 };
 
@@ -112,34 +119,48 @@ type PropsForToastScreen = {
   id: string;
   // The name of the region of its toasts, which a screen reader says.
   label: string;
-  // The height of the room under the rows, as classes: as tall as the closed stack of the
-  // tallest toast the screen sends.
+  // The height of the room under the rows, as classes: as tall as the toasts held there.
   room: string;
-  // The sentence in the middle of the room while it holds no toast, which says what comes there.
-  hint: string;
+  // The toasts that stand in the room at first, held still, the oldest first. A list that stays
+  // the same between renders.
+  held: readonly ToastInExample[];
+  // True while the held toasts stand there. A press of the screen sets it to false, and the live
+  // toast takes their place.
+  isHeld: boolean;
+  // True to hold the toasts open, as under the pointer.
+  isExpanded?: boolean;
   // The screen: its head and its rows.
   children: ReactNode;
 };
 
+// The toasts that stand in no room: a held toaster that is emptied.
+const noToasts: readonly ToastInExample[] = [];
+
 // A screen of the sample tool with a toaster of its own, as the window of the tool. Its toasts
 // come in at the bottom end corner of the screen, in the room under its rows, so they never
-// cover the button that sent them, and the stack opens upward over the rows. While the room
-// holds no toast, a quiet sentence in its middle says what comes there.
+// cover the button that sent them, and the stack opens upward over the rows. At first the room
+// holds the toasts of the screen, held still; the first press replaces them with the live ones.
 export const ToastScreen = function ToastScreen({
   id,
   label,
   room,
-  hint,
+  held,
+  isHeld,
+  isExpanded = false,
   children,
 }: PropsForToastScreen) {
+  const pictureId = useId();
+  useToastsHeld(pictureId, isHeld ? held : noToasts);
   return (
-    <div className="group/screen relative isolate w-full">
+    <div className="relative isolate w-full">
       {children}
-      <div
-        className={`flex items-center justify-center dash-top px-6 transition-opacity duration-motion group-has-data-sonner-toast/screen:opacity-0 motion-reduce:transition-none ${room}`}>
-        <p className="text-center text-small text-pretty text-muted-ink">
-          {hint}
-        </p>
+      <div className={`dash-top ${room}`} aria-hidden />
+      <div inert aria-hidden className="absolute inset-0">
+        <Toaster
+          id={pictureId}
+          isExpanded={isExpanded}
+          label="Picture of toasts"
+        />
       </div>
       <Toaster id={id} label={label} />
     </div>

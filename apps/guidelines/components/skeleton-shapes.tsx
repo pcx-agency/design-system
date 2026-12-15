@@ -16,20 +16,14 @@ type PropsForPair = {
   arrived: ReactNode;
 };
 
-// A skeleton and the real thing it stands for, side by side, each with its caption. Both stand
+// A skeleton and the real thing it stands for, side by side. Both stand
 // in boxes of one size and share a middle line, so the eye finds the two edges on the same
 // lines: the page proves that nothing moves when the real thing arrives.
 const Pair = function Pair({ waiting, arrived }: PropsForPair) {
   return (
     <div className="grid w-full grid-cols-2 items-center gap-6">
-      <div className="grid justify-items-center gap-3">
-        {waiting}
-        <p className="label">Loading</p>
-      </div>
-      <div className="grid justify-items-center gap-3">
-        {arrived}
-        <p className="label">Loaded</p>
-      </div>
+      <div className="grid justify-items-center">{waiting}</div>
+      <div className="grid justify-items-center">{arrived}</div>
     </div>
   );
 };
@@ -64,6 +58,15 @@ const specimens: Record<string, ReactNode> = {
   ),
 };
 
+// The two column heads of the list, said once above its first row: the skeleton, then the thing
+// it stands for. The grid is the grid of a pair, so each head stands over its column.
+const heads = (
+  <div className="grid w-full grid-cols-2 gap-6">
+    <p className="text-center label">Loading</p>
+    <p className="text-center label">Loaded</p>
+  </div>
+);
+
 // The three shapes of a skeleton, one row each: a line of words, the circle for the place of a
 // person's picture, and a block. Each stands beside the real thing it replaces, at the same
 // size, so the row is a picture and takes no focus.
@@ -74,9 +77,10 @@ export const SkeletonShapes = function SkeletonShapes() {
       title="Shapes"
       text="A skeleton has no shape of its own: its classes give it the size of what it replaces. Each shape here stands beside the real thing, at the same size.">
       <ul className="dash-between">
-        {shapes.map((shape) => (
+        {shapes.map((shape, position) => (
           <Row
             key={shape.key}
+            above={position === 0 ? heads : undefined}
             width="field-large"
             name={shape.name}
             description={shape.description}

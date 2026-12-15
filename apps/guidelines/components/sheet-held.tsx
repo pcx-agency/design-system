@@ -27,7 +27,7 @@ import { SheetWindow } from "./sheet-window";
 // has no room for moves to a column of its own beside the list, which the list clips, so the
 // edge of the window never cuts through a line of words. Its name is a heading at the level
 // given.
-const pageOf = function pageOf(headingLevel: 2 | 3) {
+export const pageOf = function pageOf(headingLevel: 2 | 3) {
   return (
     <Fragment>
       <ScreenHead
