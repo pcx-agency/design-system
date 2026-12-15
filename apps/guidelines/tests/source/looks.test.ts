@@ -236,15 +236,16 @@ test("no file of the website retypes a color of the Tailwind palette", () => {
   );
 });
 
-// The families a file types in a style, as `fontFamily` in an object. The strings alone don't
-// show them, since the name of the property stands outside the string.
+// The families a file types in a style, as `fontFamily` in an object, with the name bare or
+// quoted. The strings alone don't show them, since the name of the property stands outside them.
 const familiesOutsideTokens = function familiesOutsideTokens(
   tree: ts.SourceFile,
 ): ts.PropertyAssignment[] {
   return nodesOf(tree).filter(
     (node): node is ts.PropertyAssignment =>
       ts.isPropertyAssignment(node) &&
-      node.name.getText(tree) === "fontFamily" &&
+      (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)) &&
+      node.name.text === "fontFamily" &&
       !(
         ts.isStringLiteralLike(node.initializer) &&
         node.initializer.text.startsWith("var(--font-")
@@ -268,6 +269,11 @@ test("the check of a typed family reads a family in a style", () => {
   );
   assert.equal(
     familiesOutsideTokens(sample("const style = { fontFamily: `Arial` };"))
+      .length,
+    1,
+  );
+  assert.equal(
+    familiesOutsideTokens(sample('const style = { "fontFamily": "Arial" };'))
       .length,
     1,
   );

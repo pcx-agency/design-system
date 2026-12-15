@@ -25,6 +25,17 @@ test("a snippet copies a change shown before and after as the new code alone", (
   );
 });
 
+// A removed line is shown and never copied, in a terminal as in a file.
+test("a terminal copies no command marked removed", () => {
+  assert.equal(
+    copyForCodeSnippet("$ npm install\n$ pnpm install", "terminal", {
+      1: "removed",
+      2: "added",
+    }),
+    "pnpm install",
+  );
+});
+
 test("the migration note copies its alert as one whole element", () => {
   const change = piecesOf("components/migration-figures.tsx").find(
     ({ text }) => text.includes("isUrgent") && text.includes("isInterrupting"),
