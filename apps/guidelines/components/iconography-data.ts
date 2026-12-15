@@ -38,7 +38,7 @@ export const iconographyFacts = [
   { term: "Set", detail: "Lucide" },
   {
     term: "Sizes",
-    detail: `${sizes.tight}, ${sizes.small}, ${sizes.medium} and ${sizes.large}`,
+    detail: `Four, ${sizes.tight} to ${sizes.large}`,
   },
   {
     term: `Line at ${sizes.tight} to ${sizes.medium}`,
@@ -48,9 +48,6 @@ export const iconographyFacts = [
   { term: "Color", detail: "Its words" },
   { term: "Motion", detail: "Once, then still" },
 ] as const;
-
-// The class of the icons of the opening, at the large size.
-export const openingClass = classes.large;
 
 export type IconSize = {
   key: keyof typeof sizes;
@@ -190,7 +187,7 @@ export const iconsInUse = {
     // A borrowed icon has no size of its own, so the rows give each mark the small size.
     sizeClass: classes.small,
     typed,
-    count: `${inWords(projectsFound.length)} projects of the studio match this name.`,
+    count: `${inWords(projectsFound.length)} projects of the team match this name.`,
     projects: projectsFound.map((project) => ({
       name: project.name,
       type: project.type,
@@ -254,7 +251,7 @@ export const motionAddress = function motionAddress(key: string) {
 // The case of the six, with the size they show at: twice the least size of a motion icon, the
 // size of the icon of an empty place shown large.
 export const motionCase = {
-  name: "Six to start",
+  name: "Six motion icons",
   description:
     "Each plays once when it comes into view, then rests on its last frame. Its line takes the color of the words around it, in both themes.",
   value: inPixels(motionIconMeasures.size * 2),
@@ -264,9 +261,16 @@ export const motionCase = {
   again: "Play again",
 } as const;
 
+// The text of the Motion section, from the measures.
+export const motionText = `A few icons move once, to mark a moment. They come from Iconly, take the color of the words around them, and stand at ${pixelsInWords(motionIconMeasures.size)} or larger.`;
+
+// The size of the icon the opening draws on its grid: the one still icon drawn large, as a
+// drawing of the grid it is made on.
+export const sizeOnGrid = "size-60 max-phone:size-48";
+
 // The rules of motion, in words, from the measures.
 export const motionRules = [
-  "A motion icon marks a moment, never a control: an empty place, the success or the error of an action, the large icon of a page. Buttons, menus and fields keep their still icons.",
+  "A motion icon marks a moment, never a control, such as the success or the error of an action. Buttons, menus, fields and the tile of an empty place keep their still icons.",
   "It plays once, when it comes into view or when its moment comes, and rests on its last frame. Nothing loops.",
   "With reduced motion it shows its last frame and never plays.",
   `It is ${pixelsInWords(motionIconMeasures.size)} or larger, in the color of its words, and its line is ${pixelsInWords(motionIconMeasures.line)} at every size.`,

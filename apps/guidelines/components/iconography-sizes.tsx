@@ -40,6 +40,7 @@ import {
 } from "./iconography-data";
 import type { IconSize } from "./iconography-data";
 import { inWords } from "./opening-facts";
+import { ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 import { StageCase } from "./stage-case";
 import { actionIcons, projectMarks } from "./story-marks";
@@ -110,25 +111,23 @@ const SceneSmall = function SceneSmall() {
           {filesScene.action}
         </Button>
       </div>
-      <ul className="mt-6 dash-between dash-top">
+      <ScreenList className="mt-6">
         {filesScene.files.map((file) => {
           const Icon = fileIcons[file.kind];
           return (
-            <li
-              key={file.name}
-              className="flex items-center justify-between gap-6 py-4 last:pb-0">
+            <ScreenRow key={file.name}>
               <p className="flex min-w-0 items-center gap-2 text-body text-ink">
                 <Icon className="shrink-0" />
                 <span className="truncate">{file.name}</span>
               </p>
-              <p className="shrink-0 text-small text-muted-ink">
+              <p className="shrink-0 text-note text-muted-ink">
                 <span className="max-phone:hidden">{filesScene.added} </span>
                 {file.added}
               </p>
-            </li>
+            </ScreenRow>
           );
         })}
-      </ul>
+      </ScreenList>
     </div>
   );
 };

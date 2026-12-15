@@ -157,10 +157,10 @@ const sizesTyped: readonly {
       "The large letters on the field of each status, a step smaller on each narrower window.",
   },
   {
-    file: "components/contrast-pairs.tsx",
+    file: "components/contrast-tile.tsx",
     sizes: ["text-[56px]", "text-[44px]", "text-[40px]"],
     reason:
-      "The large letters on the field of each pair, the same sizes as the fields of statuses.",
+      "The large letters on the field of each pair and of each status, a step smaller on each narrower window.",
   },
   {
     file: "components/rule-list.tsx",

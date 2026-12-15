@@ -1,7 +1,7 @@
 import { typography } from "@pcx.agency/design-system/typography";
 import { Fragment } from "react";
 
-import { Highlight, Opening } from "./opening";
+import { Highlight, Opening, OpeningFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { TypeFigure } from "./type-figure";
 
@@ -42,12 +42,9 @@ export const TypeOpening = function TypeOpening() {
       }
       facts={facts}
       figure={
-        <figure className="col-start-2 flex flex-col items-center justify-center gap-2 overflow-hidden border-t border-l border-line px-frame-padding py-10 max-tablet:border-l-0 max-tablet:pt-7 max-tablet:pb-9">
+        <OpeningFigure caption="The letters on their lines">
           <TypeFigure />
-          <figcaption className="mt-4 label">
-            The letters on their lines
-          </figcaption>
-        </figure>
+        </OpeningFigure>
       }
     />
   );

@@ -89,12 +89,12 @@ export const ShadeScales = function ShadeScales() {
           />
           <p className="grid min-w-0 gap-0.5">
             <span className="font-mono text-label/5 font-medium tracking-normal text-ink">
-              {readout ? readout.shade.token : "Point at a shade"}
+              {readout ? readout.shade.token : "Choose a shade"}
             </span>
             <span className="label">
               {readout
                 ? `${readout.shade.hex}${outcomeWords[readout.outcome]}`
-                : "Click to copy"}
+                : "Its code copies"}
             </span>
           </p>
         </div>
@@ -120,7 +120,10 @@ export const ShadeScales = function ShadeScales() {
               </strong>
               <span className="label tabular-nums">{scale.detail}</span>
             </p>
-            <ol className={`${stepGrid} max-phone:mt-2.5 max-phone:gap-0.5`}>
+            {/* On a phone the eleven steps stand in two rows of six, so each takes a full
+                press of 44 pixels. */}
+            <ol
+              className={`${stepGrid} max-phone:mt-2.5 max-phone:grid-cols-6 max-phone:gap-1`}>
               {scale.shades.map((shade) => (
                 <li key={shade.token}>
                   <button
@@ -129,7 +132,7 @@ export const ShadeScales = function ShadeScales() {
                     onPointerEnter={() => show(shade)}
                     onFocus={() => show(shade)}
                     onClick={() => copy(shade)}
-                    className="relative block h-14 w-full rounded-control p-0 inner-ring transition-transform duration-motion hover:z-1 hover:scale-108 focus-visible:z-1 focus-visible:scale-108 max-tablet:h-12 max-phone:h-10 max-phone:rounded-control"
+                    className="relative block h-14 w-full rounded-control p-0 inner-ring transition-transform duration-motion hover:z-1 hover:scale-108 focus-visible:z-1 focus-visible:scale-108 max-tablet:h-12 max-phone:h-11"
                     style={{ backgroundColor: shade.css, color: shade.ink }}>
                     {shade.isAnchor && (
                       <span

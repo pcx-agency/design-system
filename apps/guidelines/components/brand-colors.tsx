@@ -2,6 +2,7 @@ import { color } from "@pcx.agency/design-system/color";
 
 import { ChipFact, chipValue } from "./chip-fact";
 import { CopyButton } from "./copy-button";
+import { StripSection } from "./section";
 
 // Lines between the chips: four columns, then two below the narrow width.
 const chipBorders = [
@@ -14,16 +15,10 @@ const chipBorders = [
 // The four brand colors as chips, each with its codes, under a strip that names them.
 export const ColorsForBrand = function ColorsForBrand() {
   return (
-    <section
+    <StripSection
       id="brand-colors"
-      className="rule"
-      aria-labelledby="brand-colors-title">
-      <div className="flex h-14 items-center justify-between gap-4 px-frame-padding">
-        <h2 id="brand-colors-title" className="label text-action">
-          Brand colors
-        </h2>
-        <p className="label max-phone:hidden">The codes never change</p>
-      </div>
+      title="Brand colors"
+      note="The codes never change">
       <div className="rule grid grid-cols-4 max-narrow:grid-cols-2">
         {color.brands.map((brand, index) => (
           <article
@@ -57,6 +52,6 @@ export const ColorsForBrand = function ColorsForBrand() {
           </article>
         ))}
       </div>
-    </section>
+    </StripSection>
   );
 };

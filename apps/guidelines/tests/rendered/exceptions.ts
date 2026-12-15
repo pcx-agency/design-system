@@ -90,12 +90,6 @@ export const exceptionsOnRecord: readonly ExceptionOnRecord[] = [
   },
   {
     check: "touch",
-    page: "/color",
-    match: "shade-scales: <button>",
-    reason: "Open point: a step of a shade scale is 26 pixels wide.",
-  },
-  {
-    check: "touch",
     page: "/components/check",
     match: "<span check>",
     reason:

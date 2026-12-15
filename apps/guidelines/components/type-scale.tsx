@@ -106,7 +106,7 @@ export const TypeScale = function TypeScale() {
           </dl>
           {/* Beside the stage, the words keep the room of the longest of them, three lines, so
               the block never changes its height while a person points along the styles. */}
-          <p className="text-body text-pretty text-muted-ink tablet:min-h-[3lh]">
+          <p className="text-reading text-pretty text-muted-ink tablet:min-h-[3lh]">
             {current.description}
           </p>
         </div>

@@ -24,8 +24,8 @@ const ColorPage = function ColorPage() {
   return (
     <PageFrame current="/color" links={links}>
       <ColorOpening />
-      <ColorsForBrand />
       <Band />
+      <ColorsForBrand />
       <ShadeScales />
       <UsageRatio />
       <ContrastPairs />

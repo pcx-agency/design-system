@@ -22,7 +22,7 @@ const Form = function Form({ code, use, children }: FormProps) {
       <div className="min-w-0 max-narrow:order-2">{children}</div>
       <div className="max-narrow:order-1">
         <p className="code text-ink">{code}</p>
-        <p className="mt-1.5 text-body text-pretty text-muted-ink">{use}</p>
+        <p className="mt-1.5 text-reading text-pretty text-muted-ink">{use}</p>
       </div>
     </div>
   );
@@ -36,7 +36,7 @@ export const TypeMarker = function TypeMarker() {
     <Section
       id="marker"
       title="Marker"
-      text="The way the brand makes a few words stand out: a light wash of one brand color inside a dashed line, as a reader marks a page.">
+      text="The way the brand makes a few words stand out: a light wash of one color inside a dashed line, as a reader marks a page.">
       <Form
         code='form="running"'
         use="In a sentence. It follows the words over the line breaks.">
