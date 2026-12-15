@@ -61,7 +61,7 @@ test("the code block exports ShadCN's eight pieces and two of its own, and the m
 });
 
 test("the package exports the code theme and the two editor themes", () => {
-  assert.equal(manifest.exports["./code-theme"], "./source/code-theme.ts");
+  assert.equal(manifest.exports["./code-theme"], "./dist/source/code-theme.js");
   assert.equal(
     manifest.exports["./code-themes/*"],
     "./generated/code-theme-*.json",

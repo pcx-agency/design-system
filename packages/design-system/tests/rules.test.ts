@@ -9,7 +9,7 @@ test("the package exports the rules for agents from their own file", () => {
   const manifest = JSON.parse(
     readFileSync(new URL("../package.json", import.meta.url), "utf8"),
   ) as { exports: Record<string, string> };
-  assert.equal(manifest.exports["./rules"], "./source/rules.ts");
+  assert.equal(manifest.exports["./rules"], "./dist/source/rules.js");
 });
 
 test("each section of the rules has its own name, a sentence and its rules", () => {

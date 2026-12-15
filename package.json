@@ -9,8 +9,9 @@
     "node": "^22.18.0 || >=23.6.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @pcx.agency/guidelines run dev",
+    "dev": "pnpm run build:package && pnpm --recursive --parallel run dev",
     "generate": "pnpm --filter @pcx.agency/design-system run generate",
+    "build:package": "pnpm --filter @pcx.agency/design-system run build",
     "typecheck": "pnpm --recursive run typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -20,7 +21,7 @@
     "build": "pnpm --recursive run build",
     "check:pages": "pnpm --filter @pcx.agency/guidelines run check:pages",
     "pdf": "pnpm --filter @pcx.agency/guidelines run pdf",
-    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:pages",
+    "check": "pnpm run build:package && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:pages",
     "check:pcx": "pcx-checks files && pcx-checks writing && pcx-checks numbers",
     "postinstall": "prettier --write pnpm-lock.yaml"
   },

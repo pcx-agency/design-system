@@ -43,8 +43,6 @@ const securityHeaders = [
 const nextConfiguration: NextConfig = {
   // The answers don't name the framework.
   poweredByHeader: false,
-  // The design system ships its data as TypeScript, so Next compiles it.
-  transpilePackages: ["@pcx.agency/design-system"],
   // Next writes agent instructions as markdown by default. The rules for coding agents ship with
   // the package, in source/rules.ts.
   agentRules: false,

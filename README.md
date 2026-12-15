@@ -23,19 +23,17 @@ pnpm check:pcx
 pnpm dev
 ```
 
-- `pnpm check` runs the type check, the lint, the format check, the tests, the build and the checks of the rendered pages, in that order. The checks of the pages open each page in the Chrome installed on the machine.
+- `pnpm check` builds the package, then runs the type check, the lint, the format check, the tests, the build and the checks of the rendered pages, in that order. The checks of the pages open each page in the Chrome installed on the machine.
 - `pnpm check:pcx` runs the PCX checks from the public package `@pcx.agency/checks`: the tracked files, the writing rules and the number rule.
-- `pnpm dev` serves the website at http://localhost:4260.
+- `pnpm dev` builds the package and serves the website at http://localhost:4260. It builds the package again whenever one of its files changes.
 - After a change to a recipe or a token file, run `pnpm generate`, then `pnpm check`.
 
 Every pull request runs the same checks in the `checks` workflow, and the role stamp of the team on top.
 
 ## Use the package in a project
 
-A project installs it with PNPM, at an exact version: `pnpm add --save-exact @pcx.agency/design-system`. It ships its TypeScript as written, so a Next.js project needs four things:
+A project installs it with PNPM, at an exact version: `pnpm add --save-exact @pcx.agency/design-system`. It ships JavaScript with its types, so a Next.js project needs no setting for it, and two things of its own:
 
-- `transpilePackages: ["@pcx.agency/design-system"]` in `next.config.ts`.
-- `"allowImportingTsExtensions": true` in `tsconfig.json`, because the package imports its own files with their `.ts` extension.
 - In the global stylesheet, in this order: `@import "tailwindcss";`, then `theme.css`, `fonts.css`, `devices.css` and `components.css` from `@pcx.agency/design-system`.
 - `data-theme="dark"` or `data-theme="light"` on `<html>`.
 

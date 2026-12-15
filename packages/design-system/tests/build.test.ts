@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+
+// The package ships JavaScript, built from its TypeScript into dist, so a project needs no
+// compiler for it. Each export that names a module points into dist, at the place the build
+// writes the module of a source file that the build includes.
+const packageFolder = new URL("../", import.meta.url);
+const manifest = JSON.parse(
+  readFileSync(new URL("package.json", packageFolder), "utf8"),
+) as { exports: Record<string, string> };
+const settingsForBuilding = JSON.parse(
+  readFileSync(new URL("tsconfig.build.json", packageFolder), "utf8"),
+) as { include: string[] };
+
+const sourceFiles = ["source", "generated"].flatMap((folder) =>
+  readdirSync(new URL(`${folder}/`, packageFolder), {
+    recursive: true,
+    encoding: "utf8",
+  }).map((name) => `${folder}/${name}`),
+);
+
+// A pattern of the build or of an export, as a test of a path. A star stands for one name.
+const matcherOf = (pattern: string) =>
+  new RegExp(`^${pattern.replaceAll(".", "\\.").replace("*", "[^/]+")}$`);
+const isBuilt = (file: string) =>
+  settingsForBuilding.include.some((pattern) => matcherOf(pattern).test(file));
+
+test("every export of a module points at JavaScript the build writes", () => {
+  const modules = Object.entries(manifest.exports).filter(
+    ([, target]) => !/\.(css|json)$|\/\*$|^\.\/package\.json$/.test(target),
+  );
+  assert.ok(modules.length > 0);
+  for (const [path, target] of modules) {
+    assert.match(target, /^\.\/dist\/.+\.js$/, `${path} points at ${target}.`);
+    const source = matcherOf(
+      target.replace(/^\.\/dist\//, "").replace(/\.js$/, ".tsx?"),
+    );
+    const files = sourceFiles.filter((file) => source.test(file));
+    assert.ok(files.length > 0, `${path} is built from no source file.`);
+    for (const file of files) {
+      assert.ok(
+        isBuilt(file),
+        `The build leaves out ${file}, which ${path} exports.`,
+      );
+    }
+  }
+});
+
+test("the stylesheets, the editor themes and the token files ship as written", () => {
+  for (const [path, target] of Object.entries(manifest.exports)) {
+    if (/\.(css|json)$|\/\*$/.test(target)) {
+      assert.doesNotMatch(target, /^\.\/dist\//, `${path} points into dist.`);
+    }
+  }
+});
