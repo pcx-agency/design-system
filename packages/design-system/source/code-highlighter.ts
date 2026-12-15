@@ -45,8 +45,10 @@ export const languageOf = function languageOf(
   name: string,
 ): CodeLanguage | null {
   const key = name.toLowerCase();
-  if (key in languages) return key as CodeLanguage;
-  return aliases[key] ?? null;
+  // Only a name in the lists counts, never one that every object inherits, such as
+  // "constructor".
+  if (Object.hasOwn(languages, key)) return key as CodeLanguage;
+  return Object.hasOwn(aliases, key) ? (aliases[key] ?? null) : null;
 };
 
 let highlighter: Promise<HighlighterCore> | undefined;

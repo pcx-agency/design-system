@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { highlightCode } from "../source/code-highlighter.ts";
+import { highlightCode, languageOf } from "../source/code-highlighter.ts";
 import { codePieces, codeTheme, editorRoles } from "../source/code-theme.ts";
 import { contrastRatio, mixOnto } from "../source/color-math.ts";
 import {
@@ -18,6 +18,7 @@ import {
   resultForCodeBlock,
   titleForCodeBlock,
 } from "../source/components/code-block-classes.ts";
+import { copyForCodeBlock } from "../source/components/code-block-copy.ts";
 import { measuresForCodeBlock as measures } from "../source/components/code-block-measures.ts";
 import { codeThemeFile, themeDocument, themes } from "../source/outputs.ts";
 import { resolveColor } from "../source/tokens.ts";
@@ -237,4 +238,37 @@ test("the copy button is an icon button with a hint, which turns to a check and 
   assert.match(source, /size=\{outcome === "idle" \? "icon-small" : "small"\}/);
   assert.match(source, /<IconCheck data-icon="inline-start" \/>/);
   assert.match(source, /<HintContent>\{`Copy \$\{label\}`\}<\/HintContent>/);
+});
+
+// Node has a navigator with no clipboard, as a window served without HTTPS has.
+test("a copy without a clipboard says it failed, as one the browser refused", async () => {
+  assert.equal(Object.hasOwn(navigator, "clipboard"), false);
+  assert.equal(await copyForCodeBlock("pnpm check"), "failed");
+  const writes: string[] = [];
+  for (const [writeText, outcome] of [
+    [async (text: string) => void writes.push(text), "copied"],
+    [async () => Promise.reject(new Error("Refused")), "failed"],
+  ] as const) {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+    assert.equal(await copyForCodeBlock("pnpm check"), outcome);
+  }
+  Reflect.deleteProperty(navigator, "clipboard");
+  assert.deepEqual(writes, ["pnpm check"]);
+});
+
+test("the highlighter reads only the names in its lists, never one that every object inherits", async () => {
+  assert.equal(languageOf("TS"), "typescript");
+  assert.equal(languageOf("tsx"), "tsx");
+  for (const name of [
+    "constructor",
+    "__proto__",
+    "toString",
+    "hasOwnProperty",
+  ]) {
+    assert.equal(languageOf(name), null, name);
+  }
+  assert.equal(await highlightCode("const value = 1;", "constructor"), null);
 });

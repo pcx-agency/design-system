@@ -1,7 +1,33 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { sourceText } from "./website.ts";
+import * as ts from "typescript";
+
+import { nodesOf, sourceText, treeOf } from "./website.ts";
+
+// The values of one attribute, written as a string, on every element of one name in a tree,
+// such as the align of each PopUpBeside. The same words elsewhere in the file, such as in the
+// code of a row, never count.
+const valuesOn = function valuesOn(
+  tree: ts.SourceFile,
+  element: string,
+  attribute: string,
+): string[] {
+  return nodesOf(tree).flatMap((node) => {
+    if (!ts.isJsxOpeningElement(node) && !ts.isJsxSelfClosingElement(node)) {
+      return [];
+    }
+    if (node.tagName.getText(tree) !== element) return [];
+    return node.attributes.properties.flatMap((property) =>
+      ts.isJsxAttribute(property) &&
+      property.name.getText(tree) === attribute &&
+      property.initializer !== undefined &&
+      ts.isStringLiteral(property.initializer)
+        ? [property.initializer.text]
+        : [],
+    );
+  });
+};
 
 // A small panel is shown held open beside its words, never as a closed trigger a visitor must
 // press to see the point. Each row of these sections holds its panel open through one piece,
@@ -24,9 +50,9 @@ test("the sides and alignments of a small panel hold the panel open beside its w
     );
   }
   // The alignments of the Pop-up are one row, with its panel held open at the end.
-  const aligns = sourceText("components/pop-up-aligns.tsx");
-  assert.ok(
-    aligns.includes("<PopUpBeside") && aligns.includes('align="end"'),
+  assert.deepEqual(
+    valuesOn(treeOf("components/pop-up-aligns.tsx"), "PopUpBeside", "align"),
+    ["end"],
     "components/pop-up-aligns.tsx: the panel of the row is not held open at the end.",
   );
   for (const file of [
@@ -43,6 +69,29 @@ test("the sides and alignments of a small panel hold the panel open beside its w
     sourceText("components/placement-section.tsx"),
     /width="panel"/,
     "components/placement-section.tsx: a row is too narrow for a panel held open.",
+  );
+});
+
+test("the check of the alignment reads the prop of the panel, never the code of its row", () => {
+  const sample = (code: string) =>
+    ts.createSourceFile(
+      "sample.tsx",
+      code,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+  assert.deepEqual(
+    valuesOn(
+      sample('<Row code=\'align="end"\'><PopUpBeside align="start" /></Row>'),
+      "PopUpBeside",
+      "align",
+    ),
+    ["start"],
+  );
+  assert.deepEqual(
+    valuesOn(sample("<Row><PopUpBeside /></Row>"), "PopUpBeside", "align"),
+    [],
   );
 });
 

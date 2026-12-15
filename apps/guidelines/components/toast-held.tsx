@@ -29,6 +29,7 @@ export const toastTo = function toastTo(
     return toast.promise(new Promise<never>(() => undefined), {
       ...options,
       loading: title,
+      toasterId,
     });
   }
   return senders[status](title, { ...options, toasterId });

@@ -55,7 +55,10 @@ export const InUseForCodeBlock = function InUseForCodeBlock() {
           label="the stylesheet of the page"
           language="css"
           code={`@import "tailwindcss";
-@import "@pcx.agency/design-system/theme.css";`}
+@import "@pcx.agency/design-system/theme.css";
+@import "@pcx.agency/design-system/fonts.css";
+@import "@pcx.agency/design-system/devices.css";
+@import "@pcx.agency/design-system/components.css";`}
         />
       </div>
       <Subheading>The import</Subheading>

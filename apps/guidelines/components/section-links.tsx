@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import type { PageLink } from "./pages";
+import { sectionInView } from "./section-in-view";
 
 type SectionLinksProps = {
   links: readonly PageLink[];
@@ -22,11 +23,17 @@ export const SectionLinks = function SectionLinks({
       const section = document.getElementById(link.id);
       return section === null ? [] : [section];
     });
+    const order = sections.map((section) => section.id);
+    const inBand = new Set<string>();
     // A section is in view once its top passes the upper third of the window.
     const observer = new IntersectionObserver(
       (entries) => {
-        const [first] = entries.filter((entry) => entry.isIntersecting);
-        if (first !== undefined) setCurrent(first.target.id);
+        const changes = entries.map((entry) => ({
+          id: entry.target.id,
+          isInBand: entry.isIntersecting,
+        }));
+        const inView = sectionInView(order, inBand, changes, undefined);
+        if (inView !== undefined) setCurrent(inView);
       },
       { rootMargin: "0px 0px -66% 0px" },
     );

@@ -87,11 +87,65 @@ test("no rule holds an odd count of backticks, so every code name is closed", ()
   );
 });
 
+// Whether a tree holds a Rules section with a line under its title, whatever the order of the
+// attributes of the section.
+const hasLineUnderRules = function hasLineUnderRules(
+  tree: ts.SourceFile,
+): boolean {
+  return nodesOf(tree).some((node) => {
+    if (!ts.isJsxOpeningElement(node) && !ts.isJsxSelfClosingElement(node)) {
+      return false;
+    }
+    if (node.tagName.getText(tree) !== "Section") return false;
+    const attributes = node.attributes.properties.filter(ts.isJsxAttribute);
+    const named = (name: string) =>
+      attributes.find((attribute) => attribute.name.getText(tree) === name);
+    const title = named("title")?.initializer;
+    return (
+      title !== undefined &&
+      ts.isStringLiteral(title) &&
+      title.text === "Rules" &&
+      named("text") !== undefined
+    );
+  });
+};
+
+test("the check of the line under the title reads the attributes in any order", () => {
+  const sample = (code: string) =>
+    ts.createSourceFile(
+      "sample.tsx",
+      code,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+  assert.equal(
+    hasLineUnderRules(sample('<Section text="A line." title="Rules" />')),
+    true,
+  );
+  assert.equal(
+    hasLineUnderRules(
+      sample('<Section title="Rules" id="rules" text="A line.">x</Section>'),
+    ),
+    true,
+  );
+  assert.equal(
+    hasLineUnderRules(sample('<Section id="rules" title="Rules">x</Section>')),
+    false,
+  );
+  assert.equal(
+    hasLineUnderRules(
+      sample('<Section id="usage" title="Usage" text="A line.">x</Section>'),
+    ),
+    false,
+  );
+});
+
 // The title says what the section holds, so no line under it says it again.
 test("every Rules section opens straight with its rules, with no line under its title", () => {
   noBreach(
     rulesFiles.flatMap((file) =>
-      /title="Rules"\s+text=/.test(sourceText(file))
+      hasLineUnderRules(treeOf(file))
         ? [`${file}: the Rules section has a line under its title. Drop it.`]
         : [],
     ),

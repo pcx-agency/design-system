@@ -7,6 +7,7 @@ import { bar } from "./measures/bar.ts";
 import { heads } from "./measures/heads.ts";
 import { lines } from "./measures/lines.ts";
 import { load } from "./measures/load.ts";
+import { pictures } from "./measures/pictures.ts";
 import { room } from "./measures/room.ts";
 import { sideways } from "./measures/sideways.ts";
 import { structure } from "./measures/structure.ts";
@@ -33,6 +34,7 @@ const measures: readonly Measure[] = [
   ...heads,
   lines,
   ...load,
+  pictures,
   room,
   ...sideways,
   structure,

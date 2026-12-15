@@ -1,11 +1,17 @@
+import { strict as assert } from "node:assert";
 import { test } from "node:test";
+
+import * as ts from "typescript";
 
 import {
   codeFiles,
+  lineOf,
   noBreach,
+  nodesOf,
   piecesOf,
   sourceText,
   sourceFiles,
+  treeOf,
 } from "./website.ts";
 
 // The rules the tests of the design system hold for its parts hold for the files of the website
@@ -230,6 +236,55 @@ test("no file of the website retypes a color of the Tailwind palette", () => {
   );
 });
 
+// The families a file types in a style, as `fontFamily` in an object, with the name bare or
+// quoted. The strings alone don't show them, since the name of the property stands outside them.
+const familiesOutsideTokens = function familiesOutsideTokens(
+  tree: ts.SourceFile,
+): ts.PropertyAssignment[] {
+  return nodesOf(tree).filter(
+    (node): node is ts.PropertyAssignment =>
+      ts.isPropertyAssignment(node) &&
+      (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)) &&
+      node.name.text === "fontFamily" &&
+      !(
+        ts.isStringLiteralLike(node.initializer) &&
+        node.initializer.text.startsWith("var(--font-")
+      ),
+  );
+};
+
+test("the check of a typed family reads a family in a style", () => {
+  const sample = (code: string) =>
+    ts.createSourceFile(
+      "sample.tsx",
+      code,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+  assert.equal(
+    familiesOutsideTokens(sample('<p style={{ fontFamily: "Arial" }} />'))
+      .length,
+    1,
+  );
+  assert.equal(
+    familiesOutsideTokens(sample("const style = { fontFamily: `Arial` };"))
+      .length,
+    1,
+  );
+  assert.equal(
+    familiesOutsideTokens(sample('const style = { "fontFamily": "Arial" };'))
+      .length,
+    1,
+  );
+  assert.equal(
+    familiesOutsideTokens(
+      sample('const style = { fontFamily: "var(--font-mono)" };'),
+    ).length,
+    0,
+  );
+});
+
 // A family and a weight come from the tokens, through `font-sans`, `font-mono`, the weights of the
 // theme or a text style. The one place a family is named is the face of Gilroy, which the
 // stylesheet of the website declares, because its files stay out of the package.
@@ -241,9 +296,11 @@ test("no file of the website types a font", () => {
       new RegExp(`${classStart}font-\\[`),
       "Use a font utility of the theme, such as font-sans, font-mono or a weight.",
     ),
-    ...found(
-      /fontFamily\s*:\s*["'`](?!var\(--font-)/,
-      "Use var(--font-sans) or var(--font-mono).",
+    ...codeFiles.flatMap((file) =>
+      familiesOutsideTokens(treeOf(file)).map(
+        (node) =>
+          `${file}:${lineOf(node)}: "${node.getText()}". Use var(--font-sans) or var(--font-mono).`,
+      ),
     ),
     ...codeStrings
       .filter(

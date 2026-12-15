@@ -14,6 +14,8 @@ import type {
   StatusForCodeBlock,
 } from "@pcx.agency/design-system/components/code-block";
 
+import { copyForCodeSnippet, prompt } from "./code-snippet-copy";
+
 type CodeSnippetProps = {
   // The code, as many lines as it has. In a terminal, a line that starts with "$ " is a
   // command: the prompt is drawn before it, and a copy takes the commands alone.
@@ -39,13 +41,11 @@ type CodeSnippetProps = {
   startLine?: number;
   // Wrap a long line in place of scrolling sideways, for words more than code.
   isWrapping?: boolean;
-  // Lines to mark, by their number from one: added, picked out, or a line of output that
-  // failed or passed.
+  // Lines to mark, by their number from one: added, removed, picked out, or a line of output
+  // that failed or passed. A removed line is shown and never copied.
   marks?: Readonly<Record<number, PropsForLineForCodeBlock["variant"]>>;
   className?: string;
 };
-
-const prompt = "$ ";
 
 // A code snippet of the website: the Code block of the package, with its code colored on the
 // server, so a page sends it in color and never sends the highlighter. Next keeps Shiki out of
@@ -73,12 +73,7 @@ export const CodeSnippet = async function CodeSnippet({
   const shown = rows
     .map((row, index) => (isCommand[index] ? row.slice(prompt.length) : row))
     .join("\n");
-  const toCopy = isTerminal
-    ? rows
-        .filter((_, index) => isCommand[index])
-        .map((row) => row.slice(prompt.length))
-        .join("\n")
-    : code;
+  const toCopy = copyForCodeSnippet(code, kind, marks);
   const highlighted =
     (await import("@pcx.agency/design-system/code-highlighter").then(
       ({ highlightCode }) => highlightCode(shown, language),
