@@ -6,6 +6,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  statSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -30,11 +31,26 @@ const destination = mkdtempSync(path.join(tmpdir(), "pcx-pack-"));
 after(() => {
   rmSync(destination, { recursive: true, force: true });
 });
-execFileSync("pnpm", ["pack", "--pack-destination", destination], {
+// The pack runs on the PNPM that runs the tests, since a bare pnpm may find another version. Its
+// pack has no option of its own to skip the scripts, so a setting does: the pinned PNPM reads it
+// from pnpm_config_ignore_scripts, and an older PNPM, such as one installed on a Mac and found
+// by a nested command, from npm_config_ignore_scripts. The build writes every module again, so a
+// module that keeps its time shows the pack built nothing.
+const pnpmPath = process.env["npm_execpath"];
+const [command = "pnpm", ...start] =
+  pnpmPath === undefined ? ["pnpm"] : [process.execPath, pnpmPath];
+const moduleInBuild = path.join(packageFolder, "dist", "source", "rules.js");
+const timeBefore = statSync(moduleInBuild).mtimeMs;
+execFileSync(command, [...start, "pack", "--pack-destination", destination], {
   cwd: packageFolder,
-  env: { ...process.env, npm_config_ignore_scripts: "true" },
+  env: {
+    ...process.env,
+    pnpm_config_ignore_scripts: "true",
+    npm_config_ignore_scripts: "true",
+  },
   stdio: "pipe",
 });
+const wasRebuilt = statSync(moduleInBuild).mtimeMs !== timeBefore;
 const [archiveName = ""] = readdirSync(destination).filter((name) =>
   name.endsWith(".tgz"),
 );
@@ -50,6 +66,10 @@ const packed = new Set(
 );
 const textInPack = (name: string) =>
   readFileSync(path.join(destination, "package", name), "utf8");
+
+test("the pack of the test runs no script, so it builds nothing again", () => {
+  assert.equal(wasRebuilt, false);
+});
 
 test("the pack builds the package and copies the README of the repository", () => {
   const scripts = manifest["scripts"] as Record<string, string>;
