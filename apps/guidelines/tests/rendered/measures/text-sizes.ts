@@ -72,4 +72,4 @@ const textSizesAt = function textSizesAt(viewport: ViewportName): Measure {
   };
 };
 
-export const textSizes = [textSizesAt("broad"), textSizesAt("phone360")];
+export const textSizes = [textSizesAt("broad"), textSizesAt("phone320")];

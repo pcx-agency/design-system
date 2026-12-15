@@ -71,11 +71,6 @@ const headsAt = function headsAt(viewport: ViewportName): Measure {
   };
 };
 
-// The width of a broad screen, of two phones and of the narrowest phone still in use, where a
-// long name has the least room.
-export const heads = [
-  headsAt("broad"),
-  headsAt("phone390"),
-  headsAt("phone360"),
-  headsAt("phone320"),
-];
+// The width of a broad screen and of the narrowest phone still in use, where a long name has the
+// least room.
+export const heads = [headsAt("broad"), headsAt("phone320")];

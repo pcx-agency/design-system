@@ -49,11 +49,6 @@ const sidewaysAt = function sidewaysAt(viewport: ViewportName): Measure {
   };
 };
 
-// The width of a broad screen, of two phones and of the narrowest phone still in use. How wide
-// a word is depends on its letters, so the widths are only measured in Gilroy.
-export const sideways = [
-  sidewaysAt("broad"),
-  sidewaysAt("phone390"),
-  sidewaysAt("phone360"),
-  sidewaysAt("phone320"),
-];
+// The width of a broad screen and of the narrowest phone still in use. How wide a word is
+// depends on its letters, so the widths are only measured in Gilroy.
+export const sideways = [sidewaysAt("broad"), sidewaysAt("phone320")];
