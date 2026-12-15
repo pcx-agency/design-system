@@ -15,7 +15,39 @@ export type MotionIconData = {
   assets?: readonly unknown[];
 };
 
-// Whether a value read from a file is a Lottie file the icon can play.
+// The kind of effect that is a group of controls, such as the sliders an expression reads. It
+// draws nothing, so the icon plays a file that keeps one.
+const controlsKind = 5;
+
+// Whether a layer draws an effect, such as a blur, a shadow or a transform. The light player of
+// the icon draws none, so a file with one would play without it.
+const drawsAnEffect = function drawsAnEffect(layer: unknown): boolean {
+  if (typeof layer !== "object" || layer === null) return false;
+  const effects = (layer as Record<string, unknown>).ef;
+  return (
+    Array.isArray(effects) &&
+    effects.some(
+      (effect: unknown) =>
+        typeof effect !== "object" ||
+        effect === null ||
+        (effect as Record<string, unknown>).ty !== controlsKind,
+    )
+  );
+};
+
+// The layers of a file, with those of each precomposition among its assets.
+const layersOf = function layersOf(data: Record<string, unknown>): unknown[] {
+  const assets = Array.isArray(data.assets) ? (data.assets as unknown[]) : [];
+  const inAssets = assets.flatMap((asset) => {
+    if (typeof asset !== "object" || asset === null) return [];
+    const { layers } = asset as Record<string, unknown>;
+    return Array.isArray(layers) ? (layers as unknown[]) : [];
+  });
+  return [...(data.layers as unknown[]), ...inAssets];
+};
+
+// Whether a value read from a file is a Lottie file the icon can play as drawn: no layer of it
+// draws an effect.
 export const isMotionIconData = function isMotionIconData(
   value: unknown,
 ): value is MotionIconData {
@@ -27,7 +59,8 @@ export const isMotionIconData = function isMotionIconData(
       (key) => typeof data[key] === "number",
     ) &&
     Array.isArray(data.layers) &&
-    (data.op as number) > (data.ip as number)
+    (data.op as number) > (data.ip as number) &&
+    !layersOf(data).some((layer) => drawsAnEffect(layer))
   );
 };
 

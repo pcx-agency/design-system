@@ -49,6 +49,31 @@ test("a file that is no Lottie file, or that is more than a flat line, is told a
   ]);
 });
 
+test("a file with an effect the light player can't draw is no file the icon can play, while its controls are kept", () => {
+  if (!isMotionIconData(tick)) return;
+  const effectsGiven = (effects: unknown[], isInAsset = false) => {
+    const copy = structuredClone(tick) as unknown as {
+      layers: Record<string, unknown>[];
+      assets: { id: string; layers: Record<string, unknown>[] }[];
+    };
+    if (isInAsset) {
+      copy.assets = [{ id: "inner", layers: [{ ty: 4, ef: effects }] }];
+    } else if (copy.layers[0]) {
+      copy.layers[0].ef = effects;
+    }
+    return copy;
+  };
+  // A group of sliders for an expression, as the spring of an icon from Iconly keeps.
+  const controls = [{ ty: 5, nm: "Elastic Controller", ef: [{ ty: 0 }] }];
+  assert.ok(isMotionIconData(effectsGiven(controls)));
+  // A transform, and a drop shadow inside a precomposition.
+  assert.equal(
+    isMotionIconData(effectsGiven([...controls, { ty: 35 }])),
+    false,
+  );
+  assert.equal(isMotionIconData(effectsGiven([{ ty: 25 }], true)), false);
+});
+
 test("a fill inside a precomposition of the assets is found too", () => {
   if (!isMotionIconData(tick)) return;
   const nested = structuredClone(tick) as unknown as {
@@ -144,8 +169,12 @@ test("any change of the count of plays plays once more, and a change while it lo
   );
 });
 
-test("the player is loaded only when an icon draws, in its build in SVG", () => {
-  assert.match(code, /await import\("lottie-web\/build\/player\/lottie_svg"\)/);
+test("the player is loaded only when an icon draws, in its light build in SVG, which runs no expression", () => {
+  assert.match(
+    code,
+    /await import\("lottie-web\/build\/player\/lottie_light"\)/,
+  );
+  assert.doesNotMatch(code, /lottie_svg|lottie_canvas|lottie_html|lottie\.min/);
   assert.doesNotMatch(code, /^import [^;]*lottie/m);
   assert.match(code, /renderer: "svg",/);
   const pack = JSON.parse(read("../package.json")) as {

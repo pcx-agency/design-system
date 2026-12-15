@@ -48,10 +48,11 @@ const isMotionReduced = function isMotionReduced() {
 };
 
 // The player of Lottie, loaded only when an icon draws, so a page with no Motion icon loads
-// nothing of it. Its build in SVG runs the expressions of a file too, which many animations
-// use for their spring.
+// nothing of it. Its light build in SVG runs no expression, so a script policy without eval
+// holds. A file whose motion rests on expressions, as the spring of an icon from Iconly does,
+// is baked into plain keyframes first, with the bake script of the website.
 const playerLoaded = async function playerLoaded() {
-  const player = await import("lottie-web/build/player/lottie_svg");
+  const player = await import("lottie-web/build/player/lottie_light");
   return player.default;
 };
 
@@ -72,8 +73,9 @@ type Animation = ReturnType<Player["loadAnimation"]>;
 // the large icon of a page. Never a control: buttons, menus and fields keep their still icons.
 // It plays once, when it comes into view or as soon as it is drawn, then rests on its last
 // frame. Nothing loops. With reduced motion it shows its last frame and never plays. It draws a
-// Lottie file in SVG, whose lines take the color of the words around it. It is hidden from a
-// screen reader unless it has a `label`. If the file can't be read, it draws nothing at all.
+// Lottie file in SVG, with no expression, whose lines take the color of the words around it. It
+// is hidden from a screen reader unless it has a `label`. If the file can't be read, or a layer
+// of it draws an effect such as a shadow, it draws nothing at all.
 export const MotionIcon = function MotionIcon({
   source,
   label,

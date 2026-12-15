@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start --port 4260",
     "check:pages": "node tests/rendered/run.ts",
+    "motion:bake": "node scripts/motion-bake.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test \"tests/source/**/*.test.ts\""
   },
