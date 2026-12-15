@@ -10,7 +10,11 @@ import { storyProjects } from "./project-story";
 
 const { studio } = storyProjects;
 
-export const chartColors = partColors;
+// The colors of the chart: the colors of every part, with what a series draws in each.
+export const chartColors = partColors.map((entry) => ({
+  ...entry,
+  note: `The bars of a series draw in ${entry.nameInFull}.`,
+}));
 
 export const chartWeeks = [
   { week: "April 20", hours: 24, design: 18, build: 6 },

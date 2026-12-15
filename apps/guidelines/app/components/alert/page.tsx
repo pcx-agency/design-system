@@ -16,7 +16,7 @@ export const metadata: Metadata = metadataFor("/components/alert");
 const links = [
   { id: "statuses", name: "Statuses" },
   { id: "actions", name: "Actions" },
-  { id: "urgent", name: "Urgent" },
+  { id: "polite-and-urgent", name: "Polite and urgent" },
   { id: "with-a-form", name: "With a form" },
   { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },

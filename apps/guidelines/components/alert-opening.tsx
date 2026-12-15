@@ -44,11 +44,11 @@ export const AlertOpening = function AlertOpening() {
               <AlertTitle>{words.title}</AlertTitle>
               <AlertDescription>{words.text}</AlertDescription>
               <AlertAction>
-                <Button color="digital-pink" size="small">
-                  {action}
-                </Button>
                 <Button variant="ghost" color="ink" size="small">
                   {second}
+                </Button>
+                <Button color="digital-pink" size="small">
+                  {action}
                 </Button>
               </AlertAction>
               <AlertClose />

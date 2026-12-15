@@ -18,7 +18,7 @@ export type ProjectForCarousel = {
 // The line of each slide. A slide has room for a line of its own, longer than the sentence of
 // the story, so the slides keep their lines and each line keeps to the facts of the story.
 const slideLines: Record<string, string> = {
-  studio: `${inWords(storyCounts.pages.value)} pages that show the work of the studio and take new requests.`,
+  studio: `${inWords(storyCounts.pages.value)} pages that show the work of the team and take new requests.`,
   coffee: "An online store where a coffee shop sells beans and brewing gear.",
   clinic: "A booking tool where patients pick a time with their doctor.",
   travel: "A journal for the notes, places and days of every trip.",
@@ -41,11 +41,13 @@ export const projectsForCarousel: readonly ProjectForCarousel[] =
 export const figureLabel = "Projects of the team";
 
 // The shapes of the picture of a slide, as the Aspect ratio takes them: the wide one where a
-// slide fills the carousel, and the standard one where two stand side by side.
+// slide fills the carousel, the standard one where two stand side by side, and a short banner,
+// four wide for each high, where only the state of the buttons is the point.
 const { wide, standard } = aspectRatioMeasures.ratios;
 export const shapesForSlide = {
   wide: wide.width / wide.height,
   standard: standard.width / standard.height,
+  banner: 4,
 } as const;
 
 export type ShapeForSlide = keyof typeof shapesForSlide;

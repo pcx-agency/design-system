@@ -31,7 +31,7 @@ export const projectCard = {
   // The opening card has room for more than the one sentence of the story, so it names the
   // four pages of the website, which the story keeps.
   words:
-    "A new website for the studio itself, with a home, its work, its team and a contact page.",
+    "A new website for the team itself, with a home, its work, its people and a contact page.",
   progress: {
     label: "Pages ready",
     done: pagesIn(projectStates.review).length,
@@ -79,7 +79,7 @@ export const kindsForCard: readonly SampleForCard[] = [
     key: "picture",
     name: "With a picture",
     description:
-      "A picture stands first, inside the room of the card, at 16:9. Its corner is smaller, so the picture lines up with the words under it.",
+      "A picture stands first at 16:9, and touches the edges of the card at the top and both sides, so it reads as part of the card.",
     code: "<AspectRatio ratio={16 / 9}>",
   },
 ];
@@ -94,7 +94,7 @@ export const numberCard = {
 export const teamCard = {
   title: "Project team",
   action: "Invite",
-  words: `The three people of the studio who design, write and build the ${projectName}.`,
+  words: `The three people of the team who design, write and build the ${projectName}.`,
 } as const;
 
 // The form of the card with a footer: a new project, named and typed.
@@ -263,7 +263,7 @@ export const inUse = {
   text: `Choose what the team hears about while the ${projectName} is built.`,
   card: {
     title: "Notifications",
-    words: `Emails about the project go to ${projectStory.contact.value}, the shared address of the studio.`,
+    words: `Emails about the project go to ${projectStory.contact.value}, the shared address of the team.`,
     undo: "Undo changes",
     save: projectStory.change.save,
   },

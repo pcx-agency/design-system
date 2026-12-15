@@ -171,14 +171,15 @@ const FormCard = function FormCard() {
   );
 };
 
-// The card with a picture: the cover of a page of the website first, held at 16:9,
-// then its title, a sentence and the one action. The cover says nothing, so a screen reader
-// passes it by.
+// The card with a picture: the cover of a page of the website first, held at 16:9 and
+// touching the edges of the card at the top and both sides, its width left to the card. Then
+// its title, a sentence and the one action. The card clips the picture to its corners. The
+// cover says nothing, so a screen reader passes it by.
 const PictureCard = function PictureCard() {
   return (
-    <Card className="w-full">
-      <AspectRatio ratio={16 / 9} className="rounded-control-in-1">
-        <Cover color="electric-blue" aria-hidden="true" />
+    <Card className="w-full overflow-hidden">
+      <AspectRatio ratio={16 / 9} className="-mx-6 -mt-6 w-auto">
+        <Cover color="electric-blue" hasLine={false} aria-hidden="true" />
       </AspectRatio>
       <HeaderForCard>
         <TitleForCard>{pictureCard.title}</TitleForCard>

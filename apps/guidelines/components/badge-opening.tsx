@@ -8,6 +8,7 @@ import { inWords } from "./opening-facts";
 const heights = badgeSizes.map((size) => size.height);
 
 const facts = [
+  { term: "Parts", detail: "One" },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   {
@@ -15,7 +16,6 @@ const facts = [
     detail: `${Math.min(...heights)} to ${Math.max(...heights)}px`,
   },
   { term: "Colors", detail: inWords(badgeColors.length) },
-  { term: "Looks", detail: inWords(badgeLooks.length) },
   { term: "Sizes", detail: inWords(badgeSizes.length) },
 ];
 
@@ -27,9 +27,10 @@ export const BadgeOpening = function BadgeOpening() {
         <Fragment>
           A small label for a state or a kind, in{" "}
           {inWords(badgeLooks.length).toLowerCase()} looks and{" "}
-          {inWords(badgeColors.length).toLowerCase()} colors. It starts from
-          ShadCN, and takes its colors, its type and its corners from{" "}
-          <Highlight>the tokens</Highlight>.
+          <Highlight>
+            {inWords(badgeColors.length).toLowerCase()} colors
+          </Highlight>
+          .
         </Fragment>
       }
       facts={facts}

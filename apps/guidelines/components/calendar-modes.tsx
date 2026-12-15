@@ -27,7 +27,7 @@ type PropsForModeRow = {
   children: ReactNode;
 };
 
-// One mode: the calendar in the middle of its column, and under its words a read-out of what is
+// One mode: the calendar at the start of its column, and under its words a read-out of what is
 // chosen, which changes as a person presses the days.
 const ModeRow = function ModeRow({ mode, value, children }: PropsForModeRow) {
   return (

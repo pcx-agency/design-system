@@ -4,8 +4,7 @@ import { headingOrdinal } from "./accordion-data";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the accordion already follows. The owner sets the rules.
+// The rules of the accordion, in words.
 export const AccordionRules = function AccordionRules() {
   const { trigger, icon, bottomRoom, motion, touch, focusInset } = measures;
   const rules = [

@@ -3,8 +3,7 @@ import { collapsibleMeasures as measures } from "@pcx.agency/design-system/measu
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the collapsible already follows. The owner sets the rules.
+// The rules of the collapsible, in words.
 export const CollapsibleRules = function CollapsibleRules() {
   const rules = [
     "The collapsible has no look of its own. The trigger and the words in the panel are drawn by the caller, so it takes the type and the colors of the page.",

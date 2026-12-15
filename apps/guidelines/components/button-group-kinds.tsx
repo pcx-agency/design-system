@@ -36,7 +36,7 @@ export const ButtonGroupKinds = function ButtonGroupKinds() {
       text="The group joins what it holds. A field in it gives its focus outline to the whole group.">
       <ul className="dash-between">
         <Row
-          width="panel"
+          width="field-large"
           name="Outline buttons"
           description="Actions on one project, joined into one shape. The line between two neighbors is drawn once, so it is never twice as thick."
           code='variant="outline"'>
@@ -47,7 +47,7 @@ export const ButtonGroupKinds = function ButtonGroupKinds() {
           </ButtonGroup>
         </Row>
         <Row
-          width="panel"
+          width="field-large"
           name="A filled button and a menu"
           description="The main action, with a menu of the other ways to do it. Two fills would run together, so a separator stands between them."
           code="<ButtonGroupSeparator />">
@@ -67,7 +67,7 @@ export const ButtonGroupKinds = function ButtonGroupKinds() {
           </ButtonGroup>
         </Row>
         <Row
-          width="panel"
+          width="field-large"
           name="An input and a button"
           description="A field with the one action that belongs to it. The input takes the room that is left, and the button keeps its own width."
           code="<Input />">
@@ -84,7 +84,7 @@ export const ButtonGroupKinds = function ButtonGroupKinds() {
           </div>
         </Row>
         <Row
-          width="panel"
+          width="field-large"
           name="A cell of words"
           description="Fixed words before or after a field, such as the start and the end of an address. The cell is quiet and takes the height of the input."
           code="<ButtonGroupText>">
@@ -102,7 +102,7 @@ export const ButtonGroupKinds = function ButtonGroupKinds() {
           </div>
         </Row>
         <Row
-          width="panel"
+          width="field-large"
           name="Vertical"
           description="The same actions in a column, for a narrow side panel. The group joins the sides above and below instead."
           code='orientation="vertical"'>

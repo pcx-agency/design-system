@@ -53,7 +53,7 @@ const BadgeSizeCell = function BadgeSizeCell({
 export const BadgeSizes = function BadgeSizes() {
   return (
     <SizeSection
-      text={`${inWords(badgeSizes.length)} sizes, and each height is a multiple of the unit of space. The heights are read from the page.`}
+      text={`${inWords(badgeSizes.length)} sizes, and each height is a multiple of the unit of space.`}
       columns={2}>
       {badgeSizes.map((size, index) => (
         <BadgeSizeCell

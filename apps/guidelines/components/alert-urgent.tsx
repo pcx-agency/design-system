@@ -33,7 +33,7 @@ const Heard = function Heard({ hearing }: PropsForHeard) {
         </Fragment>
       </Alert>
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        <p className="min-w-0 flex-1 basis-80 text-small text-pretty text-muted-ink">
+        <p className="min-w-0 flex-1 basis-80 text-reading text-pretty text-muted-ink">
           <span className="font-semi-bold text-ink">{alertHeard}: </span>
           {`“${word}: ${hearing.words.title}. ${hearing.words.text}”`}
         </p>
@@ -54,8 +54,8 @@ const Heard = function Heard({ hearing }: PropsForHeard) {
 export const AlertUrgent = function AlertUrgent() {
   return (
     <Section
-      id="urgent"
-      title="Urgent"
+      id="polite-and-urgent"
+      title="Polite and urgent"
       text="An alert is read when its words are put into the page, never as the page loads. Press the button under each one, with a screen reader on, to hear the difference.">
       <ul className="dash-between">
         {alertHearing.map((hearing) => (

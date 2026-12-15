@@ -19,7 +19,7 @@ import { flushSync } from "react-dom";
 import { alertProjects, deleteWords, inUseWords } from "./alert-dialog-data";
 import { inWords } from "./opening-facts";
 import { Readout } from "./readout";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
 import { Section } from "./section";
 
 type PropsForProjectRow = {
@@ -55,10 +55,7 @@ const ProjectRow = function ProjectRow({
 
   return (
     <ScreenRow ref={row}>
-      <div className="min-w-0">
-        <p className="text-body font-semi-bold text-ink">{name}</p>
-        <p className="text-small text-muted-ink">{detail}</p>
-      </div>
+      <RowWords name={name} detail={detail} />
       <AlertDialog
         onOpenChangeComplete={(isOpen) => {
           if (!isOpen && isChosen) {

@@ -7,12 +7,12 @@ import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 
 const facts = [
+  { term: "Parts", detail: "One" },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
   { term: "Colors", detail: inWords(colorsForCheck.length) },
   { term: "Box", detail: `${measures.box}px` },
   { term: "States", detail: inWords(statesForCheck.length) },
-  { term: "Touch", detail: `${measures.touch}px` },
 ];
 
 export const OpeningForCheck = function OpeningForCheck() {

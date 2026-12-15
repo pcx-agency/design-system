@@ -21,7 +21,7 @@ import { inUseForButton } from "./button-data";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
 import { Section } from "./section";
 
 const { name, change } = projectStory;
@@ -97,14 +97,11 @@ export const ButtonInUse = function ButtonInUse() {
             />
           </ScreenRow>
           <ScreenRow gap={8}>
-            <div className="grid min-w-0 gap-1">
-              <p className="text-body font-medium text-ink">
-                {inUseForButton.deleteName}
-              </p>
-              <p className="text-small text-pretty text-muted-ink">
-                {deleteWords.description}
-              </p>
-            </div>
+            <RowWords
+              name={inUseForButton.deleteName}
+              detail={deleteWords.description}
+              isSentence
+            />
             <AlertDialog>
               <AlertDialogTrigger
                 render={

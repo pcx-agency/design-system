@@ -28,9 +28,9 @@ export const AvatarOpening = function AvatarOpening() {
       title="Avatar"
       lead={
         <Fragment>
-          The picture of a person, or the first letter of the name where the
-          picture is missing. It starts from ShadCN, and takes its colors, its
-          type and its corners from <Highlight>the tokens</Highlight>.
+          The picture of a person, or{" "}
+          <Highlight>the first letter of the name</Highlight> where the picture
+          is missing.
         </Fragment>
       }
       facts={facts}

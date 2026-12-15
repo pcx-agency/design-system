@@ -1,6 +1,6 @@
 import { inWords } from "./opening-facts";
 
-// The parts the design system holds so far, in alphabetical order by name. The ID is the
+// The parts the design system holds, in alphabetical order by name. The ID is the
 // last part of the path of the page of a part.
 export const parts = [
   {
@@ -46,7 +46,7 @@ export const parts = [
   {
     id: "calendar",
     name: "Calendar",
-    note: "A month of days to pick one day or a range, with a date picker.",
+    note: "A month of days to pick one day, several days or a range, with a date picker.",
   },
   {
     id: "card",
@@ -285,11 +285,9 @@ export const parts = [
   },
 ] as const;
 
-// The number of parts the package plans to hold.
-export const partsPlanned = 54;
-
 // A count the way the writing rules show it: in digits when it is even or 5, and as a word
 // when it is not.
 export const countOf = function countOf(total: number): string {
-  return total % 2 === 0 || total === 5 ? String(total) : inWords(total);
+  if (total === 0) return "None";
+  return total % 2 === 0 || total % 10 === 5 ? String(total) : inWords(total);
 };

@@ -27,7 +27,7 @@ export const StatesForCarousel = function StatesForCarousel() {
             <ExampleForCarousel
               label={state.label}
               width={classesForWidth.two}
-              shape="standard"
+              shape="banner"
               options={state.key === "last" ? { startIndex: 4 } : undefined}
               classesForNext={state.key === "focus" ? focusHeld : undefined}
             />

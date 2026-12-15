@@ -17,9 +17,8 @@ type CollapsibleTriggerButtonProps = {
 };
 
 // The trigger of every example: a Button through `render`, with the chevron of the design system
-// at its end. The chevron points to the end while the panel is closed and down while it is open.
-// It turns in the motion time of the system, as the chevron of a row of the Side bar does, and at
-// once with reduced motion.
+// at its end. The chevron points down while the panel is closed and up while it is open, as the
+// accordion's does. It turns at once, because only the height of the panel moves.
 export const CollapsibleTriggerButton = function CollapsibleTriggerButton({
   children,
   variant = "outline",
@@ -35,11 +34,11 @@ export const CollapsibleTriggerButton = function CollapsibleTriggerButton({
           variant={variant}
           size={size}
           color="ink"
-          className={`[&_svg]:transition-transform [&_svg]:duration-motion aria-expanded:[&_svg]:rotate-90 motion-reduce:[&_svg]:transition-none ${className}`}
+          className={`aria-expanded:[&_svg]:-rotate-90 ${className}`}
         />
       }>
       {children}
-      <IconChevron data-icon="inline-end" />
+      <IconChevron data-icon="inline-end" className="rotate-90" />
     </CollapsibleTrigger>
   );
 };

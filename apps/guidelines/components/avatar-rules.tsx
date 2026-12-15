@@ -7,8 +7,7 @@ import { Section } from "./section";
 
 const { heights, letter, point, cutout, overlap } = measures;
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the avatar already follows. The owner sets the rules.
+// The rules of the avatar, in words.
 const rules = [
   `The heights are the heights of the Button: ${heights.small}, ${heights.default} and ${heights.large} pixels, and an avatar is as wide as it is tall.`,
   `A circle is the pill, and a square is the corner of a control. A hairline stands around the field: in the ink of a brand color where the avatar takes one, and in the quiet line otherwise.`,

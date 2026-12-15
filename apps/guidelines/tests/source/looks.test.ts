@@ -151,12 +151,6 @@ const sizesTyped: readonly {
     reason: "The names of the four values, between a title and a display.",
   },
   {
-    file: "components/status-colors.tsx",
-    sizes: ["text-[56px]", "text-[44px]", "text-[40px]"],
-    reason:
-      "The large letters on the field of each status, a step smaller on each narrower window.",
-  },
-  {
     file: "components/contrast-tile.tsx",
     sizes: ["text-[56px]", "text-[44px]", "text-[40px]"],
     reason:
@@ -307,7 +301,6 @@ const numberForStrength =
 // The copy chips that still show a strength as a number. A visitor reads them, so they change
 // with the single pass before the first release, not with a change that alters no look.
 const shownStrengths: readonly { file: string; code: string }[] = [
-  { file: "components/calendar-data.ts", code: "hover:bg-ink/10" },
   { file: "components/item-data.ts", code: "hover:after:bg-ink/10" },
   { file: "components/toggle-states.tsx", code: "hover:bg-ink/10" },
 ];

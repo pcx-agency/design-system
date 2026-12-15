@@ -129,7 +129,7 @@ export const alertOnTwoButtons = {
   laterResult: "Kept the contact form as it is",
   name: "Two buttons",
   description:
-    "The main action comes first in the color of the status, and a second one follows in the ghost look. Two is the most an alert holds.",
+    "A second action in the ghost look comes first, and the main action stands last in the color of the status, as in every footer. Two is the most an alert holds.",
   code: "AlertAction",
 } as const;
 

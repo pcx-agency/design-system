@@ -14,8 +14,7 @@ const ordinals = {
   6: "sixth",
 } as const;
 
-// The measures come from the data beside the part, so a size is never typed twice. Only rules
-// the card already follows. The owner sets the rules.
+// The rules of the card, in words.
 export const RulesForCard = function RulesForCard() {
   const { padding, gap, columns, level } = measures;
   const least = inWords(columns.least).toLowerCase();
@@ -24,7 +23,7 @@ export const RulesForCard = function RulesForCard() {
     "A card is plain markup. No Base UI part stands under it, and it takes no role of its own, so a screen reader meets only the heading, the words and the controls inside it.",
     "A card never holds another card, and cards never stand in a row of boxes. Several cards stand in a group, with one frame around all of them and one hairline between two neighbors.",
     `The card is a hairline in the quiet line, with ${padding} pixels of room inside and ${gap} pixels between its blocks. It has no fill, no shadow and no ring, and it is never drawn in the frame color.`,
-    "A picture stands first, inside the room of the card, held at its ratio by the Aspect ratio, with a corner smaller than the corner of the card. So its edges line up with the title and the words under it.",
+    "A picture stands first, held at its ratio by the Aspect ratio. It touches the line of the card at the top and both sides, and the card clips it to its corners.",
     "The footer has no fill and no line. The main action stands last, at the end, and a second action stands before it, in the ghost look. What is not an action, such as the team or the due day, stands at its start.",
     "A card is made pressable with one real link inside its title, never with a press handler on a `div`. An unseen box of the link covers the card, so the title still names the link.",
     "A link or a button inside a linked card stands above the unseen box, so it keeps its own press. The action stands right after the title in the markup, so the keyboard reaches it in order.",

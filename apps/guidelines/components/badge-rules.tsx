@@ -6,7 +6,7 @@ import { Section } from "./section";
 
 const heights = badgeSizes.map((size) => size.height);
 
-// Only rules the badge already follows. The owner sets the rules.
+// The rules of the badge, in words.
 const rules = [
   `The heights of a badge are multiples of the unit of space: ${heights.slice(0, -1).join(", ")} and ${heights.at(-1)} pixels.`,
   "The type is the label style, in capitals on one line, and the corners are the pill.",

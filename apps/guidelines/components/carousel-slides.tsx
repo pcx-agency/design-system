@@ -11,7 +11,7 @@ export const SlidesForCarousel = function SlidesForCarousel() {
     <Section
       id="slides"
       title="Slides"
-      text="The width of a slide is the class its caller gives it. Every example keeps the buttons in a row under the slides, with the place at the start of the row.">
+      text="The width of a slide is the class its caller gives it. The buttons stand in a row under the slides, with the place at the start of the row.">
       <ul className="dash-between">
         {widthsForCarousel.map((width) => (
           <Row

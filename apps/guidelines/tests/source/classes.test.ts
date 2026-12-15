@@ -40,10 +40,6 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
     values: ["h-[calc(56.25cqi+--spacing(11))]"],
   },
   {
-    file: "components/chart-colors.tsx",
-    values: ["grid-cols-[88px_minmax(0,1fr)_14rem]"],
-  },
-  {
     file: "components/cinematic-parts.tsx",
     values: ["grid-cols-[auto_minmax(0,1fr)]"],
   },

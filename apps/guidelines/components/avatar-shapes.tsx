@@ -33,7 +33,7 @@ export const AvatarShapes = function AvatarShapes() {
         <Row
           width="large"
           name="With a picture"
-          description="Each avatar holds a picture, here a tint of one brand color with a line in that color, in place of a photograph. Where a picture fails to load, the letter of the name stands in its place."
+          description="Each avatar holds a picture. Where a picture fails to load, the letter of the name stands in its place."
           code="<AvatarImage />">
           {avatarPeople.map((person) => (
             <PersonAvatar key={person.name} person={person} hasPicture />

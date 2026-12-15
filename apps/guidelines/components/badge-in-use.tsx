@@ -13,7 +13,7 @@ import {
 import type { ProjectState } from "./badge-data";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
 import { Section } from "./section";
 import { stateOf } from "./table-data";
 
@@ -53,12 +53,7 @@ export const BadgeInUse = function BadgeInUse() {
           const step = projectSteps[state];
           return (
             <ScreenRow key={project.name} isWideEnd>
-              <span className="grid min-w-0">
-                <span className="text-body text-ink">{project.name}</span>
-                <span className="text-small text-muted-ink">
-                  {project.line}
-                </span>
-              </span>
+              <RowWords name={project.name} detail={project.line} />
               <span className="flex shrink-0 items-center justify-between gap-6 narrow:w-64">
                 <Badge color={badge.color} point>
                   {badge.name}
