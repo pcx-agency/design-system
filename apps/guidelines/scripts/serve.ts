@@ -6,9 +6,9 @@ import { createServer } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// What the checks of the pages and the PDF edition share: the website to open. With PAGES_URL
-// set, they use the website at that address, such as a development server, and nothing is
-// started. Without it, the built website is started on a free port and stopped at the end.
+// The website the checks of the pages open. With PAGES_URL set, they use the website at that
+// address, such as a development server, and nothing is started. Without it, the built website
+// is started on a free port and stopped at the end.
 
 export const website = fileURLToPath(new URL("../", import.meta.url));
 
