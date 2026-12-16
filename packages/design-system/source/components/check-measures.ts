@@ -5,13 +5,15 @@
 import { layout } from "../../generated/layout.ts";
 import { strengths } from "../strengths.ts";
 
+import { iconMeasures } from "./icon-measures.ts";
+
 export const measuresForCheck = {
   // The unit of space, which the classes of the check box count in.
   unit: layout.unit,
-  // The box, and the mark inside it: a check of this size at this stroke.
+  // The box, and the mark inside it: a check of this size, with the line every icon takes there.
   box: 20,
   mark: 16,
-  stroke: 2,
+  stroke: iconMeasures.lines.small,
   // The dash of the indeterminate box.
   dash: { width: 10, height: 2 },
   // The press a touch screen takes, each way.

@@ -28,7 +28,7 @@ const isBuilt = (file: string) =>
 
 test("every export of a module points at JavaScript the build writes", () => {
   const modules = Object.entries(manifest.exports).filter(
-    ([, target]) => !/\.(css|json)$|\/\*$|^\.\/package\.json$/.test(target),
+    ([, target]) => !/\.(css|json|svg)$|\/\*$|^\.\/package\.json$/.test(target),
   );
   assert.ok(modules.length > 0);
   for (const [path, target] of modules) {
@@ -47,9 +47,9 @@ test("every export of a module points at JavaScript the build writes", () => {
   }
 });
 
-test("the stylesheets, the editor themes and the token files ship as written", () => {
+test("the stylesheets, the editor themes, the token files and the logo ship as written", () => {
   for (const [path, target] of Object.entries(manifest.exports)) {
-    if (/\.(css|json)$|\/\*$/.test(target)) {
+    if (/\.(css|json|svg)$|\/\*$/.test(target)) {
       assert.doesNotMatch(target, /^\.\/dist\//, `${path} points into dist.`);
     }
   }

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The PCX design system: color tokens and the brand guidelines website.",
+  "description": "The PCX design system: the package of tokens and components, and the brand guidelines website.",
   "packageManager": "pnpm@11.29.0",
   "engines": {
     "node": "^22.18.0 || >=23.6.0"

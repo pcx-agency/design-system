@@ -15,9 +15,8 @@ import { fileURLToPath } from "node:url";
 
 // The file a project installs: the package packed as a publish packs it. Each command at the
 // root builds the package first, so the pack takes that build and skips its own; alone, with no
-// build, the test builds first. The README is copied the way the pack copies it.
+// build, the test builds first.
 const packageFolder = fileURLToPath(new URL("../", import.meta.url));
-const repositoryFolder = path.join(packageFolder, "..", "..");
 const manifest = JSON.parse(
   readFileSync(path.join(packageFolder, "package.json"), "utf8"),
 ) as Record<string, unknown>;
@@ -25,7 +24,6 @@ const manifest = JSON.parse(
 if (!existsSync(path.join(packageFolder, "dist"))) {
   execFileSync("node", ["scripts/build.ts"], { cwd: packageFolder });
 }
-execFileSync("node", ["scripts/copy-readme.ts"], { cwd: packageFolder });
 
 const destination = mkdtempSync(path.join(tmpdir(), "pcx-pack-"));
 after(() => {
@@ -71,22 +69,25 @@ test("the pack of the test runs no script, so it builds nothing again", () => {
   assert.equal(wasRebuilt, false);
 });
 
-test("the pack builds the package and copies the README of the repository", () => {
+test("the pack builds the package", () => {
   const scripts = manifest["scripts"] as Record<string, string>;
-  assert.equal(
-    scripts["prepack"],
-    "node scripts/build.ts && node scripts/copy-readme.ts",
-  );
+  assert.equal(scripts["prepack"], "node scripts/build.ts");
 });
 
-test("the packed file carries the README of the repository, the license and the notice", () => {
+test("the packed file carries the README of the package, the license and the notice", () => {
   for (const name of ["README.md", "LICENSE", "NOTICE", "package.json"]) {
     assert.ok(packed.has(name), `${name} is not in the packed file.`);
   }
-  assert.equal(
-    textInPack("README.md"),
-    readFileSync(path.join(repositoryFolder, "README.md"), "utf8"),
-  );
+});
+
+// The source ships for the classes Tailwind CSS reads, the maps of the build and the rules of
+// agents. A source file the build writes no module from only generates the tokens, so it stays
+// out.
+test("every source file in the packed file has its module in the build", () => {
+  const alone = [...packed]
+    .filter((name) => /^source\/.+\.tsx?$/.test(name))
+    .filter((name) => !packed.has(`dist/${name.replace(/\.tsx?$/, ".js")}`));
+  assert.deepEqual(alone, []);
 });
 
 test("every export points at a file inside the packed file", () => {

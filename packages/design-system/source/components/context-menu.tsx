@@ -1,6 +1,7 @@
 "use client";
 
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
+import type { KeyboardEvent } from "react";
 
 import { classNames } from "../class-names.ts";
 import type { ClassNamed } from "../class-names.ts";
@@ -27,15 +28,42 @@ export const ContextMenu = function ContextMenu(props: ContextMenuProps) {
 export type ContextMenuTriggerProps =
   ClassNamed<ContextMenuPrimitive.Trigger.Props>;
 
+// Shift and F10, or the Menu key, open the menu of the area in focus, as they open the menu of the
+// system. Base UI opens a context menu on the event of a right-click, which not every browser
+// sends for these keys: Chrome sends it for the Menu key alone. So the area stops the browser's
+// own and sends that event itself, once, at the start of its content and its bottom edge, where
+// the menu then opens. A control inside the area keeps its own keys.
+const openFromKeyboard = function openFromKeyboard(
+  event: KeyboardEvent<HTMLElement>,
+) {
+  const isMenuKey =
+    event.key === "ContextMenu" || (event.shiftKey && event.key === "F10");
+  const area = event.currentTarget;
+  if (!isMenuKey || event.target !== area || event.defaultPrevented) {
+    return;
+  }
+  event.preventDefault();
+  const box = area.getBoundingClientRect();
+  area.dispatchEvent(
+    new MouseEvent("contextmenu", {
+      bubbles: true,
+      cancelable: true,
+      clientX: box.left + Number.parseFloat(getComputedStyle(area).paddingLeft),
+      clientY: box.bottom,
+    }),
+  );
+};
+
 // The area that takes the press. It has no look of its own: the caller gives it a width, a
 // height and a ground. On a touch screen the text in it can't be selected, so a long press
 // opens the menu and never starts a selection. Base UI turns off the callout of iOS for a long
 // press on a link or an image in it, through the style of the area. A pointer keeps its
-// selection. Right-click and long press are the only ways in that the part guarantees, so every
-// action in the menu must also stand elsewhere on the page. An area that takes the focus
-// (`tabIndex={0}`) shows the focus outline.
+// selection. An area that takes the focus (`tabIndex={0}`) shows the focus outline, and opens its
+// menu with Shift and F10 or with the Menu key. A person may not know of a right-click, so every
+// action in the menu must also stand elsewhere on the page.
 export const ContextMenuTrigger = function ContextMenuTrigger({
   className,
+  onKeyDown,
   ...props
 }: ContextMenuTriggerProps) {
   return (
@@ -46,6 +74,10 @@ export const ContextMenuTrigger = function ContextMenuTrigger({
         "pointer-coarse:select-none",
         className,
       )}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        openFromKeyboard(event);
+      }}
       {...props}
     />
   );

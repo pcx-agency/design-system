@@ -30,20 +30,16 @@ jobs:
         with:
           node-version: 22
       - name: Enable pnpm
-        if: hashFiles('package.json') != ''
         run: corepack enable
       - name: Install the packages
-        if: hashFiles('package.json') != ''
         run: pnpm install --frozen-lockfile
       - name: Run the project checks
-        if: hashFiles('package.json') != ''
         run: pnpm check
       # The PCX checks come from the public package @pcx.agency/checks, so the repository runs
       # them without any private action or token.
       - name: Check the tracked files
         run: pnpm exec pcx-checks files
       - name: Check the role stamp
-        if: github.event_name == 'pull_request'
         env:
           PCX_BODY: ${{ github.event.pull_request.body }}
         run: pnpm exec pcx-checks stamp

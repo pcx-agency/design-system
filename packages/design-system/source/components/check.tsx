@@ -97,10 +97,7 @@ export const Check = function Check({
       <PrimitiveCheck.Indicator
         data-slot="check-indicator"
         className="flex items-center justify-center">
-        <IconCheck
-          className="size-4 in-data-[indeterminate]:hidden"
-          strokeWidth={2}
-        />
+        <IconCheck className="size-4 in-data-[indeterminate]:hidden" />
         {/* The dash of the indeterminate box: a pill in the current color. */}
         <span className="hidden h-0.5 w-2.5 rounded-full bg-current in-data-[indeterminate]:block" />
       </PrimitiveCheck.Indicator>

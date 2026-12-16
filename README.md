@@ -13,7 +13,7 @@ Only the PCX team opens issues and pull requests, here and in every other PCX re
 
 ## Run it
 
-You need Node 22 and git. PNPM comes through Corepack, at the version `package.json` names. Where Node sits in a folder your user can't write to, `corepack enable` needs `sudo`, or install that version of PNPM yourself.
+You need Node 22.18 or later and git. PNPM comes through Corepack, at the version `package.json` names. Where Node sits in a folder your user can't write to, `corepack enable` needs `sudo`, or install that version of PNPM yourself.
 
 ```
 corepack enable
@@ -33,12 +33,7 @@ Every pull request runs the same checks in the `checks` workflow, and the role s
 
 ## Use the package in a project
 
-A project installs it with PNPM, at an exact version: `pnpm add --save-exact @pcx.agency/design-system`. It ships JavaScript with its types, so a Next.js project needs no setting for it, and two things of its own:
-
-- In the global stylesheet, in this order: `@import "tailwindcss";`, then `theme.css`, `fonts.css`, `devices.css` and `components.css` from `@pcx.agency/design-system`.
-- `data-theme="dark"` or `data-theme="light"` on `<html>`.
-
-Gilroy is not in the package. A project of the team places its licensed files and writes their `@font-face` rules, as `apps/guidelines/app/globals.css` does.
+The README of the package, [packages/design-system/README.md](packages/design-system/README.md), says how a project installs it, and its npm page shows the same text. A project of the team also places its licensed Gilroy files and writes their `@font-face` rules, as `apps/guidelines/app/globals.css` does.
 
 ## Fonts
 
@@ -120,7 +115,7 @@ The package goes to the public npm registry, under the `@pcx.agency` scope, so a
 - A staged version stays private until Shawqi approves it with his two-factor code, in the Staged Packages tab on npmjs.com or with `pnpm stage approve`. He can reject it there too.
 - The workflow reads the npm token from the organization secret `NPM_TOKEN`, a stage-only token for the `@pcx.agency` scope, and only the stage step sees it. The token can't make a version live by itself.
 - Staging needs PNPM 11.3.0 or later, so `packageManager` pins PNPM 11.29.0, as the dev kit does.
-- `pnpm pack` and the release build the package and copy this README into it, through its `prepack` script, so the npm page of the package shows it. Git ignores the copy.
+- `pnpm pack` and the release build the package first, through its `prepack` script. The npm page of the package shows its own README, `packages/design-system/README.md`.
 
 ## For the team
 

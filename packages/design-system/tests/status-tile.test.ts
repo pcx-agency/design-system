@@ -73,16 +73,8 @@ test("each status has its sign, drawn alone: no circle stands inside the tile", 
     const next = icons.indexOf("\nexport const ", start + 1);
     const drawn = icons.slice(start, next === -1 ? undefined : next);
     assert.doesNotMatch(drawn, /<(?:circle|Circle\w*|Info)\b/, name);
-    assert.match(drawn, /\{\.\.\.propsFrom\(propsSign, props\)\}/, name);
+    assert.match(drawn, /\{\.\.\.propsFrom\(propsMark, props\)\}/, name);
   }
-  // The sign is a heavier line than a mark, 2 and not 1.5 on the grid of 16, scaled to the grid
-  // of Lucide as a mark's is, and is hidden from a screen reader as a mark is.
-  assert.match(icons, /const strokeInSet = 1\.5;/);
-  assert.match(icons, /const strokeInSign = 2;/);
-  assert.match(
-    icons,
-    /const propsSign = \{\s*\.\.\.propsMark,\s*strokeWidth: \(strokeInSign \* lucideSize\) \/ sizeInSet,\s*\} as const;/,
-  );
 });
 
 test("the tile says its status in an unseen word, never by color alone", () => {

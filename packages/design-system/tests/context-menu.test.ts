@@ -148,3 +148,13 @@ test("the measures count the exported parts, each with a type of its props", () 
     }
   }
 });
+
+test("the area opens its menu with Shift and F10 and with the Menu key, and leaves the keys of a control inside it alone", () => {
+  assert.match(
+    source,
+    /event\.key === "ContextMenu" \|\| \(event\.shiftKey && event\.key === "F10"\)/,
+  );
+  assert.match(source, /event\.target !== area/);
+  assert.match(source, /new MouseEvent\("contextmenu", \{/);
+  assert.match(partSource("ContextMenuTrigger"), /openFromKeyboard\(event\)/);
+});
