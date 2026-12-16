@@ -28,9 +28,9 @@ type PropsForAlertDialogHeld = {
 // reads the same modality, so it draws no scrim. Under that root a screen reader meets a plain
 // dialog, and a press outside would close it, which is why the box is inert: it is a picture.
 // The real alert dialog is on the page below, behind a trigger. The box is as wide as the
-// dialog, and the dialog fills it: 448 pixels, or the box where a phone makes it narrower. Its
-// two actions stay side by side, as on a wide screen, so the picture keeps its height on a
-// phone. It has no positioner, so it needs no `stayInPlace`.
+// dialog, and the dialog fills it: 448 pixels, or the box where a phone makes it narrower. It has
+// no positioner, so it needs no `stayInPlace`. It stands in the flow of its box, so the box is as
+// tall as the dialog at every width, where its actions stack too.
 export const AlertDialogHeld = function AlertDialogHeld({
   height,
   isFocused = false,
@@ -42,14 +42,14 @@ export const AlertDialogHeld = function AlertDialogHeld({
           <AlertDialogContent
             container={container}
             initialFocus={false}
-            className="absolute max-h-full w-full">
+            className="relative max-h-none w-full">
             <AlertDialogHeader>
               <AlertDialogTitle>{deleteWords.title}</AlertDialogTitle>
               <AlertDialogDescription>
                 {deleteWords.description}
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <AlertDialogFooter className="flex-row justify-end">
+            <AlertDialogFooter>
               <AlertDialogCancel className={isFocused ? focusHeld : ""}>
                 {deleteWords.cancel}
               </AlertDialogCancel>

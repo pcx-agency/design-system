@@ -35,7 +35,7 @@ export const BadgeOpening = function BadgeOpening() {
       }
       facts={facts}
       figure={
-        <PartFigure caption="The three looks on their guides">
+        <PartFigure caption="The three looks">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge size="large" point>
               In review

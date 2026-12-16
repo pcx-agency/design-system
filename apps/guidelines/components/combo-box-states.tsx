@@ -65,7 +65,7 @@ const pictures: readonly StateRow["key"][] = ["focus", "open"];
 export const ComboBoxStates = function ComboBoxStates() {
   return (
     <StateLists
-      text="What the field shows at rest, from the keyboard, open and when it can't be used, then in each status."
+      text="What the field shows at rest, from the keyboard, open and when it can’t be used, then in each status."
       states={comboBoxStates.map((state) => (
         <Row
           key={state.key}

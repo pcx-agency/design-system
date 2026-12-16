@@ -14,7 +14,7 @@ import { StateLists } from "./state-lists";
 export const OneTimeCodeStates = function OneTimeCodeStates() {
   return (
     <StateLists
-      text="What the code shows at rest, in focus, filled and when it can't be used, and what it shows when the code is wrong."
+      text="What the code shows at rest, in focus, filled and when it can’t be used, and what it shows when the code is wrong."
       states={oneTimeCodeStates.map((state) => (
         <Row
           key={state.key}

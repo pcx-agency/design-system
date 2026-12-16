@@ -33,8 +33,7 @@ export const separatorLooks: readonly SeparatorLook[] = [
     key: "dash",
     name: "Dash",
     role: "strong-line",
-    description:
-      "A dashed hairline in the strong line. It reads lighter, because half of it is air.",
+    description: "A dashed hairline in the strong line.",
   },
 ];
 

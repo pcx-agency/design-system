@@ -12,10 +12,10 @@ const rules = [
   `The footer has no fill and no line, and stands ${measures.footerRoom} pixels under the last block. The main action stands last and, on a phone, on top. A second action, such as Cancel, stands before it in the ghost look of the ink.`,
   `It fades and rises ${measures.rise} pixels in ${measures.motion} milliseconds. With reduced motion it only appears.`,
   "A press outside the dialog closes it. An action that deletes asks first in an Alert dialog, which no press outside closes, so a person must choose.",
-  "The focus moves into the dialog when it opens, and returns to its trigger when it closes. On a touch screen it moves to the dialog itself, so the keyboard doesn't rise.",
+  "The focus moves into the dialog when it opens, and returns to its trigger when it closes. On a touch screen it moves to the dialog itself, so the keyboard doesn’t rise.",
   "Escape closes it. Tab and Shift with Tab move through what the dialog holds and wrap around, never to the page behind it. Enter or Space on the trigger opens it.",
   "A dialog needs a title: it is the name a screen reader says when the dialog opens. A dialog without one has no name.",
-  `A close button stands in the corner, named by \`closeLabel\`, which is "Close" by default. The head keeps ${measures.closeClearance} pixels clear at its end, so a long name never runs under it.`,
+  `A close button stands in the corner, named by \`closeLabel\`, which is “Close” by default. The head keeps ${measures.closeClearance} pixels clear at its end, so a long name never runs under it.`,
   "A closed dialog is not in the page. Nothing of it is drawn, read or reached.",
 ];
 

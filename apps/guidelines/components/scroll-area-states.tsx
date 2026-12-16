@@ -3,6 +3,7 @@
 import { AreaForScroll } from "@pcx.agency/design-system/components/scroll-area";
 import { useEffect, useRef } from "react";
 
+import { focusHeld } from "./focus-held";
 import { Row } from "./row";
 import { ChangesForScroll } from "./scroll-area-changes";
 import { changesForScroll, statesForScroll } from "./scroll-area-data";
@@ -16,7 +17,7 @@ const held: Record<StateForScroll["key"], string> = {
   rest: "",
   hover: "[&_[data-slot=scroll-area-thumb]]:bg-ink",
   dragged: "[&_[data-slot=scroll-area-thumb]]:bg-ink",
-  focus: "outline-(length:--line-strong) outline-offset-focus",
+  focus: focusHeld,
 };
 
 type PropsForSpecimen = {

@@ -12,7 +12,7 @@ export const SheetStates = function SheetStates() {
       states={sheetStates}>
       {(state) => (
         <SheetHeld
-          box="h-80 w-full border border-line max-phone:h-92"
+          box="h-80 w-full border border-line max-phone:h-96"
           isFocused={state.key === "focus"}
         />
       )}

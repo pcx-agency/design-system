@@ -10,7 +10,7 @@ const rules = [
   `The track is ${sliderMeasures.track.thickness} pixels thick, a pill. Its empty part is the quiet line of the system, and the filled part reaches ${inWords(sliderMeasures.track.contrast).toLowerCase()} to one against it, in every color and both themes.`,
   `Where its ink is the same in both themes, the empty part is that ink at ${sliderMeasures.track.share} percent, so it stays quiet on the field the ink is made for.`,
   "The line of the thumb and the filled part are the ink of the color, so they are found on any ground. The thumb holds the fill of the color. The default color is Electric Blue.",
-  `The thumb is a circle of ${sliderMeasures.thumb} pixels with a hairline in the ink of its color. It has no shadow, and it never grows.`,
+  `The thumb is a circle of ${sliderMeasures.thumb} pixels with a hairline in the ink of its color.`,
   "Under the pointer and while it is dragged, the thumb takes the strong fill.",
   "A value a person changes is written beside the slider, in text, because the thumb says it only to a screen reader.",
   "An error is set with `aria-invalid` on the slider, and it reaches every thumb. The filled part and the thumb then take the error color. The empty part stays the quiet line, so the value still reads against it.",

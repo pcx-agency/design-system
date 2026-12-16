@@ -19,7 +19,7 @@ import { StateRow } from "./state-row";
 export const RadioGroupStates = function RadioGroupStates() {
   return (
     <StateLists
-      text="What the circle shows when it is off and on, with the focus and when it can't be pressed, and what it shows when the choice is wrong."
+      text="What the circle shows when it is off and on, with the focus and when it can’t be pressed, and what it shows when the choice is wrong."
       states={radioGroupStates.map((state) => (
         <StateRow
           key={state.key}

@@ -171,7 +171,7 @@ export const parts = [
   {
     id: "native-select",
     name: "Native select",
-    note: "The browser's own list of choices, in the look of a field.",
+    note: "The browser’s own list of choices, in the look of a field.",
   },
   {
     id: "navigation-menu",

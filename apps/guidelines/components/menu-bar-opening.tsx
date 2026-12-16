@@ -1,11 +1,12 @@
 "use client";
 
 import { menuBarMeasures as measures } from "@pcx.agency/design-system/measures/menu-bar";
+import { Fragment } from "react";
 
 import { boxes } from "./menu-bar-data";
 import { editMenu, fileMenu, helpMenu } from "./menu-bar-rows";
 import { MenuBarShown } from "./menu-bar-shown";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, trigger, gap, motion } = measures;
@@ -26,10 +27,16 @@ export const MenuBarOpening = function MenuBarOpening() {
   return (
     <Opening
       title="Menu bar"
-      lead="A row of menus, as a desktop tool has at its top. Each word opens a menu under it, and once one is open the pointer on another word opens that one."
+      lead={
+        <Fragment>
+          <Highlight>A row of menus</Highlight>, as a desktop tool has at its
+          top. Each word opens a menu under it, and once one is open the pointer
+          on another word opens that one.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="The File menu of a tool, held open">
+        <PartFigure caption="The File menu of a tool, open">
           <MenuBarShown
             label="Project"
             held="File"

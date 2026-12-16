@@ -7,6 +7,7 @@ import { markerMeasures as measures } from "@pcx.agency/design-system/measures/m
 import type { ReactNode } from "react";
 
 import { markerForms } from "./marker-data";
+import { MarkerLetters } from "./marker-letters";
 import { inWords } from "./opening-facts";
 import { storyProjects } from "./project-story";
 import { Row } from "./row";
@@ -40,19 +41,7 @@ const specimens: Record<MarkerForm, ReactNode> = {
       </Marker>
     </p>
   ),
-  square: (
-    <div className="flex gap-4 text-[clamp(72px,8vw,120px)] font-extra-bold text-ink">
-      <Marker color="digital-pink" form="square">
-        P
-      </Marker>
-      <Marker color="electric-blue" form="square">
-        C
-      </Marker>
-      <Marker color="deep-tech-purple" form="square">
-        X
-      </Marker>
-    </div>
-  ),
+  square: <MarkerLetters />,
 };
 
 // The forms of the Marker: one for each kind of type, then the phrase, which keeps a mark of

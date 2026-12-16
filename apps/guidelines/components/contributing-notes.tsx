@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 
-import { contactAddress } from "./contact";
 import {
   ChangesetFigure,
   ChecksFigure,
@@ -58,22 +57,7 @@ export const contributingSections: readonly NoteSectionData[] = [
         "Who opens issues and pull requests, and where everyone else writes",
       content: <WhoFigure />,
     },
-    blocks: [
-      {
-        kind: "rows",
-        rows: [
-          {
-            term: "The team",
-            detail:
-              "Opens issues and pull requests. Each pull request says what the review found.",
-          },
-          {
-            term: "Everyone else",
-            detail: `Writes to the owner at ${contactAddress}, the address the foot of every page gives. A question, a fault or an idea is read there.`,
-          },
-        ],
-      },
-    ],
+    blocks: [],
   },
   {
     id: "adding-a-part",
@@ -95,12 +79,12 @@ export const contributingSections: readonly NoteSectionData[] = [
           {
             term: "Move it onto the system",
             detail:
-              "Color roles in place of ShadCN's colors, the text styles, the corners, full words in names, and `classNames` from `source/class-names.ts` to join classes. An icon comes from Lucide through `source/components/icons.tsx`, never from `lucide-react` itself.",
+              "Color roles in place of ShadCN’s colors, the text styles, the corners, full words in names, and `classNames` from `source/class-names.ts` to join classes. An icon comes from Lucide through `source/components/icons.tsx`, never from `lucide-react` itself.",
           },
           {
-            term: "Share the button's properties",
+            term: "Share the button’s properties",
             detail:
-              "`variant`, `color` and `size`, the focus outline, the touch target and the disabled look, where the part can follow them. Where it can't, its comment says why.",
+              "`variant`, `color` and `size`, the focus outline, the touch target and the disabled look, where the part can follow them. Where it can’t, its comment says why.",
           },
           {
             term: "Write its numbers and its test",
@@ -116,8 +100,8 @@ export const contributingSections: readonly NoteSectionData[] = [
       },
       {
         kind: "text",
-        heading: "Bring nothing else",
-        text: "Tailwind Plus and Catalyst are studied for their design only. Their license doesn't allow their code, or code derived from it, in a library, so none of it goes into the package.",
+        heading: "Licensed code",
+        text: "No code from Tailwind Plus or Catalyst goes into the package, and none derived from it. Their license doesn’t allow it in a library.",
       },
     ],
   },
@@ -142,7 +126,7 @@ export const contributingSections: readonly NoteSectionData[] = [
           {
             term: "The house rules",
             detail:
-              "`tests/parts.test.ts` holds every component file: no gradient, no glow, no shadow, no typed color, no typed font, and no icon library outside `icons.tsx`.",
+              "`tests/parts.test.ts` holds every component file: no gradient, no glow, no shadow, no typed color, no typed font and no icon library outside `icons.tsx`.",
           },
           {
             term: "In the pull request",
@@ -156,10 +140,10 @@ export const contributingSections: readonly NoteSectionData[] = [
   {
     id: "pull-requests",
     title: "Pull requests",
-    text: 'One part per pull request, titled "Type: summary".',
+    text: "One part per pull request, titled “Type: summary”.",
     figure: {
       caption:
-        "One pull request: its title, its labels, its body with the Review line, and its checks",
+        "One pull request: its title, its labels, its body with the Review line and its checks",
       content: <FigureForChange />,
     },
     blocks: [
@@ -169,17 +153,17 @@ export const contributingSections: readonly NoteSectionData[] = [
           {
             term: "One part",
             detail:
-              "A shared piece that isn't a part gets a pull request of its own.",
+              "A shared piece that isn’t a part gets a pull request of its own.",
           },
           {
             term: "The message",
             detail:
-              '"Type: summary", with a type of New, Update, Fix, Docs, Chore, Refactor, Test, Style, Performance, Build, Release or Revert.',
+              "“Type: summary”, with a type of New, Update, Fix, Docs, Chore, Refactor, Test, Style, Performance, Build, Release or Revert.",
           },
           {
             term: "The merge",
             detail:
-              "GitHub's default: a merge commit, with its own title and message.",
+              "GitHub’s default: a merge commit, with its own title and message.",
           },
         ],
       },

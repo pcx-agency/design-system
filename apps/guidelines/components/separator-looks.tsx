@@ -21,7 +21,7 @@ export const SeparatorLooks = function SeparatorLooks() {
     <Section
       id="looks"
       title="Looks"
-      text={`${inWords(separatorLooks.length)} looks, each one horizontal and vertical. The parent sets the space around a separator.`}>
+      text={`${inWords(separatorLooks.length)} looks, each one horizontal and vertical.`}>
       <ul className="dash-between">
         {separatorLooks.map((look) => (
           <Row

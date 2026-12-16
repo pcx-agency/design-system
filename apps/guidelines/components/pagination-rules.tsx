@@ -16,7 +16,7 @@ export const PaginationRules = function PaginationRules() {
     "The links are plain links, so Tab moves through them in order and Enter follows the one in focus. There are no arrow keys to learn.",
     "A disabled link stays a link for a screen reader, which says its name and that it is unavailable, also where the word is hidden.",
     `On a touch screen a link takes a press within ${measures.touch} pixels each way.`,
-    "The pagination stands under its list: in the middle when it stands alone, and at the end of the foot of a table, after the count. Every page holds the same number of rows, so the controls never move as a person walks the list.",
+    "The pagination stands under its list: in the middle when it stands alone, and at the end of the foot of a table, after the count. Every page but the last holds the same number of rows, so the controls never move as a person walks the list.",
   ];
 
   return (

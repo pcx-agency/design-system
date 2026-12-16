@@ -11,9 +11,9 @@ const body = typography.styles.find((style) => style.key === "body");
 
 // The rules of the input group, in words.
 const rules = [
-  `A group has one size, at the height of the default Button: ${height} pixels. A caller that needs another size builds it on top of this part.`,
+  `A group has one size, at the height of the default Button: ${height} pixels.`,
   `The room at each side follows the Input: ${padding} pixels.`,
-  "The line, the corner and the letters are the group's. The input inside has none of its own, so the input and its add-ons read as one field.",
+  "The line, the corner and the letters are the group’s. The input inside has none of its own, so the input and its add-ons read as one field.",
   `An icon is ${mark} pixels, and icons and words in an add-on take the muted ink.`,
   `A button inside the group stands ${buttonInset} pixels from the line, so it is ${buttonHeight} pixels tall. Its corner follows the corner of the line.`,
   "At rest the line is Slate, the color of quiet lines. An error, a warning and a success change it to their ink.",
@@ -24,7 +24,7 @@ const rules = [
   "A press on an add-on that is not a button moves the focus to the input.",
   "The group has no role of its own. The input inside is named by a label whose `for` holds its ID, by a Field around the group, or by its own `aria-label`.",
   "A button with only an icon needs an `aria-label`, because the icon gives a screen reader no words to read.",
-  `On a touch screen the letters are never under ${body?.size} pixels, so a phone doesn't zoom the page.`,
+  `On a touch screen the letters are never under ${body?.size} pixels, so a phone doesn’t zoom the page.`,
 ];
 
 export const InputGroupRules = function InputGroupRules() {

@@ -2,11 +2,12 @@
 
 import { MenuItem } from "@pcx.agency/design-system/components/menu";
 import { menuMeasures as measures } from "@pcx.agency/design-system/measures/menu";
+import { Fragment } from "react";
 
 import { projectPointed, projectRows } from "./menu-data";
 import { MenuKeys } from "./menu-keys";
 import { MenuShown, rowPointed } from "./menu-shown";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, row, panel, motion } = measures;
@@ -26,10 +27,16 @@ export const MenuOpening = function MenuOpening() {
   return (
     <Opening
       title="Menu"
-      lead="A panel of actions that opens from any element, such as a button. The row under the pointer or the keyboard takes a solid field in Electric Blue, the color of what is active."
+      lead={
+        <Fragment>
+          <Highlight>A panel of actions</Highlight> that opens from any element,
+          such as a button. The row under the pointer or the keyboard takes a
+          solid field in Electric Blue, the color of what is active.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="The menu of a project, held open">
+        <PartFigure caption="The menu of a project, open">
           <MenuShown trigger="Project" box="h-42.5 w-56">
             {(container) =>
               projectRows.map((entry) => (

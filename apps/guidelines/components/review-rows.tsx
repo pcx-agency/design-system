@@ -1,5 +1,6 @@
 import { Badge } from "@pcx.agency/design-system/components/badge";
 import { ItemMedia } from "@pcx.agency/design-system/components/item";
+import { Progress } from "@pcx.agency/design-system/components/progress";
 import { Skeleton } from "@pcx.agency/design-system/components/skeleton";
 import { Fragment } from "react";
 
@@ -132,12 +133,12 @@ export const WaitingFindingRow = function WaitingFindingRow({
   );
 };
 
-// What a load time says, by the limits of the check: its name, the color of its Badge and the
-// fill of its bar.
+// What a load time says, by the limits of the check: its name, and the color of its Badge
+// and its bar.
 const verdicts = {
-  good: { name: "Good", color: "deep-tech-purple", fill: "bg-success-ink" },
-  slow: { name: "Slow", color: "innovation-yellow", fill: "bg-warning-ink" },
-  tooSlow: { name: "Too slow", color: "digital-pink", fill: "bg-error-ink" },
+  good: { name: "Good", color: "deep-tech-purple" },
+  slow: { name: "Slow", color: "innovation-yellow" },
+  tooSlow: { name: "Too slow", color: "digital-pink" },
 } as const;
 
 // The limits of the check, in seconds, and the time a full bar stands for.
@@ -187,12 +188,12 @@ export const RowInCheck = function RowInCheck({
             <span className="w-12 shrink-0 font-mono text-small text-ink tabular-nums">
               {result.seconds.toFixed(1)} s
             </span>
-            <span
-              className="h-1.5 grow overflow-hidden rounded-pill bg-ink/quiet"
-              aria-hidden="true">
-              <span
-                className={`block h-full rounded-pill ${verdict.fill}`}
-                style={{ width: `${(result.seconds / secondsInBar) * 100}%` }}
+            {/* The seconds beside the bar say the same to a screen reader. */}
+            <span className="min-w-0 grow" aria-hidden="true">
+              <Progress
+                color={verdict.color}
+                value={result.seconds}
+                max={secondsInBar}
               />
             </span>
             <span className="flex w-24 shrink-0 justify-end">

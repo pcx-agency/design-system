@@ -6,7 +6,6 @@ import {
 } from "@pcx.agency/design-system/components/context-menu";
 import { MenuItem } from "@pcx.agency/design-system/components/menu";
 
-import { openFromKeyboard } from "./context-menu-area";
 import type { ContextMenuState } from "./context-menu-data";
 import {
   contextMenuStates,
@@ -53,8 +52,6 @@ export const ContextMenuStates = function ContextMenuStates() {
               <ContextMenu>
                 <PageRow
                   page={page}
-                  tabIndex={0}
-                  onKeyDown={openFromKeyboard}
                   className={`${alone} ${held[state.key]}`}
                 />
                 <ContextMenuContent>

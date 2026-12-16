@@ -1,7 +1,8 @@
 import { measuresForCodeBlock as measures } from "@pcx.agency/design-system/measures/code-block";
+import { Fragment } from "react";
 
 import { CodeSnippet } from "./code-snippet";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { packagePiece } from "./package-code";
 
@@ -28,13 +29,16 @@ export const OpeningForCodeBlock = function OpeningForCodeBlock() {
   return (
     <Opening
       title="Code block"
-      lead="A block of code in the colors of the brand. Its code is split into pieces on the server, every piece reaches AA on the ground, and a person copies it with one button."
+      lead={
+        <Fragment>
+          A block of code in <Highlight>the colors of the brand</Highlight>. Its
+          code is split into pieces on the server, every piece reaches AA on the
+          ground, and a person copies it with one button.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="A file of the package, with its lines counted"
-          size="h-80"
-          phoneSize="max-phone:h-72">
+        <PartFigure caption="A file of the package, with its lines counted">
           <CodeSnippet
             className="w-125 max-w-full"
             title="source/components/toggle.tsx"

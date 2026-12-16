@@ -22,7 +22,7 @@ export const SpinnerInAButton = function SpinnerInAButton() {
             name={button.name}
             description={button.description}
             value={`${button.ring}px`}
-            code={`<Spinner label="" data-icon="inline-start" />`}
+            code={`size="${button.key}"`}
             isPicture>
             <Button size={button.key} isWaiting>
               <Spinner label="" data-icon="inline-start" />

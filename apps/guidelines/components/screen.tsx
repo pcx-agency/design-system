@@ -172,6 +172,28 @@ export const ScreenRow = function ScreenRow({
   );
 };
 
+type PropsForScreenFoot = {
+  // The actions, the main one last.
+  children: ReactNode;
+  // The room above the line of the foot, as classes, where the body over it brings none.
+  className?: string;
+};
+
+// The foot of a screen that is a form: its actions at the end edge, under a dashed line, the
+// main one last. It stands after the fields, so a person on the keyboard reaches the action
+// once the fields are done. Every screen that saves what its fields hold ends with this.
+export const ScreenFoot = function ScreenFoot({
+  children,
+  className = "",
+}: PropsForScreenFoot) {
+  return (
+    <div
+      className={`flex flex-wrap items-center justify-end gap-3 dash-top pt-6 ${className}`}>
+      {children}
+    </div>
+  );
+};
+
 type PropsForRowWords = {
   // The name of the row, in the ink.
   name: ReactNode;

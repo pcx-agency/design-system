@@ -1,10 +1,12 @@
 "use client";
 
 import { Button } from "@pcx.agency/design-system/components/button";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment } from "react";
 import type { ReactNode } from "react";
 
 import { seamParts } from "./code-seams";
+import { useCopy } from "./use-copy";
+import type { CopyOutcome } from "./use-copy";
 
 type CopyButtonProps = {
   code: string;
@@ -87,10 +89,10 @@ const wordsKeptWhole = function wordsKeptWhole(code: string) {
   );
 };
 
-// Below the wide width a button may be as much wider than its row as its padding hangs out, so
-// its code has the whole row. Without it, the button would stop short of the row's other edge,
-// and its code would break where the row still had room.
-const hanging = "max-wide:max-w-[calc(100%+--spacing(2))]";
+// A button may be as much wider than its row as its padding hangs out, so its code has the whole
+// row and ends on the edge of it. Without it, a button at the end of a row would be held to the
+// width of its value, and its code would run past the edge.
+const hanging = "max-w-[calc(100%+--spacing(2))]";
 
 const alignment = {
   start: `-ml-2 ${hanging}`,
@@ -99,40 +101,22 @@ const alignment = {
   row: `-mr-2 max-narrow:mr-0 ${hanging} max-narrow:max-w-full`,
 } as const;
 
-type Outcome = "idle" | "copied" | "failed";
-
 // A code that copies itself. It says how the copy went for a moment, then reads the code again.
 export const CopyButton = function CopyButton({
   code,
   align = "end",
   isWrapping = false,
 }: CopyButtonProps) {
-  const [outcome, setOutcome] = useState<Outcome>("idle");
-  const timer = useRef<number | undefined>(undefined);
+  const { outcome, copy } = useCopy();
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const copy = async function copy() {
-    let next: Outcome = "copied";
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      // The browser refused the clipboard. The code stays on the page to copy by hand.
-      next = "failed";
-    }
-    setOutcome(next);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setOutcome("idle"), 1200);
-  };
-
-  const words: Record<Outcome, ReactNode> = {
+  const words: Record<CopyOutcome, ReactNode> = {
     idle: wordsKeptWhole(code),
     copied: "Copied",
     failed: "Not copied",
   };
 
   // The button keeps its name, so the result is announced from a status region beside it.
-  const announcement: Record<Outcome, string> = {
+  const announcement: Record<CopyOutcome, string> = {
     idle: "",
     copied: `${code} copied`,
     failed: `${code} not copied`,
@@ -148,9 +132,9 @@ export const CopyButton = function CopyButton({
         color="ink"
         variant="ghost"
         size="small"
-        onClick={copy}
+        onClick={() => copy(code)}
         aria-label={`Copy ${code}`}
-        className={`h-auto max-w-full border-0 px-2 py-1 text-code font-medium select-text ${belowWide} ${alignment[align]} ${isWrapping ? wrapping : ""}`}>
+        className={`h-auto border-0 px-2 py-1 text-code font-medium select-text ${belowWide} ${alignment[align]} ${isWrapping ? wrapping : ""}`}>
         {words[outcome]}
       </Button>
       <span role="status" className="sr-only">

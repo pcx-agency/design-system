@@ -75,7 +75,7 @@ export const SideBarCollapse = function SideBarCollapse() {
     <Section
       id="collapse"
       title="Collapse"
-      text="What a side bar does when it closes, set once with collapsible. Press the button in the bar of a window to open or close its side bar."
+      text="What a side bar does when it closes, set once with collapsible. Press the button in the bar of a window to open or close its side bar. On a phone, the first two open as a sheet over the page."
       head={
         <Readouts
           className="mt-7"

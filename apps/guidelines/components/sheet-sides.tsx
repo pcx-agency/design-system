@@ -31,7 +31,7 @@ export const SheetSides = function SheetSides() {
     <Section
       id="sides"
       title="Sides"
-      text="The same sheet of project details at each edge of the window, each held open in a small window. Open one for real, then close it with Escape, a press on the scrim or a button in it."
+      text="The same sheet of project details at each edge of the window, each held open in a small window. Press its button to open the real one."
       head={
         <Readout label={readoutWords.side} className="mt-7">
           {side}

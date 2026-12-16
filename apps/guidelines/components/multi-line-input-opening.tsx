@@ -1,8 +1,9 @@
 import { MultiLineInput } from "@pcx.agency/design-system/components/multi-line-input";
 import { multiLineInputMeasures } from "@pcx.agency/design-system/measures/multi-line-input";
+import { Fragment } from "react";
 
 import { multiLineInputStatuses } from "./multi-line-input-data";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 
@@ -14,7 +15,7 @@ const facts = [
     detail: `${multiLineInputMeasures.startingHeight}px`,
   },
   { term: "Statuses", detail: inWords(multiLineInputStatuses.length) },
-  { term: "Look", detail: "The input's" },
+  { term: "Look", detail: "The input’s" },
   { term: "Grows", detail: "With its text" },
 ];
 
@@ -22,7 +23,13 @@ export const MultiLineInputOpening = function MultiLineInputOpening() {
   return (
     <Opening
       title="Multi-line input"
-      lead="A field for more than one line of text. It has the look of the input, starts at a few lines and grows with what a person writes."
+      lead={
+        <Fragment>
+          A field for <Highlight>more than one line</Highlight> of text. It has
+          the look of the input, starts at a few lines and grows with what a
+          person writes.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="An empty brief, ready to grow">

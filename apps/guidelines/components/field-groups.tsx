@@ -58,7 +58,7 @@ export const GroupsForField = function GroupsForField() {
               </Choice>
             ))}
           </Fieldset>
-          <Readout className="mt-auto">
+          <Readout label="Who can see it" className="mt-auto">
             {access.choices.find((choice) => choice.value === seen)?.label}
           </Readout>
         </div>
@@ -84,7 +84,7 @@ export const GroupsForField = function GroupsForField() {
               </Choice>
             ))}
           </Fieldset>
-          <Readout className="mt-auto">
+          <Readout label="Updates chosen" className="mt-auto">
             {names.length > 0 ? names.join(", ") : readoutWords.none}
           </Readout>
         </div>

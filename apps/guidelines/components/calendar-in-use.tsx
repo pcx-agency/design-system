@@ -17,7 +17,13 @@ import {
 } from "./calendar-data";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
+import {
+  ScreenHead,
+  ScreenList,
+  ScreenRow,
+  RowWords,
+  ScreenFoot,
+} from "./screen";
 import { Section } from "./section";
 
 const [first, ...others] = projectDueDays;
@@ -39,11 +45,7 @@ export const CalendarInUse = function CalendarInUse() {
           {change}
         </Readout>
       }>
-      <ScreenHead title={planWords.title} text={planWords.line}>
-        <Button size="small" onClick={() => setChange(planWords.saved)}>
-          {planWords.save}
-        </Button>
-      </ScreenHead>
+      <ScreenHead title={planWords.title} text={planWords.line} />
       <ScreenList>
         {first ? (
           <ScreenRow>
@@ -74,6 +76,11 @@ export const CalendarInUse = function CalendarInUse() {
           </ScreenRow>
         ))}
       </ScreenList>
+      <ScreenFoot>
+        <Button onClick={() => setChange(planWords.saved)}>
+          {planWords.save}
+        </Button>
+      </ScreenFoot>
     </Section>
   );
 };

@@ -13,7 +13,6 @@ import {
 const { studio } = storyProjects;
 
 type Side = NonNullable<PopUpContentProps["side"]>;
-type Align = NonNullable<PopUpContentProps["align"]>;
 
 export type PopUpPlace<Key> = {
   key: Key;
@@ -38,35 +37,13 @@ export const popUpSides: readonly PopUpPlace<Side>[] = [
     key: "bottom",
     name: "Bottom",
     description:
-      "Under its trigger, where it has the most room. This is the side it takes without a word.",
+      "Under its trigger, where it has the most room. This is the default side.",
   },
   {
     key: "left",
     name: "Left",
     description:
       "At the start of its trigger, level with its start, for a trigger in a bar down the right of the window.",
-  },
-];
-
-// The alignments, along the edge of the trigger.
-export const popUpAligns: readonly PopUpPlace<Align>[] = [
-  {
-    key: "start",
-    name: "Start",
-    description:
-      "The panel and its trigger share their start edge. This is the alignment it takes without a word.",
-  },
-  {
-    key: "center",
-    name: "Center",
-    description:
-      "The middle of the panel stands under the middle of the trigger.",
-  },
-  {
-    key: "end",
-    name: "End",
-    description:
-      "The panel and its trigger share their end edge, for a trigger at the end of a bar or a row.",
   },
 ];
 
@@ -103,7 +80,7 @@ export const projectValues: readonly ProjectValue[] = [
   },
   {
     key: "contact",
-    label: projectStory.contact.label,
+    label: "Email",
     value: projectStory.contact.value,
     title: "Change contact email",
     description:
@@ -183,7 +160,7 @@ export const popUpStates: readonly PopUpState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "A trigger that can't be used now is half as strong and takes no press, so its panel never opens.",
+      "A trigger that can’t be used now is half as strong and takes no press, so its panel never opens.",
     code: "disabled",
   },
 ];

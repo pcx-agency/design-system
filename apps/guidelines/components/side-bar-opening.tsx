@@ -3,8 +3,9 @@ import {
   SideBarProvider,
 } from "@pcx.agency/design-system/components/side-bar";
 import { sideBarMeasures as measures } from "@pcx.agency/design-system/measures/side-bar";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { sideBarLabel } from "./side-bar-data";
 import { StudioNavigation } from "./side-bar-navigation";
@@ -29,13 +30,16 @@ export const SideBarOpening = function SideBarOpening() {
   return (
     <Opening
       title="Side bar"
-      lead="The navigation of a tool, at the side of the window. It slides away or narrows to its icons on a wide screen, and it is a sheet on a phone."
+      lead={
+        <Fragment>
+          <Highlight>The navigation of a tool</Highlight>, at the side of the
+          window. It slides away or narrows to its icons on a wide screen, and
+          it is a sheet on a phone.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="The team, its projects and its owner"
-          size="h-104"
-          phoneSize="max-phone:h-104">
+        <PartFigure caption="The team, its projects and its owner">
           <SideBarProvider className="h-82 w-auto">
             <SideBar label={sideBarLabel} collapsible="none">
               <StudioNavigation form="figure" current="studio" />

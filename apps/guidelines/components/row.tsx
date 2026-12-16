@@ -18,7 +18,7 @@ const columns = {
   // An input, a multi-line input, an input group or a slider.
   "field-large": "grid-cols-[minmax(0,24rem)_minmax(0,1fr)_auto]",
   // A panel held open for a picture, such as a menu, which is too small to fill a line of its
-  // own: it starts at the left of this column, with its words beside it.
+  // own: it stands in the middle of this column, with its words beside it.
   "panel": "grid-cols-[minmax(0,25rem)_minmax(0,1fr)_auto]",
   // A surface, such as a dialog or a panel, or an item as wide as the block, such as an item
   // of an accordion. The control stands on a line of its own across the row, in the middle of
@@ -94,8 +94,8 @@ export const Row = function Row({
 }: RowProps) {
   const Heading = level === 4 ? "h4" : "h3";
   const isFull = width === "full";
-  // Only a surface held as a picture stands in the middle of its room.
-  const isCentered = isFull;
+  // A surface or a panel stands in the middle of its room.
+  const isCentered = isFull || width === "panel";
   const end = isKeptBeside ? "max-narrow:col-start-2" : "";
   // The code of a row with a field stands under the description, unless a measure holds the end.
   const isCodeBelow =

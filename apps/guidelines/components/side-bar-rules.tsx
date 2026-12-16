@@ -22,8 +22,7 @@ export const SideBarRules = function SideBarRules() {
     "The side bar is a real `nav` with a name, and its rows are real links and buttons in the order of the focus. The current page says so with `aria-current`, and a group says its label.",
     "Below the tablet width the side bar is a Sheet at its side. Escape or a press outside closes it, a link closes it too, and the focus returns to the trigger.",
     "The part keeps no state of its own between visits. The caller keeps it from `onOpenChange`, reads it on the server and passes it as `defaultOpen`.",
-    "A tool leads with a Side bar, and a website with a top bar. A screen never shows both, so a person has one place to look for the way.",
-    "The Side bar suits a tool with many places that a person moves between all day. A website with a few pages and one action that sells takes a top bar with the Navigation menu.",
+    "The Side bar suits a tool with many places that a person moves between all day. A website, or a tool with a few places, takes a top bar with the Navigation menu. A screen never shows both, so a person has one place to look for the way.",
   ];
 
   return (

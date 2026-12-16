@@ -7,9 +7,10 @@ import {
 } from "@pcx.agency/design-system/components/alert";
 import { Button } from "@pcx.agency/design-system/components/button";
 import { alertMeasures as measures } from "@pcx.agency/design-system/measures/alert";
+import { Fragment } from "react";
 
 import { alertOnTwoButtons } from "./alert-data";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, statuses, tile, descriptionWidth } = measures;
@@ -32,13 +33,17 @@ export const AlertOpening = function AlertOpening() {
   return (
     <Opening
       title="Alert"
-      lead="A message that stands in the page, about the page. It is one shape in the color of its status, with its sign in a tile, the words, and a place for its actions."
+      lead={
+        <Fragment>
+          A message that stands in the page,{" "}
+          <Highlight>about the page</Highlight>. It is one shape in the color of
+          its status, with its sign in a tile, the words, and a place for its
+          actions.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="An error with two actions"
-          size="h-80"
-          phoneSize="max-phone:h-100">
+        <PartFigure caption="An error with two actions">
           <div className="w-full max-w-120" inert aria-hidden>
             <Alert status="error">
               <AlertTitle>{words.title}</AlertTitle>

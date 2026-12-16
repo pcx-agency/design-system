@@ -1,7 +1,7 @@
 import { chartMeasures as measures } from "@pcx.agency/design-system/measures/chart";
 
-import { chartColors } from "./chart-data";
 import { inWords } from "./opening-facts";
+import { partColors } from "./part-colors";
 import { RuleList } from "./rule-list";
 import { Section } from "./section";
 
@@ -11,7 +11,7 @@ export const ChartRules = function ChartRules() {
   const rules = [
     "The chart is drawn by Recharts 3.8.0, and the part is the one file that names the package. The caller takes every piece from the part, never from Recharts.",
     "The numbers of a chart also stand in the page, as words or as a table. The drawing is never the only place a person can read them.",
-    `Each series names one of the ${inWords(chartColors.length).toLowerCase()} colors in the \`config\`. The box sets one variable for each series with a React style, and the token of the color follows the theme.`,
+    `Each series names one of the ${inWords(partColors.length).toLowerCase()} colors in the \`config\`. The box sets one variable for each series with a React style, and the token of the color follows the theme.`,
     `A series draws with the ink of its color, which reaches ${inWords(contrast).toLowerCase()} to one against the ground in both themes. The inks that stay dark or light in both themes stand on a field of their own.`,
     `Bars have square corners. A line is ${line} pixels wide with round ends, its points are rings of ${point} pixels, and an area has a wash of ${wash} percent under its line.`,
     "The grid is dashed hairlines in the quiet line, across only. The ticks are in the muted ink, in tabular figures, and there is no axis line and no tick mark.",

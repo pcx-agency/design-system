@@ -5,9 +5,10 @@ import {
 } from "@pcx.agency/design-system/components/button-group";
 import { IconChevron } from "@pcx.agency/design-system/components/icons";
 import { buttonGroupMeasures } from "@pcx.agency/design-system/measures/button-group";
+import { Fragment } from "react";
 
 import { buttonGroupSizes } from "./button-group-data";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 
@@ -27,10 +28,16 @@ export const ButtonGroupOpening = function ButtonGroupOpening() {
   return (
     <Opening
       title="Button group"
-      lead="Buttons that belong together, joined into one shape. The corners between neighbors are square, and the line between them is drawn once."
+      lead={
+        <Fragment>
+          Buttons that belong together,{" "}
+          <Highlight>joined into one shape</Highlight>. The corners between
+          neighbors are square, and the line between them is drawn once.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="The button group on its guides">
+        <PartFigure caption="An action, and a menu of more">
           {/* Two items, so the large group fits the stage of a phone too. */}
           <ButtonGroup aria-label={projectStory.send}>
             <Button size="large">{projectStory.send}</Button>

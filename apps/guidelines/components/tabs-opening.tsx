@@ -4,8 +4,9 @@ import {
   TabsTrigger,
 } from "@pcx.agency/design-system/components/tabs";
 import { tabsMeasures as measures } from "@pcx.agency/design-system/measures/tabs";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { tabsFirst, tabsProject } from "./tabs-data";
 import { TabsPanels } from "./tabs-panels";
@@ -23,7 +24,13 @@ export const TabsOpening = function TabsOpening() {
   return (
     <Opening
       title="Tabs"
-      lead="A row of tabs that shows one panel at a time. The current tab stands on a line in Electric Blue, which slides to the tab a person picks."
+      lead={
+        <Fragment>
+          A row of tabs that shows <Highlight>one panel at a time</Highlight>.
+          The current tab stands on a line in Electric Blue, which slides to the
+          tab a person picks.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="Overview, current">

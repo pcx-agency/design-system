@@ -106,7 +106,7 @@ const renderRow = function renderRow(row: InputGroupRow) {
 export const InputGroupStates = function InputGroupStates() {
   return (
     <StateLists
-      text="What the group shows at rest, from the keyboard and when it can't be used, and what it shows when its content is wrong, doubtful or right."
+      text="What the group shows at rest, from the keyboard and when it can’t be used, and what it shows when its content is wrong, doubtful or right."
       states={inputGroupStates.map(renderRow)}
       statuses={inputGroupStatuses.map(renderRow)}
     />

@@ -22,7 +22,7 @@ const specimens: Record<Style["key"], string> = {
     "Running text on a wide screen. These pages read in it in a window wider than 1240 pixels, where a column in the body size reads small.",
   "body":
     "Running text for reading at length. It keeps a calm line, so the eye can travel along it without effort.",
-  "small": "Notes, captions, and the text beside a title.",
+  "small": "Notes, captions and the text beside a title.",
   "label": "A label in capitals",
   "code": "text-code",
 };
@@ -80,7 +80,7 @@ export const TypeScale = function TypeScale() {
     <Section
       id="scale"
       title="Scale"
-      text="Each style is one utility that sets the size, the line height, the weight, and the letter spacing together."
+      text="Each style is one utility that sets the size, the line height, the weight and the letter spacing together."
       isFlush
       head={
         <div className="mt-7 grid gap-4 dash-top pt-6">
@@ -119,6 +119,7 @@ export const TypeScale = function TypeScale() {
       </TypeStage>
       <ChoiceStrip
         label="Styles"
+        columns={4}
         items={items}
         current={current.key}
         onChoose={setCurrentKey}

@@ -2,8 +2,7 @@ import { Camera } from "@pcx.agency/design-system/illustration/camera";
 import { OpenBook } from "@pcx.agency/design-system/illustration/open-book";
 import { Phone } from "@pcx.agency/design-system/illustration/phone";
 
-import { inWords } from "./opening-facts";
-import { StripSection } from "./section";
+import { WideSection } from "./section";
 
 // The subjects of the package, each with its name and its color.
 const subjects = [
@@ -25,16 +24,11 @@ const subjects = [
 // Lines between the cells: three columns, then one below the tablet width.
 const borders = ["", "border-l max-tablet:border-t max-tablet:border-l-0"];
 
-// The library: every subject of the package, large, across the whole column, under a strip
-// that names the block, as the Devices page shows its devices. Each drawing stands at the foot
-// of its cell, so the platforms of a low and a tall subject sit on one line. The strip is in
-// the ink of the page, not a brand color, beside drawings of three colors.
+// The library: every subject of the package, large, across the whole column. Each drawing
+// stands at the foot of its cell, so the platforms of a low and a tall subject sit on one line.
 export const IllustrationLibrary = function IllustrationLibrary() {
   return (
-    <StripSection
-      id="library"
-      title="Library"
-      note={`${inWords(subjects.length)} subjects, one platform`}>
+    <WideSection id="library" title="Library">
       <div className="rule grid grid-cols-3 max-tablet:grid-cols-1">
         {subjects.map(({ key, name, color, Illustration }, index) => (
           <figure
@@ -53,6 +47,6 @@ export const IllustrationLibrary = function IllustrationLibrary() {
           </figure>
         ))}
       </div>
-    </StripSection>
+    </WideSection>
   );
 };

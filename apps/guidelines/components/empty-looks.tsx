@@ -11,7 +11,7 @@ import {
   IconPicture,
 } from "@pcx.agency/design-system/components/icons";
 
-import { emptyKinds } from "./empty-data";
+import { emptyLooks } from "./empty-data";
 import { Row } from "./row";
 import { Section } from "./section";
 
@@ -21,17 +21,17 @@ const marks = {
   outline: <IconPicture />,
 };
 
-// The kinds of an empty place: plain and in its outline. Every row is one place of the sample
+// The looks of an empty place: plain and in its outline. Every row is one place of the sample
 // tool, in the middle of the width of the block, with its words under it. Both tiles take the
 // default, Electric Blue, so the row shows the kind and nothing else.
-export const EmptyKinds = function EmptyKinds() {
+export const EmptyLooks = function EmptyLooks() {
   return (
     <Section
-      id="kinds"
-      title="Kinds"
+      id="looks"
+      title="Looks"
       text="An empty place says why it is empty and gives a person the next step. It may stand with no frame, or in a dashed outline.">
       <ul className="dash-between">
-        {emptyKinds.map((kind) => (
+        {emptyLooks.map((kind) => (
           <Row
             key={kind.key}
             width="full"

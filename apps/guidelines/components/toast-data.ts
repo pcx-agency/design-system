@@ -282,7 +282,7 @@ export const settingsWords = {
   },
   error: {
     title: "Settings not saved",
-    description: `Only ${team.words} people work in the team, so it can't be any larger.`,
+    description: `Only ${team.words} people work in the team, so it can’t be any larger.`,
   },
   readout: "Last saved",
 } as const;
@@ -313,11 +313,11 @@ export const archiveHeld: readonly ToastInExample[] = [
   },
 ];
 
-// The toast held at first in the screen in use: the settings, while the tool saves them.
+// The toast held at first in the screen in use: the last save, which the read-out names too.
 export const settingsHeld: readonly ToastInExample[] = [
   {
-    status: "waiting",
-    title: settingsWords.loading.title,
-    description: settingsWords.loading.description,
+    status: "success",
+    title: settingsSaved(contact.value).message,
+    description: settingsSaved(contact.value).description,
   },
 ];

@@ -11,7 +11,7 @@ import { useState } from "react";
 import { projectStory } from "./project-story";
 import { accessForRadioGroup as access } from "./radio-group-data";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenFoot } from "./screen";
 import { Section } from "./section";
 
 // The rows of the group, parted by dashed lines. They are plain blocks, not a list, because
@@ -40,11 +40,8 @@ export const RadioGroupInUse = function RadioGroupInUse() {
       <form className="grid" onSubmit={(event) => event.preventDefault()}>
         <ScreenHead
           title="Sharing"
-          text={`Choose who finds ${projectStory.name.value} and who can open its pages.`}>
-          <Button type="submit" size="small">
-            {projectStory.change.save}
-          </Button>
-        </ScreenHead>
+          text={`Choose who finds ${projectStory.name.value} and who can open its pages.`}
+        />
         <div className="dash-top pt-6">
           <Fieldset
             legend={access.label}
@@ -67,6 +64,9 @@ export const RadioGroupInUse = function RadioGroupInUse() {
             </div>
           </Fieldset>
         </div>
+        <ScreenFoot className="mt-6">
+          <Button type="submit">{projectStory.change.save}</Button>
+        </ScreenFoot>
       </form>
     </Section>
   );

@@ -1,7 +1,8 @@
 import { measuresForCommand as measures } from "@pcx.agency/design-system/measures/command";
+import { Fragment } from "react";
 
 import { ShownForCommand } from "./command-shown";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, dialog, list, row } = measures;
@@ -21,10 +22,17 @@ export const OpeningForCommand = function OpeningForCommand() {
   return (
     <Opening
       title="Command"
-      lead="A list of actions a person searches with the keyboard. It filters its rows as a person types, keeps their order, and runs the highlighted one on Enter."
+      lead={
+        <Fragment>
+          A list of actions a person{" "}
+          <Highlight>searches with the keyboard</Highlight>. It filters its rows
+          as a person types, keeps their order, and runs the highlighted one on
+          Enter.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="The actions of a project, live">
+        <PartFigure caption="The actions of a project">
           <ShownForCommand list="projectMarked" />
         </PartFigure>
       }

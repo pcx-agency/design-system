@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { ReactNode } from "react";
 
 import { ComponentStage } from "./component-stage";
@@ -6,6 +7,20 @@ import { OpeningFacts } from "./opening-facts";
 import type { OpeningFact } from "./opening-facts";
 
 const classesForLead = "max-w-measure text-lead text-muted-ink";
+
+// A title whose lines break only at its spaces, so "Multi-line" never splits at its hyphen.
+const titleWords = function titleWords(title: string) {
+  return title.split(" ").map((word, index) => (
+    <Fragment key={`${index}-${word}`}>
+      {index === 0 ? null : " "}
+      {word.includes("-") ? (
+        <span className="whitespace-nowrap">{word}</span>
+      ) : (
+        word
+      )}
+    </Fragment>
+  ));
+};
 
 type OpeningProps = {
   // The name of the page, as its only first-level heading.
@@ -56,7 +71,7 @@ export const Opening = function Opening({
             fits. Its lines are balanced, so no word stands alone on the last one. */}
         <div className="@container">
           <h1 className="mt-7 -ml-[0.05em] text-display text-balance text-ink">
-            {title}
+            {titleWords(title)}
           </h1>
         </div>
       </div>
@@ -115,29 +130,24 @@ type PartFigureProps = {
   caption: string;
   // The guides touch the part, for a part shown enlarged.
   isTight?: boolean;
-  // The height of the stage, as a class, for a part that needs more than the 280 pixels of
-  // every other figure: a drawer over the screen in its window.
-  size?: string;
-  // The height of the stage on a phone, as a class, for a part that needs more than the 240
-  // pixels of every other figure there: a sheet or a drawer in its window, which stacks its
-  // actions on a phone, or a panel with its trigger.
-  phoneSize?: string;
   // The part, as it stands on the stage.
   children: ReactNode;
 };
+
+// The stage of every figure: 280 pixels tall, or 240 on a phone, and taller where its part needs
+// it, with room above and below the guides, so their points are never cut.
+const stage = "min-h-70 w-full py-6 max-phone:min-h-60";
 
 // The figure of a part page: the part on its guides, with a caption under it. A caption that
 // takes two lines on a phone keeps the room of the frame on each side.
 export const PartFigure = function PartFigure({
   caption,
   isTight = false,
-  size = "h-70",
-  phoneSize = "max-phone:h-60",
   children,
 }: PartFigureProps) {
   return (
     <OpeningFigure caption={caption} isFlush>
-      <ComponentStage size={`${size} w-full ${phoneSize}`} isTight={isTight}>
+      <ComponentStage size={stage} isTight={isTight}>
         {children}
       </ComponentStage>
     </OpeningFigure>

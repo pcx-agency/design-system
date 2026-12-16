@@ -29,7 +29,9 @@ export const BarItem = function BarItem({ row, onChoose }: PropsForBarItem) {
       aria-keyshortcuts={row.keysNamed}
       onClick={() => onChoose?.(row.name)}>
       {row.name}
-      {row.keys === undefined ? null : <MenuKeys keys={row.keys} />}
+      {row.keys === undefined ? null : (
+        <MenuKeys keys={row.keys} className="max-compact:hidden" />
+      )}
     </MenuItem>
   );
 };

@@ -1,7 +1,8 @@
 import { contextMenuMeasures as measures } from "@pcx.agency/design-system/measures/context-menu";
+import { Fragment } from "react";
 
 import { ContextMenuHeld } from "./context-menu-held";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, panel, longPress, motion } = measures;
@@ -21,10 +22,16 @@ export const ContextMenuOpening = function ContextMenuOpening() {
   return (
     <Opening
       title="Context menu"
-      lead="The menu of a pointer. It opens where a person right-clicks, or presses and holds on a touch screen, and its rows are the rows of the Menu."
+      lead={
+        <Fragment>
+          <Highlight>The menu of a pointer</Highlight>. It opens where a person
+          right-clicks, or presses and holds on a touch screen, and its rows are
+          the rows of the Menu.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="The menu of a page, held open">
+        <PartFigure caption="The menu of a page, open">
           <ContextMenuHeld kind="actions" />
         </PartFigure>
       }

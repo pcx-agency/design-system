@@ -76,7 +76,7 @@ export const BreaksFigure = function BreaksFigure() {
 // imagined release gives it, added.
 const change = `<Alert status="error" isUrgent>
 <Alert status="error" isInterrupting>
-  <AlertTitle>Your payment didn't go through</AlertTitle>
+  <AlertTitle>Your payment didn’t go through</AlertTitle>
 </Alert>`;
 
 const changeMarks = Object.fromEntries([
@@ -191,7 +191,7 @@ export const VersionsFigure = function VersionsFigure() {
         <li
           key={release.name}
           className="grid grid-cols-[minmax(0,6fr)_minmax(0,4fr)] rounded-control border border-line max-tablet:grid-cols-1">
-          <div className="flex items-center px-10 py-10 max-phone:px-6 max-phone:py-8">
+          <div className="flex items-center justify-center px-10 py-10 max-phone:px-6 max-phone:py-8">
             <VersionChange
               before={release.before}
               after={release.after}

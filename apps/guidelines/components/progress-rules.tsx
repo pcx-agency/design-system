@@ -23,7 +23,7 @@ const rules = [
   `With no known end the value is \`null\`, and a block ${inWords(unknown.width).toLowerCase()} ${shares[unknown.parts] ?? ""} of the track wide slides from the start to the end, again and again. With reduced motion it stands still in the middle of the track.`,
   "The bar takes no keys and no focus. A person reads it by moving through the page.",
   "The label names the bar for a screen reader. A progress with no label needs an `aria-label`, or it has no name.",
-  "The value is written in text beside the bar. A screen reader reads the number from the bar itself, so the text is hidden from it and never said twice.",
+  "The value is written in text above the bar. A screen reader reads the number from the bar itself, so the text is hidden from it and never said twice.",
   "A screen reader is not told as the value changes. A change that must be heard, such as the end of an upload, is said in a status of its own.",
 ];
 

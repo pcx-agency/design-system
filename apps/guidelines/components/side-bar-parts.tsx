@@ -212,7 +212,7 @@ export const SideBarParts = function SideBarParts() {
     <Section
       id="parts"
       title="Parts"
-      text="What a side bar is made of, from its head to its foot. Each part stands in a short side bar of the team's tool, and each one is live.">
+      text="What a side bar is made of, from its head to its foot. Each part stands in a short side bar of the team’s tool, and each one is live.">
       <ul className="dash-between">
         {sideBarPieces.map((piece) => (
           <Row

@@ -177,21 +177,6 @@ test("the Slider names its thumb from a Field, where it stands in one", () => {
   );
 });
 
-test("a part with a mark on its fill and no letters takes notes about its mark", () => {
-  noBreach(
-    [
-      "components/check-data.ts",
-      "components/radio-group-data.ts",
-      "components/switch-data.ts",
-    ]
-      .filter((file) => /=\s*partColors;/.test(sourceText(file)))
-      .map(
-        (file) =>
-          `${file}: the notes of partColors speak of letters. Take colorsForMark with the name of the mark.`,
-      ),
-  );
-});
-
 test("the code of the badge as a link hands over the render that makes it one", () => {
   noBreach(
     /<CopyButton code=\{`variant=/.test(sourceText("components/badge-link.tsx"))

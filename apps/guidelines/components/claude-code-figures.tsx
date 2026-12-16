@@ -1,8 +1,14 @@
 import { Badge } from "@pcx.agency/design-system/components/badge";
 import { Button } from "@pcx.agency/design-system/components/button";
+import {
+  ActionForCard,
+  Card,
+  DescriptionForCard,
+  HeaderForCard,
+  TitleForCard,
+} from "@pcx.agency/design-system/components/card";
 import { IconSuccess } from "@pcx.agency/design-system/components/icons";
 import { Key } from "@pcx.agency/design-system/components/key";
-import { layout } from "@pcx.agency/design-system/layout";
 import { agentRules } from "@pcx.agency/design-system/rules";
 import { typography } from "@pcx.agency/design-system/typography";
 import type { ReactNode } from "react";
@@ -72,7 +78,7 @@ export const InstallationSteps = function InstallationSteps() {
       </StepOnLine>
       <StepOnLine
         title="Import the stylesheets"
-        text="In this order, after Tailwind CSS: the theme, the fonts, the devices, and the components last.">
+        text="In this order, after Tailwind CSS: the theme, the fonts, the devices and the components last.">
         <CodeSnippet
           title="globals.css"
           label="the stylesheets"
@@ -100,30 +106,31 @@ export const InstallationSteps = function InstallationSteps() {
   );
 };
 
-const tokensCode = `<article className="grid gap-1.5 rounded-control border border-line bg-ground p-5">
-  <h3 className="text-heading text-ink">${project.name}</h3>
+const tokensCode = `<header className="grid gap-1.5 border-b border-line pb-5">
+  <h2 className="text-heading text-ink">${project.name}</h2>
   <p className="text-small text-muted-ink">Due ${project.due}</p>
-</article>`;
+</header>`;
 
-type PropsForProjectCard = { theme: "dark" | "light" };
+type PropsForTheme = { theme: "dark" | "light" };
 
 // The code of the tokens figure, drawn in one theme: the same classes, the shades of that theme.
-const ProjectCard = function ProjectCard({ theme }: PropsForProjectCard) {
+// The head of a screen has no part of its own, so it is written with the classes. The Card
+// around it holds the theme.
+const ProjectHead = function ProjectHead({ theme }: PropsForTheme) {
   return (
-    <article
-      data-theme={theme}
-      className="grid w-full gap-1.5 rounded-control border border-line bg-ground p-5">
-      <h3 className="text-heading text-ink">{project.name}</h3>
-      <p className="text-small text-muted-ink">Due {project.due}</p>
-    </article>
+    <Card data-theme={theme} className="bg-ground">
+      <div className="grid gap-1.5 border-b border-line pb-5">
+        <p className="text-heading text-ink">{project.name}</p>
+        <p className="text-small text-muted-ink">Due {project.due}</p>
+      </div>
+    </Card>
   );
 };
 
 const heading = typography.styles.find((style) => style.key === "heading");
 const small = typography.styles.find((style) => style.key === "small");
-const control = layout.radii.find((radius) => radius.key === "control");
 
-// What four of the classes hold. The sizes and the corner are read from the package, so none
+// What four of the classes hold. The sizes are read from the package, so none
 // is typed here.
 const tokenValues = [
   {
@@ -135,8 +142,8 @@ const tokenValues = [
     value: `${String(small?.size)} pixels on a line of ${String(small?.lineHeightPixels)}`,
   },
   {
-    utility: "rounded-control",
-    value: `A corner of ${String(control?.pixels)} pixels`,
+    utility: "border-line",
+    value: "The quiet line of each theme",
   },
   {
     utility: "text-ink",
@@ -149,8 +156,8 @@ export const TokensDemonstration = function TokensDemonstration() {
   return (
     <div className="grid gap-12">
       <CodeSnippet
-        title="project-card.tsx"
-        label="the card of a project"
+        title="project-head.tsx"
+        label="the head of a screen"
         language="tsx"
         code={tokensCode}
       />
@@ -162,15 +169,15 @@ export const TokensDemonstration = function TokensDemonstration() {
           className="grid grid-cols-2 gap-4 max-phone:grid-cols-1"
           inert
           aria-hidden="true">
-          <ProjectCard theme="dark" />
-          <ProjectCard theme="light" />
+          <ProjectHead theme="dark" />
+          <ProjectHead theme="light" />
         </div>
       </div>
       <dl className="grid grid-cols-2 gap-x-10 max-tablet:grid-cols-1">
         {tokenValues.map((entry) => (
           <div
             key={entry.utility}
-            className="grid gap-1.5 border-t border-dashed border-line py-5">
+            className="grid content-start gap-1.5 border-t border-dashed border-line py-5">
             <dt className="font-mono text-code text-ink">{entry.utility}</dt>
             <dd className="text-body text-muted-ink">{entry.value}</dd>
           </div>
@@ -334,20 +341,24 @@ export const BeforeDoneDemonstration = function BeforeDoneDemonstration() {
         <p className="label">Seen in both themes</p>
         <div className="grid grid-cols-2 gap-4 max-phone:grid-cols-1">
           {(["dark", "light"] as const).map((theme) => (
-            <div
+            <Card
               key={theme}
               data-theme={theme}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-control border border-line bg-ground p-5"
+              className="bg-ground"
               inert
               aria-hidden="true">
-              <div className="grid gap-1">
-                <p className="text-heading text-ink">{project.name}</p>
-                <p className="text-small text-muted-ink">Due {project.due}</p>
-              </div>
-              <Badge color="electric-blue" variant="soft">
-                In review
-              </Badge>
-            </div>
+              <HeaderForCard>
+                <TitleForCard>{project.name}</TitleForCard>
+                <ActionForCard>
+                  <Badge color="electric-blue" variant="soft">
+                    In review
+                  </Badge>
+                </ActionForCard>
+                <DescriptionForCard>
+                  Due {project.due}, led by {project.lead}
+                </DescriptionForCard>
+              </HeaderForCard>
+            </Card>
           ))}
         </div>
       </div>

@@ -70,7 +70,7 @@ export const ToggleGroupLooks = function ToggleGroupLooks() {
             code={`variant="${look.key}"`}>
             {/* The columns have a width of their own, so each group starts on the line of the
                 same group in the other row, whatever the width of its items. */}
-            <div className="grid grid-cols-[16rem] justify-center gap-x-12 gap-y-6 phone:grid-cols-[16rem_112px]">
+            <div className="grid grid-cols-[16rem] justify-center gap-x-12 gap-y-6 max-phone:w-full max-phone:justify-start phone:grid-cols-[16rem_112px]">
               {look.moments.map((moment) => (
                 <Moment key={moment.key} look={look.key} moment={moment} />
               ))}

@@ -35,8 +35,7 @@ export const selectStates: readonly SelectRow[] = [
   {
     key: "rest",
     name: "Rest",
-    description:
-      "The value stands at the start, and the chevron at the end. Without a value, the placeholder is in the muted ink.",
+    description: "The value stands at the start, and the chevron at the end.",
     code: "placeholder",
   },
   {
@@ -64,7 +63,7 @@ export const selectStates: readonly SelectRow[] = [
     key: "disabled-row",
     name: "Disabled row",
     description:
-      "A row that can't be chosen stays in the list, half as strong. The arrow keys still reach it, and Enter does nothing on it.",
+      "A row that can’t be chosen stays in the list, half as strong. The arrow keys still reach it, and Enter does nothing on it.",
     code: "disabled",
   },
 ];

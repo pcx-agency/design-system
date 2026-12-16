@@ -30,7 +30,7 @@ export const TabsInUse = function TabsInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The page of one project in the tool. The words of the panels that are not current stay in the HTML, hidden, so a search engine still reads them."
+      text="The page of one project in the tool. Each tab holds one part of the work."
       head={
         <Readout label="Current tab" className="mt-7">
           {currentName}

@@ -52,7 +52,7 @@ export const hintSides: readonly HintPlace[] = [
     key: "top",
     name: "Top",
     description:
-      "Above its trigger, out of the way of the pointer. This is the side it takes without a word.",
+      "Above its trigger, out of the way of the pointer. This is the default side.",
   },
   {
     key: "right",

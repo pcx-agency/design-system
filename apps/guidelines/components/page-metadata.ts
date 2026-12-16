@@ -9,7 +9,7 @@ const descriptions: Record<string, string> = {
   "/brand-core":
     "PCX is a web engineering agency. It reviews, builds, and re-engineers websites and web applications for business owners who sell products or services online.",
   "/logo":
-    "The one mark of PCX, with its construction, the room it keeps, and its rules.",
+    "The one mark of PCX, with its construction, the room it keeps and its rules.",
   "/color":
     "Four brand colors with fixed codes and Slate do every job, errors and warnings included, each with a scale of shades.",
   "/typography":
@@ -17,7 +17,7 @@ const descriptions: Record<string, string> = {
   "/layout":
     "Ten steps of space on a unit of four pixels, one frame for every page, and seven widths where a layout changes.",
   "/devices":
-    "The lines, margins, and points that make a page read as PCX, each with a sample and its rule.",
+    "The lines, margins and points that make a page read as PCX, each with a sample and its rule.",
   "/iconography":
     "The design system takes the icons inside its parts from Lucide, and the large icons of a page and the few that move from Iconly Pro. This page fixes their size, their line, their color and their motion.",
   "/illustration":

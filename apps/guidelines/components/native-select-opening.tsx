@@ -1,9 +1,10 @@
 import { NativeSelect } from "@pcx.agency/design-system/components/native-select";
 import { nativeSelectMeasures as measures } from "@pcx.agency/design-system/measures/native-select";
+import { Fragment } from "react";
 
 import { NativeTypeChoices } from "./native-select-choices";
 import { typeValue } from "./native-select-data";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 
@@ -20,7 +21,13 @@ export const NativeSelectOpening = function NativeSelectOpening() {
   return (
     <Opening
       title="Native select"
-      lead="The browser’s own select, in the look of a field. The browser draws and runs the list, so it works on a phone and before any script has loaded."
+      lead={
+        <Fragment>
+          <Highlight>The browser’s own select</Highlight>, in the look of a
+          field. The browser draws and runs the list, so it works on a phone and
+          before any script has loaded.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="A project type, chosen">

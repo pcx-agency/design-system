@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { CopyButton } from "./copy-button";
 import { projectStory } from "./project-story";
+import { Readout } from "./readout";
 import { Section } from "./section";
 
 const notes = [
@@ -19,7 +20,7 @@ const notes = [
     key: "drag",
     name: "By the hand",
     description:
-      "A person can drag its corner to make it taller. It never changes its width, so the page can't be broken by it.",
+      "A person can drag its corner to make it taller. It never changes its width, so the page can’t be broken by it.",
     code: "resize-y",
   },
 ];
@@ -35,14 +36,9 @@ export const MultiLineInputGrows = function MultiLineInputGrows() {
       title="How it grows"
       text="Type a few lines in the multi-line input, and watch its height follow."
       head={
-        <p
-          className="mt-7 dash-top pt-6 text-title numeral text-ink"
-          aria-live="polite">
+        <Readout label="Lines typed" className="mt-7">
           {lines}
-          <span className="ml-3 text-small text-muted-ink">
-            {lines === 1 ? "line" : "lines"}
-          </span>
-        </p>
+        </Readout>
       }>
       <div>
         <MultiLineInput

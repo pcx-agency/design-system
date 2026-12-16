@@ -1,9 +1,11 @@
+import { Fragment } from "react";
+
 import {
   confirmation,
   oneTimeCodeMeasures as measures,
 } from "./one-time-code-data";
 import { CodeSample } from "./one-time-code-sample";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -21,7 +23,13 @@ export const OneTimeCodeOpening = function OneTimeCodeOpening() {
   return (
     <Opening
       title="One-time code"
-      lead="A field for the short code that arrives by email or by message. Each character is its own box, and a code that is pasted, or offered by a phone, fills them all at once."
+      lead={
+        <Fragment>
+          A field for the <Highlight>short code</Highlight> that arrives by
+          email or by message. Each character is its own box, and a code that is
+          pasted, or offered by a phone, fills them all at once.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="A code of six digits, half typed">

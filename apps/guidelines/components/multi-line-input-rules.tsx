@@ -9,7 +9,7 @@ const body = typography.styles.find((style) => style.key === "body");
 
 // The rules of the multi line input, in words.
 const rules = [
-  "A multi-line input takes the look of the Input: its line, its corner, its letters and its statuses are the Input's.",
+  "A multi-line input takes the look of the Input: its line, its corner, its letters and its statuses are the Input’s.",
   "The multi-line input has one size, as every field does. A caller that needs another size builds it on top of this part.",
   `A multi-line input has no set height. It starts at ${multiLineInputMeasures.startingHeight} pixels, a few lines, and grows with its text where the browser can.`,
   "A person can drag it taller, and never wider, so it never pushes past the column it stands in.",
@@ -18,7 +18,7 @@ const rules = [
   "Its focus is the outline of the Button. It stands outside the line of the multi-line input.",
   "A disabled multi-line input is half as strong and takes no press.",
   "Every multi-line input has a name: a label whose `for` holds its ID, or an `aria-label`.",
-  `On a touch screen the letters are never under ${body?.size} pixels, so a phone doesn't zoom the page.`,
+  `On a touch screen the letters are never under ${body?.size} pixels, so a phone doesn’t zoom the page.`,
 ];
 
 export const MultiLineInputRules = function MultiLineInputRules() {

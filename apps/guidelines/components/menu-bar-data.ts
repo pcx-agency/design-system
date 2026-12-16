@@ -25,8 +25,8 @@ export const fileLast: BarRow = { name: "Archive project" };
 
 // The menu of the changes to a page: two rows, a line, and the search.
 export const editRows: readonly BarRow[] = [
-  { name: "Undo change", keys: "⌘Z", keysNamed: "Meta+Z" },
-  { name: "Redo change", keys: "⇧⌘Z", keysNamed: "Shift+Meta+Z" },
+  { name: "Undo", keys: "⌘Z", keysNamed: "Meta+Z" },
+  { name: "Redo", keys: "⇧⌘Z", keysNamed: "Shift+Meta+Z" },
 ];
 export const editLast: BarRow = {
   name: "Find a page",
@@ -41,15 +41,17 @@ export const helpRows: readonly BarRow[] = [
 ];
 
 // The classes of a panel, as whole classes so Tailwind finds them. A panel of the bar is 224
-// pixels wide, and on a phone 160, so the panel of the third trigger fits a column of 264.
-export const narrowPanel = "w-56 max-phone:w-40 max-phone:min-w-0";
+// pixels wide, and on a phone 208, so no row breaks. On the narrowest phone it is 160 and its
+// rows leave their keys out, so the panel of the third trigger stays inside the page.
+export const narrowPanel =
+  "w-56 max-phone:w-52 max-compact:w-40 max-compact:min-w-0";
 
 // The size of each picture, as whole classes. A bar is 40 pixels tall, a panel stands 8 under
 // it, a row is 40, a line with its room is nine, a label is 32, and a panel adds 10 of padding
 // and line. The bar, the File menu, the Edit menu and the Help menu stand in boxes of one width,
 // so the bar stays at one place from row to row and each panel opens under its own word. A change
 // to the measures of the Menu or of the bar changes these.
-const barWidth = "w-84 max-phone:w-66";
+const barWidth = "w-84";
 export const boxes = {
   // The bar alone.
   bar: `h-10 ${barWidth}`,
@@ -61,7 +63,7 @@ export const boxes = {
   help: `h-34.5 ${barWidth}`,
   // The figure: the bar and the File menu with its three first rows, so it stands on its
   // guides with room around it.
-  figure: "h-44.5 w-56 max-phone:w-40",
+  figure: "h-44.5 w-56 max-phone:w-52",
 } as const;
 
 export type BarExample = {
@@ -80,15 +82,15 @@ export const menuExamples: readonly BarExample[] = [
     key: "file",
     name: "File",
     description:
-      "The menu of the project itself. Its rows carry their keys at the end, and a line sets the row that archives the project apart from the ones a person uses all day.",
-    code: "MenuBarTrigger",
+      "The menu of the project itself. A line sets the row that archives the project apart from the ones a person uses all day.",
+    code: "MenuSeparator",
     box: boxes.file,
   },
   {
     key: "edit",
     name: "Edit",
     description:
-      "The menu of changes. A person who made a mistake reaches the undo here, and the line under the redo parts the changes from the search. The keys stand level at the end of every row.",
+      "The menu of changes. The line under the redo parts the changes from the search, and the keys stand level at the end of every row.",
     code: "MenuShortcut",
     box: boxes.edit,
   },
@@ -96,8 +98,8 @@ export const menuExamples: readonly BarExample[] = [
     key: "help",
     name: "Help",
     description:
-      "A short menu holds only the rows it needs. A row without keys keeps its words at the start, so a menu never fills a gap in its rows to look like the one beside it.",
-    code: "MenuBarContent",
+      "A short menu holds only the rows it needs, and a row without keys keeps its words at the start.",
+    code: "MenuItem",
     box: boxes.help,
   },
 ];
@@ -160,7 +162,6 @@ export const sortings = ["Due day", "Name"] as const;
 export const studioWords = {
   title: "Projects",
   line: `${inWords(studioProjects.length)} of the ${storyCounts.projects.words} projects. Sort them or show their due days from the View menu.`,
-  action: "Save changes",
   showDue: "Show due days",
   sortBy: "Sort by",
 } as const;

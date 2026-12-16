@@ -83,7 +83,7 @@ export const exampleLimits: readonly [ExampleLimit, ExampleLimit] = [
     key: "range",
     name: "Smallest and greatest",
     description:
-      "A panel can't be dragged under its smallest size or over its greatest. The line stops there, and the arrow keys stop there too. A string with a percent sign is a share of the group, and a number is pixels.",
+      "A panel can’t be dragged under its smallest size or over its greatest. The line stops there, and the arrow keys stop there too. A string with a percent sign is a share of the group, and a number is pixels.",
     code: 'minSize="20%" maxSize="70%"',
     panels: [
       { id: "range-projects", name: "Projects", size: 30 },
@@ -95,7 +95,7 @@ export const exampleLimits: readonly [ExampleLimit, ExampleLimit] = [
     key: "collapse",
     name: "Collapses",
     description:
-      "A panel that collapses shrinks to nothing when it is dragged under its smallest size, and opens again from the line. The button does the same for a person who can't drag, and so does the key Enter on the line.",
+      "A panel that collapses shrinks to nothing when it is dragged under its smallest size, and opens again from the line. The button does the same for a person who can’t drag, and so does the key Enter on the line.",
     code: "collapsible",
     panels: [
       { id: "collapse-pages", name: "Pages", size: 30 },
@@ -155,7 +155,7 @@ export const exampleStates: readonly ExampleState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "A line that can't be used is half as strong and takes no press, and the panels beside it keep the sizes they have.",
+      "A line that can’t be used is half as strong and takes no press, and the panels beside it keep the sizes they have.",
     code: "disabled",
   },
 ];

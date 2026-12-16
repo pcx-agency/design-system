@@ -194,7 +194,7 @@ export const menuStates: readonly MenuState[] = [
     key: "row",
     name: "Disabled row",
     description:
-      "A page in review can't be published yet, so its row stays in its place, half as strong. The arrow keys still reach it, and a press does nothing.",
+      "A page in review can’t be published yet, so its row stays in its place, half as strong. The arrow keys still reach it, and a press does nothing.",
     code: "<MenuItem disabled>",
   },
   {

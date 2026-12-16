@@ -72,7 +72,7 @@ export const collapsibleStates: readonly CollapsibleState[] = [
     key: "closed",
     name: "Closed",
     description:
-      "The panel has no height, but its words stay in the HTML. The trigger tells a screen reader so with aria-expanded.",
+      "The panel has no height, and the trigger tells a screen reader so with aria-expanded.",
     code: "defaultOpen={false}",
   },
   {

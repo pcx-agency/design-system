@@ -12,13 +12,15 @@ const signForGlyph: Record<string, KeySign> = {
 type PropsForMenuKeys = {
   // The shortcut as written in the data of the page, such as "⇧⌘Z".
   keys: string;
+  // Classes for the place of the keys in their row.
+  className?: string;
 };
 
 // A shortcut drawn as Key parts: a sign is drawn by the Key with its name, so it reads the same
 // in every browser. One key stands alone, and more keys stand in a group.
 export const ShortcutAsKeys = function ShortcutAsKeys({
   keys,
-}: PropsForMenuKeys) {
+}: Pick<PropsForMenuKeys, "keys">) {
   const parts = Array.from(keys).map((glyph, position) => {
     const sign = signForGlyph[glyph];
     return sign === undefined ? (
@@ -32,9 +34,12 @@ export const ShortcutAsKeys = function ShortcutAsKeys({
 };
 
 // The shortcut at the end of a row of a menu, drawn as Key parts.
-export const MenuKeys = function MenuKeys({ keys }: PropsForMenuKeys) {
+export const MenuKeys = function MenuKeys({
+  keys,
+  className,
+}: PropsForMenuKeys) {
   return (
-    <MenuShortcut>
+    <MenuShortcut className={className}>
       <ShortcutAsKeys keys={keys} />
     </MenuShortcut>
   );

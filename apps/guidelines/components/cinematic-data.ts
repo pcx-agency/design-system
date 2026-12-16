@@ -97,22 +97,19 @@ export const templateUses: Record<TemplateName, string> = {
   pair: "One page twice, to show it wide and as a phone shows it.",
 };
 
-// The templates that show one page, and the ones that show several.
-export const templateGroups: readonly {
-  key: string;
-  name: string;
-  templates: readonly TemplateName[];
-}[] = [
-  {
-    key: "one-page",
-    name: "One page",
-    templates: ["angle", "front", "isometric", "close"],
-  },
-  {
-    key: "several-pages",
-    name: "Several pages",
-    templates: ["stack", "row", "overlap", "fan", "wall", "pair"],
-  },
+// The templates in the order the page shows them: the ones with one page, then the ones with
+// several.
+export const templateOrder: readonly TemplateName[] = [
+  "angle",
+  "front",
+  "isometric",
+  "close",
+  "stack",
+  "row",
+  "overlap",
+  "fan",
+  "wall",
+  "pair",
 ];
 
 // Each template in a family of its own beside its neighbors, so the grid shows every color of

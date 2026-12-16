@@ -13,7 +13,7 @@ import { StateRow } from "./state-row";
 export const StatesForCheck = function StatesForCheck() {
   return (
     <StateLists
-      text="What the box shows when it is off and on, indeterminate, with the focus and when it can't be pressed, and what it shows when its answer is wrong."
+      text="What the box shows when it is off and on, indeterminate, with the focus and when it can’t be pressed, and what it shows when its answer is wrong."
       states={statesForCheck.map((state) => (
         <StateRow
           key={state.key}

@@ -1,6 +1,7 @@
 import { Toggle } from "@pcx.agency/design-system/components/toggle";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { toggleColors, toggleLooks, toggleSizes } from "./toggle-data";
 
@@ -17,10 +18,15 @@ export const ToggleOpening = function ToggleOpening() {
   return (
     <Opening
       title="Toggle"
-      lead="A button with two states, on and off. It stands at the height of a button, and when it is on it shows its fill."
+      lead={
+        <Fragment>
+          A button with <Highlight>two states, on and off</Highlight>. It stands
+          at the height of a button, and when it is on it shows its fill.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="A toggle that is on, large, on its guides">
+        <PartFigure caption="A toggle that is on">
           <Toggle size="large" defaultPressed>
             Show grid
           </Toggle>

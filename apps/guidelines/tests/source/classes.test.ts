@@ -55,9 +55,14 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
     ],
   },
   {
+    file: "components/color-rows-for-part.tsx",
+    values: ["grid-cols-[136px_minmax(0,1fr)_14rem]"],
+  },
+  {
     file: "components/color-rows.tsx",
     values: [
       "grid-cols-[88px_minmax(0,1fr)]",
+      "wide:grid-cols-[124px_minmax(0,1fr)]",
       "grid-cols-[repeat(3,auto)]",
       "max-tablet:min-h-[3lh]",
       "min-h-[3lh]",
@@ -87,10 +92,6 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
     values: ["grid-cols-[minmax(0,1fr)_auto]"],
   },
   {
-    file: "components/progress-colors.tsx",
-    values: ["grid-cols-[minmax(0,1fr)_14rem]"],
-  },
-  {
     file: "components/row.tsx",
     values: [
       "grid-cols-[144px_minmax(0,1fr)_auto]",
@@ -113,7 +114,7 @@ const knownValues: readonly { file: string; values: readonly string[] }[] = [
   },
   {
     file: "components/slider-colors.tsx",
-    values: ["grid-cols-[88px_minmax(0,1fr)_14rem]"],
+    values: ["grid-cols-[minmax(0,1fr)_72px]"],
   },
   {
     file: "components/slider-in-use.tsx",

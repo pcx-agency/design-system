@@ -78,7 +78,7 @@ export const ControlsForField = function ControlsForField() {
     <Section
       id="controls"
       title="Controls"
-      text="A multi-line input, a select, the browser's own select and a slider, each in a field. An input, a check box, a radio and a switch stand in the sections around this one.">
+      text="A multi-line input, a select, the browser’s own select and a slider, each in a field. An input, a check box, a radio and a switch stand in the sections around this one.">
       <ul className="dash-between">
         <Row
           width="field"
@@ -108,7 +108,7 @@ export const ControlsForField = function ControlsForField() {
         <Row
           width="field"
           name="Native select"
-          description="The browser's own select takes the label like an input, and a phone opens its own list."
+          description="The browser’s own select takes the label like an input, and a phone opens its own list."
           code="<NativeSelect>">
           <div className="w-full">
             <Field label={type.label} description={typeDescription}>

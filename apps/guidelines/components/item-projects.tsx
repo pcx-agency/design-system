@@ -30,7 +30,7 @@ type PropsForItemProjects = {
 
 // The three projects due first, each a link: a tile in its brand color with the mark of its
 // type, the name over the person who leads it, and the due day with a chevron at the end. The
-// opening and the Linked section show it, so the linked row looks the same in both.
+// opening and the States section show it, so the linked row looks the same in both.
 export const ItemProjects = function ItemProjects({
   href,
   classesForHeld = "",

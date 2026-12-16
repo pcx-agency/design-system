@@ -27,7 +27,7 @@ export const NavigationMenuInUse = function NavigationMenuInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The header of a screen of the sample tool, with its name at the start and the menu beside it. The link of the current page carries a line in Electric Blue. On a phone the menu stands under the name."
+      text="The header of a small tool for projects, with its name at the start and the menu beside it. The link of the current page carries a line in Electric Blue. On a phone the menu stands under the name."
       head={
         <Readout label="Last action" className="mt-7">
           {pressed}
@@ -40,7 +40,7 @@ export const NavigationMenuInUse = function NavigationMenuInUse() {
               of the first item start on the line of the name. */}
           <div className="max-phone:-ml-3">
             <NavigationMenuExample
-              label="Sample tool"
+              label="Project tool"
               current={navigationMenuPlainLink.key}
               onFollow={setPressed}
             />

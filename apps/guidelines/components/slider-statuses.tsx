@@ -9,7 +9,7 @@ import {
   weeks,
   widestWeeks,
 } from "./slider-data";
-import { SliderValue } from "./slider-readout";
+import { SliderValue } from "./slider-value";
 import { StateLists } from "./state-lists";
 import { StatusMessage } from "./status-message";
 
@@ -25,7 +25,7 @@ const { length } = projectStory;
 export const SliderStatuses = function SliderStatuses() {
   return (
     <StateLists
-      text="What the slider shows at rest, under the pointer, from the keyboard and when it can't be used, and what it shows when its value is wrong."
+      text="What the slider shows at rest, under the pointer, from the keyboard and when it can’t be used, and what it shows when its value is wrong."
       states={sliderStates.map((state) => (
         <Row
           key={state.key}

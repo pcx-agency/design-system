@@ -2,8 +2,9 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@pcx.agency/design-system/components/toggle-group";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { toggleGroupColors, toggleGroupLooks } from "./toggle-group-data";
 
@@ -20,7 +21,13 @@ export const ToggleGroupOpening = function ToggleGroupOpening() {
   return (
     <Opening
       title="Toggle group"
-      lead="Toggles that belong together, with one choice or many. The group sets the look for all of its items."
+      lead={
+        <Fragment>
+          Toggles that belong together, with{" "}
+          <Highlight>one choice or many</Highlight>. The group sets the look for
+          all of its items.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="Week, chosen">

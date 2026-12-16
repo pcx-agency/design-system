@@ -1,13 +1,8 @@
-type SliderReadoutProps = {
-  // What the value is, in a few words.
-  name: string;
+type SliderValueProps = {
   value: string;
   // The widest value the slider can reach, such as "24 weeks". The value keeps its room, so
   // nothing beside it moves as the thumb moves.
   widest: string;
-};
-
-type PropsForSliderValue = Omit<SliderReadoutProps, "name"> & {
   // Where the value stands in its room: at the end beside a name, or at the start under one.
   align?: "start" | "end";
 };
@@ -19,7 +14,7 @@ export const SliderValue = function SliderValue({
   value,
   widest,
   align = "end",
-}: PropsForSliderValue) {
+}: SliderValueProps) {
   return (
     <p
       className={`grid text-heading numeral whitespace-nowrap text-ink ${align === "end" ? "text-end" : "text-start"}`}>
@@ -31,19 +26,5 @@ export const SliderValue = function SliderValue({
         {widest}
       </span>
     </p>
-  );
-};
-
-// One line above a slider: its name at the start, and its value, live, at the end.
-export const SliderReadout = function SliderReadout({
-  name,
-  value,
-  widest,
-}: SliderReadoutProps) {
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <p className="label">{name}</p>
-      <SliderValue value={value} widest={widest} />
-    </div>
   );
 };

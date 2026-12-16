@@ -74,8 +74,7 @@ export const accordionStates: readonly AccordionState[] = [
   {
     key: "closed",
     name: "Closed",
-    description:
-      "The chevron points down, and the answer has no height. Its words stay in the HTML.",
+    description: "The chevron points down, and the answer has no height.",
     code: "defaultValue={[]}",
   },
   {
@@ -88,8 +87,7 @@ export const accordionStates: readonly AccordionState[] = [
   {
     key: "hover",
     name: "Hover",
-    description:
-      "No fill appears under the pointer: the chevron takes the ink, and it is the only change.",
+    description: "The chevron takes the ink, and nothing else changes.",
     code: "AccordionTrigger",
   },
   {
@@ -111,4 +109,4 @@ export const accordionStates: readonly AccordionState[] = [
 // The answer of the figure: two full lines at the width of the figure, so the pair of items fits
 // its stage with room to spare.
 export const figureAnswer =
-  "Yes. Open the project, choose Duplicate project and name the copy. It starts with the same pages.";
+  "Yes. Open the project, choose Duplicate project, and name the copy. It has the same pages.";

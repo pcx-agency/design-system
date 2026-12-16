@@ -50,7 +50,7 @@ export const SideBarInUse = function SideBarInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The settings of the team's tool, with a side bar of their own: the account of the person, then the team. Each choice takes hold at once."
+      text="The settings of the team’s tool, with a side bar of their own: the account of the person, then the team. Each choice takes hold at once."
       head={
         <Readouts
           className="mt-7"

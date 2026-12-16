@@ -289,15 +289,6 @@ export const storyCounts = {
   pages: { value: Object.keys(studioPages).length, words: "four" },
 } as const;
 
-// The projects the team runs whose state is the given one.
-export const projectsIn = function projectsIn(
-  state: (typeof projectStates)[keyof typeof projectStates],
-) {
-  return Object.values(storyProjects).filter(
-    (project) => project.state === state,
-  );
-};
-
 const { studio, coffee } = storyProjects;
 
 export const projectStory = {

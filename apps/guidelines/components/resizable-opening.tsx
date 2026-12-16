@@ -1,6 +1,7 @@
 import { resizableMeasures as measures } from "@pcx.agency/design-system/measures/resizable";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { ResizableFigure } from "./resizable-figure";
 
@@ -19,12 +20,16 @@ export const ResizableOpening = function ResizableOpening() {
   return (
     <Opening
       title="Resizable"
-      lead="Panels a person makes wider or narrower by dragging the line between them. The line stays a quiet hairline, and the grip in its middle turns Electric Blue when it is touched."
+      lead={
+        <Fragment>
+          Panels a person makes <Highlight>wider or narrower</Highlight> by
+          dragging the line between them. The line stays a quiet hairline, and
+          the grip in its middle turns Electric Blue when it is touched.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="Two panels on their guides, ready to drag"
-          phoneSize="max-phone:h-72">
+        <PartFigure caption="Two panels, ready to drag">
           <ResizableFigure />
         </PartFigure>
       }

@@ -34,7 +34,7 @@ export const ContrastPairs = function ContrastPairs() {
           Deep Tech Purple never carries text on Slate 950.
         </strong>{" "}
         The pair fails the contrast floor, so purple text on dark uses Deep Tech
-        Purple 300. On Slate 50, Electric Blue, Digital Pink, and Innovation
+        Purple 300. On Slate 50, Electric Blue, Digital Pink and Innovation
         Yellow fail it too, so text there uses a darker step of each. Only pairs
         that pass are shown.
       </p>

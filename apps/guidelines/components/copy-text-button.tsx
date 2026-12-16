@@ -2,11 +2,11 @@
 
 import { Button } from "@pcx.agency/design-system/components/button";
 import { IconCheck } from "@pcx.agency/design-system/components/icons";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment } from "react";
 
 import { actionIcons } from "./story-marks";
-
-type Outcome = "idle" | "copied" | "failed";
+import { useCopy } from "./use-copy";
+import type { CopyOutcome } from "./use-copy";
 
 // A button that copies a text and says for a moment how the copy went, with the copy mark
 // beside its words, which turns to a check once the text is copied.
@@ -17,25 +17,9 @@ export const CopyTextButton = function CopyTextButton({
   text: string;
   label: string;
 }) {
-  const [outcome, setOutcome] = useState<Outcome>("idle");
-  const timer = useRef<number | undefined>(undefined);
+  const { outcome, copy } = useCopy();
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const copy = async function copy() {
-    let next: Outcome = "copied";
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // The browser refused the clipboard. The text stays on the page to copy by hand.
-      next = "failed";
-    }
-    setOutcome(next);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setOutcome("idle"), 1200);
-  };
-
-  const words: Record<Outcome, string> = {
+  const words: Record<CopyOutcome, string> = {
     idle: label,
     copied: "Copied",
     failed: "Not copied",
@@ -43,7 +27,7 @@ export const CopyTextButton = function CopyTextButton({
 
   return (
     <Fragment>
-      <Button color="ink" size="large" onClick={copy}>
+      <Button color="ink" size="large" onClick={() => copy(text)}>
         {/* The copy mark, and the check once the text is copied. */}
         {outcome === "copied" ? (
           <IconCheck data-icon="inline-start" aria-hidden="true" />

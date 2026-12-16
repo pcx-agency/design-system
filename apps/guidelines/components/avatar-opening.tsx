@@ -2,10 +2,11 @@ import { AvatarGroup } from "@pcx.agency/design-system/components/avatar";
 import { avatarMeasures as measures } from "@pcx.agency/design-system/measures/avatar";
 import { Fragment } from "react";
 
-import { avatarColors, avatarPeople, avatarSizes } from "./avatar-data";
+import { avatarPeople, avatarSizes } from "./avatar-data";
 import { PersonAvatar } from "./avatar-person";
 import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
+import { partColors } from "./part-colors";
 import { storyProjects } from "./project-story";
 
 const facts = [
@@ -17,7 +18,7 @@ const facts = [
     detail: `${measures.heights.small} to ${measures.heights.large}px`,
   },
   { term: "Sizes", detail: inWords(avatarSizes.length) },
-  { term: "Colors", detail: inWords(avatarColors.length) },
+  { term: "Colors", detail: inWords(partColors.length) },
 ];
 
 // The figure holds the team of the sample project, live, at the large size: the three people,

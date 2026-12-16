@@ -1,7 +1,8 @@
 import { drawerMeasures as measures } from "@pcx.agency/design-system/measures/drawer";
+import { Fragment } from "react";
 
 import { DrawerHeld } from "./drawer-held";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -17,14 +18,17 @@ export const DrawerOpening = function DrawerOpening() {
   return (
     <Opening
       title="Drawer"
-      lead="A surface that comes in from an edge of the window and follows the finger. A swipe toward its edge closes it, and so do Escape, a press on the scrim and the close button in its footer."
+      lead={
+        <Fragment>
+          A surface that comes in from an edge of the window and{" "}
+          <Highlight>follows the finger</Highlight>. A swipe toward its edge
+          closes it, and so do Escape, a press on the scrim and the close button
+          in its footer.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="The drawer, held open in a window"
-          isTight
-          size="h-76"
-          phoneSize="max-phone:h-92.5">
+        <PartFigure caption="The drawer, open in a window" isTight>
           <DrawerHeld box="h-70 w-lg max-phone:h-86.5" headingLevel={2} />
         </PartFigure>
       }

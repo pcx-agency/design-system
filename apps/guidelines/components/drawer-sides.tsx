@@ -34,7 +34,7 @@ export const DrawerSides = function DrawerSides() {
     <Section
       id="sides"
       title="Sides"
-      text="The same drawer at each side of the window. Drag it toward its edge to close it, or use Escape, a press on the scrim or its close button."
+      text="The same drawer at each side of the window. Drag it toward its edge to close it."
       head={
         <Readouts
           className="mt-7"

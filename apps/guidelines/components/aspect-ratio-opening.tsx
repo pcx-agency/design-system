@@ -1,8 +1,9 @@
 import { aspectRatioMeasures as measures } from "@pcx.agency/design-system/measures/aspect-ratio";
+import { Fragment } from "react";
 
 import { ratioKinds, ratioNumbers } from "./aspect-ratio-data";
 import { RatioPicture } from "./aspect-ratio-specimen";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -20,10 +21,17 @@ export const AspectRatioOpening = function AspectRatioOpening() {
   return (
     <Opening
       title="Aspect ratio"
-      lead="A box that holds its child at a ratio of width to height. The browser does the work, so the box keeps its shape at every width and nothing measures it."
+      lead={
+        <Fragment>
+          A box that holds its child at{" "}
+          <Highlight>a ratio of width to height</Highlight>. The browser does
+          the work, so the box keeps its shape at every width and nothing
+          measures it.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="The wide ratio, on its guides">
+        <PartFigure caption="The wide ratio">
           <RatioPicture kind="wide" color="deep-tech-purple" className="w-60">
             <span className="text-title numeral">{ratioNumbers("wide")}</span>
           </RatioPicture>

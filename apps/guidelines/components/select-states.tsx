@@ -88,7 +88,7 @@ const pictures: readonly string[] = ["open", "focus", "disabled-row"];
 export const SelectStates = function SelectStates() {
   return (
     <StateLists
-      text="What the trigger shows at rest, when it is open, from the keyboard, when it can't be pressed, and in each status. A status carries a line, a mark and words together."
+      text="What the trigger shows at rest, when it is open, from the keyboard, when it can’t be pressed, and in each status. A status carries a line, a mark and words together."
       states={selectStates.map((state) => (
         <Row
           key={state.key}

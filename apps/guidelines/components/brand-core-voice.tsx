@@ -5,9 +5,10 @@ import {
   markerSurface,
 } from "@pcx.agency/design-system/components/marker";
 import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
+import { Fragment } from "react";
 
 import { founder } from "./pcx-people";
-import { WideHead, WidePart } from "./section";
+import { WideSection, WidePart } from "./section";
 
 // The accepted voice of PCX, word for word: the five tones by place, each with its example,
 // who speaks, and the always and never lines.
@@ -160,24 +161,27 @@ const badgeColor = (color: MarkerColor) => (color === "slate" ? "ink" : color);
 // and never as two big words, each over its three lines.
 export const CoreVoice = function CoreVoice() {
   return (
-    <section id="voice" className="rule" aria-labelledby="voice-title">
-      <WideHead id="voice" title="Voice">
-        <p className="mt-9 max-w-[14em] text-[clamp(34px,5.4vw,80px)] leading-[1.12] font-extra-bold tracking-headline text-ink max-tablet:mt-7">
-          PCX speaks like a{" "}
-          <MarkerPhrase
-            color="deep-tech-purple"
-            marked="calm expert"
-            after="."
-            form="tight"
-          />
-        </p>
-        <p className="mt-8 max-w-[34em] text-lead text-pretty text-muted-ink">
-          It examines first and claims second. It uses plain words, exact facts
-          and short sentences. The owner leads every text, so “you” comes before
-          “we”.
-        </p>
-      </WideHead>
-
+    <WideSection
+      id="voice"
+      title="Voice"
+      head={
+        <Fragment>
+          <p className="mt-9 max-w-[14em] text-[clamp(34px,5.4vw,80px)] leading-[1.12] font-extra-bold tracking-headline text-ink max-tablet:mt-7">
+            PCX speaks like a{" "}
+            <MarkerPhrase
+              color="deep-tech-purple"
+              marked="calm expert"
+              after="."
+              form="tight"
+            />
+          </p>
+          <p className="mt-8 max-w-[34em] text-lead text-pretty text-muted-ink">
+            It examines first and claims second. It uses plain words, exact
+            facts and short sentences. The owner leads every text, so “you”
+            comes before “we”.
+          </p>
+        </Fragment>
+      }>
       <WidePart
         title="Tones, by place"
         text="The examples come from The Anatomy of a Failing Website, a book from PCX. The last one is shortened from it."
@@ -267,6 +271,6 @@ export const CoreVoice = function CoreVoice() {
           </div>
         ))}
       </div>
-    </section>
+    </WideSection>
   );
 };

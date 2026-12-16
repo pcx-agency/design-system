@@ -27,13 +27,13 @@ export const DevicesOpening = function DevicesOpening() {
       title="Devices"
       lead={
         <Fragment>
-          The lines, margins, and points that make a page read as PCX, each with
+          The lines, margins and points that make a page read as PCX, each with
           a sample and <Highlight>its rule</Highlight>.
         </Fragment>
       }
       facts={facts}
       figure={
-        <OpeningFigure caption="Kepler's ellipse, drawn with the devices">
+        <OpeningFigure caption="Kepler’s ellipse, drawn with the devices">
           <DevicesFigure />
         </OpeningFigure>
       }

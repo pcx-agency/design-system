@@ -303,7 +303,7 @@ export const sideBarStates: readonly SideBarState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "A row that can't be used yet is half as strong and takes no press, such as the archive of a team that has archived nothing.",
+      "A row that can’t be used yet is half as strong and takes no press, such as the archive of a team that has archived nothing.",
     code: "disabled",
   },
 ];

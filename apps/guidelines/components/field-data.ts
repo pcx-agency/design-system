@@ -25,6 +25,18 @@ export type StatusForField = {
   message: string;
 };
 
+// The controls a field frames on this page, each with a page of its own.
+export const controlsInField = [
+  "Input",
+  "Multi-line input",
+  "Select",
+  "Native select",
+  "Slider",
+  "Check box",
+  "Radio group",
+  "Switch",
+] as const;
+
 // The project name in each status. The name of another project of the team is taken, and the
 // name of the project of the story is its own.
 export const statusesForField: readonly StatusForField[] = [

@@ -125,7 +125,7 @@ export const dialogStates: readonly DialogRow[] = [
     key: "open",
     name: "Open",
     description:
-      "It stands in the middle of the window, on the scrim, and the page behind it can't be reached.",
+      "It stands in the middle of the window, on the scrim, and the page behind it can’t be reached.",
     code: "data-open",
   },
   {

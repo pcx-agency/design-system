@@ -1,6 +1,7 @@
 import { popUpMeasures as measures } from "@pcx.agency/design-system/measures/pop-up";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { PopUpHeld } from "./pop-up-held";
 
@@ -17,13 +18,16 @@ export const PopUpOpening = function PopUpOpening() {
   return (
     <Opening
       title="Pop-up"
-      lead="A panel that opens beside any element, with a title, some words, or a small form. The page stays alive behind it, and a press outside or Escape closes it."
+      lead={
+        <Fragment>
+          A panel that <Highlight>opens beside any element</Highlight>, with a
+          title, some words, or a small form. The page stays alive behind it,
+          and a press outside or Escape closes it.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="The pop-up, held open on its guides"
-          size="h-75"
-          phoneSize="max-phone:h-68">
+        <PartFigure caption="The pop-up, open">
           <PopUpHeld />
         </PartFigure>
       }

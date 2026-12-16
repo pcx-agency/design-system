@@ -1,7 +1,8 @@
 import { measuresForCard as measures } from "@pcx.agency/design-system/measures/card";
+import { Fragment } from "react";
 
 import { ProjectForCard } from "./card-project";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -19,13 +20,16 @@ export const OpeningForCard = function OpeningForCard() {
   return (
     <Opening
       title="Card"
-      lead="A quiet block for one thing and what belongs to it: a hairline, room inside and no fill. A whole card can be pressed through one real link in its title."
+      lead={
+        <Fragment>
+          A quiet block for <Highlight>one thing</Highlight> and what belongs to
+          it: a hairline, room inside and no fill. A whole card can be pressed
+          through one real link in its title.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="A project card, live on its guides"
-          size="h-96"
-          phoneSize="max-phone:h-96">
+        <PartFigure caption="A project card">
           <ProjectForCard />
         </PartFigure>
       }

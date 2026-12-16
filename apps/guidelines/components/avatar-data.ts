@@ -7,11 +7,7 @@ import { avatarMeasures as measures } from "@pcx.agency/design-system/measures/a
 
 import { coverColorAt, coverSource } from "./cover";
 import type { CoverColor } from "./cover";
-import { partColors } from "./part-colors";
-import type { PartColor } from "./part-colors";
 import { projectPeople } from "./project-people";
-
-type ColorKey = PartColor["key"];
 
 // The letter of a name: its first letter, as a capital, such as "L". An avatar shows one
 // letter, never two.
@@ -69,28 +65,6 @@ export const avatarCount = {
   sign: "+2",
   label: `${projectPeople[1].name} and ${projectPeople[2].name}`,
 } as const;
-
-// What the page says about each color.
-const notes: Record<ColorKey, string> = {
-  "deep-tech-purple":
-    "A letter and a line in the ink of Deep Tech Purple, on a wash of it.",
-  "electric-blue":
-    "A letter and a line in the ink of Electric Blue, on a wash of it.",
-  "digital-pink":
-    "A letter and a line in the ink of Digital Pink, on a wash of it.",
-  "innovation-yellow":
-    "A letter and a line in the ink of Innovation Yellow, on a wash of it.",
-  "ink":
-    "The default: the ink of the theme, with the quiet line, because a person is not an action.",
-  "dark-ink": "The dark ink in every theme, for an avatar on a light field.",
-  "light-ink": "The light ink in every theme, for an avatar on a dark field.",
-};
-
-// The colors are the ones every part takes. Only the note is the avatar's own.
-export const avatarColors: readonly PartColor[] = partColors.map((entry) => ({
-  ...entry,
-  note: notes[entry.key],
-}));
 
 export type AvatarSize = {
   key: NonNullable<AvatarProps["size"]>;

@@ -22,7 +22,7 @@ const facts = [
 ];
 
 // The underline of emphasis under two words of a sentence, set large, beside what it is made
-// of. The sentence is the lead of the Color page, where the underline first stood.
+// of. The sentence is the lead of the Color page.
 export const DevicesUnderline = function DevicesUnderline() {
   return (
     <Section
@@ -31,8 +31,8 @@ export const DevicesUnderline = function DevicesUnderline() {
       text="The underline marks a few words of emphasis inside a sentence, in thin dashes that keep the rhythm of the guides.">
       <div className="grid grid-cols-[minmax(0,6fr)_minmax(0,4fr)] items-center gap-x-12 gap-y-8 max-laptop:grid-cols-1">
         <p className="text-title text-pretty text-ink">
-          Four brand colors with <Highlight>fixed codes</Highlight>, Slate for
-          the neutrals, and a scale of shades for each.
+          Four brand colors with <Highlight>fixed codes</Highlight> and Slate do
+          every job, errors and warnings included, each with a scale of shades.
         </p>
         <dl className="dash-between">
           {facts.map((fact) => (

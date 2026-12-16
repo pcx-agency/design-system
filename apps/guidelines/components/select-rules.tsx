@@ -5,9 +5,9 @@ import { Section } from "./section";
 
 // The rules of the select, in words.
 const rules = [
-  "The keyboard, the type-ahead and the screen reader come from Base UI.",
+  "The arrow keys move through the list, and the first letters of a choice go to it. Enter chooses, and Escape closes the list.",
   "A long list on a phone, or a form that must work before scripts load, takes the Native select instead.",
-  `The trigger has one size, at the height of the default Button and of the Input: ${measures.height} pixels. A caller that needs another size builds it on top of this part.`,
+  `The trigger has one size, at the height of the default Button and of the Input: ${measures.height} pixels.`,
   "The trigger takes the look of the Input: the same line, corner and size of letters. The line at rest is Slate, the color of quiet lines.",
   "The select is pressed like a button, so its letters have the weight of the Button: the value and the rows of its list.",
   `The room at the start is ${measures.padding.start} pixels, the room of the Input, and the chevron stands ${measures.padding.end} pixels from the end.`,

@@ -11,7 +11,7 @@ import { Band } from "../../../components/section";
 export const metadata: Metadata = metadataFor("/components/label");
 
 const links = [
-  { id: "look", name: "Look" },
+  { id: "looks", name: "Looks" },
   { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
 ];

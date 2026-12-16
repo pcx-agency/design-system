@@ -68,7 +68,7 @@ const controls: Record<string, ReactNode> = {
 export const NativeSelectStates = function NativeSelectStates() {
   return (
     <StateLists
-      text="What the select shows at rest, from the keyboard, when it can't be pressed, and in each status. A status carries a line, a mark and words together."
+      text="What the select shows at rest, from the keyboard, when it can’t be pressed, and in each status. A status carries a line, a mark and words together."
       states={nativeSelectStates.map((state) => (
         <Row
           key={state.key}

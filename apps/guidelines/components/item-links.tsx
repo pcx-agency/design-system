@@ -9,8 +9,8 @@ import { Section } from "./section";
 export const ItemLinks = function ItemLinks() {
   return (
     <Section
-      id="linked"
-      title="Linked"
+      id="states"
+      title="States"
       text="A link in the name makes the whole row pressable. A value and a chevron at its end say where the row leads.">
       <ul className="dash-between">
         {statesForLinks.map((state) => (
@@ -22,7 +22,7 @@ export const ItemLinks = function ItemLinks() {
             code={state.code}
             isPicture={state.key !== "rest"}>
             <ItemProjects
-              href="#linked"
+              href="#states"
               held={state.key === "rest" ? undefined : rowHeld}
               classesForHeld={holdingClasses[state.key]}
             />

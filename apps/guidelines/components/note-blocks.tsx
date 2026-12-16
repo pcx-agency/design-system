@@ -27,9 +27,11 @@ export type NoteBlock =
       code: string;
     };
 
-// The demonstration of a section: its rule at work, built from the parts of the package, with a
-// few words under it that say what it shows. Only the right form is ever shown.
+// The demonstration of a section: its rule at work, built from the parts of the package. Only the
+// right form is ever shown.
 export type NoteFigureData = {
+  // What the demonstration shows, for a screen reader. The words of the section say the same to
+  // everyone else, so the page does not print it.
   caption: string;
   content: ReactNode;
   // True when it only pictures a moment, such as a focus held on, so a screen reader passes it
@@ -100,14 +102,14 @@ const Steps = function Steps({
 
 // The demonstration, first in the body of its section. It stands on the ground of the page,
 // with no stage around it, so a figure that draws a card of its own is never a card inside a
-// card. Its caption stands on a line under it.
+// card.
 const NoteFigure = function NoteFigure({
   caption,
   content,
   isPicture = false,
 }: NoteFigureData) {
   return (
-    <figure className="mb-14 max-tablet:mb-12">
+    <figure className="not-last:mb-14 max-tablet:not-last:mb-12">
       {/* A picture is inert: it takes no focus and no press, and a screen reader passes it
           by. `aria-hidden` says the same to a browser too old to know `inert`. */}
       <div
@@ -116,10 +118,7 @@ const NoteFigure = function NoteFigure({
         aria-hidden={isPicture || undefined}>
         {content}
       </div>
-      <figcaption className="mt-6 flex items-center gap-2.5 border-t border-dashed border-line pt-4 label">
-        <i className="point flex-none text-highlight" aria-hidden="true" />
-        {caption}
-      </figcaption>
+      <figcaption className="sr-only">{caption}</figcaption>
     </figure>
   );
 };

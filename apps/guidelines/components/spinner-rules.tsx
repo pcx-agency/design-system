@@ -14,12 +14,12 @@ const circleShares: Record<number, string> = {
 export const SpinnerRules = function SpinnerRules() {
   const { size, turn, arc } = measures;
   const rules = [
-    `The spinner is the design system's own drawing: a full ring of ${size} pixels as a quiet track, and a strong arc of ${circleShares[arc] ?? `${arc} degrees`} of the circle that turns on it. Both are one heavy line with round ends.`,
+    `The spinner is the design system’s own drawing: a full ring of ${size} pixels as a quiet track, and a strong arc of ${circleShares[arc] ?? `${arc} degrees`} of the circle that turns on it. Both are one heavy line with round ends.`,
     "It takes the color of the words around it, and its size from a size class of the caller. Inside a Button, it takes the size of the icons of that Button.",
     "A Button that waits for its answer keeps its color and the focus and takes no press, with the spinner before its word. The word changes too, so nothing is said by the ring alone.",
     `The spinner turns once in ${turn} milliseconds, smoothly. With reduced motion it does not turn: the arc stands still at the top, and its strength rises and falls slowly.`,
     "The spinner takes no focus and answers to no key. The keys belong to the control it stands in, such as the button that saves.",
-    'A screen reader hears it as a status named "Loading". Beside words that already say what is under way, such as "Saving", its `label` is empty and a screen reader passes it by.',
+    "A screen reader hears it as a status named “Loading”. Beside words that already say what is under way, such as “Saving”, its `label` is empty and a screen reader passes it by.",
     "A Spinner never stands alone in the middle of an empty screen. Content on its way is a Skeleton, and an action on its way is a Button that waits.",
   ];
 

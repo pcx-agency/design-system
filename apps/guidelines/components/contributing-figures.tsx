@@ -92,13 +92,13 @@ export const WhoFigure = function WhoFigure() {
         mark={<ExampleIconLead />}
         tone="team"
         name="The team"
-        work="Opens issues and pull requests, and asks before anything public"
+        work="Opens issues and pull requests, and asks before anything goes public."
       />
       <Person
         mark={<ExampleIconOwner />}
         tone="owner"
         name={founder.name}
-        work="Says yes before anything ships"
+        work="Says yes before anything is merged or published."
       />
       <Person
         mark={<ExampleIconMail />}
@@ -107,11 +107,10 @@ export const WhoFigure = function WhoFigure() {
         work={
           <Fragment>
             Writes to{" "}
-            <a
-              href={`mailto:${contactAddress}`}
-              className={`inline-flex min-h-11 items-center ${inlineLink}`}>
+            <a href={`mailto:${contactAddress}`} className={inlineLink}>
               {contactAddress}
-            </a>
+            </a>{" "}
+            with a question, a fault or an idea.
           </Fragment>
         }
       />
@@ -142,7 +141,7 @@ const badgeFiles = [
 // One part as the files it is made of, here the Badge.
 export const PartFilesFigure = function PartFilesFigure() {
   return (
-    <ItemGroup className="max-w-2xl" aria-label="The files of the Badge">
+    <ItemGroup aria-label="The files of the Badge">
       {badgeFiles.map((file) => (
         <Item key={file.path}>
           <ItemMedia>
@@ -170,24 +169,25 @@ export const PartFilesFigure = function PartFilesFigure() {
   );
 };
 
-// The scripts of the root `package.json` that a change passes, in the order `check` runs them.
+// What a change passes, in the order `check` runs it, each named by its script in the root
+// `package.json`. The build of the package comes first in the real run, inside the first step.
 export const commandsToCheck = [
   "typecheck",
   "lint",
   "format:check",
   "test",
-  "build",
+  "build:website",
   "check:pages",
 ];
 
 // How long each script takes in the run the figure pictures. The times are imagined, and the
-// caption says so.
+// head of the figure calls it a sample.
 const secondsImagined: Readonly<Record<string, number>> = {
   "typecheck": 20,
   "lint": 35,
   "format:check": 10,
   "test": 45,
-  "build": 130,
+  "build:website": 130,
   "check:pages": 280,
 };
 
@@ -249,7 +249,7 @@ export const ChecksFigure = function ChecksFigure() {
         <p className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
           <code className="text-code font-semi-bold text-ink">check</code>
           <span className="text-reading text-muted-ink">
-            Six scripts, one after another
+            A sample run, one script after another
           </span>
         </p>
         <RunPassed words="Passed" />
@@ -316,8 +316,7 @@ export const FigureForChange = function FigureForChange() {
     <Card className="gap-0 p-0">
       <div className="grid gap-4 px-6 py-6 max-phone:px-5">
         <p className="text-heading text-balance text-ink">
-          New: Add the Marker part to the package.{" "}
-          <span className="font-medium text-muted-ink">#254</span>
+          New: Add the Marker part to the package
         </p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <Badge color="electric-blue" variant="soft" point>
@@ -344,7 +343,7 @@ export const FigureForChange = function FigureForChange() {
       </div>
       <div className="grid gap-5 dash-top px-6 py-6 max-phone:px-5">
         <div className="grid gap-2">
-          <p className="text-sub-heading text-ink">What changed</p>
+          <p className="text-sub-heading text-ink">What this changes</p>
           <p className="text-reading text-pretty text-muted-ink">
             Adds the Marker part on the tokens of PCX, with its numbers, its
             test and its page.
@@ -391,7 +390,7 @@ const changeLog = `## 0.5.0
 ### Minor Changes
 
 - 786fd7c: The numbers check judges the version a \`package.json\` or a \`plugin.json\` gives itself by its last digit, so every PCX version ends in 0, 2, 4, 6, 8 or 5.
-- 9a39985: The writing check has a rule that is new: "WorkSpace", "MarkDown" and "StyleSheet" are written with those capitals, or all in lowercase, or all in uppercase.`;
+- 9a39985: The writing check has a rule that is new: “WorkSpace”, “MarkDown” and “StyleSheet” are written with those capitals, or all in lowercase, or all in uppercase.`;
 
 const linesOf = function linesOf(
   code: string,

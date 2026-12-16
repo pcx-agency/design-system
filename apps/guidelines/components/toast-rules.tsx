@@ -8,7 +8,7 @@ import { Section } from "./section";
 export const ToastRules = function ToastRules() {
   const { width, edge, stack, motion, timeout, limit } = measures;
   const rules = [
-    "The caller places one `Toaster` in the app, once, and sends a toast from anywhere with `toast`, `toast.success`, `toast.warning` or `toast.error`. The toasts are drawn by Sonner, the package ShadCN uses.",
+    "The caller places one `Toaster` in the app and sends a toast from anywhere, with `toast`, `toast.success`, `toast.warning` or `toast.error`. Work under way takes `toast.promise`, which waits and then says how it ended, and `toast.dismiss` closes a toast from code.",
     `The toasts stand in the bottom corner, ${edge} pixels from the edges and clear of the home bar. A toast is ${width} pixels wide, and on a phone it spans the window.`,
     `Several toasts stand as one stack, the newest in front, each older one ${stack} pixels higher. ${inWords(limit)} show at once, and an older one waits hidden.`,
     "A status is never said by color alone: a mark in a small tile shows it, and a screen reader hears its word. A toast under way shows the Spinner in a tile of Electric Blue, the color of what is active.",

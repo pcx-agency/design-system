@@ -1,9 +1,10 @@
 "use client";
 
 import { comboBoxMeasures as measures } from "@pcx.agency/design-system/measures/combo-box";
+import { Fragment } from "react";
 
 import { ComboBoxHeld } from "./combo-box-held";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -21,13 +22,16 @@ export const ComboBoxOpening = function ComboBoxOpening() {
   return (
     <Opening
       title="Combo box"
-      lead="A field a person types in to find one choice in a list, or several. Its panel is the panel of the menu."
+      lead={
+        <Fragment>
+          A field a person types in to find{" "}
+          <Highlight>one choice in a list</Highlight>, or several. Its panel is
+          the panel of the menu.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="The combo box, held open on its guides"
-          size="h-95"
-          phoneSize="max-phone:h-95">
+        <PartFigure caption="The combo box, open">
           <div className="w-64 max-w-full">
             <ComboBoxHeld kind="open" />
           </div>

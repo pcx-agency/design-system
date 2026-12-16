@@ -45,7 +45,7 @@ import type { LucideProps } from "lucide-react";
 //
 // A borrowed icon takes the props of the set's own marks: a line of 1.5 on a grid of 16, which
 // on Lucide's grid of 24 is 1.5 times 24 over 16. It carries the class `lucide`, as they do, so
-// the stylesheet of the components fixes its line at the three sizes as it fixes theirs: 1.5
+// the stylesheet of the components fixes its line at the four sizes as it fixes theirs: 1.5
 // pixels at 16 and at 20, and 2 pixels at 24. The size and the color come from the part that
 // holds the icon, as for a mark of the set.
 const strokeInSet = 1.5;

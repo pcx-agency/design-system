@@ -1,7 +1,7 @@
 import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
 import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
-import { WideHead } from "./section";
+import { WideSection } from "./section";
 
 // The six accepted design principles. Read in order, `before`, `marked` and `after` give the
 // sentence of each one word for word.
@@ -63,11 +63,10 @@ const principles: {
 // cells are the ground of the grid, which shows through its gaps.
 export const CorePrinciples = function CorePrinciples() {
   return (
-    <section
+    <WideSection
       id="principles"
-      className="rule"
-      aria-labelledby="principles-title">
-      <WideHead id="principles" title="Design principles">
+      title="Design principles"
+      head={
         <p className="mt-9 max-w-[18em] text-[clamp(30px,4.6vw,68px)] leading-[1.16] font-extra-bold tracking-headline text-ink max-tablet:mt-7">
           PCX designs the way it builds:{" "}
           <MarkerPhrase
@@ -77,7 +76,7 @@ export const CorePrinciples = function CorePrinciples() {
             form="tight"
           />
         </p>
-      </WideHead>
+      }>
       <ol className="grid grid-cols-3 gap-px border-t border-line bg-(color:--role-line) max-tablet:grid-cols-2 max-phone:grid-cols-1">
         {principles.map((principle) => (
           <li
@@ -88,7 +87,7 @@ export const CorePrinciples = function CorePrinciples() {
                 {principle.name}
               </h3>
             </div>
-            <p className="max-w-[24em] text-lead leading-marked text-pretty text-muted-ink">
+            <p className="max-w-[24em] pr-1.5 text-lead leading-marked text-pretty text-muted-ink">
               {principle.before}
               <span className="font-semi-bold">
                 <MarkerPhrase
@@ -101,6 +100,6 @@ export const CorePrinciples = function CorePrinciples() {
           </li>
         ))}
       </ol>
-    </section>
+    </WideSection>
   );
 };
