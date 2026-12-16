@@ -35,6 +35,8 @@ const sayValue = function sayValue(value: readonly string[]) {
 // One choice, and many. The groups are real, and the value of each is read out under it as
 // it changes. Each group stands in the middle of an area as tall as the column, the tallest of
 // the three, so the groups share one middle line and the names under them start on one line.
+// The group of one choice has two items, so it fits its cell at every width where the cells
+// stand side by side.
 export const ToggleGroupChoice = function ToggleGroupChoice() {
   const [one, setOne] = useState<string[]>(["board"]);
   const [many, setMany] = useState<string[]>(["bold", "italic"]);
@@ -56,7 +58,6 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
               aria-label="View">
               <ToggleGroupItem value="list">List</ToggleGroupItem>
               <ToggleGroupItem value="board">Board</ToggleGroupItem>
-              <ToggleGroupItem value="calendar">Calendar</ToggleGroupItem>
             </ToggleGroup>
           </div>
           <h3 className="mt-8 text-heading text-ink">One choice</h3>
