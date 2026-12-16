@@ -23,6 +23,7 @@
     "test:after-build": "pnpm --recursive run test",
     "build": "pnpm --recursive run build",
     "build:website": "pnpm --filter @pcx.agency/guidelines run build",
+    "build:host": "pnpm run build:package && pnpm --filter @pcx.agency/guidelines run files:licensed && pnpm run build:website",
     "check:pages": "pnpm --filter @pcx.agency/guidelines run check:pages",
     "motion:bake": "pnpm --filter @pcx.agency/guidelines run motion:bake",
     "check": "pnpm run build:package && pnpm run typecheck:after-build && pnpm run lint:after-build && pnpm run format:check && pnpm run test:after-build && pnpm run build:website && pnpm run check:pages",
