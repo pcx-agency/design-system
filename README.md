@@ -41,6 +41,17 @@ Gilroy, the typeface of every word, is commercial, so its files never enter the 
 
 JetBrains Mono, the code font, is free under the SIL Open Font License. It comes with the package through `@fontsource/jetbrains-mono`.
 
+## Hosting
+
+Vercel builds the website from this repository, in the project `design-system` of the PCX team. Each merge into main publishes it, and each pull request gets a private preview, which only the team can open.
+
+- `apps/guidelines/vercel.json` holds the commands of the build. The host runs `pnpm build:host`, which builds the package, places the licensed files and builds the website.
+- The Gilroy files and the baked motion icons come from `licensed-files`, a private store of the team on Vercel. `apps/guidelines/scripts/licensed-files.ts` lists them. The build stops when one is missing, so the website never goes online in the system font.
+- Vercel gives the build the key of the store in `BLOB_READ_WRITE_TOKEN`. The key never enters the repository.
+- `ENABLE_EXPERIMENTAL_COREPACK` is set to `1` there, so the host installs with the PNPM version that `package.json` names.
+- `WEBSITE_ADDRESS` holds the address of the website, for production only. It fills the page list for search engines. A preview has none, so search engines read nothing there.
+- To add a licensed file, put it in the store under the same name and name it in the list. A test fails when the website loads a file the list doesn't hold.
+
 ## Motion icons
 
 The motion icons come from Iconly, whose license forbids passing its files on, so they never enter the repository or the package, baked or not. Each Mac of the team places them in `apps/guidelines/public/motion/`, a folder git ignores, and a test fails if one is ever tracked.

@@ -5,6 +5,7 @@ node_modules/
 .DS_Store
 .claude/settings.local.json
 .next/
+.vercel/
 dist/
 coverage/
 next-env.d.ts
