@@ -104,9 +104,13 @@ export const Row = function Row({
     code !== undefined;
   // With nothing at the end, the name takes the room of the end too.
   const hasEnd = !isCodeBelow && (value !== undefined || code !== undefined);
+  // Between the tablet and the laptop widths, a row beside a field or a panel leaves its words
+  // too little room, so its three parts stand one under another, as below the narrow width.
+  const isTabletStack = codeBelowWidths.includes(width);
+  const stacked = isTabletStack ? "tablet:max-laptop:grid-cols-1" : "";
   return (
     <li
-      className={`grid ${columns[width]} ${isKeptBeside ? "max-narrow:grid-cols-[64px_minmax(0,1fr)] max-narrow:gap-x-6" : "max-narrow:grid-cols-1"} items-center gap-x-8 ${isFull ? "gap-y-6" : "gap-y-5"} py-7 first:pt-0 last:pb-0`}>
+      className={`grid ${columns[width]} ${isKeptBeside ? "max-narrow:grid-cols-[64px_minmax(0,1fr)] max-narrow:gap-x-6" : "max-narrow:grid-cols-1"} ${stacked} items-center gap-x-8 ${isFull ? "gap-y-6" : "gap-y-5"} py-7 first:pt-0 last:pb-0`}>
       <div className={isFull ? "col-span-full" : ""}>
         {/* The label stands as close to its control as a stacked field puts it. */}
         {above ? <div className="mb-2 grid">{above}</div> : null}
@@ -120,7 +124,8 @@ export const Row = function Row({
         </div>
         {belowControl}
       </div>
-      <div className={hasEnd ? "" : "narrow:col-span-2"}>
+      <div
+        className={`${hasEnd ? "" : "narrow:col-span-2"} ${isTabletStack ? "tablet:max-laptop:col-span-1" : ""}`}>
         {name === undefined ? null : (
           <Heading className="text-heading text-ink">{name}</Heading>
         )}
@@ -137,7 +142,7 @@ export const Row = function Row({
       </div>
       {value === undefined ? null : (
         <div
-          className={`grid justify-items-end gap-1 max-narrow:justify-items-start ${end}`}>
+          className={`grid justify-items-end gap-1 max-narrow:justify-items-start ${isTabletStack ? "tablet:max-laptop:justify-items-start" : ""} ${end}`}>
           <p className="text-heading numeral text-ink">{value}</p>
           {code === undefined ? null : (
             <div className="flex max-narrow:-ml-2">
