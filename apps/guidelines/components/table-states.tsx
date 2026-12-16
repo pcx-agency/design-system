@@ -32,7 +32,7 @@ const rows = [...pagesForTable].sort((first, second) =>
 // full, so Tailwind finds it.
 const hoverHeld = "bg-ink/quiet";
 const focusHeld =
-  "[&_[data-slot=table-sort]]:outline-(length:--line-strong) [&_[data-slot=table-sort]]:-outline-offset-2";
+  "[&_[data-slot=table-sort]]:outline-(length:--line-strong) [&_[data-slot=table-sort]]:outline-offset-focus-in-2";
 
 // One table of the pages of the Studio website, held in every state at once: two rows at rest,
 // one under the pointer and one selected, a column sorted and a heading in focus. It is a

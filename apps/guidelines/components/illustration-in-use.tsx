@@ -1,6 +1,6 @@
 import { Phone } from "@pcx.agency/design-system/illustration/phone";
 
-import { StripSection } from "./section";
+import { WideSection } from "./section";
 
 // An illustration in use: the opening of a section of a website, at its real size, with a
 // large heading and a sentence beside the drawing. The words open the section of a service, as
@@ -8,7 +8,7 @@ import { StripSection } from "./section";
 // grid of the devices fights the isometric one. On a phone the words stand over the drawing.
 export const IllustrationInUse = function IllustrationInUse() {
   return (
-    <StripSection id="in-use" title="In use" note="The opening of a section">
+    <WideSection id="in-use" title="In use">
       <div className="rule grid grid-cols-2 items-stretch max-tablet:block">
         <div className="flex flex-col justify-center px-frame-padding py-16 max-tablet:pt-10 max-tablet:pb-8">
           {/* The display style is sized by the width of this block, so the heading is as large
@@ -28,6 +28,6 @@ export const IllustrationInUse = function IllustrationInUse() {
           />
         </div>
       </div>
-    </StripSection>
+    </WideSection>
   );
 };

@@ -162,7 +162,7 @@ export const accessibilitySections: readonly NoteSectionData[] = [
           {
             term: "While it waits",
             detail:
-              "A button that waits keeps the focus, so a person who pressed it isn't dropped from the page.",
+              "A button that waits keeps the focus, so a person who pressed it isn’t dropped from the page.",
           },
           {
             term: "Held by",
@@ -188,7 +188,7 @@ export const accessibilitySections: readonly NoteSectionData[] = [
         rows: [
           {
             term: "The target",
-            detail: `${buttonMeasures.touch} pixels each way, on a coarse pointer only, as a box nobody sees, centered on the part. The look doesn't change.`,
+            detail: `${buttonMeasures.touch} pixels each way, on a coarse pointer only, as a box nobody sees, centered on the part. The look doesn’t change.`,
           },
           {
             term: "Where the number lives",
@@ -198,7 +198,7 @@ export const accessibilitySections: readonly NoteSectionData[] = [
           {
             term: "Held by",
             detail:
-              "Each part's test reads its classes against the measure. The checks of the pages measure the targets in Chrome at the width of a phone.",
+              "Each part’s test reads its classes against the measure. The checks of the pages measure the targets in Chrome at the width of a phone.",
           },
         ],
       },

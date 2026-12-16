@@ -266,7 +266,7 @@ export const statesForCommand: readonly StateForCommand[] = [
     key: "disabled",
     name: "Disabled row",
     description:
-      "A row that can't run now is half as strong and takes no press. The arrow keys still reach it, so it is never hidden.",
+      "A row that can’t run now is half as strong and takes no press. The arrow keys still reach it, so it is never hidden.",
     code: "data-disabled",
   },
 ];
@@ -274,7 +274,7 @@ export const statesForCommand: readonly StateForCommand[] = [
 // The words of the tool in use: the projects of the team, and one search for all of them.
 export const inUseWords = {
   title: "Projects",
-  line: "One search reaches every project of the team, a new project and the settings.",
+  line: "The projects due first. Search for the rest.",
   button: "Search",
   placeholder: "Search projects and actions",
   empty: "No project or action of the team matches those words.",

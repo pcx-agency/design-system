@@ -29,9 +29,9 @@ type PropsForDialogHeld = {
 // A dialog held open inside a box of the page, for a picture: no scrim, no focus taken on
 // load, no modal behavior. So it never covers the page, moves the page or traps the focus. The
 // box is its container, as wide as the dialog, and the dialog fills it: 448 pixels, or the box
-// where a phone makes it narrower. Its two actions stay side by side, as on a wide screen, so
-// the figure keeps its height on a phone. The dialog has no positioner, so it needs no
-// `stayInPlace`.
+// where a phone makes it narrower. It has no positioner, so it needs no
+// `stayInPlace`. It stands in the flow of its box, so the box is as tall as the dialog at every
+// width, where its actions stack too.
 export const DialogHeld = function DialogHeld({
   kind,
   height,
@@ -45,7 +45,7 @@ export const DialogHeld = function DialogHeld({
           <DialogContent
             container={container}
             initialFocus={false}
-            className="absolute max-h-full w-full">
+            className="relative max-h-none w-full">
             <DialogHeader>
               <DialogTitle>
                 {hasField ? pageWords.title : exportWords.title}
@@ -68,7 +68,7 @@ export const DialogHeld = function DialogHeld({
                 />
               </div>
             ) : null}
-            <DialogFooter className="flex-row justify-end">
+            <DialogFooter>
               <Button variant="ghost" color="ink">
                 {hasField ? pageWords.cancel : exportWords.cancel}
               </Button>

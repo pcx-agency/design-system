@@ -19,7 +19,7 @@ export const CalendarRules = function CalendarRules() {
     "The left and right arrow keys move a day, and the up and down arrow keys a week. With Shift, the left and right arrow keys move a month, and the up and down arrow keys a year.",
     "Page Up and Page Down move a month, and a year with Shift. Home and End go to the start and the end of the week, and Enter or Space chooses the day.",
     "The two buttons at the end of the caption change the month, and a screen reader hears the new one. At the first or the last month the button is disabled, and it keeps the focus.",
-    `The caption is the name of the month, never a list of months and years: two lists and the two buttons don't fit in a week of ${day * week} pixels. A person moves one month at a time, or a year with Shift.`,
+    `The caption is the name of the month, never a list of months and years: two lists and the two buttons don’t fit in a week of ${day * week} pixels. A person moves one month at a time, or a year with Shift.`,
     "Choosing a day closes the Date picker and returns the focus to its button, and a range closes once its second end is chosen. From the tablet width a range shows two months side by side.",
     "The date on the button of the Date picker is written by the browser, in the language of the calendar. A form sends it to the server as a year, a month and a day, never as a moment in time.",
   ];

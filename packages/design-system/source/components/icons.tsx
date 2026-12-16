@@ -46,12 +46,12 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, "children">;
 // class, and is 16 pixels by default. Each icon is imported by its name with the prefix Lucide,
 // so it never reads as a part of the package of the same name, such as the Check or the Calendar.
 //
-// The line of an icon is fixed by its rendered size: 1.5 pixels at 16 and at 20, and 2 pixels
-// at 24 (`iconMeasures`). The stylesheet of the components draws that rule, because the size
+// The line of an icon is fixed by its rendered size: 1.5 pixels at 12, 16 and 20, and 2
+// pixels at 24 (`iconMeasures`). The stylesheet of the components draws that rule, because the size
 // comes from a class that only the browser resolves. The props here give the line at any other
 // size: the set's 1.5 on a grid of 16, which on Lucide's grid of 24 is 1.5 times 24 over 16, and
-// it scales with the mark there. A part that passes a line of its own, as the Check passes 2,
-// keeps it only at such a size.
+// it scales with the mark there. A part that passes a line of its own keeps it only at such a
+// size.
 const strokeInSet = 1.5;
 const sizeInSet = 16;
 const lucideSize = 24;
@@ -65,9 +65,9 @@ const propsMark = {
   "aria-hidden": true,
 } as const;
 
-// The props a mark draws with: its own, then the caller's. A part that passes a line of its own,
-// as the Check passes 2, gives it on the set's grid of 16, so the line is scaled to Lucide's grid
-// and draws as wide as the part asks.
+// The props a mark draws with: its own, then the caller's. A part that passes a line of its own
+// gives it on the set's grid of 16, so the line is scaled to Lucide's grid and draws as wide as
+// the part asks.
 const propsFrom = function propsFrom(
   own: typeof propsMark,
   { strokeWidth, ...props }: IconProps,
@@ -201,28 +201,21 @@ export const IconNote = function IconNote(props: IconProps) {
 };
 
 // The sign of a status alone, without the circle, for a part that draws the status in a tile:
-// the tile is the shape, so a circle in it would be a shape inside a shape. The line given is
-// heavier than a mark's, 2 on the grid of 16 and not 1.5, because the sign stands alone on a
-// field of color. At 16, 20 or 24 pixels the rule of the stylesheet draws its line instead.
-const strokeInSign = 2;
-const propsSign = {
-  ...propsMark,
-  strokeWidth: (strokeInSign * lucideSize) / sizeInSet,
-} as const;
+// the tile is the shape, so a circle in it would be a shape inside a shape.
 
 // A cross, for the tile of an error.
 export const IconSignError = function IconSignError(props: IconProps) {
-  return <LucideX {...propsFrom(propsSign, props)} />;
+  return <LucideX {...propsFrom(propsMark, props)} />;
 };
 
 // A mark of exclamation, for the tile of a warning.
 export const IconSignWarning = function IconSignWarning(props: IconProps) {
-  return <LucideExclamationMark {...propsFrom(propsSign, props)} />;
+  return <LucideExclamationMark {...propsFrom(propsMark, props)} />;
 };
 
 // A check, for the tile of a success.
 export const IconSignSuccess = function IconSignSuccess(props: IconProps) {
-  return <LucideCheck {...propsFrom(propsSign, props)} />;
+  return <LucideCheck {...propsFrom(propsMark, props)} />;
 };
 
 // The letter of a note, for the tile of a note. Lucide has no letter i with its dot alone, so the
@@ -230,7 +223,7 @@ export const IconSignSuccess = function IconSignSuccess(props: IconProps) {
 export const IconSignNote = function IconSignNote(props: IconProps) {
   return (
     <LucideExclamationMark
-      {...propsFrom(propsSign, props)}
+      {...propsFrom(propsMark, props)}
       style={{ rotate: "180deg", ...props.style }}
     />
   );

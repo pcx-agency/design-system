@@ -11,7 +11,7 @@ export const ComboBoxGroups = function ComboBoxGroups() {
     <Section
       id="groups"
       title="Groups"
-      text="Choices can stand in named groups. When nothing matches the words typed, the panel says so in words.">
+      text="Choices can stand in named groups. Type a name that is not in the list to see the panel with nothing in it.">
       <ul className="dash-between">
         {groupRows.map((row) => (
           <Row

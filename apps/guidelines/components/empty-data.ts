@@ -9,7 +9,7 @@ import { readoutWords } from "./readout-words";
 
 const { studio } = storyProjects;
 
-export type EmptyKind = {
+export type EmptyLook = {
   key: "plain" | "outline";
   name: string;
   description: string;
@@ -20,9 +20,9 @@ export type EmptyKind = {
   action: string;
 };
 
-// The kinds of an empty place, in the order of the page. Each is a place of the sample tool
+// The looks of an empty place, in the order of the page. Each is a place of the sample tool
 // that has nothing in it yet, with its tile in Electric Blue, the default.
-export const emptyKinds: readonly EmptyKind[] = [
+export const emptyLooks: readonly EmptyLook[] = [
   {
     key: "plain",
     name: "Plain",

@@ -93,7 +93,7 @@ export const oneTimeCodeStates: readonly OneTimeCodeState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "The whole code turns half as strong, takes no press and no focus, and its digits can't be changed.",
+      "The whole code turns half as strong, takes no press and no focus, and its digits can’t be changed.",
     code: "disabled",
     value: confirmation.cutOff,
     isDisabled: true,

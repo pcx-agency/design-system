@@ -1,11 +1,7 @@
 // What the Slider page says about the slider. The classes themselves live with the part, in
-// the design system. The colors are the ones every part takes, so they are read and never
-// typed twice. The words and the numbers of the examples come from the story.
+// the design system. The words and the numbers of the examples come from the story.
 
-import { partColors } from "./part-colors";
 import { projectStory } from "./project-story";
-
-export const sliderColors = partColors;
 
 // A sum of money, the way the page reads it: with a comma between the thousands.
 export const dollars = function dollars(amount: number): string {

@@ -13,7 +13,7 @@ import { nativeSettings, typeItems } from "./native-select-data";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow } from "./screen";
+import { ScreenHead, ScreenList, ScreenRow, ScreenFoot } from "./screen";
 import { Section } from "./section";
 
 // The ID of the select of a setting, which its label names in `for`.
@@ -58,11 +58,8 @@ export const NativeSelectInUse = function NativeSelectInUse() {
         }}>
         <ScreenHead
           title={projectStory.name.value}
-          text="The settings of the project, which the whole team sees at once.">
-          <Button type="submit" size="small">
-            {projectStory.change.save}
-          </Button>
-        </ScreenHead>
+          text="The settings of the project, which the whole team sees at once."
+        />
         <ScreenList>
           {nativeSettings.map((setting) => (
             <ScreenRow key={setting.label} gap={8} isWideEnd>
@@ -99,6 +96,9 @@ export const NativeSelectInUse = function NativeSelectInUse() {
             </ScreenRow>
           ))}
         </ScreenList>
+        <ScreenFoot>
+          <Button type="submit">{projectStory.change.save}</Button>
+        </ScreenFoot>
       </form>
     </Section>
   );

@@ -7,7 +7,7 @@ import { Section } from "./section";
 export const RulesForCommand = function RulesForCommand() {
   const { input, list, row, icon, dialog, motion } = measures;
   const rules = [
-    "The command stands on Base UI's autocomplete, shown inline, and on the design system's Dialog. It needs no package of its own.",
+    "The command stands on Base UI’s autocomplete, shown inline, and on the design system’s Dialog. It needs no package of its own.",
     "Typing filters the rows. The words are found anywhere in the label or the keywords of an action, whatever their case or their accents, and the rows keep the order the caller gave them.",
     `The search is ${input.height} pixels tall, a row ${row.height}, and the list scrolls inside itself past ${list.height} pixels.`,
     `In its dialog the command is at most ${dialog.width} pixels wide, and its top stands one third down the window.`,

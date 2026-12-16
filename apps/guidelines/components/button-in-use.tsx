@@ -21,15 +21,21 @@ import { inUseForButton } from "./button-data";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
+import {
+  ScreenHead,
+  ScreenList,
+  ScreenRow,
+  RowWords,
+  ScreenFoot,
+} from "./screen";
 import { Section } from "./section";
 
 const { name, change } = projectStory;
 
 // The settings screen of the project in the sample tool, with the three kinds of action a
-// screen holds. The main action saves the name, and the ghost action beside it puts back the
-// name last saved. The button that deletes the project stands in its own row in Digital Pink,
-// and it asks first. What was done last is read out beside the screen.
+// screen holds. The main action under the name saves it, and the ghost action beside it puts
+// back the name last saved. The button that deletes the project stands in a row of its own
+// below them, in Digital Pink, and it asks first. What was done last is read out beside the screen.
 export const ButtonInUse = function ButtonInUse() {
   const [saved, setSaved] = useState<string>(name.value);
   const [value, setValue] = useState<string>(name.value);
@@ -51,27 +57,7 @@ export const ButtonInUse = function ButtonInUse() {
           setSaved(value);
           setLast(inUseForButton.saved);
         }}>
-        <ScreenHead title={saved} text={inUseForButton.text}>
-          <div className="flex items-center gap-x-2">
-            {/* The padding of the ghost button hangs out at its start, so its word lines up
-                with the name of the screen where the actions move under it on a phone. */}
-            <Button
-              type="button"
-              variant="ghost"
-              color="ink"
-              size="small"
-              className="-ml-3"
-              onClick={() => {
-                setValue(saved);
-                setLast(inUseForButton.undone);
-              }}>
-              {change.cancel}
-            </Button>
-            <Button type="submit" size="small">
-              {change.save}
-            </Button>
-          </div>
-        </ScreenHead>
+        <ScreenHead title={saved} text={inUseForButton.text} />
         <ScreenList>
           <ScreenRow gap={8} isWideEnd>
             <div className="grid min-w-0 gap-1">
@@ -96,6 +82,21 @@ export const ButtonInUse = function ButtonInUse() {
               className="w-72 shrink-0 max-narrow:w-full"
             />
           </ScreenRow>
+        </ScreenList>
+        <ScreenFoot>
+          <Button
+            type="button"
+            variant="ghost"
+            color="ink"
+            onClick={() => {
+              setValue(saved);
+              setLast(inUseForButton.undone);
+            }}>
+            {change.cancel}
+          </Button>
+          <Button type="submit">{change.save}</Button>
+        </ScreenFoot>
+        <ScreenList className="mt-8">
           <ScreenRow gap={8}>
             <RowWords
               name={inUseForButton.deleteName}

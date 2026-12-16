@@ -13,7 +13,7 @@ export const AspectRatioRatios = function AspectRatioRatios() {
     <Section
       id="ratios"
       title="Ratios"
-      text="A ratio is a width by a height, written as one number. The four pictures stand at one height, so each one shows its ratio by its width.">
+      text="The four pictures stand at one height, so each one shows its ratio by its width.">
       <div
         className="flex items-end gap-4 pb-10 max-phone:gap-2"
         aria-hidden="true">

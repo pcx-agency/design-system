@@ -1,6 +1,6 @@
 import { MarkerPhrase } from "@pcx.agency/design-system/components/marker";
 
-import { WideHead } from "./section";
+import { WideSection } from "./section";
 
 // The four accepted values. Read in order, `before`, `marked` and `after` give the sentence of
 // each value word for word. The marked words are the promise of the value, under the highlight
@@ -49,12 +49,10 @@ const borders = [
 // value in big, thick type, and its sentence under it, with its promise under the highlight.
 export const CoreValues = function CoreValues() {
   return (
-    <section id="values" className="rule" aria-labelledby="values-title">
-      <WideHead
-        id="values"
-        title="Values"
-        text="PCX began where technology, creativity and digital innovation meet. These four values turn that into how we work."
-      />
+    <WideSection
+      id="values"
+      title="Values"
+      text="PCX began where technology, creativity and digital innovation meet. These four values turn that into how we work.">
       <ol className="grid grid-cols-2 border-t border-line max-phone:grid-cols-1">
         {values.map((value, index) => (
           <li
@@ -79,6 +77,6 @@ export const CoreValues = function CoreValues() {
           </li>
         ))}
       </ol>
-    </section>
+    </WideSection>
   );
 };

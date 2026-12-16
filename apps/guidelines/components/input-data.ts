@@ -78,7 +78,7 @@ export const inputStates: readonly InputState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "It turns half as strong, takes no press and no focus, and its words can't be changed.",
+      "It turns half as strong, takes no press and no focus, and its words can’t be changed.",
     code: "disabled",
     held: "",
     isDisabled: true,

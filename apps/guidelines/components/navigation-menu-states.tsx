@@ -95,7 +95,7 @@ export const NavigationMenuStates = function NavigationMenuStates() {
     <Section
       id="states"
       title="States"
-      text="What an item of the bar shows at rest, under the pointer, while its panel is open, from the keyboard, on the current page and when it can't be pressed.">
+      text="What an item of the bar shows at rest, under the pointer, while its panel is open, from the keyboard, on the current page and when it can’t be pressed.">
       <ul className="dash-between">
         {navigationMenuStates.map((state) => (
           <Row

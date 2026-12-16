@@ -162,9 +162,9 @@ export type CalendarLimit = {
 export const calendarLimits: readonly CalendarLimit[] = [
   {
     key: "days",
-    name: "Days that can't be chosen",
+    name: "Days that can’t be chosen",
     description:
-      "The weekends and the days before today are half as strong and take no press, because the team never delivers a page on them.",
+      "The weekends and the days before today are half as strong and take no press.",
     code: "disabled",
   },
   {
@@ -239,7 +239,7 @@ export const calendarStates: readonly CalendarState[] = [
     key: "disabled",
     name: "Disabled",
     description:
-      "A day that can't be chosen is half as strong and takes no press. Here the team takes the weekend off.",
+      "A day that can’t be chosen is half as strong and takes no press. Here the team takes the weekend off.",
     code: "data-disabled",
   },
 ];

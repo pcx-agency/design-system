@@ -12,7 +12,7 @@ export const StepsForTrail = function StepsForTrail() {
     <Section
       id="steps"
       title="Steps"
-      text="A trail is a link for each step above the current page, with a slash between them. A long trail leaves its middle steps out.">
+      text="The whole way to a page, and the same way with its middle steps left out.">
       <ul className="dash-between">
         <Row
           width="panel"

@@ -32,7 +32,7 @@ export const MarkerOpening = function MarkerOpening() {
       }
       facts={facts}
       figure={
-        <PartFigure caption="The forms of each kind of type on their guides">
+        <PartFigure caption="A phrase, a word and a letter">
           <div className="flex flex-wrap items-center justify-center gap-6 text-heading text-ink">
             <p>
               Due{" "}

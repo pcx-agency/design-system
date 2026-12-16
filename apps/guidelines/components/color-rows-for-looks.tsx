@@ -84,14 +84,14 @@ export const ColorRowsForLooks = function ColorRowsForLooks<
       title={title}
       text={
         text ??
-        `${inWords(colors.length)} colors, each in ${inWords(looks.length).toLowerCase()} looks. Point at a ${partName} to read its color and its look.`
+        `${inWords(colors.length)} colors, each in ${inWords(looks.length).toLowerCase()} looks. Point at a ${partName}, or press it, to read its color and its look.`
       }
       colors={colors}
       looks={columns}
       noteLines={noteLines}
       readouts={[
         {
-          name: color.nameInFull,
+          name: color.name,
           code: `color="${color.key}"`,
           note: color.note,
         },

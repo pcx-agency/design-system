@@ -2,13 +2,9 @@ import type { Shot } from "./cinematic-data";
 import { CinematicImage } from "./cinematic-image";
 import { sizesFor } from "./cinematic-sizes";
 
-// The blocks of the Cinematic page that show pictures side by side: a strip that names the block,
-// as the Library of the Illustration page does, then the pictures in a row. Each picture fills
-// its cell edge to edge, so the lines of the cell are its frame, and its name and one line stand
-// in a cell of their own under it.
-
-// The strip that names each block is the StripSection of section.tsx. Two blocks of the page
-// import it from here under its old name.
+// The pictures of the Cinematic page that stand side by side. Each picture fills its cell edge to
+// edge, so the lines of the cell are its frame, and its name and one line stand in a cell of
+// their own under it.
 
 // The columns of a row of pictures, on a wide window, a tablet and a phone.
 const columnsFor = {

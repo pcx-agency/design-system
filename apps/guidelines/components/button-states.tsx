@@ -62,7 +62,7 @@ const states: readonly State[] = [
 export const ButtonStates = function ButtonStates() {
   return (
     <StatesSection
-      text="What the button shows under the pointer, from the keyboard, while it waits and when it can't be pressed."
+      text="What the button shows under the pointer, from the keyboard, while it waits and when it can’t be pressed."
       width="large"
       states={states}>
       {(state) => (

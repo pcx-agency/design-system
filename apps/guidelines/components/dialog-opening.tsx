@@ -1,7 +1,8 @@
 import { dialogMeasures as measures } from "@pcx.agency/design-system/measures/dialog";
+import { Fragment } from "react";
 
 import { DialogHeld } from "./dialog-held";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -20,11 +21,17 @@ export const DialogOpening = function DialogOpening() {
   return (
     <Opening
       title="Dialog"
-      lead="A surface that takes the page over, for a task that needs a person's full attention. It stands on a flat scrim, has a name, and gives the focus back to its trigger when it closes."
+      lead={
+        <Fragment>
+          A surface that <Highlight>takes the page over</Highlight>, for a task
+          that needs a person’s full attention. It stands on a flat scrim, has a
+          name, and gives the focus back to its trigger when it closes.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="The dialog, held open with no scrim" isTight>
-          <DialogHeld kind="export" height="h-46 max-phone:h-52.5" />
+        <PartFigure caption="The dialog, open" isTight>
+          <DialogHeld kind="export" height="min-h-46 max-phone:min-h-58" />
         </PartFigure>
       }
     />

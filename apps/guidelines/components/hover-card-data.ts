@@ -106,7 +106,7 @@ export const sidesForHoverCard: readonly PlaceForHoverCard[] = [
     key: "bottom",
     name: "Bottom",
     description:
-      "Under its link, where a line of words has the most room. This is the side it takes without a word.",
+      "Under its link, where a line of words has the most room. This is the default side.",
   },
   {
     key: "left",

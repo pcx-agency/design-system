@@ -1,7 +1,8 @@
 import { Spinner } from "@pcx.agency/design-system/components/spinner";
 import { spinnerMeasures as measures } from "@pcx.agency/design-system/measures/spinner";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, size, turn } = measures;
@@ -21,7 +22,13 @@ export const SpinnerOpening = function SpinnerOpening() {
   return (
     <Opening
       title="Spinner"
-      lead="A ring that turns while something is under way, such as a save. It takes the color of the words around it, and its size from a size class of the caller or from the Button it stands in."
+      lead={
+        <Fragment>
+          A ring that turns while something is <Highlight>under way</Highlight>,
+          such as a save. It takes the color of the words around it, and its
+          size from a size class of the caller or from the Button it stands in.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="The spinner at 48 pixels, turning">

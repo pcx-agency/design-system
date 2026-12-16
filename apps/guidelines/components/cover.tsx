@@ -55,8 +55,8 @@ export const Cover = function Cover({
   );
 };
 
-// How strong the color of a picture is where a browser loads it as a file, as a share of one.
-const sourceStrength = 0.2;
+// How strong the color of a picture is where a browser loads it as a file.
+const sourceStrength = "10%";
 
 // The same picture as a file a browser loads, for a part that takes the address of a picture,
 // such as the Avatar: a square in a tint of the brand color, drawn as an SVG that stands in the

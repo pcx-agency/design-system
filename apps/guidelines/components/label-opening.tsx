@@ -1,7 +1,8 @@
 import { Input } from "@pcx.agency/design-system/components/input";
 import { Label } from "@pcx.agency/design-system/components/label";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { projectStory } from "./project-story";
 
 const facts = [
@@ -17,7 +18,13 @@ export const OpeningForLabel = function OpeningForLabel() {
   return (
     <Opening
       title="Label"
-      lead="The name of a control, in small semi-bold text. A press on it reaches the control, and a screen reader reads the two together."
+      lead={
+        <Fragment>
+          <Highlight>The name of a control</Highlight>, in small semi-bold text.
+          A press on it reaches the control, and a screen reader reads the two
+          together.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="A label over its field">

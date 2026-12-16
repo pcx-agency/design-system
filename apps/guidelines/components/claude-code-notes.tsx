@@ -44,7 +44,7 @@ export const ClaudeCodeOpening = function ClaudeCodeOpening() {
         <div className="flex grow flex-col justify-center px-frame-padding py-8">
           <CodeSnippet
             title="page.tsx"
-            label="the first part"
+            label="a part, imported by its file"
             language="tsx"
             code={`import { Button } from
   "@pcx.agency/design-system/components/button";
@@ -59,6 +59,11 @@ export const ClaudeCodeOpening = function ClaudeCodeOpening() {
   );
 };
 
+// The file an agent reads is plain text with straight apostrophes. The page sets them curly, as
+// in its other words.
+const setCurlyMarks = (words: string) =>
+  words.replace(/(?<=\p{L})'(?=\p{L})/gu, "’");
+
 // A section of the rules, from the file the package ships. The page draws each name, sentence
 // and rule from there, so the page and the file an agent reads never differ.
 const ruleSection = function ruleSection(
@@ -68,7 +73,12 @@ const ruleSection = function ruleSection(
   if (section === undefined) {
     throw new Error(`The rules of the package have no section "${id}".`);
   }
-  return section;
+  return {
+    ...section,
+    title: setCurlyMarks(section.title),
+    summary: setCurlyMarks(section.summary),
+    rules: section.rules.map(setCurlyMarks),
+  };
 };
 
 const installation = ruleSection("installation");

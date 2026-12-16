@@ -25,7 +25,7 @@ import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 import { Readouts } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead } from "./screen";
+import { ScreenFoot, ScreenHead } from "./screen";
 import { Section } from "./section";
 
 const { name, type, brief, access, send } = projectStory;
@@ -142,14 +142,12 @@ export const InUseForField = function InUseForField() {
             </Choice>
           ))}
         </Fieldset>
-        {/* The action stands further from the last field than the fields stand apart, so
-            it reads as the end of the form. */}
-        <div className="mt-4 flex flex-wrap items-center gap-5">
-          <Button type="submit">{send}</Button>
+        <ScreenFoot className="mt-2 gap-x-5">
           <p className="text-small text-muted-ink" aria-live="polite">
-            {sent ? "Saved on this page, and sent nowhere else." : ""}
+            {sent ? "Project saved." : ""}
           </p>
-        </div>
+          <Button type="submit">{send}</Button>
+        </ScreenFoot>
       </Form>
     </Section>
   );

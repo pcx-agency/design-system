@@ -16,7 +16,7 @@ export const ItemRules = function ItemRules() {
     "In the light theme Innovation Yellow is its amber on a beige tile, and in the dark theme it is yellow itself.",
     `A value at the end is in the muted ink, in tabular figures. Actions stand ${actions} pixels apart, and the main one stands last.`,
     "The second line wraps and is never cut short, because a clamp hides words that a person has no way to read.",
-    `A link in the name makes the whole row pressable. Under the pointer its box takes the ink at ${wash} percent and reaches ${reach} pixels past the row, ${lineRoom} pixels clear of the dashed lines.`,
+    `Under the pointer the box of a linked row takes the ink at ${wash} percent and reaches ${reach} pixels past the row, ${lineRoom} pixels clear of the dashed lines.`,
     "Under the pointer the wash fades in, and with reduced motion it only appears.",
     "Tab moves to the link of each row, then to each control at its end. Enter follows a link, and Enter or Space presses a button. A row with no link takes no focus.",
     "Its focus outline is the outline of the Button, around the whole row and not around the name, because a press anywhere in the row follows the link.",

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 import { ChipFact, chipValue } from "./chip-fact";
 import { CopyButton } from "./copy-button";
-import { StripSection } from "./section";
+import { WideSection } from "./section";
 
 // Lines between the cells: three columns, then two below the narrow width, then one on a phone.
 const borders = [
@@ -73,14 +73,11 @@ const samples: Record<DeviceName, Sample> = {
   grid: { ground: "figure-grid" },
 };
 
-// The six devices as chips, each with its job, its rule and its class, under a strip that
-// names them. The words of a device are the owner's, read from the package.
+// The six devices as chips, each with its job, its rule and its class. The words of a device
+// are read from the package.
 export const DeviceCells = function DeviceCells() {
   return (
-    <StripSection
-      id="devices"
-      title="The six devices"
-      note="Each with one rule">
+    <WideSection id="devices" title="The six devices">
       <div className="rule grid grid-cols-3 max-narrow:grid-cols-2 max-phone:grid-cols-1">
         {devices.map((device, index) => (
           <article
@@ -110,6 +107,6 @@ export const DeviceCells = function DeviceCells() {
           </article>
         ))}
       </div>
-    </StripSection>
+    </WideSection>
   );
 };

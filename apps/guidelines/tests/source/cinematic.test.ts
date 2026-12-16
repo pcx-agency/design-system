@@ -29,7 +29,7 @@ import {
   shotHost,
   shotSize,
   shotSource,
-  templateGroups,
+  templateOrder,
   templateShots,
   templateUses,
 } from "../../components/cinematic-data.ts";
@@ -102,7 +102,7 @@ test("the page has its blocks in order, from the opening to the rules", () => {
   const ids = pieces.flatMap((file) =>
     [
       ...sourceText(file).matchAll(
-        /<(?:Section|section|CinematicStrip|StripSection)\s+id="([a-z-]+)"/g,
+        /<(?:Section|section|WideSection)\s+id="([a-z-]+)"/g,
       ),
     ].map(([, id]) => id),
   );
@@ -132,10 +132,7 @@ test("a picture exists for every template, family, field, background and look", 
   ]);
   assert.deepEqual(Object.keys(picturesForLooks), [...namesForLooks]);
   assert.deepEqual(Object.keys(templateUses), [...templateNames]);
-  assert.deepEqual(
-    templateGroups.flatMap((group) => group.templates).toSorted(),
-    [...templateNames].toSorted(),
-  );
+  assert.deepEqual(templateOrder.toSorted(), [...templateNames].toSorted());
 });
 
 // The width and the height of a lossless WebP file, from its header.

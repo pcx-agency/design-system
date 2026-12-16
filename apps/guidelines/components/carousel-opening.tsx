@@ -1,8 +1,9 @@
 import { measuresForCarousel as measures } from "@pcx.agency/design-system/measures/carousel";
+import { Fragment } from "react";
 
 import { figureLabel } from "./carousel-data";
 import { ExampleForCarousel } from "./carousel-example";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -20,13 +21,16 @@ export const OpeningForCarousel = function OpeningForCarousel() {
   return (
     <Opening
       title="Carousel"
-      lead="A set of slides that move one place at a time, with the buttons and the place under them. A drag, the arrow keys or a button moves it, and it never plays by itself."
+      lead={
+        <Fragment>
+          A set of slides that move <Highlight>one place at a time</Highlight>,
+          with the buttons and the place under them. A drag, the arrow keys or a
+          button moves it, and it never plays by itself.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="The carousel on its guides"
-          size="h-120"
-          phoneSize="max-phone:h-110">
+        <PartFigure caption="The projects of a team">
           <div className="w-md max-w-full">
             <ExampleForCarousel label={figureLabel} className="w-full" />
           </div>

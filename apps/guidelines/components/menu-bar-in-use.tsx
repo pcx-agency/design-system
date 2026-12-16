@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@pcx.agency/design-system/components/button";
 import {
   Menu,
   MenuCheck,
@@ -99,11 +98,7 @@ export const MenuBarInUse = function MenuBarInUse() {
           </Menu>
         </MenuBar>
       </div>
-      <ScreenHead title={studioWords.title} text={studioWords.line}>
-        <Button size="small" onClick={() => setChosen(studioWords.action)}>
-          {studioWords.action}
-        </Button>
-      </ScreenHead>
+      <ScreenHead title={studioWords.title} text={studioWords.line} />
       <ScreenList isLive>
         {projects.map((project) => (
           <ScreenRow key={project.name}>

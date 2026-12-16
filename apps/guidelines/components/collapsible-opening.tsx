@@ -3,10 +3,11 @@ import {
   CollapsibleContent,
 } from "@pcx.agency/design-system/components/collapsible";
 import { collapsibleMeasures as measures } from "@pcx.agency/design-system/measures/collapsible";
+import { Fragment } from "react";
 
 import { detailsTriggerWords, factsBrief } from "./collapsible-data";
 import { CollapsibleTriggerButton } from "./collapsible-trigger-button";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { Facts } from "./screen";
 
@@ -25,7 +26,13 @@ export const CollapsibleOpening = function CollapsibleOpening() {
   return (
     <Opening
       title="Collapsible"
-      lead="A panel that opens and closes. It has no look of its own: it moves the height of its words, and its trigger can be any element, such as a Button."
+      lead={
+        <Fragment>
+          A panel that <Highlight>opens and closes</Highlight>. It has no look
+          of its own: it moves the height of its words, and its trigger can be
+          any element, such as a Button.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="The collapsible, open">

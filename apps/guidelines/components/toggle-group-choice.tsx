@@ -46,7 +46,7 @@ export const ToggleGroupChoice = function ToggleGroupChoice() {
     <Section
       id="choice"
       title="Choice"
-      text="One item at a time, or any number with multiple. The group says its value as it changes, and a column keeps working with the arrow keys."
+      text="One item at a time, or any number with multiple. In a column, the up and down arrow keys move along the items."
       isFlush>
       <div className={`grow ${threeCells}`}>
         <article className={`${cell} ${bordersBetween[0]}`}>

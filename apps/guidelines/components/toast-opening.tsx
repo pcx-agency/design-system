@@ -2,9 +2,9 @@
 
 import { Toaster } from "@pcx.agency/design-system/components/toast";
 import { toastMeasures as measures } from "@pcx.agency/design-system/measures/toast";
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { figureToasts } from "./toast-data";
 import { useToastsHeld } from "./toast-held";
@@ -85,15 +85,18 @@ export const ToastOpening = function ToastOpening() {
   return (
     <Opening
       title="Toast"
-      lead="A short message on how something went, such as a save. Several stand as one stack in the bottom corner, and each goes after a moment."
+      lead={
+        <Fragment>
+          A short message on <Highlight>how something went</Highlight>, such as
+          a save. Several stand as one stack in the bottom corner, and each goes
+          after a moment.
+        </Fragment>
+      }
       facts={facts}
       figure={
         // The stage is at least as tall as its usual height and grows with the stack, whose
         // toasts wrap into more lines in a narrow figure, so the stage never cuts them.
-        <PartFigure
-          caption="Three toasts, the stack held open"
-          size="min-h-104 py-4"
-          phoneSize="max-phone:min-h-116 max-phone:py-6">
+        <PartFigure caption="A stack of three toasts">
           <ToastFigure />
         </PartFigure>
       }

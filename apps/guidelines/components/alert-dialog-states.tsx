@@ -12,7 +12,7 @@ export const AlertDialogStates = function AlertDialogStates() {
       states={alertDialogStates}>
       {(state) => (
         <AlertDialogHeld
-          height="h-46 max-phone:h-52.5"
+          height="min-h-46 max-phone:min-h-58"
           isFocused={state.key === "focus"}
         />
       )}

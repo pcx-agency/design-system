@@ -148,7 +148,7 @@ export const tabsLooks: readonly RowForTabsLook[] = [
     key: "pill-vertical",
     variant: "pill",
     orientation: "vertical",
-    name: "Pill, vertical",
+    name: "Vertical",
     description:
       "The pills stand in a column, in a rounded line that holds the first and the last tab. It fits the narrow side of a project screen, beside the panel it opens.",
     code: 'orientation="vertical"',

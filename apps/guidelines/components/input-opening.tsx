@@ -1,7 +1,9 @@
 import { Input } from "@pcx.agency/design-system/components/input";
+import { Label } from "@pcx.agency/design-system/components/label";
+import { Fragment } from "react";
 
 import { inputMeasures, inputStatuses, inputTypes } from "./input-data";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 
@@ -18,13 +20,20 @@ export const InputOpening = function InputOpening() {
   return (
     <Opening
       title="Input"
-      lead="A field for one line of text. It stands at the height of a button, and its line says whether it is at rest, in focus or in trouble."
+      lead={
+        <Fragment>
+          A field for <Highlight>one line of text</Highlight>. It stands at the
+          height of a button, and its line says whether it is at rest, in focus
+          or in trouble.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="The input on its guides">
-          <div className="w-64 max-phone:w-52">
+        <PartFigure caption="A label, and the input under it">
+          <div className="grid w-64 gap-2 max-phone:w-52">
+            <Label for="opening-input">{projectStory.name.label}</Label>
             <Input
-              aria-label={projectStory.name.label}
+              id="opening-input"
               placeholder={projectStory.name.placeholder}
             />
           </div>

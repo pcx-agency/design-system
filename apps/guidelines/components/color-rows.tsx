@@ -49,20 +49,18 @@ type ColorRowsProps<Entry extends ColorEntry> = {
   title: string;
   text: string;
   colors: readonly Entry[];
-  // One for the color, and one more for the look where the part has looks.
+  // One for the color, and one for the look.
   readouts: readonly ColorReadout[];
-  // The number of looks, for a part whose looks are wide, such as a button. The parts follow the
-  // name in a group the name labels. Without it, the part is one thing, such as a pair of check
-  // boxes or a chart, and it follows the name directly. Every row starts with the name.
-  looks?: keyof typeof columnsForLooks;
+  // The number of looks. The parts follow the name of the row, in a group the name labels.
+  looks: keyof typeof columnsForLooks;
   // How many lines the longest note of the page takes beside the rows.
   noteLines?: keyof typeof noteRoom;
   // The parts of one row, in the color of the row.
   children: (entry: Entry) => ReactNode;
 };
 
-// The section of the colors of a part: one row for each color, and a head that reads out the
-// one that is chosen, with the code that sets it. The parts are real, so they answer the
+// The section of the colors of a part with looks: one row for each color, and a head that reads
+// out the one that is chosen, with the code that sets it. The parts are real, so they answer the
 // pointer and the keyboard, and each one tells the page when it is chosen.
 export const ColorRows = function ColorRows<Entry extends ColorEntry>({
   id,
@@ -96,30 +94,23 @@ export const ColorRows = function ColorRows<Entry extends ColorEntry>({
       }>
       <ul className="flex grow flex-col" aria-label="Colors">
         {colors.map((entry) => {
-          // Where the name labels a group, the group finds it by this ID.
+          // The group of the parts finds its name by this ID.
           const nameId = `${id}-${entry.key}`;
-          const name = (
-            <p
-              id={looks === undefined ? undefined : nameId}
-              className={`text-small font-semi-bold ${nameOn[entry.key] ?? "text-ink"}`}>
-              {entry.name}
-            </p>
-          );
           return (
             <li
               key={entry.key}
-              className={`@container grid grow grid-cols-[88px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 ${entry.field ?? ""}`}>
-              {name}
-              {looks === undefined ? (
-                children(entry)
-              ) : (
-                <div
-                  role="group"
-                  aria-labelledby={nameId}
-                  className={`grid ${columnsForLooks[looks]} items-center justify-between gap-x-2 ${looksOnNarrow[looks]} max-narrow:justify-start max-narrow:gap-2`}>
-                  {children(entry)}
-                </div>
-              )}
+              className={`@container grid grow grid-cols-[88px_minmax(0,1fr)] items-center gap-x-6 gap-y-3 border-line px-frame-padding py-4 not-first:border-t max-narrow:grid-cols-1 max-narrow:py-5 wide:grid-cols-[124px_minmax(0,1fr)] ${entry.field ?? ""}`}>
+              <p
+                id={nameId}
+                className={`text-small font-semi-bold ${nameOn[entry.key] ?? "text-ink"}`}>
+                {entry.name}
+              </p>
+              <div
+                role="group"
+                aria-labelledby={nameId}
+                className={`grid ${columnsForLooks[looks]} items-center justify-between gap-x-2 ${looksOnNarrow[looks]} max-narrow:justify-start max-narrow:gap-2`}>
+                {children(entry)}
+              </div>
             </li>
           );
         })}

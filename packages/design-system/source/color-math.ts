@@ -6,7 +6,6 @@ import {
   formatHex,
   interpolate,
   wcagContrast,
-  wcagLuminance,
   type Rgb,
 } from "culori";
 
@@ -78,11 +77,6 @@ export const hexFromOklch = function hexFromOklch(oklch: Channels): string {
   const [r, g, b] = linearFromOklch([lightness, fitted, hue]);
   // culori gamma encodes the linear values; formatHex clamps them to the sRGB range.
   return formatHex({ mode: "lrgb", r, g, b }).toUpperCase();
-};
-
-// The WCAG relative luminance of a hex code.
-export const luminance = function luminance(hex: string): number {
-  return wcagLuminance(parseHex(hex));
 };
 
 // The WCAG contrast ratio of two hex codes, from one to twenty-one.

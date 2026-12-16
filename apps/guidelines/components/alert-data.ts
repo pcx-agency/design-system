@@ -95,7 +95,7 @@ export const alertStatuses: readonly AlertStatusRow[] = [
     key: "error",
     name: "Error",
     words: {
-      title: "The contact form can't send",
+      title: "The contact form can’t send",
       text: `Messages from the form are lost until the shared address, ${contact.value}, is set.`,
     },
     description:
@@ -120,7 +120,7 @@ export const alertOnButton = {
 export const alertOnTwoButtons = {
   status: "error",
   words: {
-    title: "The contact form can't send",
+    title: "The contact form can’t send",
     text: `Messages from the form are lost until ${contact.value} is set as the address that gets them.`,
   },
   action: "Set address",
@@ -191,7 +191,7 @@ export const alertHearing: readonly AlertHearing[] = [
       text: "Every edit to the Home page is saved, and the whole team sees it now.",
     },
     description:
-      "By default an alert waits until the screen reader has finished speaking, then reads its words. It suits everything a person doesn't need to hear at once.",
+      "By default an alert waits until the screen reader has finished speaking, then reads its words. It suits everything a person doesn’t need to hear at once.",
     code: 'role="status"',
   },
   {
@@ -222,7 +222,7 @@ export const alertForm = {
   placeholder: contact.placeholder,
   save: "Save address",
   missing: {
-    title: "The contact form can't send",
+    title: "The contact form can’t send",
     text: "Messages from the form are lost until an address is set in the field below.",
   },
   saved: {

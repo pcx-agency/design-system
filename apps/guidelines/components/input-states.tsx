@@ -13,7 +13,7 @@ import { StatusRow } from "./status-row";
 export const InputStates = function InputStates() {
   return (
     <StateLists
-      text="What the input shows at rest, from the keyboard and when it can't be used, and what it shows when its content is wrong, doubtful or right."
+      text="What the input shows at rest, from the keyboard and when it can’t be used, and what it shows when its content is wrong, doubtful or right."
       states={inputStates.map((state) => (
         <Row
           key={state.key}

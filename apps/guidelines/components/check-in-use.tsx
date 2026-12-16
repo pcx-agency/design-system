@@ -9,7 +9,7 @@ import { updatesForCheck as updates } from "./check-data";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { ScreenHead } from "./screen";
+import { ScreenHead, ScreenFoot } from "./screen";
 import { Section } from "./section";
 
 // The rows of the list, parted by dashed lines. The first row starts at the legend and the
@@ -55,11 +55,8 @@ export const InUseForCheck = function InUseForCheck() {
       <form className="grid" onSubmit={(event) => event.preventDefault()}>
         <ScreenHead
           title="Notifications"
-          text={`Choose the updates on ${projectStory.name.value} that reach you at ${projectStory.contact.value}.`}>
-          <Button type="submit" size="small">
-            {projectStory.change.save}
-          </Button>
-        </ScreenHead>
+          text={`Choose the updates on ${projectStory.name.value} that reach you at ${projectStory.contact.value}.`}
+        />
         <div className="dash-top pt-6">
           <Fieldset legend={updates.label}>
             <ul className="dash-between">
@@ -90,6 +87,9 @@ export const InUseForCheck = function InUseForCheck() {
             </ul>
           </Fieldset>
         </div>
+        <ScreenFoot className="mt-6">
+          <Button type="submit">{projectStory.change.save}</Button>
+        </ScreenFoot>
       </form>
     </Section>
   );

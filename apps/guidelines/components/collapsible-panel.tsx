@@ -5,7 +5,6 @@ import {
   Collapsible,
   CollapsibleContent,
 } from "@pcx.agency/design-system/components/collapsible";
-import { collapsibleMeasures as measures } from "@pcx.agency/design-system/measures/collapsible";
 import { useState } from "react";
 
 import {
@@ -31,7 +30,7 @@ export const CollapsiblePanel = function CollapsiblePanel() {
     <Section
       id="panel"
       title="Panel"
-      text={`A trigger that opens and closes one panel. The height of the panel moves in ${measures.motion} milliseconds, and its words stay in the HTML while it is closed.`}
+      text="A trigger that opens and closes one panel."
       head={
         <Readout label="Panel" className="mt-7">
           {isOpen ? "Open" : "Closed"}

@@ -47,8 +47,8 @@ export const migrationSections: readonly NoteSectionData[] = [
     blocks: [
       {
         kind: "text",
-        heading: "What doesn't",
-        text: "A new part, a new token, and a fix that makes a part match its page. These ship as minor and patch changes, with a ChangeSet and no migration note.",
+        heading: "What doesn’t",
+        text: "A new part, a new token and a fix that makes a part match its page. These ship as minor and patch changes, with a ChangeSet and no migration note.",
       },
     ],
   },

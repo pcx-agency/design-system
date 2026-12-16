@@ -1,15 +1,12 @@
 // What the Radio group page says about the radio group. The classes themselves live with the
-// part, in the design system. The colors are the ones every part takes.
+// part, in the design system.
 
 import { radioGroupMeasures as measures } from "@pcx.agency/design-system/measures/radio-group";
 
 import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
-import { colorsForMark } from "./part-colors";
 import { editorName, nextEditorName } from "./project-people";
 import { projectStory } from "./project-story";
-
-export const radioGroupColors = colorsForMark("dot");
 
 export type RadioGroupState = {
   key: string;

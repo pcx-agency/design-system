@@ -34,7 +34,7 @@ export const ButtonOpening = function ButtonOpening() {
       }
       facts={facts}
       figure={
-        <PartFigure caption="The button on its guides">
+        <PartFigure caption="The default look, at the large size">
           <Button size="large">Start a project</Button>
         </PartFigure>
       }

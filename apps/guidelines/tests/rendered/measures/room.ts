@@ -26,8 +26,12 @@ const measurePlaces = function measurePlaces() {
     let isText = true;
     for (const leaf of [block, ...block.querySelectorAll("*")]) {
       if (!isSeen(leaf)) continue;
+      // Words kept for a screen reader, and the input behind a drawn check, are cut to a point.
+      // An enlarged specimen makes that point a little larger.
+      const size = leaf.getBoundingClientRect();
       const style = getComputedStyle(leaf);
-      const hasText = [...leaf.childNodes].some(
+      if (size.width <= 2 && size.height <= 2) continue;
+      const texts = [...leaf.childNodes].filter(
         (node) =>
           node.nodeType === Node.TEXT_NODE &&
           (node.textContent ?? "").trim() !== "",
@@ -38,20 +42,27 @@ const measurePlaces = function measurePlaces() {
             style.getPropertyValue(`border-${side.toLowerCase()}-width`),
           ) > 0,
       );
+      // The dashed line of the devices is drawn as the ground of its block.
+      const hasDash = style.backgroundImage.startsWith("linear-gradient");
+      // A field of color is drawn too, but a ground alone makes no example of a few words.
+      const hasFill =
+        style.backgroundImage !== "none" ||
+        !/^rgba\(.*, 0\)$/.test(style.backgroundColor);
       const isDrawn = leaf.matches(
         "svg, img, input, select, textarea, button, canvas",
       );
-      if (hasText) {
+      // Only the letters are read, for the parts beside them are read on their own.
+      for (const text of texts) {
         const range = document.createRange();
-        range.selectNodeContents(leaf);
+        range.selectNodeContents(text);
         for (const rectangle of range.getClientRects()) {
           if (rectangle.width < 1) continue;
           left = Math.min(left, rectangle.left);
           right = Math.max(right, rectangle.right);
         }
       }
-      if (isDrawn || hasLine) {
-        isText = false;
+      if (isDrawn || hasLine || hasDash) isText = false;
+      if (isDrawn || hasLine || hasFill) {
         const box = leaf.getBoundingClientRect();
         left = Math.min(left, box.left);
         right = Math.max(right, box.right);

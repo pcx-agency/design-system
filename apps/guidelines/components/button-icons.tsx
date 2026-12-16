@@ -11,8 +11,7 @@ const forms: readonly IconForm[] = [
   {
     key: "first",
     name: "Icon first",
-    description:
-      "The icon stands before the text, with less padding on its side.",
+    description: "The icon stands before the text and says what it is about.",
     specimen: (
       <Button>
         <ExampleIconPlus data-icon="inline-start" />
@@ -23,8 +22,7 @@ const forms: readonly IconForm[] = [
   {
     key: "last",
     name: "Icon last",
-    description:
-      "The icon follows the text and points on to what comes next. The padding on its side is smaller.",
+    description: "The icon follows the text and points on to what comes next.",
     specimen: (
       <Button>
         See the work

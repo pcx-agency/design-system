@@ -167,7 +167,7 @@ test("the box, its mark and its dash are the measures, read from the classes", (
   assert.match(
     source,
     new RegExp(
-      `<IconCheck[^>]*size-${measures.mark / measures.unit}[^>]*strokeWidth=\\{${measures.stroke}\\}`,
+      `<IconCheck className="size-${measures.mark / measures.unit} [^"]*" />`,
     ),
   );
   assert.ok(

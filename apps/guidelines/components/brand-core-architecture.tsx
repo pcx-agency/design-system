@@ -7,7 +7,7 @@ import {
 } from "@pcx.agency/design-system/components/marker";
 import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
-import { WideHead, WidePart } from "./section";
+import { WideSection, WidePart } from "./section";
 
 // What stands under PCX, from the accepted brand architecture: the two services, the two
 // books, and the project with what belongs to it.
@@ -78,7 +78,7 @@ const rules: {
 
 // The type of a name under PCX: one size for every service, product and project.
 const nameType =
-  "text-[clamp(24px,2.4vw,34px)] leading-[1.08] font-extra-bold tracking-[-0.045em] text-balance text-ink";
+  "text-[clamp(24px,2.2vw,32px)] leading-[1.08] font-extra-bold tracking-[-0.045em] text-balance text-ink";
 
 // A name under PCX: each of its lines in a tight highlight of its own, stacked with an even
 // gap, so a long name never runs its highlight into the line above.
@@ -107,16 +107,10 @@ const panel = `rounded-field ${markerSurface}`;
 // project. Under the drawing, the three lines on how the names are written.
 export const CoreArchitecture = function CoreArchitecture() {
   return (
-    <section
+    <WideSection
       id="architecture"
-      className="rule"
-      aria-labelledby="architecture-title">
-      <WideHead
-        id="architecture"
-        title="Brand architecture"
-        text="The services and the products carry their own names."
-      />
-
+      title="Brand architecture"
+      text="The services and the products carry their own names.">
       <div className="border-t border-line px-frame-padding pt-frame-padding">
         <div
           className={`@container flex flex-col items-center gap-8 px-8 py-14 text-center max-tablet:gap-6 max-tablet:py-10 ${panel} ${markerColors["deep-tech-purple"]}`}>
@@ -211,15 +205,17 @@ export const CoreArchitecture = function CoreArchitecture() {
           <li
             key={rule.marked}
             className={`border-line px-frame-padding pt-9 pb-11 text-heading leading-[1.6] text-pretty text-ink max-roomy:px-6 max-tablet:px-frame-padding ${index === 0 ? "" : "border-l max-tablet:border-t max-tablet:border-l-0"}`}>
-            {rule.before}
-            <MarkerPhrase
-              color={rule.color}
-              marked={rule.marked}
-              after={rule.after}
-            />
+            <p className="pr-1.5">
+              {rule.before}
+              <MarkerPhrase
+                color={rule.color}
+                marked={rule.marked}
+                after={rule.after}
+              />
+            </p>
           </li>
         ))}
       </ul>
-    </section>
+    </WideSection>
   );
 };

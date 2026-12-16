@@ -18,7 +18,13 @@ import {
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList, ScreenRow, RowWords } from "./screen";
+import {
+  ScreenHead,
+  ScreenList,
+  ScreenRow,
+  RowWords,
+  ScreenFoot,
+} from "./screen";
 import { Section } from "./section";
 
 // The tasks of the team in the sample tool, each with the combo box of its project at the end
@@ -45,11 +51,8 @@ export const ComboBoxInUse = function ComboBoxInUse() {
         }}>
         <ScreenHead
           title="Tasks"
-          text="Four tasks of your team, with the one due first at the top.">
-          <Button type="submit" size="small">
-            {projectStory.change.save}
-          </Button>
-        </ScreenHead>
+          text="Four tasks of your team, with the one due first at the top."
+        />
         <ScreenList>
           {studioTasks.map((task, index) => (
             <ScreenRow key={task.name} gap={8} isWideEnd>
@@ -77,6 +80,9 @@ export const ComboBoxInUse = function ComboBoxInUse() {
             </ScreenRow>
           ))}
         </ScreenList>
+        <ScreenFoot>
+          <Button type="submit">{projectStory.change.save}</Button>
+        </ScreenFoot>
       </form>
     </Section>
   );

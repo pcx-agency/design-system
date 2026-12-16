@@ -13,7 +13,7 @@ const rules = [
   "A skeleton takes no keys and no focus, because it holds nothing a person can use.",
   "A skeleton is hidden from a screen reader. The group around the fields says one word for all of them, once, and it says more where the caller gives it a `label`.",
   "The group is a status, not marked busy, so its word is never held back. It leaves the page when the real thing arrives.",
-  "Content on its way is a Skeleton. An action on its way is a Button that waits, with a Spinner, and a page never shows a Spinner alone in the middle of an empty screen.",
+  "Content on its way is a Skeleton. An action on its way is a Button that waits, with a Spinner.",
 ];
 
 export const SkeletonRules = function SkeletonRules() {

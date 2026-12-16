@@ -1,7 +1,8 @@
 import { Key, KeyGroup } from "@pcx.agency/design-system/components/key";
 import { keyMeasures as measures } from "@pcx.agency/design-system/measures/key";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -19,10 +20,16 @@ export const KeyOpening = function KeyOpening() {
   return (
     <Opening
       title="Key"
-      lead="A key of the keyboard, drawn as a real kbd element. It shows a shortcut in the flow of a sentence, in a hint or at the end of a row of a menu."
+      lead={
+        <Fragment>
+          <Highlight>A key of the keyboard</Highlight>, drawn as a real kbd
+          element. It shows a shortcut in the flow of a sentence, in a hint or
+          at the end of a row of a menu.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure caption="A shortcut and two keys, on their guides">
+        <PartFigure caption="A shortcut and two keys">
           <div className="flex items-center gap-6">
             <KeyGroup>
               <Key sign="command" />

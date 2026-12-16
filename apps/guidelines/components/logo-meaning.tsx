@@ -48,7 +48,7 @@ const meanings = [
   {
     key: "pcx",
     term: "At PCX",
-    text: "For PCX they stand for digital systems, structured information and the architecture under a website. That is the part an owner never sees, and the part PCX reviews, builds and re-engineers.",
+    text: "For PCX they stand for digital systems, structured information and the architecture under a website. That is the part an owner never sees, and the part PCX reviews, builds, and re-engineers.",
   },
 ] as const;
 

@@ -51,7 +51,7 @@ export const EmptyInUse = function EmptyInUse() {
           <EmptyDescription>{commentWords.empty.text}</EmptyDescription>
           <EmptyContent>
             <Button
-              variant="outline"
+              variant="ghost"
               color="ink"
               size="small"
               onClick={() => setChosen(commentWords.empty.copy)}>

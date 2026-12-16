@@ -42,6 +42,10 @@ export const valuesApart: readonly {
         "grid-cols-[repeat(4,auto)]",
         "grid-cols-[repeat(5,auto)]",
         "grid-cols-[88px_minmax(0,1fr)]",
+        "grid-cols-[124px_minmax(0,1fr)]",
+      ],
+      "components/color-rows-for-part.tsx": [
+        "grid-cols-[136px_minmax(0,1fr)_14rem]",
       ],
       "components/contributing-figures.tsx": [
         "grid-cols-[16px_minmax(0,2fr)_minmax(0,5fr)_auto_minmax(56px,auto)]",
@@ -85,7 +89,6 @@ export const valuesApart: readonly {
       "components/parts-list.tsx": [
         "grid-cols-[minmax(264px,2fr)_minmax(0,6fr)]",
       ],
-      "components/progress-colors.tsx": ["grid-cols-[minmax(0,1fr)_14rem]"],
       "components/review-rows.tsx": ["grid-cols-[minmax(0,2fr)_auto]"],
       "components/row.tsx": [
         "grid-cols-[72px_minmax(0,1fr)_auto]",
@@ -103,7 +106,7 @@ export const valuesApart: readonly {
         "grid-cols-[176px_minmax(0,1fr)]",
         "grid-cols-[136px_minmax(0,1fr)]",
       ],
-      "components/slider-colors.tsx": ["grid-cols-[88px_minmax(0,1fr)_14rem]"],
+      "components/slider-colors.tsx": ["grid-cols-[minmax(0,1fr)_72px]"],
       "components/slider-in-use.tsx": ["grid-cols-[minmax(0,1fr)_auto]"],
       "components/steps-on-line.tsx": ["grid-cols-[24px_minmax(0,2fr)]"],
       "components/table-states.tsx": [
@@ -145,7 +148,7 @@ export const valuesApart: readonly {
         "max-w-[20em]",
         "max-w-[22em]",
       ],
-      "components/cinematic-color.tsx": ["max-w-[40em]", "max-w-[24em]"],
+      "components/cinematic-color.tsx": ["max-w-[24em]"],
       "components/files-card.tsx": ["max-w-[34em]"],
       "components/marker-forms.tsx": ["max-w-[22em]"],
       "components/marker-in-use.tsx": ["max-w-[34em]"],

@@ -4,6 +4,7 @@ import {
 } from "@pcx.agency/design-system/components/marker";
 import type { ReactNode } from "react";
 
+import { MarkerLetters } from "./marker-letters";
 import { Section } from "./section";
 
 type FormProps = {
@@ -60,17 +61,7 @@ export const TypeMarker = function TypeMarker() {
       <Form
         code='form="square"'
         use="For one letter, as large as it needs to be.">
-        <div className="flex gap-4 text-[clamp(72px,8vw,120px)] font-extra-bold text-ink">
-          <Marker color="digital-pink" form="square">
-            P
-          </Marker>
-          <Marker color="electric-blue" form="square">
-            C
-          </Marker>
-          <Marker color="deep-tech-purple" form="square">
-            X
-          </Marker>
-        </div>
+        <MarkerLetters />
       </Form>
       <Form
         code="MarkerPhrase"

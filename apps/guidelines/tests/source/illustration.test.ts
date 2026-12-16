@@ -62,7 +62,7 @@ test("the page has its blocks in order, from the opening to the rules", () => {
   const ids = pieces.flatMap((file) =>
     [
       ...sourceText(file).matchAll(
-        /<(?:Section|section|StripSection)\s+id="([a-z-]+)"/g,
+        /<(?:Section|section|WideSection)\s+id="([a-z-]+)"/g,
       ),
     ].map(([, id]) => id),
   );

@@ -12,7 +12,7 @@ const rules = [
   `The check is ${measures.mark} pixels at a stroke of ${measures.stroke}. The dash is ${measures.dash.width} pixels wide and ${measures.dash.height} high.`,
   "In an error the whole box takes the error color, on or off: its line, its fill and its check. It is never half in its own color. A status is never said by color alone: a mark and words say it too.",
   "A disabled box is half as strong and takes no press.",
-  "Its focus is the outline of the Button, so every control that takes a press shows the same focus.",
+  "Its focus is the outline of the Button.",
   "Space turns the box on and off, and Enter never does, as on the check box of the browser.",
   "The box has no label of its own: a label whose `for` holds its ID names it, or a Field does.",
   `On a touch screen it takes a press within ${measures.touch} pixels each way.`,

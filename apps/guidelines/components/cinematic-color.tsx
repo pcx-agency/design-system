@@ -17,6 +17,7 @@ import {
   TableHeading,
   TableRow,
 } from "@pcx.agency/design-system/components/table";
+import { Fragment } from "react";
 
 import {
   familyFields,
@@ -28,7 +29,7 @@ import {
 } from "./cinematic-data";
 import { ShotsInRows } from "./cinematic-figures";
 import { CinematicImage } from "./cinematic-image";
-import { StripHead, StripSection } from "./section";
+import { WidePart, WideSection } from "./section";
 
 // The colors of a scene, large. The four brand colors stand side by side in one row, like a band
 // of posters, each on its bright field; Slate stands apart as the neutral; the three fields of
@@ -57,20 +58,24 @@ const scenes: readonly { family: Family; field: NameForField }[] = [
     .map((field) => ({ family: blue, field })),
 ];
 
-const VariableTable = function VariableTable() {
+// The steps a scene takes, in one table, under the words that say how a step is named in code.
+const Variables = function Variables() {
   return (
-    <div className="rule px-frame-padding pt-10 pb-12">
-      <p className="max-w-[40em] text-reading text-pretty text-muted-ink">
-        Each number is a step of the scale of its family, and its variable is{" "}
-        <code className="font-mono text-small text-ink [font-variant-ligatures:none]">
-          --color-&lt;family&gt;-&lt;step&gt;
-        </code>
-        , such as{" "}
-        <code className="font-mono text-small text-ink [font-variant-ligatures:none]">
-          --color-electric-blue-{stepsFor(blue, "bright").field}
-        </code>{" "}
-        for the bright field of Electric Blue.
-      </p>
+    <WidePart
+      title="Variables"
+      text={
+        <Fragment>
+          Each number is a step of the scale of its family, and its variable is{" "}
+          <code className="font-mono text-small whitespace-nowrap text-ink [font-variant-ligatures:none]">
+            --color-&lt;family&gt;-&lt;step&gt;
+          </code>
+          , such as{" "}
+          <code className="font-mono text-small whitespace-nowrap text-ink [font-variant-ligatures:none]">
+            --color-electric-blue-{stepsFor(blue, "bright").field}
+          </code>{" "}
+          for the bright field of Electric Blue.
+        </Fragment>
+      }>
       <Table
         label="The steps of each scene"
         className="mt-8 tablet:table-fixed">
@@ -107,19 +112,13 @@ const VariableTable = function VariableTable() {
           })}
         </TableBody>
       </Table>
-    </div>
+    </WidePart>
   );
 };
 
 export const CinematicColor = function CinematicColor() {
   return (
-    <StripSection id="color" title="Color" note="One family to a scene">
-      <StripHead
-        level={3}
-        hasRule
-        title="Brand colors"
-        note="On the bright field"
-      />
+    <WideSection id="color" title="Color">
       <ShotsInRows
         columns="four"
         isNameLarge
@@ -129,7 +128,6 @@ export const CinematicColor = function CinematicColor() {
           name: titleOf(family.name),
         }))}
       />
-      <StripHead level={3} hasRule title="Neutral" note="On the dark field" />
       <div className="rule grid grid-cols-4 gap-px bg-line max-tablet:grid-cols-2">
         <figure className="row-span-2 grid grid-rows-subgrid gap-px">
           <CinematicImage
@@ -150,12 +148,7 @@ export const CinematicColor = function CinematicColor() {
           </p>
         </div>
       </div>
-      <StripHead
-        level={3}
-        hasRule
-        title="Fields"
-        note={titleOf(fieldsFamily)}
-      />
+      <WidePart title="Fields" />
       <ShotsInRows
         columns="three"
         figures={namesForFields.map((field) => ({
@@ -165,13 +158,7 @@ export const CinematicColor = function CinematicColor() {
           text: meaningsForFields[field],
         }))}
       />
-      <StripHead
-        level={3}
-        hasRule
-        title="Variables"
-        note="Steps of each family"
-      />
-      <VariableTable />
-    </StripSection>
+      <Variables />
+    </WideSection>
   );
 };

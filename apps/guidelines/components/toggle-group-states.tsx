@@ -22,7 +22,7 @@ const states: readonly State[] = [
     key: "rest",
     name: "Rest",
     description:
-      "Off and untouched, the letters of every item stand in the ink of the color, with no fill.",
+      "In the outline look, the letters of an item that is off stand in the ink of the color, with no fill.",
     code: "ToggleGroupItem",
     held: "",
     value: [],
@@ -74,7 +74,7 @@ const states: readonly State[] = [
 export const ToggleGroupStates = function ToggleGroupStates() {
   return (
     <StatesSection
-      text="What the group shows at rest, under the pointer, when an item is on, from the keyboard and when it can't be pressed."
+      text="What the group shows at rest, under the pointer, when an item is on, from the keyboard and when it can’t be pressed."
       width="field-small"
       states={states}>
       {(state) => (

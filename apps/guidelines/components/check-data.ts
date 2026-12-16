@@ -1,14 +1,11 @@
 // What the Check box page says about the check box. The classes themselves live with the part, in
-// the design system. The colors are the ones every part takes.
+// the design system.
 
 import { measuresForCheck as measures } from "@pcx.agency/design-system/measures/check";
 
 import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
-import { colorsForMark } from "./part-colors";
 import { projectStory } from "./project-story";
-
-export const colorsForCheck = colorsForMark("check");
 
 export type StateForCheck = {
   key: string;

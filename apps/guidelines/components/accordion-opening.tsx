@@ -5,9 +5,10 @@ import {
   AccordionTrigger,
 } from "@pcx.agency/design-system/components/accordion";
 import { accordionMeasures as measures } from "@pcx.agency/design-system/measures/accordion";
+import { Fragment } from "react";
 
 import { figureAnswer, headingOrdinal, questions } from "./accordion-data";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, trigger, motion } = measures;
@@ -29,7 +30,13 @@ export const AccordionOpening = function AccordionOpening() {
   return (
     <Opening
       title="Accordion"
-      lead="A list of questions that open to their answers. Each question is a real heading, and the words of a closed answer stay in the page."
+      lead={
+        <Fragment>
+          A list of questions that <Highlight>open to their answers</Highlight>.
+          Each question is a real heading, and the words of a closed answer stay
+          in the page.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="The accordion, with one item open">

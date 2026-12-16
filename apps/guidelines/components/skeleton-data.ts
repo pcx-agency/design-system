@@ -61,7 +61,7 @@ export const shapes: readonly Shape[] = [
     key: "circle",
     name: "Circle",
     description:
-      "The place of a person's picture is a circle of the same size as the picture, with the round corner of a pill. The avatar beside it holds the letters of the person.",
+      "The place of a person’s picture is a circle of the same size as the picture, with the round corner of a pill. The avatar beside it holds the letters of the person.",
     code: "size-10 rounded-pill",
   },
   {

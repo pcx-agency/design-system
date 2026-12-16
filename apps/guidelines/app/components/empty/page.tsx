@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { EmptyColors } from "../../../components/empty-colors";
 import { EmptyInUse } from "../../../components/empty-in-use";
-import { EmptyKinds } from "../../../components/empty-kinds";
+import { EmptyLooks } from "../../../components/empty-looks";
 import { EmptyOpening } from "../../../components/empty-opening";
 import { EmptyRules } from "../../../components/empty-rules";
 import { EmptySearch } from "../../../components/empty-search";
@@ -13,7 +13,7 @@ import { Band } from "../../../components/section";
 export const metadata: Metadata = metadataFor("/components/empty");
 
 const links = [
-  { id: "kinds", name: "Kinds" },
+  { id: "looks", name: "Looks" },
   { id: "colors", name: "Colors" },
   { id: "search", name: "Search" },
   { id: "in-use", name: "In use" },
@@ -25,7 +25,7 @@ const EmptyPage = function EmptyPage() {
     <PageFrame current="/components" links={links}>
       <EmptyOpening />
       <Band />
-      <EmptyKinds />
+      <EmptyLooks />
       <EmptyColors />
       <EmptySearch />
       <EmptyInUse />

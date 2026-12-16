@@ -14,7 +14,13 @@ import type { FormEvent } from "react";
 import { confirmation } from "./one-time-code-data";
 import { Readouts } from "./readout";
 import { readoutWords } from "./readout-words";
-import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
+import {
+  RowWords,
+  ScreenHead,
+  ScreenList,
+  ScreenRow,
+  ScreenFoot,
+} from "./screen";
 import { Section } from "./section";
 import { StatusMessage } from "./status-message";
 
@@ -73,11 +79,8 @@ export const OneTimeCodeInUse = function OneTimeCodeInUse() {
       <form onSubmit={confirm} noValidate>
         <ScreenHead
           title="Confirm the address"
-          text={`A code of six digits was sent to ${address}. Enter it to finish.`}>
-          <Button type="submit" size="small">
-            Confirm
-          </Button>
-        </ScreenHead>
+          text={`A code of six digits was sent to ${address}. Enter it to finish.`}
+        />
         <ScreenList>
           <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 gap-y-3 py-5 max-narrow:grid-cols-1">
             <div className="grid gap-1">
@@ -132,6 +135,9 @@ export const OneTimeCodeInUse = function OneTimeCodeInUse() {
             </Button>
           </ScreenRow>
         </ScreenList>
+        <ScreenFoot>
+          <Button type="submit">Confirm</Button>
+        </ScreenFoot>
       </form>
       <Readouts
         layout="beside"

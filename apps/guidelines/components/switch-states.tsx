@@ -15,7 +15,7 @@ import { statesForSwitch, statusesForSwitch } from "./switch-data";
 export const StatesForSwitch = function StatesForSwitch() {
   return (
     <StateLists
-      text="What the switch shows when it is off and on, with the focus and when it can't be pressed, and what it shows when its setting is wrong."
+      text="What the switch shows when it is off and on, with the focus and when it can’t be pressed, and what it shows when its setting is wrong."
       states={statesForSwitch.map((state) => (
         <Row
           key={state.key}

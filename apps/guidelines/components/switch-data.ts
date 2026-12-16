@@ -1,15 +1,12 @@
 // What the Switch page says about the switch. The classes themselves live with the part, in the
-// design system. The colors are the ones every part takes.
+// design system.
 
 import { measuresForSwitch as measures } from "@pcx.agency/design-system/measures/switch";
 
 import { statesWhenDisabled } from "./disabled-states";
 import { focusHeld } from "./focus-held";
-import { colorsForMark } from "./part-colors";
 import { editorName, nextEditorName } from "./project-people";
 import { projectStory } from "./project-story";
-
-export const colorsForSwitch = colorsForMark("thumb");
 
 export type StateForSwitch = {
   key: string;

@@ -7,8 +7,9 @@ import {
   SelectValue,
 } from "@pcx.agency/design-system/components/select";
 import { selectMeasures as measures } from "@pcx.agency/design-system/measures/select";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { projectStory } from "./project-story";
 import { TypeChoices } from "./select-choices";
@@ -27,7 +28,13 @@ export const SelectOpening = function SelectOpening() {
   return (
     <Opening
       title="Select"
-      lead="A field that picks one value, or many, from a list. It has the look of the Input, and its panel is the panel of the Menu."
+      lead={
+        <Fragment>
+          A field that picks <Highlight>one value, or many</Highlight>, from a
+          list. It has the look of the Input, and its panel is the panel of the
+          Menu.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="A project type, chosen">

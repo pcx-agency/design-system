@@ -1,7 +1,8 @@
 import { chartMeasures } from "@pcx.agency/design-system/measures/chart";
+import { Fragment } from "react";
 
 import { HoursChart } from "./chart-hours";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, line, point, ratio } = chartMeasures;
@@ -21,7 +22,13 @@ export const ChartOpening = function ChartOpening() {
   return (
     <Opening
       title="Chart"
-      lead="Numbers drawn as bars, lines or areas, so a person sees how they change. Each series takes one of the seven colors, and the keyboard walks the points."
+      lead={
+        <Fragment>
+          Numbers drawn as bars, lines or areas, so a person sees{" "}
+          <Highlight>how they change</Highlight>. Each series takes one of the
+          seven colors, and the keyboard walks the points.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="Hours logged each week, as bars">

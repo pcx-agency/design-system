@@ -9,7 +9,7 @@ import type { FormEvent } from "react";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList } from "./screen";
+import { ScreenHead, ScreenList, ScreenFoot } from "./screen";
 import { Section } from "./section";
 
 const { name, address, contact, team, change } = projectStory;
@@ -74,18 +74,15 @@ export const InputInUse = function InputInUse() {
       <form className="grid" onSubmit={save}>
         <ScreenHead
           title="Project details"
-          text="What your team and the client see about the project, kept in one place.">
-          <Button type="submit" size="small">
-            {change.save}
-          </Button>
-        </ScreenHead>
+          text="What your team and the client see about the project, kept in one place."
+        />
         <ScreenList>
           {details.map((detail) => {
             const id = `${identity}-${detail.key}`;
             return (
               <li
                 key={detail.key}
-                className="grid grid-cols-[minmax(0,1fr)_minmax(0,22rem)] items-center gap-x-8 gap-y-3 py-5 last:pb-0 max-narrow:grid-cols-1">
+                className="grid grid-cols-[minmax(0,1fr)_minmax(0,22rem)] items-center gap-x-8 gap-y-3 py-5 max-narrow:grid-cols-1">
                 <div className="grid gap-1">
                   <Label for={id}>{detail.label}</Label>
                   <p
@@ -106,6 +103,9 @@ export const InputInUse = function InputInUse() {
             );
           })}
         </ScreenList>
+        <ScreenFoot>
+          <Button type="submit">{change.save}</Button>
+        </ScreenFoot>
       </form>
     </Section>
   );

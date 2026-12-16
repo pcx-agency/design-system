@@ -30,7 +30,7 @@ export const InUseForCarousel = function InUseForCarousel() {
     <Section
       id="in-use"
       title="In use"
-      text="The projects due, one place at a time. The buttons stand under the slides, so a person who can't drag reaches every project."
+      text="The projects due, one place at a time. The buttons stand under the slides, so a person who can’t drag reaches every project."
       head={
         <Readout label={wordsForScreen.readout} className="mt-7">
           {current?.name}

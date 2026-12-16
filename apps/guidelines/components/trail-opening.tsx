@@ -1,6 +1,7 @@
 import { measuresForTrail as measures } from "@pcx.agency/design-system/measures/trail";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { stepsForTrail } from "./trail-data";
 import { ShownSteps } from "./trail-shown-steps";
@@ -18,7 +19,13 @@ export const OpeningForTrail = function OpeningForTrail() {
   return (
     <Opening
       title="Trail"
-      lead="The pages above the current one, as a row of links. It is plain markup: a named navigation, an ordered list and real links, with the current page marked."
+      lead={
+        <Fragment>
+          <Highlight>The pages above</Highlight> the current one, as a row of
+          links. A person sees where the page stands, and one press leads back
+          up.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="Steps to the team page">

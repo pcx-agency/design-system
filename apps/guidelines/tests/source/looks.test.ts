@@ -118,19 +118,25 @@ const sizesTyped: readonly {
   },
   {
     file: "components/marker-forms.tsx",
-    sizes: ["text-[clamp(34px,4.6vw,62px)]", "text-[clamp(72px,8vw,120px)]"],
+    sizes: ["text-[clamp(34px,4.6vw,62px)]"],
     reason:
-      "The tight and square forms of the Marker, each shown in the large type it is made for, between a title and a display.",
+      "The tight form of the Marker, shown in the large type it is made for, between a title and a display.",
+  },
+  {
+    file: "components/marker-letters.tsx",
+    sizes: ["text-[clamp(72px,8vw,120px)]"],
+    reason:
+      "The square form of the Marker, for one letter as large as it needs to be, on the Marker page and the Typography page.",
   },
   {
     file: "components/type-marker.tsx",
-    sizes: ["text-[clamp(34px,4.6vw,62px)]", "text-[clamp(72px,8vw,120px)]"],
+    sizes: ["text-[clamp(34px,4.6vw,62px)]"],
     reason:
-      "The same two forms of the Marker on the Typography page, at the sizes of the Marker page, so the two pages match.",
+      "The tight form of the Marker on the Typography page, at the size of the Marker page, so the two pages match.",
   },
   {
     file: "components/brand-core-architecture.tsx",
-    sizes: ["text-[min(24cqi,220px)]", "text-[clamp(24px,2.4vw,34px)]"],
+    sizes: ["text-[min(24cqi,220px)]", "text-[clamp(24px,2.2vw,32px)]"],
     reason:
       "PCX sized to the width of its panel, and the names under it, a step larger than a heading.",
   },

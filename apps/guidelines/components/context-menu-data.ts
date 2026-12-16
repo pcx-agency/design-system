@@ -71,7 +71,7 @@ export const contextMenuContents: readonly ContextMenuKind[] = [
     key: "actions",
     name: "Actions",
     description:
-      "Rows that do something at once, with their keys at the end. A line parts the rows that belong apart, and a row that can't be used now is half as strong and does nothing when it is pressed.",
+      "Rows that do something at once, with their keys at the end. A line parts the rows that belong apart, and a row that can’t be used now is half as strong and does nothing when it is pressed.",
     code: "MenuItem",
   },
   {

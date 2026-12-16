@@ -56,18 +56,16 @@ const enlarged = "[zoom:1.5] max-phone:[zoom:1]";
 // The outline on a field and on a button, held on as the keyboard draws it.
 export const FocusFigure = function FocusFigure() {
   return (
-    <div className="grid justify-items-start gap-8">
-      <div
-        className={`grid w-full max-w-md grid-cols-[minmax(0,2fr)_auto] items-end gap-x-5 gap-y-6 max-narrow:grid-cols-1 ${enlarged}`}>
-        <Field label="Store address">
-          <Input
-            className={focusHeld}
-            defaultValue="your-store.example"
-            readOnly
-          />
-        </Field>
-        <Button className={focusHeld}>Request a review</Button>
-      </div>
+    <div
+      className={`mx-auto grid max-w-md grid-cols-[minmax(0,2fr)_auto] items-end gap-x-5 gap-y-6 max-narrow:grid-cols-1 ${enlarged}`}>
+      <Field label="Store address">
+        <Input
+          className={focusHeld}
+          defaultValue="your-store.example"
+          readOnly
+        />
+      </Field>
+      <Button className={focusHeld}>Request a review</Button>
     </div>
   );
 };
@@ -81,7 +79,7 @@ export const FigureForTouch = function FigureForTouch() {
     { term: "Pressed", detail: `${String(touch)} pixels` },
   ];
   return (
-    <div className="grid justify-items-start gap-10 pl-4">
+    <div className="grid justify-items-center gap-10 pt-4">
       <div className="relative flex [zoom:2] items-center max-phone:[zoom:1.5]">
         <i
           className="pointer-events-none absolute -inset-x-2 top-1/2 h-11 -translate-y-1/2 rounded-control border border-dashed border-frame-ink"
@@ -92,7 +90,7 @@ export const FigureForTouch = function FigureForTouch() {
           Search
         </Button>
       </div>
-      <dl className="flex gap-x-12">
+      <dl className="flex gap-x-12 text-center">
         {facts.map((fact) => (
           <div key={fact.term}>
             <dt className="label">{fact.term}</dt>
@@ -114,7 +112,7 @@ export const MotionFigure = function MotionFigure() {
     { name: "Reduced motion", time: "At once" },
   ];
   return (
-    <ul className={`grid max-w-md gap-8 ${enlarged}`}>
+    <ul className={`mx-auto grid max-w-md gap-8 ${enlarged}`}>
       {rows.map((row) => (
         <li
           key={row.name}
@@ -142,7 +140,7 @@ export const MotionFigure = function MotionFigure() {
 export const FigureForSystemColors = function FigureForSystemColors() {
   return (
     <ul
-      className={`flex flex-wrap items-center justify-start gap-x-10 gap-y-6 ${enlarged}`}>
+      className={`flex flex-wrap items-center justify-center gap-x-10 gap-y-6 ${enlarged}`}>
       <li className="flex items-center gap-3 text-body text-ink">
         <Check aria-label="Checked" defaultChecked />
         Checked

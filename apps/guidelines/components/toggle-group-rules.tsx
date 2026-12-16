@@ -17,7 +17,7 @@ const rules = [
   "Its focus outline stays inside the group, so no neighbor and no line hides it.",
   "The group is one stop in the tab order. The left and right arrow keys move along a row, the up and down arrow keys along a column, and Home and End go to the ends. Enter or Space turns an item on or off.",
   "An item with only an icon needs an `aria-label`, and a group of such items needs a name of its own, because nothing else names them.",
-  `On a touch screen an item of a row takes a press within ${measures.touch} pixels high and keeps its own width, so it never covers its neighbor. An item of a column doesn't grow.`,
+  `On a touch screen an item of a row takes a press within ${measures.touch} pixels high and keeps its own width, so it never covers its neighbor. An item of a column doesn’t grow.`,
 ];
 
 export const ToggleGroupRules = function ToggleGroupRules() {

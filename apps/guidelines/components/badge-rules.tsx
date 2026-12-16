@@ -14,7 +14,6 @@ const rules = [
   "An outline badge has a line and no field. A soft badge has a field and no line. A solid badge has the ring around its fill.",
   `In the outline look, every color has a line of its ink at ${measures.strength} percent, letters in its ink and a dot in its ink.`,
   "Letters on a field reach AA in both themes, in the soft look and in the solid one.",
-  "It has no gradient, no glow and no shadow, in any state.",
   "A badge is a `span` until `render` makes it a link or a button. Then it answers the pointer and takes the focus of the keyboard. Its focus is the outline of the Button.",
   `On a touch screen, a badge that is a link or a button takes a press within ${measures.touch} pixels each way, whatever its height.`,
 ];

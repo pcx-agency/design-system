@@ -6,16 +6,12 @@ import {
   ContextMenuContent,
   ContextMenuTrigger,
 } from "@pcx.agency/design-system/components/context-menu";
-import { IconMore } from "@pcx.agency/design-system/components/icons";
 import {
-  Menu,
-  MenuContent,
   MenuInner,
   MenuInnerContent,
   MenuInnerTrigger,
   MenuItem,
   MenuSeparator,
-  MenuTrigger,
 } from "@pcx.agency/design-system/components/menu";
 import { Fragment, useState } from "react";
 
@@ -24,7 +20,7 @@ import {
   projectArchive,
   projectRows,
 } from "./context-menu-data";
-import { pageRowClasses } from "./context-menu-page-row";
+import { pageRowClasses, RowMenu } from "./context-menu-page-row";
 import { inWords } from "./opening-facts";
 import { storyCounts } from "./project-story";
 import { Readout } from "./readout";
@@ -74,9 +70,7 @@ const ProjectRows = function ProjectRows({
   );
 };
 
-// The projects of a team in the sample tool. The room inside the button at the end of a row is
-// taken back outside it, so its dots end on the edge of the button over the list.
-// A right-click on a row opens its menu at the
+// The projects of a team in the sample tool. A right-click on a row opens its menu at the
 // pointer, and the button at the end of the row opens the same rows under it, so a person
 // without a pointer reaches every action. The action chosen last is read out beside the list.
 export const ContextMenuInUse = function ContextMenuInUse() {
@@ -105,23 +99,9 @@ export const ContextMenuInUse = function ContextMenuInUse() {
             <ContextMenu>
               <ContextMenuTrigger className={`${pageRowClasses} py-2`}>
                 <RowWords name={project.name} detail={project.detail} />
-                <Menu>
-                  <MenuTrigger
-                    render={
-                      <Button
-                        variant="ghost"
-                        color="ink"
-                        size="icon"
-                        className="-mr-3"
-                        aria-label={`Actions for ${project.name}`}
-                      />
-                    }>
-                    <IconMore />
-                  </MenuTrigger>
-                  <MenuContent align="end">
-                    <ProjectRows project={project.name} onChoose={setChosen} />
-                  </MenuContent>
-                </Menu>
+                <RowMenu name={project.name}>
+                  <ProjectRows project={project.name} onChoose={setChosen} />
+                </RowMenu>
               </ContextMenuTrigger>
               <ContextMenuContent>
                 <ProjectRows project={project.name} onChoose={setChosen} />

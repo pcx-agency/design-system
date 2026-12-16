@@ -13,7 +13,7 @@ export const metadata: Metadata = metadataFor("/components/item");
 
 const links = [
   { id: "kinds", name: "Kinds" },
-  { id: "linked", name: "Linked" },
+  { id: "states", name: "States" },
   { id: "in-use", name: "In use" },
   { id: "rules", name: "Rules" },
 ];

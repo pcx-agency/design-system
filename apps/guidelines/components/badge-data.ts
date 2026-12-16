@@ -12,11 +12,12 @@ type ColorKey = PartColor["key"];
 
 // What the page says about each color.
 const notes: Record<ColorKey, string> = {
-  "deep-tech-purple": "The ink of Deep Tech Purple, and its fill.",
-  "electric-blue": "The ink of Electric Blue, on its 600 fill.",
-  "digital-pink": "The ink of Digital Pink, on its 600 fill.",
+  "deep-tech-purple":
+    "The ink of Deep Tech Purple, or its fill in the solid look.",
+  "electric-blue": "The ink of Electric Blue, or its fill in the solid look.",
+  "digital-pink": "The ink of Digital Pink, or its fill in the solid look.",
   "innovation-yellow":
-    "The ink of Innovation Yellow, with dark letters on its fill.",
+    "The ink of Innovation Yellow, or its fill in the solid look.",
   "ink":
     "The ink of the theme: light in the dark theme, dark in the light one.",
   "dark-ink": "The dark ink in every theme, for a light field.",

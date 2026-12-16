@@ -144,60 +144,30 @@ export const WidePart = function WidePart({
   );
 };
 
-type PropsForStripHead = {
-  title: string;
-  // A few words at the end of the strip, hidden on a phone.
-  note?: ReactNode;
-  // The level of the heading: a section level for a strip of its own, the level under it for
-  // a group inside one.
-  level: 2 | 3;
-  // The id of the heading, for the section it names.
-  id?: string;
-  // The strip stands under a line of its own, as a group inside a strip does.
-  hasRule?: boolean;
-};
-
-// The head of a strip over a wide block: its title in the ink and a few words at the end.
-export const StripHead = function StripHead({
-  title,
-  note,
-  level,
-  id,
-  hasRule = false,
-}: PropsForStripHead) {
-  const Heading = level === 2 ? "h2" : "h3";
-  return (
-    <div
-      className={`flex h-14 items-center justify-between gap-4 px-frame-padding ${hasRule ? "rule" : ""}`}>
-      <Heading id={id} className="label text-ink">
-        {title}
-      </Heading>
-      {note === undefined ? null : (
-        <p className="label max-phone:hidden">{note}</p>
-      )}
-    </div>
-  );
-};
-
-type PropsForStripSection = {
+type PropsForWideSection = {
   id: string;
   title: string;
-  // A few words at the end of the strip.
-  note?: ReactNode;
+  // A sentence or two on the section, where it has them.
+  text?: ReactNode;
+  // More of the head, below its text.
+  head?: ReactNode;
   children: ReactNode;
 };
 
-// A block with a strip over a wide body that has no label column, as the Library of the
-// Illustration page and the blocks of the Cinematic page have.
-export const StripSection = function StripSection({
+// A section over the full width of the column, with no label column: its head, then a body that
+// reaches the lines around the block, such as a row of pictures.
+export const WideSection = function WideSection({
   id,
   title,
-  note,
+  text,
+  head,
   children,
-}: PropsForStripSection) {
+}: PropsForWideSection) {
   return (
     <section id={id} className="rule" aria-labelledby={`${id}-title`}>
-      <StripHead id={`${id}-title`} title={title} note={note} level={2} />
+      <WideHead id={id} title={title} text={text}>
+        {head}
+      </WideHead>
       {children}
     </section>
   );

@@ -17,7 +17,7 @@ export const SeparatorInUse = function SeparatorInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The launch checklist of a project. A separator stands between the steps only, never above the first or below the last.">
+      text="The launch checklist of a project, with a separator between its steps.">
       <ScreenHead
         title="Launch checklist"
         text={`What the team does before the ${projectStory.name.value} goes live.`}>

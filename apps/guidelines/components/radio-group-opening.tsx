@@ -3,17 +3,19 @@ import {
   RadioGroupItem,
 } from "@pcx.agency/design-system/components/radio-group";
 import { radioGroupMeasures as measures } from "@pcx.agency/design-system/measures/radio-group";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
+import { partColors } from "./part-colors";
 import { projectStory } from "./project-story";
-import { radioGroupColors, radioGroupStates } from "./radio-group-data";
+import { radioGroupStates } from "./radio-group-data";
 
 const facts = [
   { term: "Parts", detail: "Two" },
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Colors", detail: inWords(radioGroupColors.length) },
+  { term: "Colors", detail: inWords(partColors.length) },
   { term: "Circle", detail: `${measures.circle}px` },
   { term: "States", detail: inWords(radioGroupStates.length) },
 ];
@@ -22,7 +24,13 @@ export const RadioGroupOpening = function RadioGroupOpening() {
   return (
     <Opening
       title="Radio group"
-      lead="A set of circles for one choice out of a few. The group lays its circles in a column, or in a row, and gives them its color. A circle has no label of its own."
+      lead={
+        <Fragment>
+          A set of circles for <Highlight>one choice out of a few</Highlight>.
+          The group lays its circles in a column, or in a row, and gives them
+          its color. A circle has no label of its own.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="Off and chosen, enlarged" isTight>

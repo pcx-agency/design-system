@@ -16,10 +16,10 @@ const rules = [
   "Pressed, a toggle is its fill with the letters of that fill, in both looks.",
   "The line around a pressed toggle is the ring, as around a filled Button, so the fill holds its shape on any ground.",
   "A disabled toggle is half as strong and takes no press.",
-  "Its focus is the outline of the Button, so every control that takes a press shows the same focus.",
+  "Its focus is the outline of the Button.",
   "Enter or Space turns it on and off.",
   "A toggle with only an icon needs an `aria-label`, because nothing else names it.",
-  `On a touch screen it takes a press within ${measures.touch} pixels each way. So does the small toggle.`,
+  `On a touch screen every size takes a press within ${measures.touch} pixels each way.`,
 ];
 
 export const ToggleRules = function ToggleRules() {

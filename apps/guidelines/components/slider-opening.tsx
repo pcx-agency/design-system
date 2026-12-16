@@ -1,15 +1,15 @@
-import { Slider } from "@pcx.agency/design-system/components/slider";
 import { sliderMeasures } from "@pcx.agency/design-system/measures/slider";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
-import { projectStory } from "./project-story";
-import { sliderColors } from "./slider-data";
+import { partColors } from "./part-colors";
+import { SliderFigure } from "./slider-figure";
 
 const facts = [
   { term: "Source", detail: "ShadCN" },
   { term: "Primitives", detail: "Base UI" },
-  { term: "Colors", detail: inWords(sliderColors.length) },
+  { term: "Colors", detail: inWords(partColors.length) },
   { term: "Track", detail: `${sliderMeasures.track.thickness}px` },
   { term: "Thumb", detail: `${sliderMeasures.thumb}px` },
   { term: "Touch", detail: `${sliderMeasures.touch}px` },
@@ -19,23 +19,17 @@ export const SliderOpening = function SliderOpening() {
   return (
     <Opening
       title="Slider"
-      lead="A number, or a range of numbers, chosen by dragging a thumb along a line. The filled part shows how far the value reaches."
+      lead={
+        <Fragment>
+          A number, or <Highlight>a range of numbers</Highlight>, chosen by
+          dragging a thumb along a line. The filled part shows how far the value
+          reaches.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="A range of two thumbs">
-          <div className="w-64 max-phone:w-52">
-            <Slider
-              defaultValue={projectStory.budget.value}
-              min={projectStory.budget.least}
-              max={projectStory.budget.most}
-              step={projectStory.budget.step}
-              aria-label={projectStory.budget.label}
-              accessibleNames={[
-                projectStory.budget.lowest,
-                projectStory.budget.highest,
-              ]}
-            />
-          </div>
+          <SliderFigure />
         </PartFigure>
       }
     />

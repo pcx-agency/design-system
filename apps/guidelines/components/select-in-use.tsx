@@ -13,7 +13,13 @@ import { inWords } from "./opening-facts";
 import { projectStory, storyCounts } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { RowWords, ScreenHead, ScreenList, ScreenRow } from "./screen";
+import {
+  RowWords,
+  ScreenHead,
+  ScreenList,
+  ScreenRow,
+  ScreenFoot,
+} from "./screen";
 import { Section } from "./section";
 import { TypeChoices } from "./select-choices";
 import { typeProjects, typeItems } from "./select-data";
@@ -43,11 +49,8 @@ export const SelectInUse = function SelectInUse() {
         }}>
         <ScreenHead
           title="Projects"
-          text={`The ${inWords(typeProjects.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} your team runs, each with its type.`}>
-          <Button type="submit" size="small">
-            {projectStory.change.save}
-          </Button>
-        </ScreenHead>
+          text={`The ${inWords(typeProjects.length).toLowerCase()} projects due first, of the ${storyCounts.projects.words} your team runs, each with its type.`}
+        />
         <ScreenList>
           {typeProjects.map((project) => (
             <ScreenRow key={project.name} gap={8} isWideEnd>
@@ -74,6 +77,9 @@ export const SelectInUse = function SelectInUse() {
             </ScreenRow>
           ))}
         </ScreenList>
+        <ScreenFoot>
+          <Button type="submit">{projectStory.change.save}</Button>
+        </ScreenFoot>
       </form>
     </Section>
   );

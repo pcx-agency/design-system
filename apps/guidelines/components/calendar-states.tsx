@@ -26,7 +26,7 @@ const dayHeld = planDay("June", 10);
 const held: Partial<Record<CalendarState["key"], string>> = {
   hover: "[&>button]:bg-ink/quiet",
   focus:
-    "[&>button]:outline-(length:--line-strong) [&>button]:-outline-offset-2 [&>button]:outline-focus",
+    "[&>button]:outline-(length:--line-strong) [&>button]:outline-offset-focus-in-2 [&>button]:outline-focus",
 };
 
 // Today stands out of the week, except in its own row, so no other row shows its line.

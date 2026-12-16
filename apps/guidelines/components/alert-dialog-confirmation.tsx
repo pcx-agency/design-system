@@ -73,7 +73,7 @@ export const AlertDialogConfirmation = function AlertDialogConfirmation() {
     <Section
       id="confirmation"
       title="Confirmation"
-      text="A choice a person must make before they go on. A press outside doesn't close it: Escape, the cancel and the action do."
+      text="A choice a person must make before they go on. A press outside doesn’t close it: Escape, the cancel and the action do."
       head={
         <Readout label="Last action" className="mt-7">
           {choice}

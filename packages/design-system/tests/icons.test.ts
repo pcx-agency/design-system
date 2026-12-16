@@ -140,12 +140,7 @@ test("every mark draws the line of the set, in the current color, with round end
   );
   // The line scales with the size, so no mark draws a line of fixed pixels.
   assert.doesNotMatch(code, /absoluteStrokeWidth/);
-  // Only the signs of a status, alone in a tile, draw the heavier line.
-  assert.deepEqual(
-    marks.filter(({ props }) => props !== "propsMark").map(({ name }) => name),
-    ["IconSignError", "IconSignWarning", "IconSignSuccess", "IconSignNote"],
-  );
-  assert.ok(marks.every(({ props }) => /^props(?:Mark|Sign)$/.test(props)));
+  assert.ok(marks.every(({ props }) => props === "propsMark"));
 });
 
 // The marks of a status tell themselves apart by their sign, and no status is a triangle.

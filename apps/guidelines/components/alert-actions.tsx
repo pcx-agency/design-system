@@ -51,7 +51,7 @@ export const AlertActions = function AlertActions() {
     <Section
       id="actions"
       title="Actions"
-      text="An alert offers its next step under its words: one or two small buttons, or a link in the description. A close button stands at the end of the title."
+      text="An alert offers its next step under its words: one or two small buttons, or a link in the description."
       head={
         <Readout label={alertActionsReadout.label} className="mt-7">
           {chosen}

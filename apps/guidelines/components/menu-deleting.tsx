@@ -41,7 +41,7 @@ const icons: Record<(typeof deletingRows)[number]["key"], ReactNode> = {
 
 // The size of the box: the trigger, 8 pixels, and a panel of four rows of 40, a line of 10
 // and 10 of padding and line. The rows of the Menu set it, as in the sections above.
-const box = "h-55 w-56";
+const box = "h-55 w-64";
 
 // A menu of a project with a row that deletes, shown open under its trigger. A press on that row
 // never deletes at once: it opens an alert dialog that asks first, with the words of the Alert
@@ -66,7 +66,7 @@ export const MenuDeleting = function MenuDeleting() {
           name={example.name}
           description={example.description}
           code={example.code}>
-          <MenuShown trigger="Project" box={box}>
+          <MenuShown trigger="Project" box={box} panel="w-64">
             {() => (
               <Fragment>
                 {deletingRows.map((row) => (

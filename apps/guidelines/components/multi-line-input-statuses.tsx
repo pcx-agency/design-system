@@ -30,7 +30,7 @@ const examples = {
 export const MultiLineInputStatuses = function MultiLineInputStatuses() {
   return (
     <StateLists
-      text="What the multi-line input shows at rest, from the keyboard and when it can't be used, and what it shows when its brief is missing, short or ready. The states and the three statuses are the Input's, set the same way: an error takes aria-invalid, and a warning or a success takes data-status on a wrapper around it."
+      text="What the multi-line input shows at rest, from the keyboard and when it can’t be used, and what it shows when its brief is missing, short or ready. The states and the three statuses are the Input’s, set the same way: an error takes aria-invalid, and a warning or a success takes data-status on a wrapper around it."
       states={inputStates.map((state) => (
         <Row
           key={state.key}

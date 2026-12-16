@@ -1,7 +1,8 @@
 import { measuresForHoverCard as measures } from "@pcx.agency/design-system/measures/hover-card";
+import { Fragment } from "react";
 
 import { PictureForHoverCard } from "./hover-card-held";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const facts = [
@@ -17,13 +18,16 @@ export const OpeningForHoverCard = function OpeningForHoverCard() {
   return (
     <Opening
       title="Hover card"
-      lead="A preview of where a link leads, in a panel that opens beside it. It opens for a pointer at rest and for the keyboard, never for a touch."
+      lead={
+        <Fragment>
+          A preview of <Highlight>where a link leads</Highlight>, in a panel
+          that opens beside it. It opens for a pointer at rest and for the
+          keyboard, never for a touch.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="The hover card, held open on its guides"
-          size="h-80"
-          phoneSize="max-phone:h-72">
+        <PartFigure caption="The hover card, open">
           <PictureForHoverCard />
         </PartFigure>
       }

@@ -4,8 +4,9 @@ import {
   ProgressValue,
 } from "@pcx.agency/design-system/components/progress";
 import { progressMeasures } from "@pcx.agency/design-system/measures/progress";
+import { Fragment } from "react";
 
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 import { progressColors, shownValue, uploads } from "./progress-data";
 
@@ -22,7 +23,13 @@ export const ProgressOpening = function ProgressOpening() {
   return (
     <Opening
       title="Progress"
-      lead="A line that shows how far a task has come, or that it is still under way when no one knows how far. The value stands beside it in words."
+      lead={
+        <Fragment>
+          A line that shows <Highlight>how far a task has come</Highlight>, or
+          that it is still under way when no one knows how far. The value stands
+          above it in words.
+        </Fragment>
+      }
       facts={facts}
       figure={
         <PartFigure caption="A file at sixty percent">

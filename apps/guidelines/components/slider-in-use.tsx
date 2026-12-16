@@ -8,10 +8,10 @@ import type { FormEvent, ReactNode } from "react";
 import { projectStory } from "./project-story";
 import { Readout } from "./readout";
 import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList } from "./screen";
+import { ScreenHead, ScreenList, ScreenFoot } from "./screen";
 import { Section } from "./section";
 import { dollarsRange, weeks, widestBudget, widestWeeks } from "./slider-data";
-import { SliderValue } from "./slider-readout";
+import { SliderValue } from "./slider-value";
 
 const { budget, length } = projectStory;
 
@@ -77,11 +77,8 @@ export const SliderInUse = function SliderInUse() {
       <form onSubmit={save}>
         <ScreenHead
           title="Project plan"
-          text={`How long ${projectStory.name.value} runs, and what the client may pay for it.`}>
-          <Button type="submit" size="small">
-            {projectStory.change.save}
-          </Button>
-        </ScreenHead>
+          text={`How long ${projectStory.name.value} runs, and what the client may pay for it.`}
+        />
         <ScreenList>
           <PlanRow
             name={length.label}
@@ -113,6 +110,9 @@ export const SliderInUse = function SliderInUse() {
             />
           </PlanRow>
         </ScreenList>
+        <ScreenFoot>
+          <Button type="submit">{projectStory.change.save}</Button>
+        </ScreenFoot>
       </form>
     </Section>
   );

@@ -69,7 +69,7 @@ const states: readonly State[] = [
 export const ToggleStates = function ToggleStates() {
   return (
     <StatesSection
-      text="What the toggle shows at rest, under the pointer, from the keyboard, when it is on and when it can't be pressed."
+      text="What the toggle shows at rest, under the pointer, from the keyboard, when it is on and when it can’t be pressed."
       width="large"
       states={states}>
       {(state) => (

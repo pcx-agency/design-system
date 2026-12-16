@@ -11,7 +11,7 @@ export const AlertRules = function AlertRules() {
     `The shape is a field of the ink of the status at ${field.wash} percent, with a hairline of that ink at ${field.line} percent and the corner of a control. Its room inside is ${field.padding} pixels.`,
     `The mark of the status stands in a small tile of ${tile.size} pixels, a wash of the ink of the status, on the line of the title. The mark is drawn alone at ${tile.mark} pixels in that ink, tone on tone.`,
     "The title is bold in the sub-heading style and in the ink of the page: the words are the loud part, and the color stays in the tile, the field and the line. It is a paragraph, and a heading where `level` is set.",
-    `The description is in the body style and at most ${descriptionWidth} pixels long. A link in it is semi-bold and underlined.`,
+    `The description is in the body style and at most ${descriptionWidth} pixels wide. A link in it is semi-bold and underlined.`,
     `One or two small buttons stand ${actions.room} pixels under the words: a ghost one, then the main one last, in the color of the status. A close button stands at the end of the title.`,
     "A warning takes the ink of its role, as the other statuses do. In the light theme Innovation Yellow is its amber on a beige field, and in the dark theme it is yellow itself.",
     "A status is never said by color alone: the mark shows it, and an unseen word names it for a screen reader.",

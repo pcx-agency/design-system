@@ -6,7 +6,7 @@ import {
 import type { MarkerColor } from "@pcx.agency/design-system/components/marker";
 
 import { artist, founder, writers } from "./pcx-people";
-import { WideHead, WidePart } from "./section";
+import { WideSection, WidePart } from "./section";
 
 // The accepted origin story, word for word, in the order it is told. Read in order, `before`,
 // `marked` and `after` give each paragraph.
@@ -73,9 +73,7 @@ const letters: {
 // stands today.
 export const CoreOrigin = function CoreOrigin() {
   return (
-    <section id="origin" className="rule" aria-labelledby="origin-title">
-      <WideHead id="origin" title="Where PCX comes from" />
-
+    <WideSection id="origin" title="Where PCX comes from">
       <div className="grid grid-cols-[4fr_6fr] border-t border-line max-tablet:grid-cols-1">
         <div className="flex flex-col justify-between gap-10 px-frame-padding pt-9 pb-11 max-tablet:pb-0">
           <p>
@@ -192,6 +190,6 @@ export const CoreOrigin = function CoreOrigin() {
           </p>
         </div>
       </div>
-    </section>
+    </WideSection>
   );
 };

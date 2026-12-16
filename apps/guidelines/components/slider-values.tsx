@@ -10,7 +10,7 @@ import { projectStory } from "./project-story";
 import { Row } from "./row";
 import { Section } from "./section";
 import { dollarsRange, weeks, widestBudget, widestWeeks } from "./slider-data";
-import { SliderValue } from "./slider-readout";
+import { SliderValue } from "./slider-value";
 
 const { length, budget } = projectStory;
 

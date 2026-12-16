@@ -57,7 +57,7 @@ export const MenuInUse = function MenuInUse() {
     <Section
       id="in-use"
       title="In use"
-      text="The pages of a website in the sample tool. The menu at the end of a row sends the page to review or back to a draft, and the row that doesn't apply stays half as strong."
+      text="The pages of a website in the sample tool. The menu at the end of a row sends the page to review or back to a draft, and the row that doesn’t apply stays half as strong."
       head={
         <Readout label={readoutWords.row} className="mt-7">
           {chosen}

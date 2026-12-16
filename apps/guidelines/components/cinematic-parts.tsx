@@ -1,6 +1,6 @@
 import { sceneShot, shotSize } from "./cinematic-data";
 import { CinematicImage } from "./cinematic-image";
-import { StripSection } from "./section";
+import { WideSection } from "./section";
 
 // The picture of the isometric template, large and edge to edge in its cell, with its parts
 // named in the cell beside it. A numbered ring sits on each part, at a fixed place of the
@@ -45,19 +45,13 @@ const share = function share(part: number, whole: number): string {
   return `${String((part / whole) * 100)}%`;
 };
 
-// The letter of each part, A to E, so the callouts carry no number.
-const calloutLetters = ["A", "B", "C", "D", "E"] as const;
-
-// A letter in a ring of the page's own ground and ink, so it reads on any field.
+// A number in a ring of the page's own ground and ink, so it reads on any field.
 const ringClasses =
   "flex size-8 items-center justify-center rounded-full border-(length:--line-strong) border-ink bg-ground font-mono text-small text-ink";
 
 export const CinematicParts = function CinematicParts() {
   return (
-    <StripSection
-      id="the-scene"
-      title="The scene"
-      note="The same few parts, in one family">
+    <WideSection id="the-scene" title="The scene">
       <div className="rule grid grid-cols-[minmax(0,6fr)_minmax(0,4fr)] max-laptop:grid-cols-1">
         <figure className="relative border-r border-line max-laptop:border-r-0">
           <CinematicImage
@@ -73,7 +67,7 @@ export const CinematicParts = function CinematicParts() {
                 top: share(part.at.y, shotSize.height),
               }}
               aria-hidden="true">
-              {calloutLetters[index]}
+              {index + 1}
             </span>
           ))}
         </figure>
@@ -84,7 +78,7 @@ export const CinematicParts = function CinematicParts() {
                 key={part.key}
                 className="grid grid-cols-[auto_minmax(0,1fr)] content-center gap-x-5 px-frame-padding py-5">
                 <span className={ringClasses} aria-hidden="true">
-                  {calloutLetters[index]}
+                  {index + 1}
                 </span>
                 <div>
                   <p className="text-heading text-ink">{part.name}</p>
@@ -100,11 +94,11 @@ export const CinematicParts = function CinematicParts() {
       <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] items-baseline gap-6 border-t border-line px-frame-padding py-6 max-narrow:grid-cols-1 max-narrow:gap-1">
         <p className="text-heading text-ink">Other parts</p>
         <p className="text-reading text-pretty text-muted-ink">
-          The templates with places, such as the pair, draw no guides: a
-          background is their device, and a page can stand twice, wide and at
-          the compact width, as a phone shows it.
+          Templates such as the pair draw no guides. Their background carries a
+          device of the brand instead, and one page can stand twice: wide, and
+          as a phone shows it.
         </p>
       </div>
-    </StripSection>
+    </WideSection>
   );
 };

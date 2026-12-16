@@ -8,9 +8,10 @@ import {
 } from "@pcx.agency/design-system/components/empty";
 import { IconSearch } from "@pcx.agency/design-system/components/icons";
 import { emptyMeasures as measures } from "@pcx.agency/design-system/measures/empty";
+import { Fragment } from "react";
 
 import { filterWords } from "./empty-data";
-import { Opening, PartFigure } from "./opening";
+import { Highlight, Opening, PartFigure } from "./opening";
 import { inWords } from "./opening-facts";
 
 const { parts, room, words, tile } = measures;
@@ -31,12 +32,16 @@ export const EmptyOpening = function EmptyOpening() {
   return (
     <Opening
       title="Empty"
-      lead="A place that has nothing in it yet, or nothing after a search. A centered column holds an icon in a tile of a brand color, a title, a description and the actions that fill the place."
+      lead={
+        <Fragment>
+          A place that has <Highlight>nothing in it yet</Highlight>, or nothing
+          after a search. A centered column holds an icon in a tile of a brand
+          color, a title, a description and the actions that fill the place.
+        </Fragment>
+      }
       facts={facts}
       figure={
-        <PartFigure
-          caption="The place a search leaves empty"
-          phoneSize="max-phone:h-80">
+        <PartFigure caption="The place a search leaves empty">
           <Empty className="w-md max-w-full py-0">
             <EmptyMedia>
               <IconSearch />

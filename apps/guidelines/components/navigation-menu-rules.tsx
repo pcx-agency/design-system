@@ -19,11 +19,10 @@ const rules = [
   "The down arrow key opens the panel of a trigger. Enter or Space opens it, and closes it again.",
   "Inside a panel, the arrow keys move from link to link, and go round from the last to the first.",
   "Escape closes the panel and puts the focus back on its trigger. A press outside the menu, or the focus leaving it, closes the panel too.",
-  `Every link is a real link with an address, inside a named \`nav\`. Base UI draws the surface as a \`nav\` of its own, so the menu names it apart from the bar: "Main" and "Main, links" by default.`,
+  `Every link is a real link with an address, inside a named \`nav\`. Base UI draws the surface as a \`nav\` of its own, so the menu names it apart from the bar: “Main” and “Main, links” by default.`,
   `On a touch screen an item takes a press within ${measures.touch} pixels each way.`,
   `On a phone the bar wraps onto a second line, the page never scrolls sideways, and the surface is never wider than the window less ${measures.windowRoom} pixels each side. A full menu of a website on a phone belongs in a Sheet.`,
-  "A website leads with a top bar, and a tool with a Side bar. A screen never shows both, so a person has one place to look for the way.",
-  "The top bar suits a website with a few pages and one action that sells. A tool with many places that a person moves between all day takes the Side bar.",
+  "A website, or a tool with a few places, leads with a top bar. A tool with many places that a person moves between all day takes the Side bar. A screen never shows both, so a person has one place to look for the way.",
 ];
 
 export const NavigationMenuRules = function NavigationMenuRules() {

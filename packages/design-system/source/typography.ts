@@ -16,8 +16,6 @@ import {
 
 const packageRoot = new URL("../", import.meta.url);
 
-export type Dimension = { value: number; unit: "px" | "rem" };
-
 export type Family = {
   key: string;
   description: string;

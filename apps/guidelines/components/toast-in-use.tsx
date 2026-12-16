@@ -7,9 +7,9 @@ import { toast } from "@pcx.agency/design-system/components/toast";
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
 
+import { projectStory } from "./project-story";
 import { Readout } from "./readout";
-import { readoutWords } from "./readout-words";
-import { ScreenHead, ScreenList } from "./screen";
+import { ScreenHead, ScreenList, ScreenFoot } from "./screen";
 import { Section } from "./section";
 import {
   settingsHeld,
@@ -29,7 +29,7 @@ export const ToastInUse = function ToastInUse() {
   const toasterId = `${identity}-toasts`;
   const [isSaving, setIsSaving] = useState(false);
   const [isHeld, setIsHeld] = useState(true);
-  const [saved, setSaved] = useState<string>(readoutWords.never);
+  const [saved, setSaved] = useState<string>(projectStory.contact.value);
 
   const save = function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,7 +62,7 @@ export const ToastInUse = function ToastInUse() {
         },
       })
       .unwrap()
-      .then(() => setSaved(`${address}, just now`))
+      .then(() => setSaved(address))
       // The error toast says what failed, so the failure needs nothing more here.
       .catch(() => undefined)
       .finally(() => setIsSaving(false));
@@ -85,11 +85,7 @@ export const ToastInUse = function ToastInUse() {
         held={settingsHeld}
         isHeld={isHeld}>
         <form className="grid" onSubmit={save}>
-          <ScreenHead title={words.title} text={words.line}>
-            <Button type="submit" size="small" isWaiting={isSaving}>
-              {words.save}
-            </Button>
-          </ScreenHead>
+          <ScreenHead title={words.title} text={words.line} />
           <ScreenList>
             {words.fields.map((field) => {
               const id = `${identity}-${field.key}`;
@@ -119,6 +115,11 @@ export const ToastInUse = function ToastInUse() {
               );
             })}
           </ScreenList>
+          <ScreenFoot className="pb-6">
+            <Button type="submit" isWaiting={isSaving}>
+              {words.save}
+            </Button>
+          </ScreenFoot>
         </form>
       </ToastScreen>
     </Section>

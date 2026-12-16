@@ -124,7 +124,7 @@ export const statesForCarousel: readonly StateForCarousel[] = [
     key: "last",
     name: "Last slide",
     description:
-      "This example starts at its last slide, drawn there from the first paint, so the next button is half as strong. The previous button moves back.",
+      "This example starts at its last slide, so the next button is half as strong. The previous button moves back.",
     code: "NextForCarousel",
     label: "Projects, last slide",
   },
