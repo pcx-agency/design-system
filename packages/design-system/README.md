@@ -6,7 +6,7 @@ It ships JavaScript with its types.
 
 ## Install
 
-The package needs React 19 and Tailwind CSS 4.
+The package needs React and Tailwind CSS, at the versions its `package.json` lists under `peerDependencies`.
 
 ```
 pnpm add --save-exact @pcx.agency/design-system
