@@ -87,6 +87,7 @@ export const CoreOrigin = function CoreOrigin() {
         </div>
         <div className="flex items-end border-l border-line px-frame-padding pt-9 pb-11 max-tablet:border-l-0 max-tablet:pt-7">
           <p className="max-w-measure-short text-heading leading-[1.6] text-pretty text-ink">
+            It started as a WhatsApp conversation between three friends.
             PalestinianCauses began on 20 December 2024 as an initiative to{" "}
             <MarkerPhrase
               color="deep-tech-purple"
@@ -136,6 +137,16 @@ export const CoreOrigin = function CoreOrigin() {
             after=". The team had more to show than what it went through: it planned, wrote, designed and built digital products that people use and pay for."
           />
         </p>
+        {/* What came next, under the turn: the request of the readers, in the book’s color. */}
+        <p className="mt-10 max-w-measure-short text-heading leading-[1.6] text-pretty text-ink max-tablet:mt-8">
+          After people purchased and received the book, some returned with
+          another request:{" "}
+          <MarkerPhrase
+            color="digital-pink"
+            marked="“Can you build something similar for us?”"
+            after=" That demand revealed the next direction."
+          />
+        </p>
       </div>
 
       <WidePart
@@ -176,15 +187,16 @@ export const CoreOrigin = function CoreOrigin() {
           </p>
         </div>
         <div className="flex items-end border-l border-line px-frame-padding pt-9 pb-11 max-tablet:border-l-0 max-tablet:pt-7">
+          {/* A hyphen that never breaks, twice, so the word never splits at "re-". */}
           <p className="max-w-measure-short text-heading leading-[1.6] text-pretty text-ink">
             PalestinianCauses continues as a project under PCX, and{" "}
             {writers[0].first} and {writers[1].first} now write, translate and
-            proofread PCX’s words. PCX reviews, builds, and re-engineers
+            proofread PCX’s words. PCX reviews, builds, and re‑engineers
             websites, web applications, platforms, and digital products for
             business owners who sell online, and it{" "}
             <MarkerPhrase
               color="deep-tech-purple"
-              marked="diagnoses before it re-engineers"
+              marked="diagnoses before it re‑engineers"
               after="."
             />
           </p>

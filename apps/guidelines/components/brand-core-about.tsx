@@ -19,9 +19,9 @@ export const CoreAbout = function CoreAbout() {
           <MarkerPhrase
             color="deep-tech-purple"
             marked="web engineering agency"
-            after=". It reviews, builds, and re-engineers websites, web applications, platforms, and digital products for business owners who sell online, and it "
+            after=". It reviews, builds, and re‑engineers websites, web applications, platforms, and digital products for business owners who sell online, and it "
           />
-          {/* A hyphen that never breaks, so the phrase never splits at "re-". */}
+          {/* A hyphen that never breaks, here and above, so the word never splits at "re-". */}
           <MarkerPhrase
             color="innovation-yellow"
             marked="diagnoses before it re‑engineers"
