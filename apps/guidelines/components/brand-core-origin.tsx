@@ -180,8 +180,8 @@ export const CoreOrigin = function CoreOrigin() {
             PalestinianCauses continues as a project under PCX, and{" "}
             {writers[0].first} and {writers[1].first} now write, translate and
             proofread PCX’s words. PCX reviews, builds, and re-engineers
-            websites and web applications for business owners who sell online,
-            and it{" "}
+            websites, web applications, platforms, and digital products for
+            business owners who sell online, and it{" "}
             <MarkerPhrase
               color="deep-tech-purple"
               marked="diagnoses before it re-engineers"

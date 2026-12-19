@@ -28,8 +28,9 @@ export const CoreOpening = function CoreOpening() {
       lead={
         <Fragment>
           PCX is a <Highlight>web engineering agency</Highlight>. It reviews,
-          builds, and re-engineers websites and web applications for business
-          owners who sell products or services online.
+          builds, and re-engineers websites, web applications, platforms, and
+          digital products for business owners who sell products or services
+          online.
         </Fragment>
       }
       facts={facts}
