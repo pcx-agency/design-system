@@ -1,6 +1,6 @@
 # design-system
 
-The PCX design system: the brand guidelines website and the package every PCX project installs. PCX is a web engineering agency. It reviews, builds, and re-engineers websites and web applications for business owners who sell online.
+The PCX design system: the brand guidelines website and the package every PCX project installs. PCX is a web engineering agency. It reviews, builds, and re-engineers websites, web applications, platforms, and digital products for business owners who sell online.
 
 ## Issues and pull requests
 

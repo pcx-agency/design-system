@@ -1,6 +1,6 @@
 # PCX design system
 
-The design system of PCX, a web engineering agency that reviews, builds, and re-engineers websites and web applications. The package holds the color, typography and layout tokens, the Tailwind CSS theme made from them, the graphic devices, the code font, the logo and the components. Each component started from ShadCN on Base UI and was rewritten onto the tokens.
+The design system of PCX, a web engineering agency that reviews, builds, and re-engineers websites, web applications, platforms, and digital products. The package holds the color, typography and layout tokens, the Tailwind CSS theme made from them, the graphic devices, the code font, the logo and the components. Each component started from ShadCN on Base UI and was rewritten onto the tokens.
 
 It ships JavaScript with its types.
 

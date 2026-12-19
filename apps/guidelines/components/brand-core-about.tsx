@@ -5,7 +5,7 @@ import { founder, writers } from "./pcx-people";
 import { WideSection } from "./section";
 
 // The accepted paragraph about PCX, word for word. It is the text the button copies.
-const paragraph = `PCX is a web engineering agency. It reviews, builds, and re-engineers websites and web applications for business owners who sell online, and it diagnoses before it re-engineers. PCX grew out of PalestinianCauses, an initiative that ${founder.name}, ${writers[0].name} and ${writers[1].name} started in 2024 to document the Palestinian story. PalestinianCauses continues as a project under PCX.`;
+const paragraph = `PCX is a web engineering agency. It reviews, builds, and re-engineers websites, web applications, platforms, and digital products for business owners who sell online, and it diagnoses before it re-engineers. PCX grew out of PalestinianCauses, an initiative that ${founder.name}, ${writers[0].name} and ${writers[1].name} started in 2024 to document the Palestinian story. PalestinianCauses continues as a project under PCX.`;
 
 // The paragraph about PCX as the one object of the block: set large over the full width,
 // with its two key phrases and the names of the three who started it under the highlight, and
@@ -19,7 +19,7 @@ export const CoreAbout = function CoreAbout() {
           <MarkerPhrase
             color="deep-tech-purple"
             marked="web engineering agency"
-            after=". It reviews, builds, and re-engineers websites and web applications for business owners who sell online, and it "
+            after=". It reviews, builds, and re-engineers websites, web applications, platforms, and digital products for business owners who sell online, and it "
           />
           {/* A hyphen that never breaks, so the phrase never splits at "re-". */}
           <MarkerPhrase

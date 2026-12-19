@@ -7,7 +7,7 @@ import { parts } from "./parts";
 // words of its lead, and its one address. The layout adds the name of the website to the name.
 const descriptions: Record<string, string> = {
   "/brand-core":
-    "PCX is a web engineering agency. It reviews, builds, and re-engineers websites and web applications for business owners who sell products or services online.",
+    "PCX is a web engineering agency. It reviews, builds, and re-engineers websites, web applications, platforms, and digital products for business owners who sell products or services online.",
   "/logo":
     "The one mark of PCX, with its construction, the room it keeps and its rules.",
   "/color":
