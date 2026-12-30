@@ -11,17 +11,17 @@ importers:
         specifier: 3.1.0
         version: 3.1.0
       "@pcx.agency/checks":
-        specifier: 0.5.0
-        version: 0.5.0
+        specifier: 0.7.0
+        version: 0.7.0
       "@pcx.agency/eslint-config":
-        specifier: 0.3.1
-        version: 0.3.1(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+        specifier: 0.3.2
+        version: 0.3.2(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       "@pcx.agency/prettier-config":
-        specifier: 0.2.1
-        version: 0.2.1(prettier@3.10.2)
+        specifier: 0.2.2
+        version: 0.2.2(prettier@3.10.2)
       "@pcx.agency/typescript-config":
-        specifier: 0.2.1
-        version: 0.2.1(typescript@6.0.3)
+        specifier: 0.2.2
+        version: 0.2.2(typescript@6.0.3)
       "@types/node":
         specifier: 22.20.7
         version: 22.20.7
@@ -1103,35 +1103,35 @@ packages:
       }
     engines: { node: ">= 8" }
 
-  "@pcx.agency/checks@0.5.0":
+  "@pcx.agency/checks@0.7.0":
     resolution:
       {
-        integrity: sha512-UpgwLIFelKBFAHjXCz7NO74StRHDdBiGpjrTDQYv6Md9mgTT9DZGru4k5jBwiYbl/H0d/S3IXhhZI1pG7T+ggg==,
+        integrity: sha512-q1VpQkXaXuBsx+8obfl8X9xymZkSrxhnF9KREZm0G2x7G0bazdHec3vKobVWCl5ccg0J35hXS+8CKBVAJ05jgg==,
       }
     engines: { node: ">=22" }
     hasBin: true
 
-  "@pcx.agency/eslint-config@0.3.1":
+  "@pcx.agency/eslint-config@0.3.2":
     resolution:
       {
-        integrity: sha512-36EgMFhEazhXlG9J+YODJ3sBsns6LoUtSxbXt94Z65taFO8LIIIL6cSritEI2BG3j5839kbAgmHWsp+9xINmYw==,
+        integrity: sha512-rnxS+3vElTIvRrNZEy3PsYvvATfHNqsZ9SxP0dcrqaF4ZJzOWrbjS+PZc6uos72I6csGsL44SRclwC1iKZSEmg==,
       }
     peerDependencies:
       eslint: ">=9.38.0 <10"
       typescript: ">=5.9.0 <6.1.0"
 
-  "@pcx.agency/prettier-config@0.2.1":
+  "@pcx.agency/prettier-config@0.2.2":
     resolution:
       {
-        integrity: sha512-pON0HT3tURmM4vAwpec2p7vpQ5Gws+stM+VORuxkQRxZkQur88L+X88/8VjqrSSZDkYM6IBoNzsdvn/5H4dhrw==,
+        integrity: sha512-m1krQmUNg9tooMQnePHlknzmUMh+fQxp9vmgZyLCmgDjHETF7QMEgPOZsqz3BhT0K5X1sdWTMQGrzrZmsU3Wig==,
       }
     peerDependencies:
       prettier: ">=3.0.0"
 
-  "@pcx.agency/typescript-config@0.2.1":
+  "@pcx.agency/typescript-config@0.2.2":
     resolution:
       {
-        integrity: sha512-Mxa44Mo0V2G/AoEXxz0ZvDsZ5o+4sSweFm7/fLx0f1jGOlzIXsn20LsMOcrXBxN373eHNXC0uPNcro/qZ5dZaw==,
+        integrity: sha512-HU+Z5ajMrSMopJGngLtUtWJgtUkQxJJdhXKe1NkNnN3FjmWqjeoXiF6U6cUY9gHcsCXVHgtgNRM1soCdk/zpdw==,
       }
     peerDependencies:
       typescript: ">=5.9.0 <6.1.0"
@@ -5197,11 +5197,11 @@ snapshots:
       "@nodelib/fs.scandir": 2.1.5
       fastq: 1.20.3
 
-  "@pcx.agency/checks@0.5.0":
+  "@pcx.agency/checks@0.7.0":
     dependencies:
       typescript: 6.0.3
 
-  "@pcx.agency/eslint-config@0.3.1(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)":
+  "@pcx.agency/eslint-config@0.3.2(@typescript-eslint/utils@8.74.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)":
     dependencies:
       "@eslint/js": 9.39.5
       "@next/eslint-plugin-next": 16.5.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
@@ -5223,7 +5223,7 @@ snapshots:
       - eslint-plugin-import
       - supports-color
 
-  "@pcx.agency/prettier-config@0.2.1(prettier@3.10.2)":
+  "@pcx.agency/prettier-config@0.2.2(prettier@3.10.2)":
     dependencies:
       prettier: 3.10.2
       prettier-plugin-tailwindcss: 0.8.1(prettier@3.10.2)
@@ -5245,7 +5245,7 @@ snapshots:
       - prettier-plugin-sort-imports
       - prettier-plugin-svelte
 
-  "@pcx.agency/typescript-config@0.2.1(typescript@6.0.3)":
+  "@pcx.agency/typescript-config@0.2.2(typescript@6.0.3)":
     dependencies:
       typescript: 6.0.3
 
