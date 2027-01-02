@@ -130,11 +130,12 @@ The package goes to the public npm registry, under the `@pcx.agency` scope, so a
 
 ## For the team
 
-After cloning, run these two commands inside the repository, then start a new session. They switch on the team's plugin, which only the team can install.
+After cloning, run these three commands inside the repository, then start a new session. They switch on the team's plugins, which only the team can install.
 
 ```
 claude plugin marketplace add pcx-agency/dev-kit --scope project
 claude plugin install pcx@pcx-agency --scope project
+claude plugin install copywriting@pcx-agency --scope project
 ```
 
 ## License
