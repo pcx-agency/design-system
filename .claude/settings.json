@@ -1,6 +1,7 @@
 {
   "enabledPlugins": {
-    "pcx@pcx-agency": true
+    "pcx@pcx-agency": true,
+    "copywriting@pcx-agency": true
   },
   "extraKnownMarketplaces": {
     "pcx-agency": {
